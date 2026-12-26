@@ -944,11 +944,11 @@ var EE_PARTS = [
     spec:'폐수처리장 200 m³/day · 폐수중계조 Tank 8 ton/EA · 위탁폐액 Tank 5.4 ton/EA',
     items:['폐수처리장 200 m³/day (물리화학적 처리)','폐수중계조 Tank 8 ton/EA · 위탁폐액 Tank 5.4 ton/EA','폐수 약품탱크(가성소다·황산·염화철·염화칼슘·수산화칼륨) 재고·누수·배관·주입 입회','유입수/방류수 키트(HF, T-N) 관리'], go:'ww' },
   { id:'air', ico:'🌬', name:'대기관리', en:'AIR', tone:'b',
-    spec:'대기방지시설 5기 합계 2,370 CMM — W1 옥상 3기 2,050 (유기배기 950 · WWT 배기 600 · Acid 배기 500) + W5 B1F 2기 320 (여과집진 방-6 · 흡착 방-7 160 × 2)',
-    items:['유기배기 950 CMM (LGE-CF-001)','WWT 배기 600 CMM (LGE-SC-001)','Acid 배기 500 CMM (LGE-SC-002)','일반배기 · 여과집진(방-6)·흡착(방-7) 160 CMM × 2 — W5 지하 1층'], go:'utility' },
+    spec:'대기방지시설 5기 — W1 옥상 3기 (유기배기 · WWT 배기 · Acid 배기) + W5 B1F 2기 (여과집진 방-6 · 흡착 방-7)',
+    items:['유기배기 (LGE-CF-001)','WWT 배기 (LGE-SC-001)','Acid 배기 (LGE-SC-002)','일반배기 · 여과집진(방-6)·흡착(방-7) 2기 — W5 지하 1층'], go:'utility' },
   { id:'ut', ico:'⚙', name:'UT (CDA / PCW)', en:'UTILITY', tone:'y',
-    spec:'426 CMH — CDA · PCW · 냉동기 System · Process Vacuum (일일 점검 기준)',
-    items:['CDA / PCW 426 CMH','CDA — 콤프레셔·Air Receiver·흡착식 드라이어','PCW — Pump·냉수·공급·탱크·압력','냉동기 System — 열교환기 1~3호 출수·차압 · Process Vacuum(대기)'], go:'utility' },
+    spec:'CDA · PCW · 냉동기 System · Process Vacuum (일일 점검 기준)',
+    items:['CDA / PCW','CDA — 콤프레셔·Air Receiver·흡착식 드라이어','PCW — Pump·냉수·공급·탱크·압력','냉동기 System — 열교환기 1~3호 출수·차압 · Process Vacuum(대기)'], go:'utility' },
   { id:'gas', ico:'🧪', name:'가스 및 질소', en:'GAS & N2', tone:'r',
     spec:'연구용 가스용기·가스캐비닛·액화질소 저장탱크·가스감지기 알람/자동제어 연동',
     items:['연구용 가스용기(봄베) · 가스캐비닛','액화질소(LN2) 저장탱크','가스감지기 알람/자동제어 연동','포터블 감지기 · 진공/로터리펌프 · Wet 스크러버 · Wet station · FFU 풍속'], go:'gas' },
@@ -1071,11 +1071,11 @@ ACTS['waste-go'] = function(el, arg){ EE.closeModalRaw(); S.view = arg || 'home'
 
 /* ═══ 대기방지시설 5기 (W1 옥상 · W5 지하 1층) — 운영기록부 기준 정상 가동 (방-3·4 12h · 방-5~7 24h). 가동정지는 업로드된 운영기록부의 가동상태로만 동적 반영 ═══ */
 var EE_AIR_UNITS = [
-  { id:'LGE-SC-002', no:'방-3', loc:'W1 옥상', type:'흡수시설', cap:500, cmm:'500 CMM', chem:'KOH', std:'HCl ≤ 5 · Cr ≤ 0.5 · Pb ≤ 1', hours:12, cond:'정상', status:'12h 가동', stop:'' },
-  { id:'LGE-CF-001', no:'방-4', loc:'W1 옥상', type:'흡착시설', cap:950, cmm:'950 CMM', chem:'', std:'HCl ≤ 5 · HCN ≤ 5 · HCHO ≤ 10 · 벤젠 ≤ 10 · Cr ≤ 0.5 · Pb ≤ 1', hours:12, cond:'정상', status:'12h 가동', stop:'' },
-  { id:'LGE-SC-001', no:'방-5', loc:'W1 옥상', type:'흡수시설', cap:600, cmm:'600 CMM', chem:'KOH', std:'—', hours:24, cond:'정상', status:'24h 가동', stop:'' },
-  { id:'여과집진시설', no:'방-6', loc:'W5 지하 1층', type:'여과집진시설', cap:160, cmm:'160 CMM', chem:'', std:'먼지 ≤ 30', hours:24, cond:'정상', status:'24h 가동', stop:'' },
-  { id:'흡착시설', no:'방-7', loc:'W5 지하 1층', type:'흡착시설', cap:160, cmm:'160 CMM', chem:'', std:'먼지 ≤ 30', power:'14.4 kWh', hours:24, cond:'정상', status:'24h 가동', stop:'' }
+  { id:'LGE-SC-002', no:'방-3', loc:'W1 옥상', type:'흡수시설', chem:'KOH', std:'HCl ≤ 5 · Cr ≤ 0.5 · Pb ≤ 1', hours:12, cond:'정상', status:'12h 가동', stop:'' },
+  { id:'LGE-CF-001', no:'방-4', loc:'W1 옥상', type:'흡착시설', chem:'', std:'HCl ≤ 5 · HCN ≤ 5 · HCHO ≤ 10 · 벤젠 ≤ 10 · Cr ≤ 0.5 · Pb ≤ 1', hours:12, cond:'정상', status:'12h 가동', stop:'' },
+  { id:'LGE-SC-001', no:'방-5', loc:'W1 옥상', type:'흡수시설', chem:'KOH', std:'—', hours:24, cond:'정상', status:'24h 가동', stop:'' },
+  { id:'여과집진시설', no:'방-6', loc:'W5 지하 1층', type:'여과집진시설', chem:'', std:'먼지 ≤ 30', hours:24, cond:'정상', status:'24h 가동', stop:'' },
+  { id:'흡착시설', no:'방-7', loc:'W5 지하 1층', type:'흡착시설', chem:'', std:'먼지 ≤ 30', power:'14.4 kWh', hours:24, cond:'정상', status:'24h 가동', stop:'' }
 ];
 /* ═══ UT 일일 점검 기준 — CDA · PCW · 냉동기 System · Process Vacuum ═══ */
 var EE_UT_DAILY = { groups: [
@@ -1157,13 +1157,13 @@ __UI.zoneInfo = function(key){
       warn:'', actions:[['chemical', '🧴 화학물질 관리'], ['chem', '⚗ 수질 약품탱크'], ['brief', '🎯 현황 브리핑']] };
   }
   var last2 = wq.last || {};
-  return { key:'all', title:'마곡 DP2 사업장 전체', sub:'수질관리 200 m³/day · 대기 2,370 CMM · UT 426 CMH · 가스 및 질소 · 화학물질 · 폐기물',
+  return { key:'all', title:'마곡 DP2 사업장 전체', sub:'수질관리 200 m³/day · 대기 · UT · 가스 및 질소 · 화학물질 · 폐기물',
     kpis:[['위험성평가', fmt(mc.hazards) + '건', 'y'], ['실작업 · 교육', fmt(mc.works) + '건 · ' + fmt(mc.eduCourses) + '대', ''], ['폐수 설비', (D.equip37 || []).length + ' / ' + (D.equipExt74 || []).length, ''], ['가스 봄베 / 감지기', t.cylN + ' / ' + t.cylDet, 'r']],
     rows:[['고위험(10↑)', fmt(grade[2] + grade[3]) + '건 · 평균 위험도 ' + mc.avg + ' · 측정 ' + fmt(mc.measured) + '건'],
           ['가스캐비닛', t.cabN + '개 · 감지기 ' + t.cabDet + '개 · ' + t.floors + '개 층 (W1 ' + t.w1 + ' · SLC ' + t.slc + ')'],
           ['자가측정', '최신 ' + (wq.lastDate || '') + ' · TOC ' + (last2.TOC ? last2.TOC.v : '—') + '/75 · ' + fmt(wq.rows) + '건'],
           ['운영일지', fmt(lg.records) + '건 / ' + fmt(lg.days) + '일 · 설비이력 ' + fmt(es.records) + '건'],
-          ['파트 스펙', '수질 200 m³/day · 대기 2,370 CMM · UT 426 CMH · 가스 및 질소 · 화학물질 관리 · 폐기물']],
+          ['파트 스펙', '수질 200 m³/day · 대기 · UT · 가스 및 질소 · 화학물질 관리 · 폐기물']],
     warn:'', actions:[['brief', '🎯 현황 브리핑'], ['risk', '⚠ 위험성평가'], ['ww', '💧 폐수'], ['gas', '🧪 가스'], ['chemical', '🧴 화학물질 관리']] };
 };
 function escapeHtml(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]; }); }
@@ -1219,7 +1219,7 @@ function homeView(){
   h += '<section class="hero">'
     + '<span class="sym"><img src="./assets/suviol_symbol.png" alt="SUVIOL 심볼"></span>'
     + '<div style="min-width:0;flex:1 1 320px"><h1>SUVIOL <b>E-ENGINE</b> — 마곡 토탈 엔진</h1>'
-    + '<p>위험성평가 2,663건·실작업 27건·15대 안전교육·3D를 안고, <b>수질관리(폐수 200 m³/day·설비 37/74대·운영일지·자가측정) + 대기 2,370 CMM + UT 426 CMH + 가스 및 질소 + 화학물질 관리 + 폐기물 + 작업 통합 관리(ONE WORK · SMART TBM · WORK PERMIT · LOTO 7단계 · CAPA)</b>를 하나로 연결한 마곡 통합 관리 체계입니다.</p>'
+    + '<p>위험성평가 2,663건·실작업 27건·15대 안전교육·3D를 안고, <b>수질관리(폐수 200 m³/day·설비 37/74대·운영일지·자가측정) + 대기 + UT + 가스 및 질소 + 화학물질 관리 + 폐기물 + 작업 통합 관리(ONE WORK · SMART TBM · WORK PERMIT · LOTO 7단계 · CAPA)</b>를 하나로 연결한 마곡 통합 관리 체계입니다.</p>'
     + '<div class="pills"><span class="chip y">MAGOK DP2</span><span class="chip b">IRP BASE 2,663</span><span class="chip">설비 37 / 74</span><span class="chip">W1 6F~B2F · KP 26</span><span class="chip r">감지기 0 봄베 '+t.cylN+'</span><span class="chip g">Advisory Only</span></div></div>'
     + '<div class="hero-side"><button class="btn pri" type="button" data-act="nav" data-arg="brief" data-testid="hero-brief">🎯 현황 브리핑</button><button class="btn gh" type="button" data-act="nav" data-arg="upload" data-testid="hero-upload">📤 통합 업로드</button><button class="btn gh" type="button" data-act="nav" data-arg="work">🧩 ONE WORK 시작</button><button class="btn gh" type="button" data-act="hub-3d">🧊 3D 토탈 뷰</button></div>'
     + '</section>';
@@ -2968,7 +2968,7 @@ var UP_TYPES = [
       { k:'no', label:'호기', al:['no','호기','방번호','번호'] },
       { k:'loc', label:'설치 위치', al:['loc','위치','설치위치','설치장소'] },
       { k:'type', label:'구분(종류)', al:['type','구분','종류','방지시설종류','형식'] },
-      { k:'cap', label:'처리용량(CMM)', al:['cap','처리용량','용량','cmm','풍량'] },
+      { k:'cap', label:'처리용량', al:['cap','처리용량','용량','풍량'] },
       { k:'chem', label:'사용약품', al:['chem','사용약품','약품','약품명','흡수제'] },
       { k:'std', label:'배출기준', al:['std','기준','배출기준','허용기준','관리기준'] },
       { k:'status', label:'가동상태', al:['status','가동상태','운전상태','상태','가동여부'] },
@@ -3352,7 +3352,7 @@ function buildOverrideDataset(type, recs){
     return recs.map(function (r, i) {
       var capN = upNum(r.cap);
       return { id: r.name || ('AIR-' + (i + 1)), no: r.no || '', loc: r.loc || '', type: r.type || '', cap: capN,
-        cmm: capN ? (capN + ' CMM') : '', chem: r.chem || '', std: r.std || '', status: r.status || '가동', stop: r.stop || '', power: '' };
+        chem: r.chem || '', std: r.std || '', status: r.status || '가동', stop: r.stop || '', power: '' };
     });
   }
   if (type === 'ut'){
@@ -3816,7 +3816,6 @@ function airHrSummary(list){
 function utilityView(){
   var units = OVR_EXTRA.air || window.EE_AIR_UNITS || [];
   var ut = OVR_EXTRA.ut || null;
-  var total = units.reduce(function (a, u) { return a + (Number(u.cap) || 0); }, 0);
   var stops = units.filter(function (u) { return /정지/.test(String(u.status || '')); });
   var running = units.length - stops.length;
   var hrs = airHrSummary(units.filter(function (u) { return !/정지/.test(String(u.status || '')); }));
@@ -3825,17 +3824,16 @@ function utilityView(){
     + '<div class="sub">W1 옥상(방-3·4·5) · W5 지하 1층(방-6·7) <b>대기방지시설 5기</b>와 <b>UT 일일 점검 기준</b>(CDA · PCW · 냉동기 System · Process Vacuum)입니다. 운영기록부 기준 정상 가동(' + esc(hrs || '전 기 정상 가동') + ')입니다. 업로드된 운영기록부에 정지 기록이 있는 경우에만 해당 호기가 정지 상태로 표시됩니다.</div></div></div>';
   h += '<div class="kpis">'
     + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="airUnitsSec" data-testid="air-kpi-units"><b class="y">' + units.length + '기</b><span>대기방지시설</span><em>W1 옥상 3 · W5 지하 1층 2</em></button>'
-    + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="airUnitsSec" data-testid="air-kpi-cap"><b>' + fmt(total) + ' CMM</b><span>처리용량 합계</span><em>주요 3기 2,050 · 일반 2기 320</em></button>'
     + (stops.length
         ? '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="airUnitsSec" data-testid="air-kpi-status"><b class="r">' + stops.length + '기</b><span>가동정지</span><em>' + stops.map(function (u) { return esc(u.no || u.id); }).join(' · ') + ' · 정상 ' + running + '기</em></button>'
         : '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="airUnitsSec" data-testid="air-kpi-status"><b class="g">' + running + '기</b><span>정상 가동</span><em>' + esc(hrs || '전 기 정상 가동') + '</em></button>')
-    + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="utSec" data-testid="air-kpi-ut"><b class="g">426 CMH</b><span>UT (CDA / PCW)</span><em>CDA · PCW · 냉동기 · Process Vacuum</em></button>'
+    + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="utSec" data-testid="air-kpi-ut"><b class="g">4계통</b><span>UT (CDA / PCW)</span><em>CDA · PCW · 냉동기 · Process Vacuum</em></button>'
     + '</div>';
   h += '<div class="sec-h jt" id="airUnitsSec"><h2>🏭 대기방지시설 ' + units.length + '기</h2><span class="line"></span><span class="hint">' + (OVR_EXTRA.air ? '업로드 반영' : '현장 운영기록부 기준 정상 가동') + '</span></div>';
-  h += '<div class="tw"><table data-testid="air-units-table"><thead><tr><th>시설명</th><th>호기</th><th>위치</th><th>구분</th><th>처리용량</th><th>약품</th><th>배출기준</th><th>가동상태</th></tr></thead><tbody>';
+  h += '<div class="tw"><table data-testid="air-units-table"><thead><tr><th>시설명</th><th>호기</th><th>위치</th><th>구분</th><th>약품</th><th>배출기준</th><th>가동상태</th></tr></thead><tbody>';
   units.forEach(function (u) {
     var stop = /정지/.test(String(u.status || ''));
-    h += '<tr data-testid="air-unit-' + esc(u.id) + '"><td><b style="font-family:var(--mono)">' + esc(u.id) + '</b></td><td>' + esc(u.no || '') + '</td><td>' + esc(u.loc || '') + '</td><td>' + esc(u.type || '') + '</td><td style="font-family:var(--mono)">' + esc(u.cmm || (u.cap ? u.cap + ' CMM' : '')) + (u.power ? ' · ' + esc(u.power) : '') + '</td><td>' + esc(u.chem || '—') + '</td><td class="tiny">' + esc(u.std || '—') + '</td><td>' + (stop ? '<span class="chip r">' + esc(u.status) + (u.stop ? ' ' + esc(u.stop) : '') + '</span>' : '<span class="chip g">' + esc(u.status || '가동') + (u.cond ? ' · ' + esc(u.cond) : '') + '</span>') + '</td></tr>';
+    h += '<tr data-testid="air-unit-' + esc(u.id) + '"><td><b style="font-family:var(--mono)">' + esc(u.id) + '</b></td><td>' + esc(u.no || '') + '</td><td>' + esc(u.loc || '') + '</td><td>' + esc(u.type || '') + (u.power ? ' · ' + esc(u.power) : '') + '</td><td>' + esc(u.chem || '—') + '</td><td class="tiny">' + esc(u.std || '—') + '</td><td>' + (stop ? '<span class="chip r">' + esc(u.status) + (u.stop ? ' ' + esc(u.stop) : '') + '</span>' : '<span class="chip g">' + esc(u.status || '가동') + (u.cond ? ' · ' + esc(u.cond) : '') + '</span>') + '</td></tr>';
   });
   h += '</tbody></table></div>';
   if (stops.length) h += '<div class="banner y mt6" data-testid="air-stop-banner"><span>⏸</span><div><b>가동정지</b> — ' + stops.map(function (u) { return esc(u.no || '') + ' ' + esc(u.id) + ' (' + esc(u.stop || '') + ')'; }).join(' · ') + ' <span class="tiny">(업로드된 운영기록부의 가동상태 기준)</span></div></div>';
@@ -4817,9 +4815,8 @@ function eqSearchIndex(){
 
   /* ── 2) 대기방지시설 5기 + 대기방지 설비이력카드 57대 ── */
   (window.EE_AIR_UNITS || []).forEach(function(u){
-    var cmm = u.cmm || (u.cap ? u.cap + ' CMM' : '');
     add('대기방지', (u.no ? u.no + ' · ' : '') + u.id + ' · ' + (u.type || '대기방지시설'),
-      eqJoin([u.loc, cmm, u.chem ? '사용약품 ' + u.chem : '', u.std && u.std !== '—' ? '배출기준 ' + u.std : '', u.status]),
+      eqJoin([u.loc, u.chem ? '사용약품 ' + u.chem : '', u.std && u.std !== '—' ? '배출기준 ' + u.std : '', u.status]),
       'air', u.id, (u.no || '') + ' 대기방지시설 방지시설 ' + (u.id || ''));
   });
   (P.airCards || []).forEach(function(c){

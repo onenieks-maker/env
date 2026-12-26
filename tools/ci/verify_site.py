@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""JuGu 업무 포털(env) — 정적 품질 게이트 (CI: push/PR 마다 실행, 실패 시 exit 1)
+
+검사 항목
+  1) HTML 내부 리소스 경로(script/link/img/source/poster/CSS url) 및 내부 링크 존재
+  2) HTML 인라인 스크립트·저장소 JS 문법(node --check) / gzip 내장 JSON 무결성
+  3) 중복 id, 평문 비밀번호·API 키 노출
+  4) 제외 대상(개인·게임·음악·여행 폴더) 미포함
+  5) 핵심 회귀 마커(포털 잠금/2칸 JUGU·BRIEFING, EIS 5섹터/3,124, IRP 2,663,
+     BRIEFING 10·7·12·12슬라이드, SUVIOL 잠금/Portal HOME, /env 기준 링크, 외부 CDN 미사용)
+
+의존성: Python 3 표준 라이브러리 + Node.js(node --check). Playwright 불필요.
+"""
+import base64, gzip, json, os, re, subprocess, sys, tempfile, urllib.parse
+from collections import defaultdict
+from html.parser import HTMLParser
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+NODE = os.environ.get('NODE_BIN') or 'node'
+fails, warns, passes = [], [], []
+
+def ok(cond, msg):
+    if cond: passes.append(msg)
+    else: fails.append(msg)
+    return bool(cond)
+
+def warn(cond, msg):
+    if not cond: warns.append(msg)
+
+EXTERNAL_LINKS_ALLOWED = (
+    'https://onenieks-maker.github.io/env/',   # JuGu 업무 포털(env) — 자기 자신
+)
+
+class Parser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids, self.refs, self.scripts, self.styles, self.title, self.metas = [], [], [], [], '', []
+        self._script = None; self._style = None; self._title = False
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get('id'): self.ids.append(a['id'])
+        for k in ('src', 'href', 'poster'):
+            if a.get(k) is not None: self.refs.append((tag, k, a.get(k), a))
+        if tag == 'meta': self.metas.append(a)
+        if tag == 'script': self._script = {'attrs': a, 'buf': []}
+        elif tag == 'style': self._style = []
+        elif tag == 'title': self._title = True
+    def handle_endtag(self, tag):
+        if tag == 'script' and self._script is not None:
+            self.scripts.append((self._script['attrs'], ''.join(self._script['buf']))); self._script = None
+        elif tag == 'style' and self._style is not None:
+            self.styles.append(''.join(self._style)); self._style = None
+        elif tag == 'title': self._title = False
+    def handle_data(self, d):
+        if self._script is not None: self._script['buf'].append(d)
+        elif self._style is not None: self._style.append(d)
+        elif self._title: self.title += d
+
+def js_syntax(code, module=False):
+    suffix = '.mjs' if module else '.js'
+    with tempfile.NamedTemporaryFile('w', suffix=suffix, delete=False, encoding='utf-8') as f:
+        f.write(code); path = f.name
+    try:
+        r = subprocess.run([NODE, '--check', path], capture_output=True, text=True, timeout=90)
+        return None if r.returncode == 0 else ((r.stderr or r.stdout).strip().splitlines()[:3])
+    finally:
+        try: os.unlink(path)
+        except OSError: pass
+
+def resolve(base_dir, ref):
+    r = ref.split('#')[0].split('?')[0]
+    if not r: return None
+    r = urllib.parse.unquote(r)
+    p = os.path.join(ROOT, r.lstrip('/')) if r.startswith('/') else os.path.normpath(os.path.join(base_dir, r))
+    return p
+
+def exists_target(p, is_dir_ok=True):
+    if os.path.isdir(p): return os.path.exists(os.path.join(p, 'index.html')) if is_dir_ok else True
+    return os.path.exists(p)
+
+def is_external(v):
+    return v.startswith(('http://', 'https://', '//'))
+
+def main():
+    # Node 사용 가능 확인
+    try:
+        v = subprocess.run([NODE, '--version'], capture_output=True, text=True, timeout=20)
+        ok(v.returncode == 0, 'Node.js 사용 가능 (%s)' % (v.stdout.strip() or '?'))
+    except Exception as e:
+        ok(False, 'Node.js 미설치: %s' % e)
+
+    # 1) 필수 페이지
+    PAGES = ['index.html', 'briefing/index.html',
+             'iwap/index.html', 'irp/index.html', 'itp/index.html',
+             'eco-calc/index.html', 'eis/index.html', 'suviol-ai-rules/index.html', 'suviol-e-engine/index.html']
+    for p in PAGES:
+        ok(os.path.exists(os.path.join(ROOT, p)), '페이지 존재 %s' % p)
+
+    # 업무 전용 포털: 개인·게임·음악·여행 폴더는 포함하지 않는다
+    for ex in ('heroes', 'hyper-dodge', 'jihu-quest', 'pokemon-catch', 'pokemon-football', 't-log', 'three-kingdoms', 'jg-beat'):
+        ok(not os.path.exists(os.path.join(ROOT, ex)), '제외 대상 폴더 없음 %s' % ex)
+
+    html_files = []
+    for root, dirs, files in os.walk(ROOT):
+        if '.git' in dirs: dirs.remove('.git')
+        for f in files:
+            if f.lower().endswith(('.html', '.htm')):
+                html_files.append(os.path.join(root, f))
+    html_files.sort()
+
+    for path in html_files:
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        base_dir = os.path.dirname(path)
+        raw = open(path, encoding='utf-8', errors='replace').read()
+        p = Parser(); p.feed(raw); p.close()
+        ok(bool(p.title.strip()), '[%s] <title> 있음' % rel)
+        # viewport
+        vp_ok = any(m.get('name') == 'viewport' for m in p.metas)
+        ok(vp_ok, '[%s] viewport meta' % rel)
+        # 중복 id
+        cnt = defaultdict(int)
+        for i in p.ids: cnt[i] += 1
+        dups = sorted(k for k, n in cnt.items() if n > 1)
+        ok(not dups, '[%s] 중복 id 없음 %s' % (rel, dups[:5] if dups else ''))
+        # 리소스/링크
+        missing, ext_res = [], []
+        for tag, attr, val, a in p.refs:
+            v = (val or '').strip()
+            if not v or v.startswith(('#', 'data:', 'blob:', 'javascript:', 'mailto:', 'tel:')): continue
+            if is_external(v):
+                if tag != 'a' and not v.startswith(EXTERNAL_LINKS_ALLOWED):
+                    ext_res.append(v)
+                elif tag == 'a' and v not in EXTERNAL_LINKS_ALLOWED and not v.startswith('https://onenieks-maker.github.io/'):
+                    pass  # 외부 참고 링크(EIS 원문 사이트 등)는 허용
+                continue
+            if attr == 'href' and tag == 'link' and ('canonical' in (a.get('rel') or '')): continue
+            target = resolve(base_dir, v)
+            if target and not exists_target(target):
+                missing.append('%s:%s=%s' % (tag, attr, v))
+        ok(not missing, '[%s] 로컬 리소스·링크 존재 %s' % (rel, missing[:5] if missing else ''))
+        ok(not ext_res, '[%s] 외부 CDN 리소스 없음 %s' % (rel, ext_res[:3] if ext_res else ''))
+        # CSS url()
+        bad_css = []
+        for st in p.styles:
+            for m in re.findall(r'url\(\s*[\'"]?([^\'")]+)', st):
+                if m.startswith(('data:', 'http', '#')): continue
+                t = resolve(base_dir, m)
+                if t and not exists_target(t): bad_css.append(m)
+        ok(not bad_css, '[%s] 인라인 CSS url 경로 %s' % (rel, sorted(set(bad_css))[:4] if bad_css else ''))
+        # 스크립트 문법
+        bad_js = []
+        for idx, (attrs, content) in enumerate(p.scripts):
+            typ = (attrs.get('type') or '').strip().lower()
+            if attrs.get('src') or not content.strip(): continue
+            if typ in ('application/json', 'application/ld+json'):
+                if attrs.get('id', '').endswith('-gz'):
+                    try:
+                        gzip.decompress(base64.b64decode(re.sub(r'\s+', '', content)))
+                    except Exception as e:
+                        bad_js.append('block %d gzip: %s' % (idx, str(e)[:60]))
+                else:
+                    try: json.loads(content)
+                    except Exception as e: bad_js.append('block %d json: %s' % (idx, str(e)[:60]))
+                continue
+            if typ and typ not in ('text/javascript', 'application/javascript', 'module'):
+                continue
+            err = js_syntax(content, module=(typ == 'module'))
+            if err: bad_js.append('block %d: %s' % (idx, (err[0] if isinstance(err, list) else err)[:120]))
+        ok(not bad_js, '[%s] 인라인 JS/JSON 문법 %s' % (rel, bad_js[:2] if bad_js else ''))
+
+    # 1-2) env 하위 페이지 인증 가드 연결(GitHub Pages 비인증 접근 차단 — 대문 index.html·리다이렉트 itp 제외)
+    for path in html_files:
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        if rel in ('index.html', 'itp/index.html'): continue
+        depth = rel.count('/')
+        want = '../' * depth + 'assets/env-auth-guard.js'
+        raw = open(path, encoding='utf-8', errors='replace').read()
+        ok(('<script src="%s"></script>' % want) in raw, '[%s] env 인증 가드(%s)' % (rel, want))
+
+    # 2) 저장소 JS 문법 + 외부 리소스(스크립트/스타일 CDN) 점검
+    js_files, bad_js_files = [], []
+    for root, dirs, files in os.walk(ROOT):
+        if '.git' in dirs: dirs.remove('.git')
+        for f in files:
+            if f.endswith('.js'):
+                js_files.append(os.path.join(root, f))
+    for path in sorted(js_files):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        code = open(path, encoding='utf-8', errors='replace').read()
+        if not code.strip(): continue
+        # type="module" 로 참조되거나 import/export 문이 있으면 ES module 로 검사
+        is_mod = bool(re.search(r'^\s*(?:import|export)\s', code, re.M)) or '/assets/index-' in rel
+        err = js_syntax(code, module=is_mod)
+        if err and not is_mod:
+            # Vite 번들러의 동적 ESM 청크(예: heic2any)는 import/export 문 없이 배포될 수 있다 — module 로 재검사
+            if js_syntax(code, module=True) is None:
+                err = None
+        if err: bad_js_files.append('%s: %s' % (rel, (err[0] if isinstance(err, list) else err)[:120]))
+    ok(not bad_js_files, '저장소 JS 문법(%d files) %s' % (len(js_files), bad_js_files[:2] if bad_js_files else ''))
+
+    # 3) 비밀·평문 비밀번호 스캔
+    SECRET_RE = re.compile(r'(?:AIza[0-9A-Za-z_\-]{20,}|AQ\.[0-9A-Za-z_\-]{20,}|sk-[0-9A-Za-z_\-]{20,}|ghp_[0-9A-Za-z]{20,}|xox[baprs]-[0-9A-Za-z\-]{10,})')
+    secret_hits = []
+    for root, dirs, files in os.walk(ROOT):
+        if '.git' in dirs: dirs.remove('.git')
+        for f in files:
+            if not f.lower().endswith(('.html', '.js', '.css', '.json', '.md', '.txt', '.yml', '.yaml', '.py')): continue
+            rel = os.path.relpath(os.path.join(root, f), ROOT).replace(os.sep, '/')
+            if rel.startswith('tools/ci/'): continue
+            txt = open(os.path.join(root, f), encoding='utf-8', errors='replace').read()
+            for m in SECRET_RE.findall(txt): secret_hits.append('%s:%s...' % (rel, m[:8]))
+    ok(not secret_hits, 'API 키·토큰 노출 0 %s' % (secret_hits[:3] if secret_hits else ''))
+    _portal = open(os.path.join(ROOT, 'index.html'), encoding='utf-8', errors='replace').read()
+    ok('type="password"' in _portal and 'id="gate-code"' in _portal and 'id="gate-id"' in _portal and 'id="gate-err"' in _portal
+       and 'id="gate-form"' in _portal and 'id="gate-submit"' in _portal
+       and 'CODE_HASH' not in _portal and 'sha256HexSync' not in _portal and 'jugu.gate.v1' not in _portal
+       and 'sessionStorage' not in _portal and '<noscript>' not in _portal
+       and '"12qw"' not in _portal and "'12qw'" not in _portal
+       and 'src="./assets/supabase.min.js"' in _portal
+       and 'https://wsyeldyjszjinhbbieyl.supabase.co' in _portal
+       and 'sb_publishable_FlBXNy5Py_G6BbibembMbA_s4k53EHf' in _portal
+       and 'signInWithPassword' in _portal and 'getSession' in _portal and 'onAuthStateChange' in _portal and 'signOut' in _portal
+       and "'@suviol.local'" in _portal and 'admin@suviol.local' in _portal and 'dp2@suviol.local' in _portal
+       and 'id="acct-badge"' in _portal and 'id="btn-logout"' in _portal and 'data-role' in _portal
+       and 'function enterPortal' in _portal,
+       '포털 대문: Supabase 실운영 로그인(suviol-env · 로컬 번들 assets/supabase.min.js · signInWithPassword · getSession/onAuthStateChange/signOut · CODE_HASH·sessionStorage 정적 우회 제거 · ADMIN/DP2 권한 분기 · 계정 배지/로그아웃)')
+    ok(os.path.exists(os.path.join(ROOT, 'assets/supabase.min.js')) and os.path.getsize(os.path.join(ROOT, 'assets/supabase.min.js')) > 100000,
+       '포털: Supabase JS v2 브라우저 번들 로컬 존재(assets/supabase.min.js · 외부 CDN 미사용)')
+
+    # 4) 구 JuGu 저장소 '보이는 링크' 잔존 없음 (env 기준 상대경로·/env 링크만)
+    #    · 대문 푸터 © 2027 JUGU 영역의 숨은 더블클릭/더블탭 이동(onenieks-maker.github.io/JuGu/)만 예외 —
+    #      <a href> 등 보이는 링크로는 남아 있으면 실패
+    jugu_link_files = []
+    for path in html_files:
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+        raw = open(path, encoding='utf-8', errors='replace').read()
+        if re.search(r'<a\b[^>]*\bhref\s*=\s*["\']?[^"\'>]*github\.io/JuGu', raw, re.I) or re.search(r'\bhref\s*=\s*["\']https?://[^"\']*github\.io/JuGu', raw, re.I):
+            jugu_link_files.append(rel)
+    ok(not jugu_link_files, '구 JuGu 저장소 보이는 링크 없음 %s' % jugu_link_files[:3])
+    # 5) 핵심 회귀 마커
+    H = lambda rel: open(os.path.join(ROOT, rel), encoding='utf-8', errors='replace').read()
+    portal = H('index.html')
+    ok(portal.count("var TARGET = 'https://onenieks-maker.github.io/JuGu/';") == 1
+       and "querySelectorAll('.footer-copy, .gf-copy')" in portal
+       and "addEventListener('dblclick'" in portal and "addEventListener('touchend'" in portal
+       and 'now - lastT <= 350' in portal and 'touch-action: manipulation' in portal,
+       '포털: 푸터 © 2027 JUGU 숨은 더블클릭·더블탭(350ms) 이동 — 보이는 링크·힌트 없음')
+    ok('id="gate"' in portal and 'id="gate-form"' in portal and 'id="gate-submit"' in portal, '포털: 시네마틱 대문 화면 요소')
+    ok('id="gate-id"' in portal and 'placeholder="ID"' in portal and 'type="text"' in portal
+       and 'id="gate-code"' in portal and 'type="password"' in portal and 'placeholder="PW"' in portal
+       and 'id="gate-err"' in portal and 'gateShake' in portal and '아이디 또는 비밀번호가 일치하지 않습니다' in portal
+       and 'autocapitalize="off"' in portal and 'enterkeyhint="go"' in portal
+       and '회원가입' not in portal and '비밀번호 찾기' not in portal and '비밀번호 재설정' not in portal,
+       '포털: 대문 로그인 폼(아이디 type=text · 비밀번호 type=password · 오류 흔들림/안내 · 실패 문구 · 회원가입/비밀번호 찾기 링크 없음)')
+    _entry_html = portal.split('id="gate-entry"', 1)[1].split('id="portal"', 1)[0] if 'id="gate-entry"' in portal else ''
+    ok('id="gate-form"' in _entry_html and 'id="gate-id"' in _entry_html and 'id="gate-code"' in _entry_html
+       and 'id="gate-submit"' in _entry_html and 'type="submit"' in _entry_html
+       and '<strong>SIGN IN</strong>' in _entry_html and '<small>ENTER PORTAL</small>' in _entry_html
+       and 'ADMIN' not in _entry_html and 'DP2' not in _entry_html
+       and 'id="gate-auth"' not in portal and 'function openAuth' not in portal,
+       '포털: 대문 카드 안 아이디·비밀번호·SIGN IN 버튼 일체형 로그인 폼(type=submit · Enter 제출 지원 · 계정명 힌트 미노출 · 별도 비밀번호 오버레이 없음)')
+    ok('persistSession: true' in portal and "storageKey: 'suviol.env.auth.v1'" in portal
+       and 'DP2_ALLOWED_HREFS' in portal and "DP2_ALLOWED_HREFS = ['./iwap/', './irp/']" in portal
+       and 'Array.prototype.forEach.call(items' in portal and 'li.parentNode.removeChild(li)' in portal
+       and "event === 'SIGNED_OUT'" in portal,
+       '포털: Supabase 세션 유지(persistSession · getSession 복구 · onAuthStateChange) + DP2는 IWAP·IRP 2개 카드만 남기고 나머지 DOM 제거')
+    gate_js = portal.split('function playGateChime', 1)[1].split('function enterPortal', 1)[0] if 'function playGateChime' in portal else ''
+    ok('function playGateChime' in portal and 'AudioContext' in portal and 'playGateChime();' in portal
+       and 'setValueAtTime(0.30' in portal and "env:gate-chime" in portal and "'suit-flight'" in gate_js
+       and 'highpass' in gate_js and 'sampleRate * 0.010' in gate_js
+       and 'bandpass' in gate_js and 'pulseTimes = [0.04, 0.11, 0.18]' in gate_js
+       and 'pulseFreqs = [650, 1400, 2600]' in gate_js
+       and 'lowpass' in gate_js and 'frequency.setValueAtTime(70, t0 + 0.02)' in gate_js
+       and 'exponentialRampToValueAtTime(140, t0 + 0.22)' in gate_js
+       and 'exponentialRampToValueAtTime(0.0001, t0 + 0.48)' in gate_js
+       and all(f not in gate_js for f in ('987.77', '1318.51', '246.94', '1975.53', 'chimeTone')),
+       '포털: 입장 사운드 — 아이언맨 슈트 부팅/비행(미세 클릭 10ms + 3박자 추진 펄스 bandpass 650→1400→2600Hz + 저역 험 70→140Hz 스웰·0.48s 소멸), 멜로디 벨 제거(Web Audio API · 외부 파일 0 · 볼륨 0.30 · env:gate-chime)')
+    for label in ('JUGU', 'IWAP 10장 공식 프레젠테이션'):
+        ok(('>%s<' % label) in portal, '포털: 폴더 탭 %s' % label)
+    ok('Zero-Cost × EWMA·LLM·IWAP' in portal, '포털: BRIEFING 카드 — Zero-Cost × EWMA·LLM·IWAP 한 줄 설명')
+    ok('id="link-briefing"' in portal and 'href="./briefing/"' in portal and 'id="tab-jugu"' in portal and 'id="panel-jugu"' in portal, '포털: JUGU·BRIEFING 링크(업무 전용 2칸)')
+    ok(all(x not in portal for x in ('JG:BEAT', 'JG STUDIO', 'jg-beat', 'heroes/', 'pokemon', 'three-kingdoms', 'jihu-quest', 'hyper-dodge', 'TRAVEL-LOG', 'T-Log', 'panel-game')),
+       '포털: 개인·게임·음악·여행 카드 제거(업무 전용)')
+    ok('GAME(study)' not in portal, '포털: 옛 GAME(study) 표기 없음')
+    ok('Portal HOME' in H('eis/index.html') and 'id="eisHome"' in H('eis/index.html'), 'EIS: 🏠 Portal HOME 링크')
+    itp_red = H('itp/index.html')
+    ok(('http-equiv="refresh"' in itp_red) and ('url=../iwap/#toc' in itp_red) and ("location.replace('../iwap/#toc')" in itp_red)
+       and ('href="../iwap/#toc"' in itp_red), 'ITP: IWAP 방류수 TOC 예측 탭 자동 리다이렉트 — /env/itp/ → /env/iwap/#toc')
+    ok('JuGu 업무 포털' in itp_red and 'href="../"' in itp_red, 'ITP: 리다이렉트 안내에 JuGu 업무 포털 링크')
+    ok('Portal HOME' in H('irp/index.html') and 'btnPortalHome' in H('irp/index.html') and 'href="../"' in H('irp/index.html'), 'IRP: Portal HOME 링크(../ = /env/)')
+    ok('Portal HOME' in H('eco-calc/index.html') and 'id="ecHome"' in H('eco-calc/index.html'), 'ECO-CALC: 🏠 Portal HOME 링크')
+    ok('Portal HOME' in H('iwap/index.html') and 'home-pill' in H('iwap/index.html'), 'IWAP: 🏠 Portal HOME 링크')
+    _iwap = H('iwap/index.html'); _tw3 = H('iwap/vendor/iwap_twin3d.js')
+    ok('var EQUIP_TEMP_WARN = 55, EQUIP_TEMP_DANGER = 80;' in _iwap, 'IWAP: 열화상 주의 기준 55℃ 통일(EQUIP_TEMP_WARN = 55 · 위험 80)')
+    ok('var IES_GUIDE = {' in _iwap and 'function iesKey3Html' in _iwap
+       and 'function iesDiagramSvg' in _iwap and 'function iesBigOpen' in _iwap and "ACTIONS['ies-big-close']" in _iwap
+       and 'class="ies-emg-guide"' in _iwap and 'iesScenarioId(a.scenario)' in _iwap and 'function iesBigPhotoHtml' in _iwap
+       and 'data-act="ies-big"' in _iwap and 'data-act="ies-big-close"' in _iwap,
+       'IWAP: 비상조치 큰글씨 1·2·3 카드 + 경량 2D SVG 도해 + 🔍 조치 크게 보기 전체화면 오버레이(경보 상세·IES 패널)')
+    ok('window.iesKey3Html' in _tw3 and 'window.iesDiagramSvg' in _tw3 and 'data-act="ies-big"' in _tw3,
+       'IWAP: 빨간 IES HUD에 큰글씨 1·2·3 카드 · 2D 도해 · 조치 크게 보기 버튼')
+    ok(all(('  ' + _k + ': { k: [') in _iwap for _k in ('chem', 'overflow', 'pipe', 'power', 'flow', 'chemuse', 'pump', 'influent_shock', 'neutralization_lag', 'blower_perf')),
+       'IWAP: 비상 시나리오 10종 모두 핵심 조치 1·2·3 + 도해 데이터 보유')
+    jugu_hrefs = re.findall(r'<a class="card" href="([^"]+)"', portal)
+    ok(jugu_hrefs == ['./iwap/', './irp/', './eco-calc/', './eis/'], '포털: JUGU 실무 4종 링크만(IWAP·IRP·ECO-CALC·EIS) %s' % jugu_hrefs)
+    ok('./itp/' not in portal and 'Intelligent TOC Predictor' not in portal, '포털: ITP 카드 제거 — IWAP으로 일원화')
+    ok('방류수 TOC 예측' in portal.split('href="./iwap/"', 1)[1].split('</a>', 1)[0], '포털: IWAP 카드 설명에 방류수 TOC 예측 통합 표기')
+    ok('suviol-e-engine/' in portal and 'suviol-ai-rules/' in portal, '포털: SUVIOL 카드 2개')
+    ok('eco-law' not in portal, '포털: 삭제된 eco-law 링크 없음')
+
+    # BRIEFING — IWAP Zero-Cost 10장 공식 프레젠테이션 (단일 덱)
+    bh = H('briefing/index.html')
+    ok(len(re.findall(r'class="slide[ \"]', bh)) == 10, 'BRIEFING: 10슬라이드')
+    ok('id="counter">01 / 10<' in bh and bh.count('</b> / 10') == 10, 'BRIEFING: 슬라이드 카운터 01/10~10/10')
+    ok('href="../"' in bh and 'Portal HOME' in bh, 'BRIEFING: 🏠 Portal HOME(../) 링크')
+    ok('href="../iwap/"' in bh and 'IWAP 라이브 시연' in bh, 'BRIEFING: IWAP 라이브 시연(../iwap/) 링크')
+    ok('IWAP_ZeroCost_10장_프레젠테이션.pptx' in bh and
+       os.path.exists(os.path.join(ROOT, 'briefing/IWAP_ZeroCost_10장_프레젠테이션.pptx')),
+       'BRIEFING: ⬇ PPTX 파일 링크·존재')
+    ok('Zero-Cost' in bh and 'Zero-CAPEX' in bh and 'Non-Invasive' in bh and
+       'EWMA가 이상을 발견하고' in bh and 'LLM이 의미를 해석하며' in bh and 'IWAP이 조치와 모니터링을 연결합니다' in bh,
+       'BRIEFING: Zero-Cost·Zero-CAPEX·EWMA·LLM·IWAP 슬로건')
+    ok('Advisory Only' in bh and '자동 제어' in bh and '자동 인터락' in bh, 'BRIEFING: Advisory Only — 자동 제어·자동 인터락 금지')
+    ok('IES 10종' in bh and '관제 음성 11종' in bh and '37센서' in bh and '7,744건' in bh and '352일' in bh
+       and '5,000만 원' in bh, 'BRIEFING: IES 10종·음성 11종·37센서·7,744건·352일·외주 SI 5,000만 원')
+    ok('단일 팩터' not in bh and '단일팩터' not in bh and 'Anomaly' not in bh, 'BRIEFING: 구 용어(단일 팩터·Anomaly) 없음')
+    ok('CIMON' in bh and '127.0.0.1:8080/api/live' in bh and 'C:\\IWAP_LOG\\live.csv' in bh and '100% 오프라인' in bh,
+       'BRIEFING: Non-Invasive 연동(CIMON·127.0.0.1:8080·live.csv·100% 오프라인)')
+    ok('id="btnPrev"' in bh and 'id="btnNext"' in bh and 'touchstart' in bh and 'touchend' in bh and 'ArrowRight' in bh,
+       'BRIEFING: 키보드 좌우·버튼·모바일 스와이프 슬라이드 이동')
+    ok('src="./assets/shot_twin25d.jpg"' in bh and 'src="./assets/shot_twin3d.jpg"' in bh and
+       'src="./assets/shot_ies.jpg"' in bh and 'src="./assets/shot_toc.jpg"' in bh and 'src="./assets/shot_qual.jpg"' in bh and
+       all(os.path.exists(os.path.join(ROOT, 'briefing/assets', f)) for f in
+           ('shot_twin25d.jpg', 'shot_twin3d.jpg', 'shot_ies.jpg', 'shot_toc.jpg', 'shot_qual.jpg',
+            'bg_title.png', 'bg_content.png', 'bg_close.png')),
+       'BRIEFING: 실제 라이브 캡처 5종·배경 3종 에셋 존재')
+    ok('src="http' not in bh and 'https://cdn' not in bh and 'href="http' not in bh, 'BRIEFING: 외부 CDN·외부 리소스 없음')
+    ok('briefing/master' not in bh and 'briefing/iwap-itp' not in bh and 'briefing/ies-interlock' not in bh and
+       'briefing/field-integration' not in bh, 'BRIEFING: 구 브리핑 섹터 링크 제거(단일 덱)')
+
+    # 결과 출력
+    print('PASS %d · FAIL %d · WARN %d' % (len(passes), len(fails), len(warns)))
+    for w in warns: print('  WARN', w)
+    for f in fails: print('  FAIL', f)
+    if fails:
+        print('\nQUALITY GATE: FAILED')
+        return 1
+    print('\nQUALITY GATE: PASSED')
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())

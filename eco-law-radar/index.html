@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<script src="../assets/env-auth-guard.js"></script>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ECO-LAW RADAR · 환경·안전 법규 레이더</title>
+<script>
+/* 단일 파일(정적 호스팅) 모드 — 서버·백엔드 없이 동작 */
+window.__STANDALONE__=true; window.__NO_BACKEND__=true;
+</script>
+<style>
+:root{
+  --ink:#0B2A33; --ink-2:#33545C; --muted:#6B8891;
+  --teal:#0F4C5C; --teal-2:#14707F; --teal-3:#8FC4CC;
+  --paper:#F6FAFA; --card:#FFFFFF; --line:#D9E5E7; --line-2:#EAF2F3;
+  --red:#C62828; --red-bg:#FDECEC; --amber:#9A6A00; --amber-bg:#FFF6E0;
+  --green:#1E7D46; --green-bg:#E9F6EE;
+  --shadow:0 1px 2px rgba(11,42,51,.06), 0 8px 24px -18px rgba(11,42,51,.35);
+  --radius:14px;
+  --mono:"Barlow Condensed","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --read:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#E9F2F3; --ink-2:#B7CDD2; --muted:#8FAAB1;
+    --teal:#8FC4CC; --teal-2:#6FB2BD; --teal-3:#2A5F6A;
+    --paper:#0C1A1E; --card:#122429; --line:#254148; --line-2:#1B333A;
+    --red:#FF8A80; --red-bg:#3A1D1D; --amber:#FFC46B; --amber-bg:#3A2C14;
+    --green:#7ED9A0; --green-bg:#14301F;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -22px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--read);
+  font-size:15px; line-height:1.55; letter-spacing:-.01em;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0; line-height:1.3; letter-spacing:-.02em}
+p{margin:0}
+button{font-family:inherit; color:inherit}
+a{color:var(--teal-2)}
+
+/* ---------- header ---------- */
+.top{
+  position:relative; overflow:hidden;
+  background:linear-gradient(160deg,#0F4C5C 0%,#0B3B48 62%,#092E38 100%);
+  color:#F2FAFB;
+  padding:calc(16px + env(safe-area-inset-top)) 18px 14px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.top-in{display:flex; align-items:flex-start; gap:12px; max-width:1180px; margin:0 auto}
+.brand{min-width:0; flex:1; cursor:pointer}
+.brand:focus-visible{outline:2px solid #8FE0E8; outline-offset:4px; border-radius:8px}
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:.18em;
+  text-transform:uppercase; color:#9FD3D9; display:block; margin-bottom:2px;
+}
+.brand h1{font-size:21px; font-weight:800; letter-spacing:-.03em}
+.brand h1 span{color:#8FE0E8}
+.brand .sub{font-size:12.5px; color:#B6D8DC; margin-top:3px}
+.radar{width:64px; height:64px; flex:0 0 auto; opacity:.95}
+.radar .ring{fill:none; stroke:#69B7C1; stroke-width:1; opacity:.5}
+.radar .sweep{transform-origin:32px 32px; animation:sweep 4.6s linear infinite}
+.radar .blip{fill:#8FE0E8}
+@keyframes sweep{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.radar .sweep{animation:none}}
+
+/* ---------- tabs ---------- */
+.tabs-wrap{
+  position:sticky; top:0; z-index:20;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.tabs{display:flex; gap:6px; max-width:1180px; margin:0 auto; padding:8px 12px}
+@media (min-width:880px){.tabs{max-width:660px}}
+.tab{
+  flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:8px 6px; border:1px solid transparent; border-radius:11px;
+  background:transparent; cursor:pointer; color:var(--ink-2);
+}
+.tab b{font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.tab i{font-style:normal; font-size:15px; line-height:1}
+.tab[aria-selected="true"]{
+  background:var(--card); border-color:var(--line); color:var(--teal);
+  box-shadow:var(--shadow);
+}
+@media (prefers-color-scheme: dark){.tab[aria-selected="true"]{color:var(--teal)}}
+
+/* ---------- layout ---------- */
+main{max-width:1180px; margin:0 auto; padding:14px 14px 8px}
+.panel[hidden]{display:none}
+.section{margin:0 0 16px}
+.sec-head{display:flex; align-items:baseline; gap:8px; margin:0 2px 8px}
+.sec-head .lab{
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted);
+}
+.sec-head h2{font-size:15px; font-weight:800}
+.sec-head .mini{margin-left:auto; font-size:12px; color:var(--muted)}
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:13px 14px; min-width:0;
+}
+.card + .card{margin-top:10px}
+
+/* ---------- form chips ---------- */
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field-label{
+  display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; margin-bottom:7px;
+}
+.field-label em{font-style:normal; font-weight:600; color:var(--muted); font-size:11.5px}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{
+  border:1px solid var(--line); background:transparent; color:var(--ink-2);
+  border-radius:999px; padding:6px 11px; font-size:12.5px; cursor:pointer;
+  white-space:nowrap; transition:background .12s,border-color .12s,color .12s;
+}
+.chip[aria-pressed="true"]{
+  background:var(--teal); border-color:var(--teal); color:#fff; font-weight:700;
+}
+@media (prefers-color-scheme: dark){
+  .chip[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#0B1A1E}
+}
+.chip.small{padding:5px 10px; font-size:12px}
+.chip-row{display:flex; gap:6px; flex-wrap:wrap}
+.cond-top{display:flex; gap:8px; align-items:center; margin-bottom:10px}
+.cond-sum{flex:1; min-width:0; font-size:12.5px; color:var(--ink-2); overflow-wrap:anywhere}
+.btn.tiny{padding:5px 9px; font-size:11.5px; border-radius:8px}
+@media (min-width:880px){#btnCondToggle{display:none}}
+@media (max-width:520px){
+  .chip{padding:5px 9px; font-size:12px}
+  .card{padding:12px 12px}
+  .field{margin-bottom:10px}
+  .dd{padding:10px}
+  .dd .left{flex:0 0 52px; padding-right:7px}
+  .dd .num{font-size:20px}
+  .dd .who{font-size:11px}
+  .tick{padding:4px 7px; font-size:11px}
+  .item-head{padding:10px}
+  .item-body{padding:0 10px 11px 20px}
+}
+
+/* ---------- signal / summary ---------- */
+.signal{display:flex; align-items:flex-start; gap:12px}
+.signal .bars{display:flex; gap:3px; align-items:flex-end; height:34px; flex:0 0 auto; padding-top:2px}
+.signal .bars span{width:7px; border-radius:2px; background:var(--line); display:block}
+.signal .bars span.on{background:var(--teal-2)}
+.signal.lv3 .bars span.on{background:var(--red)}
+.signal.lv2 .bars span.on{background:var(--amber)}
+.signal.lv1 .bars span.on{background:var(--green)}
+.signal-body{min-width:0}
+.signal-body h3{font-size:15.5px; font-weight:800; margin-bottom:3px}
+.signal-body p{font-size:12.8px; color:var(--ink-2)}
+.kpis{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:11px}
+.kpi{
+  border:1px solid var(--line-2); border-radius:11px; padding:8px 9px; background:var(--line-2); min-width:0;
+}
+@media (prefers-color-scheme: dark){.kpi{background:var(--line-2)}}
+.kpi b{display:block; font-family:var(--mono); font-size:22px; line-height:1.05; font-weight:700; letter-spacing:.01em}
+.kpi span{display:block; font-size:11.5px; color:var(--ink-2); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* ---------- duty cards ---------- */
+.item{
+  border:1px solid var(--line); border-radius:var(--radius); background:var(--card);
+  box-shadow:var(--shadow); overflow:hidden; min-width:0;
+}
+.item + .item{margin-top:9px}
+.item-head{
+  display:flex; align-items:flex-start; gap:9px; padding:11px 12px; width:100%;
+  background:transparent; border:0; text-align:left; cursor:pointer; min-width:0;
+}
+.item-head .mark{
+  flex:0 0 auto; width:4px; align-self:stretch; border-radius:3px; background:var(--teal-3); margin:1px 0;
+}
+.item.lv3 .mark{background:var(--red)}
+.item.lv2 .mark{background:var(--amber)}
+.item.lv1 .mark{background:var(--green)}
+.item-head .txt{min-width:0; flex:1}
+.item-head h4{font-size:14px; font-weight:700; overflow-wrap:anywhere}
+.item-head .meta{display:flex; flex-wrap:wrap; gap:5px; margin-top:5px}
+.badge{
+  display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:700;
+  padding:2px 7px; border-radius:6px; background:var(--line-2); color:var(--ink-2);
+  border:1px solid var(--line); white-space:nowrap;
+}
+.badge.red{background:var(--red-bg); color:var(--red); border-color:transparent}
+.badge.amber{background:var(--amber-bg); color:var(--amber); border-color:transparent}
+.badge.green{background:var(--green-bg); color:var(--green); border-color:transparent}
+.badge.teal{background:var(--line-2); color:var(--teal); border-color:transparent}
+.chev{flex:0 0 auto; color:var(--muted); font-size:12px; margin-top:2px; transition:transform .15s}
+.item-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.item-body{padding:0 12px 12px 25px; display:none; min-width:0}
+.item-body.open{display:block}
+.item-body .law{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.01em; color:var(--teal-2);
+  overflow-wrap:anywhere; margin-bottom:7px;
+}
+.item-body p{font-size:13px; color:var(--ink-2); overflow-wrap:anywhere}
+.item-body ul{margin:7px 0 0; padding-left:16px}
+.item-body li{font-size:12.8px; color:var(--ink-2); margin-bottom:3px; overflow-wrap:anywhere}
+.block{margin-top:9px}
+.block .k{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:3px;
+}
+.punish{display:grid; gap:4px}
+.punish .row{display:flex; gap:7px; font-size:12.5px; align-items:baseline}
+.punish .row b{
+  flex:0 0 auto; font-family:var(--mono); font-size:12px; color:var(--card);
+  background:var(--teal); border-radius:5px; padding:1px 6px; min-width:34px; text-align:center;
+}
+@media (prefers-color-scheme: dark){.punish .row b{color:#0B1A1E}}
+.punish .row.warn b{background:var(--red)}
+.punish .row span{color:var(--ink-2); overflow-wrap:anywhere}
+.fine{margin-top:8px; font-size:12.5px}
+.fine b{color:var(--red); font-weight:800}
+.mrow{border-top:1px solid var(--line-2); padding:8px 0}
+.mrow:first-child{border-top:0; padding-top:2px}
+.mrow .mk{font-weight:700; font-size:12.8px}
+.mrow .mv{font-size:12.8px; color:var(--ink); margin-top:1px}
+.mrow .mn{font-size:11.8px; color:var(--muted); margin-top:1px}
+
+/* ---------- search ---------- */
+.searchbar{position:relative; display:flex; align-items:center; gap:8px}
+.searchbar input{
+  flex:1; min-width:0; border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:11px; padding:11px 12px 11px 34px; font-size:14.5px; font-family:inherit;
+  box-shadow:var(--shadow);
+}
+.searchbar input:focus{outline:2px solid var(--teal-3); outline-offset:1px}
+.searchbar .ico{position:absolute; left:11px; color:var(--muted); font-size:14px; pointer-events:none}
+.hint{font-size:12px; color:var(--muted); margin:8px 2px 0}
+.hint b{color:var(--ink-2); font-weight:600}
+.empty{padding:22px 8px; text-align:center; color:var(--muted); font-size:13px}
+
+/* ---------- dday ---------- */
+.dday-list{display:grid; gap:9px}
+.dd{
+  display:flex; gap:11px; align-items:flex-start; padding:11px 12px;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); min-width:0;
+}
+.dd .left{flex:0 0 62px; text-align:center; border-right:1px solid var(--line-2); padding-right:9px}
+.dd .num{font-family:var(--mono); font-size:23px; font-weight:700; line-height:1; letter-spacing:.01em}
+.dd .unit{font-size:10.5px; color:var(--muted); display:block; margin-top:2px}
+.dd.red .num{color:var(--red)} .dd.amber .num{color:var(--amber)} .dd.green .num{color:var(--green)}
+.dd .body{min-width:0; flex:1}
+.dd h4{font-size:13.5px; font-weight:700; overflow-wrap:anywhere; word-break:keep-all}
+.dd .when{font-size:12px; color:var(--ink-2); margin-top:3px; word-break:keep-all}
+.dd .who{font-size:11.5px; color:var(--muted); margin-top:2px; word-break:keep-all}
+.dd .right{flex:0 0 auto; display:flex; flex-direction:column; gap:6px; align-items:flex-end}
+.tick{
+  border:1px solid var(--line); background:transparent; border-radius:8px; padding:5px 8px;
+  font-size:11.5px; cursor:pointer; color:var(--ink-2); white-space:nowrap;
+}
+.tick[aria-pressed="true"]{background:var(--green-bg); border-color:transparent; color:var(--green); font-weight:800}
+.dd.done{opacity:.55}
+.dd.done h4{text-decoration:line-through}
+details.docs{margin-top:7px}
+details.docs summary{
+  cursor:pointer; font-size:12px; color:var(--teal-2); list-style:none;
+}
+details.docs summary::-webkit-details-marker{display:none}
+details.docs summary::before{content:"▸ "; font-size:10px}
+details.docs[open] summary::before{content:"▾ "}
+details.docs ul{margin:5px 0 0; padding-left:17px}
+details.docs li{font-size:12px; color:var(--ink-2); margin-bottom:2px}
+.daterow{display:flex; gap:6px; align-items:center; margin-top:7px}
+.daterow input[type=date]{
+  font-family:inherit; font-size:12.5px; padding:5px 7px; border-radius:8px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink); min-width:0;
+}
+.daterow span{font-size:11.5px; color:var(--muted)}
+
+/* ---------- toolbar / buttons ---------- */
+.toolbar{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+.btn{
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:10px; padding:8px 12px; font-size:12.5px; font-weight:600; cursor:pointer;
+  box-shadow:var(--shadow);
+}
+.btn.primary{background:var(--teal); border-color:var(--teal); color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#0B1A1E}}
+.btn.ghost{box-shadow:none; background:transparent; color:var(--ink-2)}
+.btn.danger{color:var(--red); border-color:var(--red)}
+.note{
+  font-size:12px; color:var(--ink-2); background:var(--line-2); border:1px solid var(--line);
+  border-radius:11px; padding:9px 11px; margin-top:10px;
+}
+.note b{color:var(--ink)}
+.status{font-size:12.5px; color:var(--teal-2); min-height:1.2em; margin-top:8px}
+.foot{
+  max-width:1180px; margin:18px auto 0; padding:0 16px; font-size:11.5px; color:var(--muted);
+  line-height:1.6;
+}
+.foot b{color:var(--ink-2)}
+.split{display:grid; gap:12px}
+@media (min-width:880px){
+  .split{grid-template-columns:minmax(0,360px) minmax(0,1fr); align-items:start}
+  .split .sticky{position:sticky; top:70px}
+  .cols2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+}
+@media (min-width:880px){.grid-auto{display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start}
+ .grid-auto .item+.item{margin-top:0}}
+@media (min-width:1180px){.grid-auto{grid-template-columns:1fr 1fr 1fr}}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--paper:#fff;--card:#fff;--ink:#000;--ink-2:#222;--line:#bbb;--line-2:#eee;--shadow:none}
+  body{font-size:10.5pt; padding:0}
+  .top{background:#fff!important; color:#000!important; border-bottom:2px solid #000; padding:0 0 8pt}
+  .top .eyebrow,.brand .sub,.radar{color:#333}
+  .tabs-wrap,.toolbar,.status,.tick,.daterow,.searchbar,.chips{display:none!important}
+  .panel[hidden]{display:none!important}
+  main{padding:0; max-width:none}
+  .item,.card,.dd{break-inside:avoid; page-break-inside:avoid; box-shadow:none}
+  .item-body{display:none!important}
+  .item-body.open{display:block!important}
+  .field{display:none}
+  .cond-top .btn{display:none}
+  .chev{display:none}
+  .grid-auto,.split,.cols2{display:block!important}
+  a{color:#000; text-decoration:none}
+  .print-head{display:block!important; margin:8pt 0 4pt; font-size:12pt; font-weight:800}
+}
+.print-head{display:none}
+
+/* ============ 정적 웹 배포판 전용: 입장 잠금 화면(0001) · 상단바 Portal HOME 링크 ============ */
+html.elr-locked, html.elr-locked body { overflow: hidden; }
+html.elr-locked body > *:not(#lockScreen) { visibility: hidden; }
+.lock-screen { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  overflow-y: auto; background: radial-gradient(900px 520px at 12% -10%, rgba(143,224,232,.25), transparent 62%), radial-gradient(760px 460px at 106% 108%, rgba(15,76,92,.55), transparent 60%), linear-gradient(180deg, #0F4C5C 0%, #0B3B48 55%, #092E38 100%); }
+.lock-screen[hidden] { display: none !important; }
+.lock-card { width: 100%; max-width: 400px; background: #FFFFFF; color: var(--ink); border: 1px solid var(--line); border-radius: 20px; padding: 30px 22px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.45); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.lock-glyph { width: 46px; height: 46px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--paper); font-size: 22px; line-height: 1; }
+.lock-crumb { margin-top: 12px; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--teal-2); }
+.lock-title { margin-top: 4px; font-size: 23px; font-weight: 800; letter-spacing: -.02em; color: var(--teal); }
+.lock-title span { color: var(--teal-2); }
+.lock-sub { margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.lock-form { width: 100%; margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.lock-input { width: 100%; min-height: 52px; text-align: center; font-size: 22px; letter-spacing: .34em; font-family: var(--mono); font-weight: 800; padding: 8px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+.lock-input::placeholder { letter-spacing: 0; font-size: 13.5px; font-family: var(--read); font-weight: 600; color: var(--muted); }
+.lock-input:focus { border-color: var(--teal-2); outline: none; box-shadow: 0 0 0 3px rgba(20,112,127,.2); }
+.lock-input.bad { border-color: var(--red); box-shadow: 0 0 0 3px rgba(198,40,40,.18); }
+.lock-submit { min-height: 50px; width: 100%; font-size: 15px; font-weight: 800; border-radius: 12px; border: 1px solid transparent; background: var(--teal); color: #FFFFFF; cursor: pointer; }
+.lock-submit:hover { background: var(--teal-2); }
+.lock-err { margin-top: 10px; width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(198,40,40,.4); background: var(--red-bg); color: var(--red); font-size: 13px; font-weight: 700; line-height: 1.45; }
+.lock-err[hidden] { display: none; }
+.lock-home { margin-top: 14px; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font-size: 12.5px; font-weight: 700; text-decoration: none; }
+.lock-home:hover { border-color: var(--teal-2); color: var(--teal); }
+.lock-foot { margin-top: 12px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+@keyframes lockShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.lock-card.shake { animation: lockShake .32s ease; }
+.tb-home { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.12); color: #EAF7F8; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.tb-home:hover { background: rgba(255,255,255,.24); color: #fff; }
+.brand { cursor: pointer; }
+@media (max-width: 640px) { .tb-home { min-height: 32px; padding: 0 9px; font-size: 11.5px; } }
+</style>
+<script>
+(function () {
+  try {
+    var def = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
+    var h = localStorage.getItem('eco_law_radar_lock_hash_v1') || def;
+    if (!/^[0-9a-f]{64}$/.test(h)) h = def;
+    var on = localStorage.getItem('eco_law_radar_lock_on_v1');
+    var unlocked = sessionStorage.getItem('eco_law_radar_unlocked_v1') === h;
+    if (on !== '0' && !unlocked) document.documentElement.classList.add('elr-locked');
+  } catch (e) { document.documentElement.classList.add('elr-locked'); }
+})();
+</script>
+</head>
+<body>
+
+<div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen">
+  <div class="lock-card" id="lockCard">
+    <span class="lock-glyph" aria-hidden="true">⚖️</span>
+    <div class="lock-crumb">ECO-LAW RADAR</div>
+    <h1 class="lock-title" id="lockTitle">ECO-LAW <span>RADAR</span></h1>
+    <p class="lock-sub">접근 비밀번호를 입력하세요</p>
+    <form class="lock-form" id="lockForm" autocomplete="off" novalidate>
+      <input class="lock-input" id="lockInput" name="lockPasscode" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="비밀번호 입력" aria-label="접근 비밀번호" data-testid="lock-input">
+      <button class="lock-submit" id="lockSubmit" type="submit" data-testid="lock-submit">잠금 해제</button>
+    </form>
+    <div class="lock-err" id="lockErr" role="alert" hidden data-testid="lock-error">비밀번호가 일치하지 않습니다.</div>
+    <a class="lock-home" id="lockHome" href="../" data-testid="lock-home">← Portal HOME</a>
+    <div class="lock-foot">이 화면은 비밀번호로 보호됩니다.</div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="eyebrow">Eco-Law Radar · v1.0</span>
+      <h1>ECO-LAW <span>RADAR</span></h1>
+      <p class="sub">환경·안전 법규 스마트 레이더 · <span id="todayLabel">—</span></p>
+    </div>
+    <svg class="radar" viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="ring" cx="32" cy="32" r="30"/>
+      <circle class="ring" cx="32" cy="32" r="21"/>
+      <circle class="ring" cx="32" cy="32" r="12"/>
+      <line class="ring" x1="2" y1="32" x2="62" y2="32"/>
+      <line class="ring" x1="32" y1="2" x2="32" y2="62"/>
+      <g class="sweep">
+        <path d="M32 32 L32 4 A28 28 0 0 1 52 14 Z" fill="#8FE0E8" opacity=".16"/>
+        <line x1="32" y1="32" x2="32" y2="4" stroke="#8FE0E8" stroke-width="1.4"/>
+      </g>
+      <circle class="blip" cx="43" cy="22" r="2.4"/>
+      <circle class="blip" cx="24" cy="41" r="2"/>
+      <circle class="blip" cx="38" cy="45" r="1.7"/>
+    </svg>
+    <a class="tb-home" id="elrHome" href="../" title="Portal HOME — JuGu 업무 포털로 이동" aria-label="Portal HOME — JuGu 업무 포털로 이동" data-testid="home-link">🏠 Portal HOME</a>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist" aria-label="레이더 모드">
+    <button class="tab" role="tab" id="tab-radar" aria-controls="panel-radar" aria-selected="true" data-tab="radar">
+      <i aria-hidden="true">🎯</i><b>맞춤 레이더</b>
+    </button>
+    <button class="tab" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="false" data-tab="search">
+      <i aria-hidden="true">🚨</i><b>현장 역검색</b>
+    </button>
+    <button class="tab" role="tab" id="tab-dday" aria-controls="panel-dday" aria-selected="false" data-tab="dday">
+      <i aria-hidden="true">📅</i><b>D-day 관제탑</b>
+    </button>
+  </nav>
+</div>
+
+<main>
+  <!-- ============ TAB 1 : 사업장 맞춤 레이더 ============ -->
+  <section class="panel" id="panel-radar" role="tabpanel" aria-labelledby="tab-radar">
+    <div class="split">
+      <div class="sticky">
+        <div class="section">
+          <div class="sec-head">
+            <span class="lab">Step 01</span><h2>사업장 조건</h2>
+            <span class="mini" id="condState">미입력</span>
+          </div>
+          <div class="card" id="condCard">
+            <div class="cond-top">
+              <div class="cond-sum" id="condSum">조건을 골라 주세요</div>
+              <button class="btn ghost tiny" id="btnCondToggle" type="button" aria-expanded="true">접기</button>
+            </div>
+            <div id="condBody"></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn primary" id="btnPrint">A4 요약 인쇄</button>
+            <button class="btn ghost" id="btnExport">JSON 백업</button>
+            <button class="btn ghost" id="btnImport">복원</button>
+            <input type="file" id="fileImport" accept="application/json,.json" hidden>
+            <button class="btn danger" id="btnReset">초기화</button>
+          </div>
+          <p class="status" id="radarStatus" role="status"></p>
+        </div>
+      </div>
+      <div>
+        <div class="section">
+          <div class="sec-head">
+            <span class="lab">Step 02</span><h2>레이더 판독 결과</h2>
+            <span class="mini">조건 변경 즉시 갱신</span>
+          </div>
+          <div id="radarOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2 : 현장 지적사항 역검색 ============ -->
+  <section class="panel" id="panel-search" role="tabpanel" aria-labelledby="tab-search" hidden>
+    <div class="section">
+      <div class="searchbar">
+        <span class="ico" aria-hidden="true">🔍</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off"
+               placeholder="현장 말 그대로 입력 — 예: pH 초과, 자가측정 누락, MSDS, 방류벽"
+               aria-label="현장 상황·키워드 검색">
+      </div>
+      <p class="hint">법 조문을 몰라도 됩니다. <b>지적받은 그대로</b> 검색하면 조항·행정처분·즉시 조치가 나옵니다.</p>
+      <div class="chip-row" id="quickChips" style="margin-top:8px"></div>
+      <div class="chip-row" id="catChips" style="margin-top:9px"></div>
+      <div class="toolbar">
+        <button class="btn ghost" id="btnPinOnly" aria-pressed="false">📌 즐겨찾기만</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-head"><span class="lab">Result</span><h2 id="searchCount">검색 결과</h2></div>
+      <div id="searchOut"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3 : 연간 법정신고 D-day ============ -->
+  <section class="panel" id="panel-dday" role="tabpanel" aria-labelledby="tab-dday" hidden>
+    <div class="section">
+      <div class="sec-head">
+        <span class="lab">Countdown</span><h2>법정 신고·교육 마감</h2>
+        <span class="mini">오늘 기준 자동 계산</span>
+      </div>
+      <div id="ddaySummary"></div>
+      <div class="toolbar">
+        <button class="btn ghost" id="btnMine" aria-pressed="true">내 사업장만</button>
+      </div>
+      <div class="chip-row" id="ddayChips" style="margin-top:9px"></div>
+    </div>
+    <div class="section">
+      <div class="sec-head"><span class="lab">Schedule</span><h2 id="ddayCount">마감 일정</h2></div>
+      <div class="dday-list" id="ddayOut"></div>
+      <div class="note" id="ddayNote"></div>
+    </div>
+  </section>
+</main>
+
+<div class="foot">
+  <p><b>법령 기준일 2026-12-23.</b> 국가법령정보센터 현행 조문과 고용노동부·기후에너지환경부 공식 안내를 대조해 수록했습니다. 세부 수치·주기는 <b>지자체 조례, 사업장 허가조건, 관할 환경청·노동청 안내</b>에 따라 달라질 수 있으므로 처분·신고 전 원문과 담당 기관으로 확인하세요. 이 화면은 실무 보조 자료이며 법적 효력이 없습니다.</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- storage ---------------- */
+var NS = "elr:";
+function lsGet(k){ try{ return localStorage.getItem(NS+k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(NS+k, v); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(NS+k); }catch(e){} }
+
+/* ---------------- helpers ---------------- */
+function $(sel, root){ return (root||document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+var WEEK = ['일','월','화','수','목','금','토'];
+function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function fmtKorean(d){ return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+'('+WEEK[d.getDay()]+')'; }
+function startOfToday(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+
+/* ---------------- 1. 사업장 조건 정의 ---------------- */
+var FIELDS = [
+  { key:'water', label:'폐수배출시설 종별', hint:'1일 폐수배출량 기준',
+    opts:[['none','미해당'],['1','1종'],['2','2종'],['3','3종'],['4','4종'],['5','5종']] },
+  { key:'air', label:'대기배출시설 종별', hint:'연간 발생량(먼지·SOx·NOx)',
+    opts:[['none','미해당'],['1','1종'],['2','2종'],['3','3종'],['4','4종'],['5','5종']] },
+  { key:'chem', label:'유해화학물질 취급', hint:'규정수량 기준',
+    opts:[['none','취급 없음'],['small','규정수량 미만'],['biz','규정수량 이상(영업허가·신고)']] },
+  { key:'waste', label:'폐기물 발생', hint:'지정폐기물 포함 여부',
+    opts:[['none','해당 없음'],['gen','사업장 일반폐기물'],['desig','지정폐기물 발생']] },
+  { key:'staff', label:'상시근로자 수', hint:'안전보건 의무 기준',
+    opts:[['u5','5인 미만'],['s49','5~49인'],['s50','50~299인'],['s300','300인 이상']] },
+  { key:'sqh', label:'특정수질유해물질 배출', hint:'허가증 등재 물질',
+    opts:[['no','미배출'],['yes','배출(기준 이상)']] }
+];
+var COND_KEYS = FIELDS.map(function(f){ return f.key; });
+var COND = {};
+COND_KEYS.forEach(function(k){ COND[k] = lsGet('cond:'+k) || (k==='staff' ? 's49' : (k==='sqh' ? 'no' : 'none')); });
+
+var NUM = { '1':1,'2':2,'3':3,'4':4,'5':5 };
+function wN(){ return NUM[COND.water] || 0; }
+function aN(){ return NUM[COND.air] || 0; }
+function hasWater(){ return wN() > 0; }
+function hasAir(){ return aN() > 0; }
+function hasChem(){ return COND.chem !== 'none'; }
+function hasWaste(){ return COND.waste !== 'none'; }
+function staffN(){ return { u5:0, s49:30, s50:100, s300:400 }[COND.staff]; }
+
+/* ---------------- 2. 환경기술인 기준표 ---------------- */
+var WATER_TECH = {
+  '1':['수질환경기사','수질환경기사 1명 이상'],
+  '2':['수질환경산업기사','수질환경산업기사 1명 이상'],
+  '3':['산업기사·기능사·경력','수질환경산업기사, 환경기능사 또는 수질분야 3년 이상 종사자 1명 이상'],
+  '4':['임명 가능','사업자 또는 배출·방지시설 업무 종사자 중에서 임명 1명 이상'],
+  '5':['임명 가능','사업자 또는 배출·방지시설 업무 종사자 중에서 임명 1명 이상']
+};
+var AIR_TECH = {
+  '1':['대기환경기사','대기환경기사 1명 이상'],
+  '2':['대기환경산업기사','대기환경산업기사 1명 이상'],
+  '3':['산업기사·기능사·경력','대기환경산업기사, 환경기능사 또는 대기분야 3년 이상 종사자 1명 이상'],
+  '4':['임명 가능','사업자 또는 배출·방지시설 업무 종사자 중에서 임명 1명 이상'],
+  '5':['임명 가능','사업자 또는 배출·방지시설 업무 종사자 중에서 임명 1명 이상']
+};
+function waterTechText(){
+  var t = WATER_TECH[COND.water] || WATER_TECH['5'];
+  if ((COND.water==='4'||COND.water==='5') && COND.sqh==='yes') return ['3종 기준 적용','특정수질유해물질 배출 4·5종은 3종 기준(산업기사·기능사·3년 경력) — 1일 10㎥ 이하 예외'];
+  return t;
+}
+function techText(kind){
+  if (kind === 'water') return waterTechText();
+  var a = AIR_TECH[COND.air] || AIR_TECH['5'];
+  return a;
+}
+
+/* ---------------- 3. 자가측정 주기표 ---------------- */
+var AIR_SELF = { '1':['주 1회 이상','연 52회'], '2':['월 2회 이상','연 24회'],
+  '3':['2개월마다 1회','연 6회'], '4':['반기 1회','연 2회'], '5':['반기 1회','연 2회'] };
+
+/* ---------------- 4. 의무(DUTY) DB ---------------- */
+var DUTIES = [
+  /* --- 수질 --- */
+  { id:'W-permit', cat:'수질', lv:2, when:hasWater,
+    t:'폐수배출시설 설치 허가·신고 및 가동시작 신고',
+    law:'물환경보전법 제33조·제37조',
+    period:'설치 전 허가·신고 / 가동 전 가동시작 신고 / 변경 시 변경허가·신고',
+    d:'특정수질유해물질 기준 이상 배출, 특별대책지역, 설치제한지역, 상수원보호구역 상류 등은 허가, 그 밖은 신고입니다. 종별(1~5종)이 바뀌면 변경신고 대상입니다.',
+    docs:['배출시설 설치(변경)신고서','방지시설 설치명세서','가동시작신고서','배출시설 및 방지시설 도면'],
+    pun:[['1차','미신고 설치 → 사용중지'],['4차','폐쇄명령(설치제한지역)']],
+    fine:'미허가 설치·사용 — 사용중지·폐쇄명령 + 벌칙(물환경보전법 벌칙 조항)' },
+
+  { id:'W-discharge', cat:'수질', lv:3, when:hasWater,
+    t:'폐수 무단방류·우회배출·희석',
+    law:'물환경보전법 제38조',
+    period:'상시 금지 / 적발 시 즉시 개선·보고',
+    d:'방지시설에 넣지 않고 배출, 최종방류구를 거치지 않는 배관·장치 설치, 인정받지 않은 희석 배출은 모두 금지행위입니다. 설치제한지역은 1차부터 조업정지 3개월입니다.',
+    docs:['방류구·배관 도면','유량계 기록','방지시설 가동일지','사고·이상 발생 기록'],
+    pun:[['1차','조업정지 10일(설치제한지역 3개월)'],['2차','조업정지 3개월'],['3차','허가취소·폐쇄']],
+    fine:'초과배출부과금 별도 + 형사고발 대상(관할청 판단)' },
+
+  { id:'W-tech', cat:'수질', lv:2, when:hasWater,
+    t:'수질 환경기술인 임명', law:'물환경보전법 제47조, 시행령 별표17',
+    period:'가동시작 신고와 동시 / 사유 발생일부터 5일 이내 재임명', tech:'water',
+    d:'종별에 따라 자격이 다릅니다. 같은 사람이 대기환경기술인 자격을 함께 갖추면 겸임할 수 있습니다.',
+    docs:['환경기술인 임명서','자격증 사본','선임 신고서(관할청)'],
+    pun:[['1차','환경기술인 선임명령'],['2차','경고'],['3차','조업정지 5일'],['4차','조업정지 10일']],
+    fine:'미임명 시 조업정지까지 — 자격 미달·비상근도 별도 처분' },
+
+  { id:'W-log', cat:'수질', lv:1, when:hasWater,
+    t:'배출·방지시설 운영일지 매일 기록·보존', law:'물환경보전법 제38조③, 시행규칙 제49조',
+    period:'매일 기록 / 최종 기록일부터 1년 보존(폐수무방류 3년)',
+    d:'가동시간, 폐수배출량, 약품투입량, 관리·운영자, 주요 특기사항을 매일 적고 결재를 받습니다.',
+    docs:['운영일지(시행규칙 별지 제18호서식)','약품 투입·슬러지 발생 기록','지도·점검 사항 기록'],
+    pun:[['1차','경고'],['2차','경고'],['3차','조업정지 10일'],['4차','조업정지 20일']],
+    fine:'거짓 기록·미보존 시 <b>300만원 이하 과태료</b>' },
+
+  { id:'W-self', cat:'수질', lv:1, when:hasWater,
+    t:'수질 자가측정 — 법정 주기는 “권고”',
+    law:'물환경보전법 제46조',
+    period:'법정 주기 없음(스스로 또는 측정대행업자) / 허가조건·관할청 요구 주기 준수',
+    d:'제46조는 “측정할 수 있다”는 규정이라 법령이 주기를 정하지 않습니다. 다만 허가조건, 특정수질유해물질 배출량조사, TMS 운영 때문에 실무상 주기 측정이 필요합니다. “물은 자가측정 의무가 없다”고 단정하면 위험합니다.',
+    docs:['측정대행 성적서','원폐수·방류수 분석 기록','허가조건상 측정계획'],
+    pun:[['—','자가측정 자체는 처분 대상 아님'],['—','허가조건 위반은 별도 처분']],
+    fine:'대신 <b>특정수질유해물질 배출량조사 미제출은 1천만원 이하 과태료</b>' },
+
+  { id:'W-sqh', cat:'수질', lv:3, when:function(){ return hasWater() && COND.sqh==='yes'; },
+    t:'특정수질유해물질 배출량조사 실시·제출',
+    law:'물환경보전법 제46조의2, 시행규칙 제63조·별표14의4',
+    period:'1·2종 분기 1회 / 3종 반기 1회 / 결과는 매년 5월 31일까지 유역·지방환경청 제출',
+    d:'허가증에 기재된 특정수질유해물질이 대상입니다. 폐수 전량 위탁·공동방지시설·공공처리시설 연계 사업장은 반기 1회로 완화됩니다. 화관법 배출량조사로 제출한 항목은 갈음할 수 있습니다.',
+    docs:['조사표(전산 입력)','측정 성적서(원수·방류수)','허가증 사본'],
+    pun:[['—','배출량조사 자체는 과태료 대상'],['—','미제출·거짓 제출']],
+    fine:'미제출·거짓 제출 시 <b>1천만원 이하 과태료</b>' },
+
+  { id:'W-tms', cat:'수질', lv:2, when:function(){ return wN()>=1 && wN()<=3; },
+    t:'수질자동측정기기(TMS) 부착·전송',
+    law:'물환경보전법 제38조의2, 시행령 별표7',
+    period:'1~3종 중 폐수배출량(처리용량) 200㎥/일 이상 · 가동개시 신고일부터 2개월 이내',
+    d:'pH·TOC·SS·T-N·T-P와 부대시설(자동시료채취기·자료수집기)을 부착해 관제센터로 전송합니다. 24시간 평균치 1회 초과만으로 개선명령 대상이 됩니다.',
+    docs:['측정기기 부착 완료신고','정도검사 성적서','일일 점검·교정 기록'],
+    pun:[['—','미부착·미전송 시 개선명령·과태료'],['—','초과 시 개선명령(24시간 평균 1회)']],
+    fine:'측정기기 미부착·미운영 시 <b>과태료 및 조업정지</b> 별도 규정' },
+
+  { id:'W-fee', cat:'수질', lv:1, when:function(){ return wN()>=1 && wN()<=4; },
+    t:'수질 기본배출부과금(확정배출량 명세서)',
+    law:'물환경보전법 제41조, 시행령 별표12',
+    period:'반기별 · 상반기 7.1~7.30 / 하반기 1.1~1.30 제출',
+    d:'1~4종 사업장이 대상(5종·하수종말처리시설 유입 제외). 부과기준일은 6월 30일·12월 31일입니다.',
+    docs:['확정배출량 명세서','자가측정 성적서','용수·폐수 사용량 자료'],
+    pun:[['—','기한 내 미제출 시 과태료'],['—','부과금 미납 시 가산금']],
+    fine:'명세서 미제출 <b>과태료</b> + 부과금 별도' },
+
+  /* --- 대기 --- */
+  { id:'A-permit', cat:'대기', lv:2, when:hasAir,
+    t:'대기배출시설 설치 허가·신고 및 가동개시 신고',
+    law:'대기환경보전법 제23조·제30조',
+    period:'설치 전 허가·신고 / 가동 전 가동개시 신고 / 변경 시 변경허가·신고',
+    d:'종별(1~5종)은 방지시설 전단의 먼지·SOx·NOx 연간 발생량으로 정해집니다. 연료·원료 변경으로 발생량이 늘면 종별과 허가가 함께 바뀝니다.',
+    docs:['배출시설 설치(변경)허가 신청서','방지시설 설치명세서','가동개시신고서'],
+    pun:[['1차','미신고 설치 → 사용중지'],['4차','조업정지·허가취소·폐쇄']],
+    fine:'허가 없이 설치·운영 시 벌칙 별도' },
+
+  { id:'A-tech', cat:'대기', lv:2, when:hasAir,
+    t:'대기 환경기술인 임명', law:'대기환경보전법 제40조, 시행령 별표10',
+    period:'가동시작 신고와 동시 / 사유 발생 5일 이내 재임명', tech:'air',
+    d:'1·2종은 한 달 실제 작업일 기준 하루 평균 17시간 이상 작업하면 1명을 더 둬야 합니다(1명은 3종 기준·환경기능사로 대체 가능).',
+    docs:['환경기술인 임명서','자격증 사본'],
+    pun:[['1차','선임명령'],['2차','경고'],['3차','조업정지 5일'],['4차','조업정지 10일']],
+    fine:'미임명 시 조업정지까지' },
+
+  { id:'A-self', cat:'대기', lv:3, when:hasAir,
+    t:'대기 자가측정 — 배출구별 주기 준수',
+    law:'대기환경보전법 제39조, 시행규칙 제52조·별표11',
+    period:'종별이 아니라 배출구별 발생량 기준 / 상반기 결과 7.31, 하반기 결과 다음해 1.31 보고',
+    d:'방지시설 후단만 측정하는 기본 주기입니다. 방지시설 전·후단을 함께 측정하면 주기가 완화되고, 특정대기유해물질은 별도 주기가 붙습니다. 측정기록지는 6개월 보존합니다.',
+    docs:['자가측정 성적서','측정 결과보고서(별지 제21호서식)','여과지·시료채취기록지(6개월)'],
+    pun:[['1차','경고'],['2차','경고'],['3차','조업정지 10일'],['4차','조업정지 30일']],
+    fine:'조작·거짓 기록 시 <b>1차 조업정지 90일</b>' },
+
+  { id:'A-tms', cat:'대기', lv:2, when:hasAir,
+    t:'굴뚝 자동측정기기(TMS)·IoT 측정기기',
+    law:'대기환경보전법 제32조, 시행령 별표3·3의2',
+    period:'1~3종 사업장은 TMS 부착 / 4·5종은 사물인터넷(IoT) 측정기기',
+    d:'TMS 항목은 자가측정을 한 것으로 보되, 고장 등으로 횟수를 못 채우면 2개월마다 1회 이상 자가측정으로 보완합니다.',
+    docs:['측정기기 부착 신고','정도검사 성적서','교정·유지관리 기록'],
+    pun:[['—','미부착·자료 미전송 시 개선명령'],['1차','1일 30분 평균 3회 연속 초과 → 개선명령']],
+    fine:'측정기기 관련 별도 과태료·조업정지' },
+
+  { id:'A-log', cat:'대기', lv:1, when:hasAir,
+    t:'배출·방지시설 운영일지 기록', law:'대기환경보전법 제31조②',
+    period:'매일 기록 / 최종 기재일부터 1년 보존 / 1~3종은 대기배출원관리시스템(SEMS) 입력',
+    d:'가동시간, 오염물질 배출량, 자가측정 내용, 관리·운영자를 매일 기록합니다. 4·5종은 시행규칙 별지 제7호서식.',
+    docs:['운영기록부(일보)','SEMS 입력 내역','연료 사용량 기록'],
+    pun:[['1차','경고'],['2차','경고'],['3차','경고'],['4차','조업정지 20일']],
+    fine:'미보존·거짓 기록 <b>300만원 이하 과태료</b>(1차 100만원)' },
+
+  { id:'A-fee', cat:'대기', lv:1, when:function(){ return aN()>=1 && aN()<=3; },
+    t:'대기 기본배출부과금(확정배출량 명세서)',
+    law:'대기환경보전법 제35조, 시행령 별표6',
+    period:'반기별 · 상반기 7.1~7.30 / 하반기 1.1~1.30',
+    d:'1~3종 사업장이 대상이며, 배출농도가 배출허용기준의 30% 이상 100% 미만일 때 기본부과금이 부과됩니다.',
+    docs:['확정배출량 명세서','자가측정·TMS 자료','연료 사용량'],
+    pun:[['—','기한 내 미제출 시 과태료']],
+    fine:'명세서 미제출 <b>과태료</b>' },
+
+  { id:'A-run', cat:'대기', lv:3, when:hasAir,
+    t:'방지시설 정상 가동·배출허용기준 준수',
+    law:'대기환경보전법 제31조①, 제16조',
+    period:'상시 / 개선명령 기간 내 개선 후 재검사',
+    d:'방지시설을 거치지 않는 우회 배출, 공기 희석, 고장 방치는 모두 처분 대상입니다. 배출허용기준 초과는 개선명령이 먼저 나옵니다.',
+    docs:['방지시설 가동·점검 일지','약품·연료 투입 기록','개선계획서'],
+    pun:[['1차','개선명령'],['2차','개선명령'],['3차','조업정지(개선완료 시까지)'],['4차','허가취소·폐쇄']],
+    fine:'정상가동 위반은 경고→조업정지 10일→20일→30일 별도 기준' },
+
+  /* --- 폐기물 --- */
+  { id:'P-declare', cat:'폐기물', lv:2, when:hasWaste,
+    t:'사업장폐기물배출자 신고', law:'폐기물관리법 제17조',
+    period:'사업 개시일 또는 폐기물 배출일부터 1개월 이내 / 변경 시 변경신고',
+    d:'지정폐기물을 배출하거나 1일 평균 100kg(배출시설 설치 사업장)·300kg 이상 배출하면 신고 대상입니다.',
+    docs:['배출자 신고서','수탁처리능력확인서 사본','폐기물 처리계획 확인증명서'],
+    pun:[['—','미신고 시 과태료'],['—','조업정지·영업정지 별도']],
+    fine:'미신고 배출·처리 — <b>벌칙(폐기물관리법 벌칙)</b> + 처리명령' },
+
+  { id:'P-report', cat:'폐기물', lv:2, when:hasWaste,
+    t:'폐기물 배출·처리 실적보고(올바로)', law:'폐기물관리법 제38조, 시행규칙 제60조',
+    period:'매년 2월 말일까지 전년도분 / 배출 종료 시 종료일부터 15일 이내',
+    d:'전자정보처리프로그램(올바로시스템)으로 관할 허가기관에 제출합니다. 실적보고 대상 등록을 먼저 해야 합니다.',
+    docs:['폐기물배출 및 처리 실적보고서(별지 제49호서식)','전자인계서 내역','보관·처리 대장'],
+    pun:[['—','미제출 시 과태료'],['—','허위 제출 시 처분']],
+    fine:'실적보고 미제출 <b>과태료</b>' },
+
+  { id:'P-storage', cat:'폐기물', lv:3, when:hasWaste,
+    t:'폐기물 보관기간 준수', law:'폐기물관리법 시행규칙 별표5',
+    period:'지정폐기물 45일(폐산·폐알칼리·폐유·폐유기용제·폐촉매·폐흡착·폐흡수·폐농약·PCB·유기성오니) / 60일(그 외) / 일반 90일(중간가공 120일)',
+    d:'연간 지정폐기물 3톤 미만 사업장은 1년 내 보관 가능, PCB는 승인 시 1년 단위 연장. 보관 중량 5톤 미만 일반폐기물은 90일 제한 예외입니다.',
+    docs:['폐기물 관리대장(3년 보존)','보관 표지판(60×40cm, 노란 바탕)','위탁 계약·인계서'],
+    pun:[['—','보관기간 초과 시 처리명령'],['—','미이행 시 과태료·고발']],
+    fine:'보관기준 위반 <b>과태료</b>, 처리명령 불이행 시 고발' },
+
+  { id:'P-allbaro', cat:'폐기물', lv:2, when:hasWaste,
+    t:'폐기물 전자인계서(올바로) 입력·대장 관리', law:'폐기물관리법 시행규칙 제18조·제20조',
+    period:'인계·인수 전 전자인계서 작성 / 대장은 발생일부터 10일 이내 입력, 3년 보존',
+    d:'인계서 없이 폐기물을 넘기면 배출자·운반자·처리자 모두 처분 대상입니다.',
+    docs:['전자인계서','폐기물 관리대장(별지 제36호서식)'],
+    pun:[['—','미입력·미작성 시 과태료']],
+    fine:'전자인계서 미작성 <b>과태료</b>' },
+
+  { id:'P-separate', cat:'폐기물', lv:2, when:function(){ return COND.waste==='desig'; },
+    t:'지정폐기물 분리보관·표지판·유출방지시설', law:'폐기물관리법 시행규칙 별표5',
+    period:'상시',
+    d:'지정폐기물은 다른 폐기물과 구분 보관, 보관창고는 바닥 포장·지붕·벽면·유출방지시설(방류턱·방류벽) 필수. 표지판은 노란 바탕 검은 글자.',
+    docs:['보관창고 도면·사진','표지판 사진','관리책임자 지정'],
+    pun:[['—','보관기준 위반 과태료'],['—','유출 사고 시 처리명령·고발']],
+    fine:'혼합·야적 <b>과태료</b>, 유출 시 오염원인자 정화 책임' },
+
+  { id:'P-consign', cat:'폐기물', lv:2, when:hasWaste,
+    t:'폐기물 위탁처리 적정성 확인', law:'폐기물관리법 제18조·제24조',
+    period:'위탁 전·변경 시',
+    d:'허가·신고된 처리업체인지, 처리능력이 있는지 확인하고 계약서·확인서를 보관합니다. 폐기물 종류와 처리업체 허가 종류가 맞아야 합니다.',
+    docs:['수탁처리능력확인서','위탁계약서','처리업 허가증 사본'],
+    pun:[['—','부적정 위탁 시 조업정지·과태료'],['—','불법 처리 시 공동 책임']],
+    fine:'부적정 위탁 <b>과태료</b> + 불법처리 시 형사책임' },
+
+  /* --- 화관법 --- */
+  { id:'C-permit', cat:'화관법', lv:3, when:function(){ return COND.chem==='biz'; },
+    t:'유해화학물질 영업허가·신고', law:'화학물질관리법 제27조·제28조',
+    period:'영업 전 허가(제조·판매·보관저장·운반·사용) / 소량은 신고',
+    d:'취급량이 유해화학물질별 규정수량(예: 황산 5톤) 이상이면 영업허가 대상입니다. 시설·장비·기술인력 기준을 함께 갖춰야 합니다.',
+    docs:['영업허가 신청서','취급시설 명세·도면','화학사고예방관리계획서','기술인력 자격 서류'],
+    pun:[['1차','영업정지'],['2차','영업정지'],['—','허가취소']],
+    fine:'무허가 영업 <b>5년 이하 징역 또는 1억원 이하 벌금</b>' },
+
+  { id:'C-inspect', cat:'화관법', lv:3, when:function(){ return COND.chem==='biz'; },
+    t:'유해화학물질 취급시설 설치·정기검사', law:'화학물질관리법 제24조, 시행규칙 제23조',
+    period:'설치검사(가동 전) / 정기검사 1군 가위험도 1년, 1군 나·다 2년, 2군 3년, 그 외 4년 / 수시검사 통지 후 7일 이내',
+    d:'화학사고예방관리계획서의 1군·2군 구분과 위험도에 따라 주기가 달라집니다. 검사기준일 전후 30일 이내에 신청합니다.',
+    docs:['검사신청서','취급시설 현황표','도면·사전서면검사자료','검사결과서(5년 보존)'],
+    pun:[['—','미검사 시 개선명령·영업정지'],['—','부적합 방치 시 허가취소']],
+    fine:'검사 미이행 <b>과태료·영업정지</b>' },
+
+  { id:'C-manager', cat:'화관법', lv:2, when:function(){ return COND.chem==='biz'; },
+    t:'유해화학물질관리자 선임', law:'화학물질관리법 제32조, 시행규칙 별표6의2',
+    period:'영업허가 시 / 변경 시 신고',
+    d:'책임자 1명 + 점검원(연간 취급량 1천톤 미만 1명, 1만톤 미만 2명 …). 종업원 10명 미만이면 겸임 가능.',
+    docs:['선임 신고서','자격증·교육 이수증'],
+    pun:[['—','선임·해임·퇴직 신고 누락 과태료']],
+    fine:'선임 신고 누락 <b>1천만원 이하 과태료</b>' },
+
+  { id:'C-msds-mark', cat:'화관법', lv:2, when:hasChem,
+    t:'유해화학물질 경고표시·취급기준', law:'화학물질관리법 제13조·제16조',
+    period:'상시',
+    d:'용기·포장, 취급시설, 보관·저장 장소, 운반차량에 명칭·그림문자·신호어·유해위험문구·공급자정보를 표시합니다. 다른 유해화학물질 혼합 보관은 금지됩니다.',
+    docs:['경고표시 사진','취급시설 표지','보관 구획·방류벽 사진'],
+    pun:[['—','취급기준 위반은 형사처벌'],['—','시정명령·영업정지']],
+    fine:'취급기준 위반 <b>3년 이하 징역 또는 5천만원 이하 벌금</b>' },
+
+  { id:'C-train', cat:'화관법', lv:2, when:hasChem,
+    t:'유해화학물질 안전교육', law:'화학물질관리법 제33조, 시행규칙 별표6의3',
+    period:'연 1회 이상(대상별 교육시간 상이) / 신규 채용·물질 변경 시',
+    d:'취급 근로자·관리자·운반자별로 교육시간이 다릅니다. 교육 실시 기록을 보관해야 합니다.',
+    docs:['교육 계획·실시 기록','교육 이수증','교육 자료'],
+    pun:[['—','교육 미실시 과태료']],
+    fine:'안전교육 미실시 <b>300만원 이하 과태료</b>' },
+
+  { id:'C-report', cat:'화관법', lv:3, when:hasChem,
+    t:'유해화학물질등 실적보고', law:'화학물질관리법 제49조, 시행규칙 제53조',
+    period:'매년 8월 31일까지 전년도분 / 한국환경공단 제출(화관법 민원24)',
+    d:' “1월”이 아니라 <b>8월 31일</b>입니다. 유형별 세부실적보고서(영업·수입·제한물질 등)를 함께 냅니다. 기한이 지나면 제출이 막히므로 사전 준비가 필요합니다.',
+    docs:['실적보고서(별지 제68호서식)','유형별 세부실적보고서','취급량 산정 근거(구매·판매 내역)'],
+    pun:[['1차','600만원'] ,['2차','800만원'],['3차','1,000만원']],
+    fine:'미보고·거짓 보고 <b>1천만원 이하 과태료</b>' },
+
+  { id:'C-prtr', cat:'화관법', lv:2, when:hasChem,
+    t:'화학물질 배출량조사(PRTR)', law:'화학물질관리법 제11조, 시행규칙 제5조',
+    period:'매년 4월 30일까지 / 폐기물처리업체 위탁분은 8월 31일까지 연기 가능',
+    d:'배출시설 설치 사업장 + 조사대상 업종(제조업 포함) + 415종 중 1톤(Ⅰ군)·10톤(Ⅱ군) 이상 취급. 대상이 아니어도 공문을 받으면 비대상 신고를 해야 합니다.',
+    docs:['배출량 조사표','물질별 취급량(함량 100% 환산)','MSDS·구매내역'],
+    pun:[['1차','600만원'],['2차','800만원'],['3차','1,000만원']],
+    fine:'자료 미제출·거짓 제출 <b>1천만원 이하 과태료</b>' },
+
+  { id:'C-ppe', cat:'화관법', lv:3, when:hasChem,
+    t:'개인보호장구 미착용', law:'화학물질관리법 제14조',
+    period:'상시',
+    d:'유해화학물질 취급자는 보호장구를 착용해야 하고, 사업자는 지급·착용을 관리해야 합니다.',
+    docs:['보호구 지급대장','착용 점검 기록','MSDS 8번 항목'],
+    pun:[['—','취급기준 위반 형사처벌']],
+    fine:'<b>3년 이하 징역 또는 5천만원 이하 벌금</b>' },
+
+  { id:'C-incident', cat:'화관법', lv:3, when:hasChem,
+    t:'화학사고 발생 시 신고·응급조치', law:'화학물질관리법 제43조·제44조',
+    period:'사고 인지 즉시(지체 없이) 관할 지방환경청·소방 신고',
+    d:'누출·유출 시 즉시 신고하고 방재장비·약품으로 응급조치합니다. 미신고는 별도 처벌 대상입니다.',
+    docs:['사고 기록','신고 내역','방재장비·약품 목록'],
+    pun:[['—','신고 지연·은폐 시 형사처벌']],
+    fine:'사고 미신고·은폐 — <b>형사처벌</b>. 즉시 신고가 유일한 감경 사유' },
+
+  /* --- 산안법 --- */
+  { id:'S-risk', cat:'산안법', lv:3, when:function(){ return staffN()>=5; },
+    t:'위험성평가 실시 — 2026.6.1 개정 5개 항',
+    law:'산업안전보건법 제36조(2026.6.1 시행), 시행규칙 제37조~제37조의4',
+    period:'최초·수시: 작업 시작 전 / 정기: 매년 1회 이상 / 기록 3년 보존',
+    d:'①유해·위험요인 파악→위험성 결정→개선대책 수립·이행 ②근로자 참여 ③근로자대표 요구 시 참여 ④실시 전 일정·실시 후 결과 공유 ⑤기록·보존. 과태료는 50인 이상 2027.1.1, 50인 미만 2028.1.1부터 부과됩니다.',
+    docs:['위험성평가표(정기·수시)','근로자 참여 기록(순회점검)','개선대책 이행 확인','공유·게시 기록'],
+    pun:[['1차','500만원'],['2차','700만원'],['3차 이상','1,000만원(미실시)']],
+    fine:'미실시 <b>최대 1천만원</b> · 참여 500만 · 미공유 500만 · 기록 300만' },
+
+  { id:'S-participate', cat:'산안법', lv:2, when:function(){ return staffN()>=5; },
+    t:'근로자·근로자대표 참여 미보장', law:'산업안전보건법 제36조②③, 시행규칙 제37조의2',
+    period:'평가 4단계(요인 파악·위험성 결정·대책 수립·이행 확인)마다',
+    d:'기본 방법은 사업장 순회점검입니다. 설문·면담은 병행 수단입니다. 근로자대표가 요구하면 참여시켜야 하고, 요구 접수 기록과 참여 기록이 한 쌍으로 남아야 합니다.',
+    docs:['순회점검 참여자 명단·서명','근로자대표 요구 접수 기록','면담·설문 결과'],
+    pun:[['—','참여 의무 위반 과태료']],
+    fine:'최대 <b>500만원</b>(2027.1.1부터 50인 이상)' },
+
+  { id:'S-share', cat:'산안법', lv:2, when:function(){ return staffN()>=5; },
+    t:'위험성평가 결과 미공유·미게시', law:'산업안전보건법 제36조④, 시행규칙 제37조의3',
+    period:'실시 전 일정 공지 / 실시 후 결과 공유 / 중대재해 요인은 TBM 등으로 상시 주지',
+    d:'안전보건교육, 설명회, 사업장 게시, 서면·전자적 방법 중 하나로 알리면 됩니다. 공유 기록이 없으면 실시했어도 위반입니다.',
+    docs:['교육·설명회 자료','게시 사진','TBM 일지'],
+    pun:[['—','공유 의무 위반 과태료']],
+    fine:'최대 <b>500만원</b>' },
+
+  { id:'S-record', cat:'산안법', lv:2, when:function(){ return staffN()>=5; },
+    t:'위험성평가 기록·보존', law:'산업안전보건법 제36조⑤',
+    period:'평가 결과를 3년간 기록·보존',
+    d:'평가표만 있고 개선대책 이행 결과·공유 기록이 없으면 4항·5항 위반이 동시에 성립합니다.',
+    docs:['평가 결과 문서','개선대책 이행 결과','보존 대장'],
+    pun:[['—','기록·보존 미이행 과태료']],
+    fine:'최대 <b>300만원</b>' },
+
+  { id:'S-manager', cat:'산안법', lv:2, when:function(){ return staffN()>=50; },
+    t:'안전관리자 선임', law:'산업안전보건법 제17조, 시행령 별표3',
+    period:'사업 개시·규모 변경 시 지체 없이 / 300인 이상은 전담',
+    d:'제조업 등(별표3 제1~27호)은 50~499인 1명·500인 이상 2명. 서비스업 등(제28~48호)은 50~999인 1명. 300인 이상(건설 120억 이상)은 안전관리 업무 전담입니다.',
+    docs:['선임 신고서','자격증 사본','업무 분장'],
+    pun:[['—','미선임 시 과태료'],['—','중대재해 시 가중']],
+    fine:'안전관리자 미선임 <b>과태료</b>(규모별 차등)' },
+
+  { id:'S-edu', cat:'산안법', lv:2, when:function(){ return staffN()>=5; },
+    t:'정기 안전보건교육', law:'산업안전보건법 제29조, 시행규칙 별표4',
+    period:'사무직·판매직 매반기 6시간 / 그 밖의 근로자 매반기 12시간 / 관리감독자 연 16시간',
+    d:'2023년 개정으로 분기 3·6시간에서 반기 6·12시간으로 바뀌었습니다. 교육 기록(일시·대상·내용·강사)을 남겨야 합니다.',
+    docs:['교육 실시 기록','참석 서명부','교육 자료·강사 이력'],
+    pun:[['—','미실시 시 과태료']],
+    fine:'교육 미실시 <b>과태료</b>(대상별 차등)' },
+
+  { id:'S-confined', cat:'산안법', lv:3, when:function(){ return hasWater() || hasChem() || staffN()>=5; },
+    t:'밀폐공간 작업 프로그램·산소농도 측정',
+    law:'산업안전보건기준에 관한 규칙 제619조·제3편 제10장',
+    period:'작업 전·작업 중 수시 측정 / 프로그램 2년 1회 평가 / 측정기록 3년 보존',
+    d:'적정공기는 산소 18~23.5%, CO₂ 1.5% 미만, H₂S 10ppm 미만, CO 30ppm 미만입니다. 작업 전 체적 10배 이상 환기, 작업 중 시간당 20회 이상 환기, 감시인 상주·작업허가서 게시가 필요합니다.',
+    docs:['밀폐공간 목록·작업허가서','산소·유해가스 측정기록(3년)','환기·보호구 지급 기록','감시인 배치·비상연락 체계'],
+    pun:[['—','안전보건조치 위반 형사처벌'],['—','중대재해 시 처벌 강화']],
+    fine:'사망사고 시 <b>중대재해처벌법</b> 적용 대상' },
+
+  { id:'S-workenv', cat:'산안법', lv:2, when:function(){ return staffN()>=5; },
+    t:'작업환경측정', law:'산업안전보건법 제125조',
+    period:'6개월에 1회 이상(유해인자에 따라 3개월) / 측정 결과 5년 보존',
+    d:'유해인자에 노출되는 근로자가 있는 작업장이 대상입니다. 측정 결과가 노출기준을 넘으면 개선·재측정 대상입니다.',
+    docs:['작업환경측정 결과보고서','측정지점 도면','개선 조치 기록'],
+    pun:[['—','미측정 시 과태료']],
+    fine:'작업환경측정 미실시 <b>과태료</b>' },
+
+  { id:'S-health', cat:'산안법', lv:2, when:function(){ return staffN()>=5; },
+    t:'특수·일반 건강진단', law:'산업안전보건법 제129조',
+    period:'특수건강진단 유해인자별 6개월·1년·2년 / 일반건강진단 사무직 2년, 그 외 1년',
+    d:'유해인자 노출 근로자는 특수건강진단, 그 외는 일반건강진단 대상입니다. 야간·교대 근로자는 배치 전·정기 건강진단 항목이 추가됩니다.',
+    docs:['건강진단 결과표','유해인자 노출 근로자 명단','사후관리 조치 기록'],
+    pun:[['—','미실시 시 과태료']],
+    fine:'건강진단 미실시 <b>과태료</b>' },
+
+  { id:'S-msds', cat:'산안법', lv:2, when:hasChem,
+    t:'MSDS 작성·제공·게시·교육', law:'산업안전보건법 제110조~제115조',
+    period:'게시·비치 상시 / 교육은 취급 전·신규 물질 도입 시 / 제출번호 기재 필수(2026.1.16 유예 종료)',
+    d:'MSDS는 화관법이 아니라 <b>산안법</b> 소관입니다. ①작성·제출 ②제공 ③게시·비치 ④교육 ⑤경고표시가 각각 별개 의무입니다.',
+    docs:['MSDS 게시·비치 사진','제출번호 확인','교육 기록','경고표시 부착 사진'],
+    pun:[['—','게시·미비치 500만원 이하'],['—','교육 미실시 300만원 이하']],
+    fine:'게시·비치 <b>500만원</b> · 교육·경고표시 300만원 이하' },
+
+  { id:'S-contractor', cat:'산안법', lv:2, when:function(){ return staffN()>=50; },
+    t:'도급 시 수급사업장 안전보건 확보', law:'산업안전보건법 제63조·제64조',
+    period:'도급 계약 시·작업 전 협의체 / 건설은 안전보건조정자 선임',
+    d:'같은 장소에서 여러 사업이 이루어지면 도급인이 관계수급인 근로자 안전보건 조치를 해야 합니다. 협의체 구성·회의 기록이 핵심 증빙입니다.',
+    docs:['안전보건협의체 구성·회의록','안전보건조정자 선임','작업 전 TBM 기록'],
+    pun:[['—','안전보건조치 위반 과태료·형사']],
+    fine:'도급 안전보건조치 위반 <b>과태료·벌칙</b>' },
+
+  { id:'S-serious', cat:'산안법', lv:3, when:function(){ return staffN()>=5; },
+    t:'중대재해처벌법 안전보건관리체계',
+    law:'중대재해처벌법 제4조(5인 이상 전면 시행)',
+    period:'상시 / 연 1회 점검·보완',
+    d:'경영책임자 의무 7가지: 전담 조직, 예산 편성, 안전보건관리책임자, 실무 종사자 권한, 종사자 참여, 재해 조사·재발방지, 점검·평가. 5인 이상 전 사업장 적용입니다.',
+    docs:['안전보건관리체계 구축 문서','연간 점검·평가 기록','종사자 의견청취 기록'],
+    pun:[['—','중대산업재해 발생 시 경영책임자 처벌']],
+    fine:'경영책임자 <b>1년 이상 징역 또는 10억원 이하 벌금</b>(중대산업재해)' }
+];
+
+var CATS = ['전체','수질','대기','폐기물','화관법','산안법'];
+
+/* 현장 용어 사전 — 지적받은 말 그대로 찾기 */
+var KW = {
+  'W-permit':['배출시설 미신고','무허가','설치신고','가동시작','변경신고','허가증'],
+  'W-discharge':['무단방류','우회방류','미처리 방류','방류수','바이패스','몰래 버림','희석','가지배판','최종방류구'],
+  'W-tech':['환경기술인','환경관리인','선임','자격증','수질기사','겸임'],
+  'W-log':['운영일지','일지','기록','보존','결재'],
+  'W-self':['자가측정','방류수','방류수 기준초과','수질 기준초과','BOD','TOC','SS','pH','측정 주기','측정대행','분석'],
+  'W-sqh':['특정수질유해물질','배출량조사','5월 31일','유역환경청','조사표'],
+  'W-tms':['TMS','수질TMS','자동측정기','pH센서','전송','관제센터','정도검사'],
+  'W-fee':['배출부과금','기본부과금','확정배출량','7월 30일','1월 30일'],
+  'A-permit':['대기 미신고','대기허가','가동개시','굴뚝','변경허가'],
+  'A-tech':['대기환경기술인','환경기술인','선임','대기기사'],
+  'A-self':['자가측정','자가 측정 누락','굴뚝 측정','매주 1회','월 2회','측정대행'],
+  'A-tms':['TMS','굴뚝TMS','IoT','측정기기','먼지센서','자료전송'],
+  'A-log':['운영일지','일지','SEMS','대기배출원관리시스템','기록'],
+  'A-fee':['배출부과금','확정배출량','SOx','NOx','먼지'],
+  'A-run':['방지시설 미가동','우회배출','희석','먼지 초과','기준초과','악취'],
+  'P-declare':['폐기물 배출자 신고','배출자신고','지정폐기물 신고','100kg'],
+  'P-report':['실적보고','올바로','2월 말','폐기물 보고','처리실적'],
+  'P-storage':['보관기간','45일','60일','90일','야적','장기보관'],
+  'P-allbaro':['올바로','전자인계서','인계서','대장','반입'],
+  'P-separate':['지정폐기물','혼합','분리보관','표지판','방류벽','유출방지'],
+  'P-consign':['위탁','처리업체','수탁','처리능력','불법투기'],
+  'C-permit':['영업허가','무허가 취급','유해화학물질','규정수량','취급신고'],
+  'C-inspect':['정기검사','취급시설 검사','설치검사','안전진단','검사 주기'],
+  'C-manager':['유해화학물질관리자','관리자 선임','점검원','책임자'],
+  'C-msds-mark':['경고표시','그림문자','라벨','혼합보관','취급기준','방류벽'],
+  'C-train':['안전교육','유해화학물질 교육','교육 이수','신규교육'],
+  'C-report':['실적보고','유해화학물질 실적','8월 31일','화관법 민원24','세부실적'],
+  'C-prtr':['배출량조사','PRTR','4월 30일','415종','비대상 신고'],
+  'C-ppe':['보호구','보호장구','개인보호구','방독면','내화학장갑'],
+  'C-incident':['화학사고','누출','유출','신고','방재장비'],
+  'S-risk':['위험성평가','위평','정기평가','2027 과태료','근로자 참여','KRAS'],
+  'S-participate':['근로자 참여','근로자대표','순회점검','의견청취'],
+  'S-share':['결과 공유','게시','주지','TBM','설명회'],
+  'S-record':['기록 보존','3년','위험성평가 기록','문서화'],
+  'S-manager':['안전관리자','선임','전담','500인','300인'],
+  'S-edu':['안전보건교육','정기교육','관리감독자 16시간','반기 6시간','12시간'],
+  'S-confined':['밀폐공간','질식','산소농도','맨홀','탱크','황화수소','환기','감시인'],
+  'S-workenv':['작업환경측정','6개월','측정','노출기준','유해인자'],
+  'S-health':['건강진단','특수건강진단','일반건강진단','배치전','2차 진단'],
+  'S-msds':['MSDS','물질안전보건자료','게시','교육','제출번호','경고표시'],
+  'S-contractor':['도급','수급인','협의체','안전보건조정자','TBM'],
+  'S-serious':['중대재해','중처법','안전보건관리체계','경영책임자','5인 이상']
+};
+
+/* 현장 즉시 조치 */
+var STEPS = {
+  'W-permit':['허가증·신고증명서의 종별·배출량·방지시설이 현장과 일치하는지 확인','공정·용수 사용량이 늘었으면 변경신고 대상인지 먼저 판단','가동 전 가동시작 신고를 했는지 확인(미신고 조업은 즉시 처분)','도면·명세서를 관할청 제출본과 대조해 보관'],
+  'W-discharge':['즉시 방류 중단·방지시설 유입 전환','배관·가지배관·밸브 상태 사진으로 남기기','방류구 유량·수질 즉시 측정','관할청 신고 후 개선계획 제출'],
+  'W-tech':['임명서·자격증·선임신고 3종이 갖춰졌는지 확인','종별 기준 자격인지(4·5종이라도 특정수질유해물질 배출 시 3종 기준) 확인','퇴사·전보 시 5일 내 재임명·신고','교육 이수 여부(신규 1년, 보수 3년) 함께 점검'],
+  'W-log':['현장에서 어제자 일지부터 결재 여부 확인','가동시간·폐수량·약품투입량·운영자 4개 항목 누락 여부 확인','휴무일도 기록 대상인지 확인','최종 기록일부터 1년 보존(전산 기록 가능)'],
+  'W-self':['허가조건에 적힌 측정 항목·주기를 먼저 확인','특정수질유해물질 배출 사업장이면 배출량조사 일정으로 주기 확정','TMS 부착 사업장은 TMS 자료로 갈음되는지 확인','측정 성적서·의뢰서를 연도별로 파일링'],
+  'W-sqh':['허가증 등재 특정수질유해물질 목록 확인','분기·반기 측정 일정 잡기(직방류/위탁·연계 구분)','조사 시스템 입력 후 5월 31일 이전 제출','화관법 배출량조사로 갈음 가능한 항목 정리'],
+  'W-tms':['부착 대상 여부(종별·일 200㎥) 확인','측정기기 정상 작동·교정 일지 확인','24시간 평균 초과 발생 시 원인·개선 기록','고장 기간에는 별도 자가측정으로 보완'],
+  'W-fee':['상·하반기 부과기간(1~6월, 7~12월) 확인','확정배출량 산정 근거(자가측정·TMS) 확보','7월 30일·1월 30일 이전 제출','미납 부과금·가산금 여부 확인'],
+  'A-permit':['허가증의 종별·발생량·방지시설이 현장 설비와 맞는지 확인','연료·원료 변경으로 발생량이 늘었는지 확인','가동개시 신고 누락 여부 확인','변경허가·신고 대상 여부를 관할청에 확인'],
+  'A-tech':['임명서·자격증 확인','1·2종은 일 평균 17시간 이상 가동 시 추가 선임 대상인지 확인','특정대기유해물질 배출 시 3종 기준 적용 여부 확인','교육 이수(신규 1년·보수 3년) 확인'],
+  'A-self':['배출구별 연간 발생량으로 주기 산정(사업장 종별 아님)','방지시설 후단/전·후단 측정 여부로 주기 확정','측정기록지 6개월 보존·SEMS 입력 확인','상반기 7.31·하반기 1.31 보고서 제출'],
+  'A-tms':['1~3종은 TMS, 4·5종은 IoT 대상 여부 확인','측정 항목(먼지·SOx·NOx 등) 전송 상태 확인','정도검사·교정 기록 확인','고장 시 2개월마다 1회 자가측정으로 보완'],
+  'A-log':['배출구별 가동시간·배출량 기록 확인','1~3종은 SEMS 입력 여부 확인','4·5종은 별지 제7호서식 작성 확인','최종 기재일부터 1년 보존'],
+  'A-fee':['1~3종 대상 여부 확인','배출농도가 기준의 30% 이상인지 확인','상반기 7.1~7.30, 하반기 1.1~1.30 제출','확정배출량 산정 근거 보관'],
+  'A-run':['방지시설 가동 상태·우회 배관·희석 여부 즉시 확인','약품·연료 투입량과 설계값 대조','기준 초과 시 가동 조건 조정 후 재측정','개선명령 시 개선계획서 제출 기한 준수'],
+  'P-declare':['배출량(1일 평균) 산정해 신고 대상 여부 확인','지정폐기물 배출 시 즉시 신고 대상','수탁처리능력확인서·처리계획 확인증명서 확보','신고증명서를 현장에 비치'],
+  'P-report':['올바로 실적보고 대상 등록 여부 확인','연간 발생·처리량 집계(전자인계서 기준)','2월 말일 이전 제출 후 확정 여부 확인','반려 시 사유 보완 후 재제출'],
+  'P-storage':['보관장 입고일 스티커·대장 날짜 확인','폐산·폐알칼리·폐유·폐유기용제는 45일 기준','그 외 지정폐기물 60일, 일반 90일 확인','초과분은 즉시 위탁 반출하고 사유 기록'],
+  'P-allbaro':['인계 전 전자인계서 작성 여부 확인','올바로 미입력분(10일 초과) 없는지 확인','대장 발생·배출·처리 3항목 확인','3년 보존(전산 포함) 확인'],
+  'P-separate':['지정폐기물 구획·용기 분리 확인','보관창고 바닥 포장·지붕·벽면·유출방지(방류벽) 확인','표지판(노란 바탕, 60×40cm) 부착 확인','폐유기용제 밀폐 용기 여부 확인'],
+  'P-consign':['처리업 허가 종류와 폐기물 종류 일치 확인','수탁처리능력확인서 유효기간 확인','위탁계약서·인계서 보관','처리 결과(반입·처리 완료) 통보 확인'],
+  'C-permit':['취급 물질별 규정수량 대비 최대 보유량 산정','규정수량 이상이면 영업허가, 미만은 신고 대상 확인','시설·장비·기술인력 기준 충족 확인','무허가 취급분 즉시 분리·중단'],
+  'C-inspect':['최초 검사일(검사기준일) 확인','1군·2군, 위험도 구분 확인 후 주기 확정','검사기준일 전후 30일 내 신청','부적합 지적사항 개선 후 3개월 내 재검사'],
+  'C-manager':['책임자·점검원 선임 여부 확인','취급량 기준 점검원 수 산정','선임·해임·퇴직 신고 확인','미선임 상태면 즉시 선임 후 신고'],
+  'C-msds-mark':['용기·포장 경고표시(그림문자·신호어) 확인','보관·저장 장소 표시 및 구획 확인','종류가 다른 물질 혼합 보관 여부 확인','방류벽·집수조 고인 물 배출 상태 확인'],
+  'C-train':['대상자 명단(취급·관리·운반) 확인','대상별 교육시간 확인 후 연간 계획 수립','교육 실시·이수 기록 보관','신규 채용·물질 변경 시 즉시 교육'],
+  'C-report':['전년도 취급량(물질·함량) 집계','영업 유형별 세부실적보고서 준비','화관법 민원24에서 8월 31일 이전 최종제출','임시저장 상태는 미제출로 처리됨을 확인'],
+  'C-prtr':['업종·물질·취급량 3개 기준 충족 여부 확인','물질별 함량 100% 환산해 취급량 산정','4월 30일 이전 조사표 제출','대상 아니어도 공문 받으면 비대상 신고'],
+  'C-ppe':['MSDS 8번 항목 기준 보호구 확인','보호구 지급대장·착용 상태 점검','훼손·오염 시 즉시 교체','미착용 작업 중단 조치'],
+  'C-incident':['누출 즉시 작업 중단·대피·환기','소방·지방환경청 신고(지체 없이)','방재장비·약품으로 확산 차단','사고 기록·원인조사 자료 보관'],
+  'S-risk':['평가 대상 공정·작업 목록 최신화','유해·위험요인 파악 → 위험성 결정 → 개선대책 수립·이행','근로자 참여(순회점검) 기록 남기기','실시 전 일정·실시 후 결과 공유, 3년 보존'],
+  'S-participate':['평가 4단계별 참여 근로자 지정','순회점검 실시·참여자 서명 확보','근로자대표 요구 접수·회신 기록','설문·면담은 보조 수단으로 병행'],
+  'S-share':['실시 전 일정 공지(교육·게시·서면)','실시 후 요인·위험성 수준·개선대책 공유','중대재해 요인은 TBM으로 상시 주지','공유 기록(사진·서명) 보관'],
+  'S-record':['평가표·개선대책 이행 결과 문서화','공유·참여 기록 함께 철하기','3년 보존(전자문서 가능)','연도별로 파일 분리'],
+  'S-manager':['업종(별표3 제1~27호/28~48호) 확인','상시근로자 수로 인원 산정(50~499인 1명, 500인 2명)','300인 이상은 전담 여부 확인','선임 신고·자격증 사본 보관'],
+  'S-edu':['연간 교육 계획(반기별) 수립','사무직 6시간·그 외 12시간·관리감독자 16시간 편성','교육 일시·대상·내용·강사 기록','미이수자 보충교육'],
+  'S-confined':['작업 전 산소·CO₂·H₂S·CO 측정(적정공기 확인)','체적 10배 이상 환기 후 재측정','작업허가서 작성·출입구 게시·감시인 배치','작업 중 연속측정, 측정기록 3년 보존'],
+  'S-workenv':['유해인자별 대상 공정·근로자 확인','6개월(일부 3개월) 주기 측정 일정 수립','측정 결과 노출기준 초과 여부 확인','결과 5년 보존·근로자 고지'],
+  'S-health':['유해인자 노출 근로자 명단 확인','특수건강진단 주기(6개월·1년·2년) 확인','미수검자 즉시 수검 조치','2차 진단·사후관리 기록'],
+  'S-msds':['취급 물질 MSDS 확보·제출번호 확인','취급 장소 게시·비치(전산 대체 시 검색 교육)','취급 전 교육 실시·기록','용기·포장 경고표시 확인'],
+  'S-contractor':['같은 장소 작업 유무·도급 관계 정리','안전보건협의체 구성·정기 회의','작업 전 TBM·위험요인 공유','건설은 안전보건조정자 선임'],
+  'S-serious':['안전보건관리체계 7대 요소 문서화','전담 조직·예산·권한 부여 확인','종사자 의견청취·참여 절차 운영','연 1회 점검·평가 후 보완']
+};
+
+/* ---------------- 5. D-day 항목 ---------------- */
+var DDAYS = [
+  { id:'DD-waste-report', cat:'폐기물', t:'사업장폐기물 실적보고(올바로)', dates:[[2,28]],
+    law:'폐기물관리법 제38조·시행규칙 제60조',
+    docs:['실적보고 대상 등록(올바로)','폐기물배출·처리 실적보고서(별지 49호)','전자인계서 내역','보관대장 잔량 확인'],
+    mine:function(){ return hasWaste(); } },
+  { id:'DD-prtr', cat:'화관법', t:'화학물질 배출량조사(PRTR) 제출', dates:[[4,30]],
+    law:'화학물질관리법 제11조·시행규칙 제5조',
+    docs:['화관법 민원24 조사표','물질별 취급량(함량 100% 환산)','MSDS·구매내역','비대상 신고 여부 확인'],
+    mine:function(){ return hasChem(); } },
+  { id:'DD-sqh', cat:'수질', t:'특정수질유해물질 배출량조사 제출', dates:[[5,31]],
+    law:'물환경보전법 제46조의2·시행규칙 제63조',
+    docs:['분기·반기 측정 성적서','원수·방류수 분석 결과','조사 시스템 입력'],
+    mine:function(){ return hasWater() && COND.sqh==='yes'; } },
+  { id:'DD-water-fee-1', cat:'수질', t:'수질 기본배출부과금 명세서(상반기)', dates:[[7,30]],
+    law:'물환경보전법 제41조·시행령 별표12',
+    docs:['확정배출량 명세서','TMS·자가측정 자료','용수·폐수량 집계'],
+    mine:function(){ return wN()>=1 && wN()<=4; } },
+  { id:'DD-water-fee-2', cat:'수질', t:'수질 기본배출부과금 명세서(하반기)', dates:[[1,30]],
+    law:'물환경보전법 제41조·시행령 별표12',
+    docs:['확정배출량 명세서','TMS·자가측정 자료','용수·폐수량 집계'],
+    mine:function(){ return wN()>=1 && wN()<=4; } },
+  { id:'DD-air-fee-1', cat:'대기', t:'대기 기본배출부과금 명세서(상반기)', dates:[[7,30]],
+    law:'대기환경보전법 제35조·시행령 별표6',
+    docs:['확정배출량 명세서','자가측정·TMS 자료','연료 사용량'],
+    mine:function(){ return aN()>=1 && aN()<=3; } },
+  { id:'DD-air-fee-2', cat:'대기', t:'대기 기본배출부과금 명세서(하반기)', dates:[[1,30]],
+    law:'대기환경보전법 제35조·시행령 별표6',
+    docs:['확정배출량 명세서','자가측정·TMS 자료','연료 사용량'],
+    mine:function(){ return aN()>=1 && aN()<=3; } },
+  { id:'DD-air-report-1', cat:'대기', t:'대기 자가측정 결과보고(상반기)', dates:[[7,31]],
+    law:'대기환경보전법 제39조·시행규칙 제52조',
+    docs:['상반기 측정 성적서','결과보고서(별지 21호)','측정기록지(6개월 보존)'],
+    mine:function(){ return hasAir(); } },
+  { id:'DD-air-report-2', cat:'대기', t:'대기 자가측정 결과보고(하반기)', dates:[[1,31]],
+    law:'대기환경보전법 제39조·시행규칙 제52조',
+    docs:['하반기 측정 성적서','결과보고서(별지 21호)','SEMS 입력 여부(전산 입력 시 생략 가능)'],
+    mine:function(){ return hasAir(); } },
+  { id:'DD-chem-report', cat:'화관법', t:'유해화학물질등 실적보고', dates:[[8,31]],
+    law:'화학물질관리법 제49조·시행규칙 제53조',
+    docs:['실적보고서(별지 68호)','유형별 세부실적보고서','취급량 산정 근거','화관법 민원24 최종제출 확인(임시저장 = 미제출)'],
+    mine:function(){ return hasChem(); } },
+  { id:'DD-risk', cat:'산안법', t:'위험성평가 정기평가(매년 1회)', dates:[[12,31]],
+    law:'산업안전보건법 제36조·시행규칙 제37조',
+    docs:['위험성평가표(정기)','근로자 참여(순회점검) 기록','개선대책 이행 확인','근로자 공유·게시 기록'],
+    mine:function(){ return staffN()>=5; } },
+  { id:'DD-edu-1', cat:'산안법', t:'정기 안전보건교육(상반기)', dates:[[6,30]],
+    law:'산업안전보건법 제29조·시행규칙 별표4',
+    docs:['사무직 6시간·그 외 12시간 이수','관리감독자 연 16시간','교육 기록·서명부'],
+    mine:function(){ return staffN()>=5; } },
+  { id:'DD-edu-2', cat:'산안법', t:'정기 안전보건교육(하반기)', dates:[[12,31]],
+    law:'산업안전보건법 제29조·시행규칙 별표4',
+    docs:['사무직 6시간·그 외 12시간 이수','관리감독자 연 16시간','교육 기록·서명부'],
+    mine:function(){ return staffN()>=5; } },
+  { id:'DD-workenv-1', cat:'산안법', t:'작업환경측정(상반기)', dates:[[6,30]],
+    law:'산업안전보건법 제125조',
+    docs:['측정 결과보고서','측정지점 도면','노출기준 초과 시 개선·재측정'],
+    mine:function(){ return staffN()>=5; } },
+  { id:'DD-workenv-2', cat:'산안법', t:'작업환경측정(하반기)', dates:[[12,31]],
+    law:'산업안전보건법 제125조',
+    docs:['측정 결과보고서','측정지점 도면','개선 조치 기록'],
+    mine:function(){ return staffN()>=5; } },
+  { id:'DD-health', cat:'산안법', t:'특수·일반 건강진단', dates:[[12,31]],
+    law:'산업안전보건법 제129조',
+    docs:['대상자 명단','건강진단 결과표','사후관리(2차) 조치'],
+    mine:function(){ return staffN()>=5; } },
+  { id:'DD-chem-train', cat:'화관법', t:'유해화학물질 안전교육(연 1회)', dates:[[12,31]],
+    law:'화학물질관리법 제33조',
+    docs:['대상자별 교육시간 확인','교육 이수증','교육 실시 기록'],
+    mine:function(){ return hasChem(); } },
+
+  /* 주기형(기준일 입력) 항목 */
+  { id:'CY-tech-new', cat:'수질·대기', t:'환경기술인 신규교육', cycle:12, baseLabel:'임명일',
+    law:'대기환경보전법 시행규칙 제125조 / 물환경보전법 시행규칙 제93조',
+    docs:['한국환경보전원 교육 신청','임명일 확인','자격증 사본'],
+    mine:function(){ return hasWater() || hasAir(); } },
+  { id:'CY-tech-keep', cat:'수질·대기', t:'환경기술인 보수교육(3년마다)', cycle:36, baseLabel:'신규교육 이수일',
+    law:'대기환경보전법 시행규칙 제125조 / 물환경보전법 시행규칙 제93조',
+    docs:['신규교육 이수증','교육과정(전문 28h·일반 14h) 확인','사이버교육 신청'],
+    mine:function(){ return hasWater() || hasAir(); } },
+  { id:'CY-inspect', cat:'화관법', t:'유해화학물질 취급시설 정기검사', cycle:12, baseLabel:'최초 검사일',
+    law:'화학물질관리법 제24조·시행규칙 제23조',
+    docs:['검사신청서','취급시설 현황표','시설 변경사항 목록','검사기준일 전후 30일 이내 신청'],
+    mine:function(){ return COND.chem==='biz'; } },
+  { id:'CY-plan', cat:'화관법', t:'화학사고예방관리계획서 재제출(5년)', cycle:60, baseLabel:'최초 제출일',
+    law:'화학물질관리법 제41조·시행규칙',
+    docs:['계획서 본문','위험도 재산정','지방환경청 협의'],
+    mine:function(){ return COND.chem==='biz'; } }
+];
+
+/* ---------------- 6. 상태 ---------------- */
+var state = {
+  tab: (function(){ try{ return sessionStorage.getItem(NS+'tab') || 'radar'; }catch(e){ return 'radar'; } })(),
+  q: '', cat: '전체', pinOnly: false,
+  ddayCat: '전체', mineOnly: true,
+  openIds: {}
+};
+var DEF_COND = { water:'none', air:'none', chem:'none', waste:'none', staff:'s49', sqh:'no' };
+var condOpen = COND_KEYS.every(function(k){ return COND[k] === DEF_COND[k]; });
+var TODAY = startOfToday();
+
+/* ---------------- 7. 헤더 날짜 ---------------- */
+$('#todayLabel').textContent = fmtKorean(TODAY) + ' 기준';
+
+/* ---------------- 8. 탭 ---------------- */
+function setTab(name, noHist){
+  state.tab = name;
+  try{ sessionStorage.setItem(NS+'tab', name); }catch(e){}
+  [['radar','panel-radar'],['search','panel-search'],['dday','panel-dday']].forEach(function(p){
+    var on = p[0] === name;
+    $('#tab-'+p[0]).setAttribute('aria-selected', on ? 'true' : 'false');
+    $('#'+p[1]).hidden = !on;
+  });
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  if (!noHist) { try { elrHistSync(); } catch (e) {} }
+}
+$$('.tab').forEach(function(b){
+  b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+});
+
+/* ---------------- 9. 조건 UI ---------------- */
+function condLabel(key){
+  var f = FIELDS.filter(function(x){ return x.key===key; })[0];
+  var v = COND[key];
+  var o = f.opts.filter(function(x){ return x[0]===v; })[0];
+  return o ? o[1] : '—';
+}
+function renderConditions(){
+  var html = FIELDS.map(function(f){
+    var chips = f.opts.map(function(o){
+      var on = COND[f.key] === o[0];
+      return '<button class="chip" type="button" data-field="'+f.key+'" data-val="'+o[0]+'"'+
+        ' aria-pressed="'+(on?'true':'false')+'">'+esc(o[1])+'</button>';
+    }).join('');
+    return '<div class="field"><div class="field-label">'+esc(f.label)+' <em>'+esc(f.hint)+'</em></div>'+
+      '<div class="chips">'+chips+'</div></div>';
+  }).join('');
+  $('#condBody').innerHTML = html;
+  var set = COND_KEYS.filter(function(k){
+    var d = (k==='staff' ? 's49' : (k==='sqh' ? 'no' : 'none'));
+    return COND[k] !== d;
+  }).length;
+  $('#condState').textContent = set === 0 ? '기본값' : set + '개 선택';
+  var parts = [];
+  if (hasWater()) parts.push('폐수 '+COND.water+'종');
+  if (hasAir()) parts.push('대기 '+COND.air+'종');
+  if (COND.chem !== 'none') parts.push('화학물질 '+(COND.chem==='biz'?'영업':'소량'));
+  if (COND.waste !== 'none') parts.push(COND.waste==='desig'?'지정폐기물':'일반폐기물');
+  parts.push({u5:'5인 미만',s49:'5~49인',s50:'50~299인',s300:'300인 이상'}[COND.staff]);
+  if (COND.sqh === 'yes') parts.push('특정수질유해물질');
+  $('#condSum').textContent = parts.join(' · ');
+  $('#condBody').hidden = !condOpen;
+  var tb = $('#btnCondToggle');
+  tb.textContent = condOpen ? '접기' : '조건 바꾸기';
+  tb.setAttribute('aria-expanded', condOpen ? 'true' : 'false');
+
+  $$('#condBody .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-field'), v = b.getAttribute('data-val');
+      COND[k] = v;
+      lsSet('cond:'+k, v);              /* 값마다 개별 키로 저장 */
+      renderConditions(); renderRadar(); renderDday();
+      $('#radarStatus').textContent = '조건 저장됨 · 판독 갱신 완료';
+    });
+  });
+}
+
+/* ---------------- 10. 맞춤 레이더 렌더 ---------------- */
+function activeDuties(){
+  return DUTIES.filter(function(d){ try{ return d.when(); }catch(e){ return false; } });
+}
+function levelInfo(list){
+  var has = function(cat){ return list.some(function(d){ return d.cat===cat; }); };
+  var lv3 = list.filter(function(d){ return d.lv===3; }).length;
+  var lv2 = list.filter(function(d){ return d.lv===2; }).length;
+  var lv1 = list.filter(function(d){ return d.lv===1; }).length;
+  if (lv3 >= 3) return { lv:3, title:'고위험 — 우선 정비 필요',
+      desc:'치명 지적 위험이 '+lv3+'건입니다. 아래 빨간 항목부터 이번 주 안에 확인하세요.' };
+  if (lv3 >= 1) return { lv:2, title:'주의 — 핵심 항목 점검',
+      desc:'고위험 항목 '+lv3+'건이 포함되어 있습니다. 증빙(기록·성적서)부터 챙기세요.' };
+  return { lv:1, title:'관리 단계 — 기본 의무 유지',
+      desc:'현재 조건에서는 정기 관리 항목 중심입니다. 마감 D-day와 함께 보세요.' };
+}
+function dutyCard(d, idx){
+  var lvClass = 'lv'+d.lv;
+  var lvBadge = d.lv===3 ? '<span class="badge red">고위험</span>'
+    : d.lv===2 ? '<span class="badge amber">주의</span>' : '<span class="badge green">기본</span>';
+  var lawShort = (d.law||'').split(',')[0];
+  var body = '<div class="item-body">'+
+      '<div class="law">'+esc(d.law)+'</div>'+
+      '<p>'+d.d+'</p>'+
+      (d.tech ? '<div class="block"><div class="k">선임 기준</div><p><b>'+esc(techText(d.tech)[0])+'</b> — '+esc(techText(d.tech)[1])+'</p></div>' : '')+
+      '<div class="block"><div class="k">주기 · 기한</div><p>'+esc(d.period)+'</p></div>'+
+      '<div class="block"><div class="k">행정처분</div><div class="punish">'+
+        (d.pun||[]).map(function(p){
+          var warn = (p[0]==='1차' && /조업정지|허가취소|폐쇄|징역/.test(p[1])) || p[0]==='3차' || p[0]==='4차';
+          return '<div class="row'+(warn?' warn':'')+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>';
+        }).join('')+
+      '</div></div>'+
+      '<div class="block"><div class="k">필요 서류 · 증빙</div><ul>'+
+        (d.docs||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+
+      '</ul></div>'+
+      '<p class="fine">💰 '+d.fine+'</p>'+
+    '</div>';
+  var open = state.openIds[d.id] ? ' open' : '';
+  return '<div class="item '+lvClass+'" data-id="'+d.id+'">'+
+    '<button class="item-head" type="button" aria-expanded="'+(open?'true':'false')+'" data-toggle="'+d.id+'">'+
+      '<span class="mark"></span>'+
+      '<span class="txt"><h4>'+esc(d.t)+'</h4>'+
+        '<span class="meta">'+lvBadge+'<span class="badge">'+esc(d.cat)+'</span><span class="badge teal">'+esc(lawShort)+'</span></span>'+
+      '</span><span class="chev" aria-hidden="true">▾</span>'+
+    '</button>'+ body +'</div>';
+}
+function renderRadar(){
+  var list = activeDuties();
+  var info = levelInfo(list);
+  var bars = '';
+  for (var i=0;i<5;i++){ bars += '<span class="'+(i < (info.lv===3?5:info.lv===2?3:2) ? 'on':'')+'" style="height:'+(10+i*5)+'px"></span>'; }
+
+  var w = hasWater() ? COND.water+'종' : '—';
+  var a = hasAir() ? COND.air+'종' : '—';
+  var counts = {
+    '수질': list.filter(function(d){return d.cat==='수질';}).length,
+    '대기': list.filter(function(d){return d.cat==='대기';}).length,
+    '폐기물': list.filter(function(d){return d.cat==='폐기물';}).length,
+    '화관법': list.filter(function(d){return d.cat==='화관법';}).length,
+    '산안법': list.filter(function(d){return d.cat==='산안법';}).length
+  };
+
+  var out = '<div class="card signal lv'+info.lv+'">'+
+      '<div class="bars" aria-hidden="true">'+bars+'</div>'+
+      '<div class="signal-body"><h3>'+esc(info.title)+'</h3><p>'+esc(info.desc)+'</p>'+
+        '<div class="kpis">'+
+          '<div class="kpi"><b>'+list.length+'</b><span>적용 의무</span></div>'+
+          '<div class="kpi"><b>'+w+'</b><span>폐수 종별</span></div>'+
+          '<div class="kpi"><b>'+a+'</b><span>대기 종별</span></div>'+
+        '</div>'+
+      '</div></div>';
+
+  if (!hasWater() && !hasAir() && !hasChem() && !hasWaste()){
+    out += '<div class="card"><p>왼쪽에서 <b>폐수·대기·화학물질·폐기물</b> 중 하나 이상을 골라 주세요. 고르는 즉시 우리 사업장에 걸리는 의무만 남습니다.</p></div>';
+  }
+
+  /* 자가측정·측정기기 요약 */
+  var monitorBlock = '';
+  if (hasAir() || hasWater()){
+    var rows = [];
+    if (hasAir()){
+      var p = AIR_SELF[COND.air];
+      rows.push(['대기 자가측정(배출구 기준)','1종 주1회 · 2종 월2회 · 3종 2개월 · 4·5종 반기',
+        hasAir() ? ('우리 종별 기본: '+(p?p[0]:'—')) : '']);
+      rows.push(['대기 결과보고','상반기 7.31 · 하반기 다음해 1.31','SEMS 입력 시 전산으로 갈음']);
+      if (aN()>=1 && aN()<=3) rows.push(['굴뚝 TMS','1~3종 부착 대상','4·5종은 IoT 측정기기']);
+    }
+    if (hasWater()){
+      rows.push(['수질 자가측정','법정 주기 없음(권고)','허가조건·관할청 요구 주기 확인']);
+      if (COND.sqh==='yes') rows.push(['특정수질유해물질 배출량조사',
+        (wN()<=2 ? '분기 1회' : '반기 1회')+(wN()>=3?' (3종 기준)':''), '결과 5.31까지 제출']);
+      if (wN()>=1 && wN()<=3) rows.push(['수질 TMS','1~3종 중 200㎥/일 이상','pH·TOC·SS·T-N·T-P']);
+    }
+    monitorBlock = '<div class="card" style="margin-top:14px">'+
+      '<div class="sec-head" style="margin:0 0 9px"><span class="lab">Monitor</span><h2>측정·보고 주기 한눈에</h2></div>'+
+      rows.map(function(r){
+        return '<div class="mrow"><div class="mk">'+esc(r[0])+'</div>'+
+          '<div class="mv">'+esc(r[1])+'</div>'+
+          '<div class="mn">'+esc(r[2])+'</div></div>';
+      }).join('')+
+      '<p class="hint">※ 자가측정 주기는 <b>사업장 종별이 아니라 배출구별</b> 기준입니다. 같은 사업장도 배출구마다 다를 수 있습니다.</p>'+
+    '</div>';
+  }
+
+  /* 의무 카드 */
+  var groups = ['수질','대기','폐기물','화관법','산안법'];
+  var cards = groups.map(function(g){
+    var arr = list.filter(function(d){ return d.cat===g; });
+    if (!arr.length) return '';
+    return '<div class="block" style="margin-top:14px">'+
+      '<div class="sec-head"><span class="lab">'+g+'</span><h2>'+g+' 의무 '+arr.length+'건</h2></div>'+
+      '<div class="grid-auto">'+arr.map(dutyCard).join('')+'</div></div>';
+  }).join('');
+
+  out += cards + monitorBlock + '<div class="print-head">— 출력본 — 위 조건 기준 의무 목록</div>';
+
+  $('#radarOut').innerHTML = out;
+
+  $$('#radarOut [data-toggle]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-toggle');
+      var body = b.parentNode.querySelector('.item-body');
+      var on = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', on ? 'false' : 'true');
+      body.classList.toggle('open', !on);
+      state.openIds[id] = !on;
+      try { elrHistSync(); } catch (e) {}
+    });
+  });
+}
+
+/* ---------------- 11. 역검색 ---------------- */
+function renderCatChips(){
+  var QUICK = ['pH 초과','방류수 기준초과','자가측정 누락','TMS','MSDS','방류벽',
+               '폐기물 보관기간','올바로','위험성평가','밀폐공간','굴뚝','무단방류'];
+  $('#quickChips').innerHTML = QUICK.map(function(k){
+    return '<button class="chip small" type="button" data-quick="'+esc(k)+'">'+esc(k)+'</button>';
+  }).join('');
+  $$('#quickChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-quick');
+      $('#q').value = v; state.q = v; renderSearch();
+    });
+  });
+  $('#catChips').innerHTML = CATS.map(function(c){
+    return '<button class="chip small" type="button" data-cat="'+c+'" aria-pressed="'+(state.cat===c?'true':'false')+'">'+
+      (c==='전체' ? '전체 분야' : c)+'</button>';
+  }).join('');
+  $$('#catChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.cat = b.getAttribute('data-cat'); renderCatChips(); renderSearch();
+    });
+  });
+}
+function pinKey(id){ return 'pin:'+id; }
+function isPinned(id){ return lsGet(pinKey(id)) === '1'; }
+
+function kwOf(item){ return KW[item.id] || []; }
+function stepsOf(item){ return STEPS[item.id] || []; }
+function matchScore(item, terms){
+  if (!terms.length) return 1;
+  var kws = kwOf(item);
+  var hay = (item.t+' '+kws.join(' ')+' '+(item.d||'')+' '+item.law).toLowerCase();
+  var score = 0;
+  terms.forEach(function(t){
+    if (kws.some(function(k){ return k.toLowerCase().indexOf(t) >= 0; })) score += 3;
+    else if (item.t.toLowerCase().indexOf(t) >= 0) score += 3;
+    else if (hay.indexOf(t) >= 0) score += 1;
+  });
+  return score;
+}
+function searchCard(it){
+  var pinned = isPinned(it.id);
+  var open = state.openIds[it.id] ? ' open' : '';
+  return '<div class="item lv2" data-id="'+it.id+'">'+
+    '<button class="item-head" type="button" aria-expanded="'+(open?'true':'false')+'" data-toggle="'+it.id+'">'+
+      '<span class="mark" style="background:'+(it.cat==='수질'?'#2C7DA0':it.cat==='대기'?'#6C8EAD':it.cat==='폐기물'?'#8A6D3B':it.cat==='화관법'?'#A0468C':'#8C6239')+'"></span>'+
+      '<span class="txt"><h4>'+esc(it.t)+'</h4>'+
+        '<span class="meta"><span class="badge">'+esc(it.cat)+'</span>'+
+        '<span class="badge teal">'+esc(it.law.split(',')[0])+'</span>'+
+        (pinned?'<span class="badge amber">📌 고정</span>':'')+'</span></span>'+
+      '<span class="chev" aria-hidden="true">▾</span>'+
+    '</button>'+
+    '<div class="item-body'+open+'">'+
+      '<div class="law">'+esc(it.law)+'</div>'+
+      '<p>'+it.d+'</p>'+
+      '<div class="block"><div class="k">행정처분 1~4차</div><div class="punish">'+
+        it.pun.map(function(p){
+          var warn = /조업정지|허가취소|폐쇄|징역|영업정지/.test(p[1]);
+          return '<div class="row'+(warn?' warn':'')+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>';
+        }).join('')+'</div></div>'+
+      '<p class="fine">💰 '+it.fine+'</p>'+
+      '<div class="block"><div class="k">현장 즉시 조치</div><ol style="margin:6px 0 0;padding-left:18px">'+
+        stepsOf(it).map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+
+      '</ol></div>'+
+      '<div class="toolbar"><button class="btn ghost" type="button" data-pin="'+it.id+'">'+
+        (pinned?'📌 고정 해제':'📌 고정해서 위로')+'</button>'+
+        '<a class="btn ghost" href="https://www.law.go.kr/LSW/lsSc.do?query='+encodeURIComponent(it.law.split(',')[0])+'" target="_blank" rel="noopener">법령 원문</a>'+
+      '</div>'+
+    '</div></div>';
+}
+function renderSearch(){
+  var raw = state.q.trim().toLowerCase();
+  var terms = raw.split(/\s+/).filter(Boolean);
+  var list = DUTIES.filter(function(d){
+    if (state.cat !== '전체' && d.cat !== state.cat) return false;
+    if (state.pinOnly && !isPinned(d.id)) return false;
+    if (!terms.length) return true;
+    return matchScore(d, terms) > 0;
+  });
+  list.sort(function(x,y){
+    var px = isPinned(x.id)?1:0, py = isPinned(y.id)?1:0;
+    if (px !== py) return py - px;
+    var sx = matchScore(x, terms), sy = matchScore(y, terms);
+    if (sx !== sy) return sy - sx;
+    return 0;
+  });
+  var shown = terms.length ? list : list.slice(0, 300);
+  $('#searchCount').textContent = terms.length
+    ? '“'+state.q.trim()+'” 결과 '+list.length+'건'
+    : (state.pinOnly ? '즐겨찾기 '+list.length+'건' : '전체 지적사항 '+list.length+'건');
+  if (!shown.length){
+    $('#searchOut').innerHTML = '<div class="card empty">일치하는 지적사항이 없습니다.<br>예: <b>pH</b>, <b>자가측정</b>, <b>MSDS</b>, <b>방류벽</b>, <b>보관기간</b>, <b>위험성평가</b>, <b>밀폐공간</b></div>';
+    return;
+  }
+  $('#searchOut').innerHTML = shown.map(searchCard).join('');
+  $$('#searchOut [data-toggle]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-toggle');
+      var body = b.parentNode.querySelector('.item-body');
+      var on = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', on?'false':'true');
+      body.classList.toggle('open', !on);
+      state.openIds[id] = !on;
+      try { elrHistSync(); } catch (e) {}
+    });
+  });
+  $$('#searchOut [data-pin]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-pin');
+      if (isPinned(id)) lsDel(pinKey(id)); else lsSet(pinKey(id), '1');
+      renderSearch();
+    });
+  });
+}
+
+/* ---------------- 12. D-day ---------------- */
+function nextDue(item){
+  if (item.dates){
+    var best = null;
+    for (var y = TODAY.getFullYear(); y <= TODAY.getFullYear()+1; y++){
+      item.dates.forEach(function(md){
+        var d = new Date(y, md[0]-1, md[1]);
+        if (d < TODAY) return;
+        if (!best || d < best) best = d;
+      });
+    }
+    return best;
+  }
+  if (item.cycle){
+    var base = lsGet('base:'+item.id);
+    if (!base) return null;
+    var b = new Date(base+'T00:00:00');
+    if (isNaN(b.getTime())) return null;
+    var d2 = new Date(b.getTime());
+    var guard = 0;
+    while (d2 < TODAY && guard < 400){ d2.setMonth(d2.getMonth() + item.cycle); guard++; }
+    return d2;
+  }
+  return null;
+}
+function renderDdaySummary(list){
+  var up = list.filter(function(x){ return x.due; })
+    .sort(function(a,b){ return a.due - b.due; }).slice(0,3);
+  if (!up.length){
+    $('#ddaySummary').innerHTML = '<div class="card"><p>조건을 고르면 우리 사업장 마감만 추립니다. 아래에 전체 일정은 그대로 있습니다.</p></div>';
+    return;
+  }
+  $('#ddaySummary').innerHTML = '<div class="card signal lv2">'+
+    '<div class="bars" aria-hidden="true"><span class="on" style="height:10px"></span><span class="on" style="height:16px"></span><span class="on" style="height:22px"></span><span style="height:28px"></span><span style="height:34px"></span></div>'+
+    '<div class="signal-body"><h3>가장 가까운 마감</h3><p>'+up.map(function(x){
+      return esc(x.it.t)+' <b style="color:var(--ink)">D-'+daysBetween(TODAY, x.due)+'</b>';
+    }).join(' · ')+'</p></div></div>';
+}
+function renderDday(){
+  var chips = ['전체','수질','대기','폐기물','화관법','산안법'];
+  $('#ddayChips').innerHTML = chips.map(function(c){
+    return '<button class="chip small" type="button" data-dcat="'+c+'" aria-pressed="'+(state.ddayCat===c?'true':'false')+'">'+
+      (c==='전체'?'전체':c)+'</button>';
+  }).join('');
+  $$('#ddayChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.ddayCat = b.getAttribute('data-dcat'); renderDday();
+    });
+  });
+
+  var rows = DDAYS.map(function(it){
+    var due = nextDue(it);
+    var mine = (function(){ try{ return it.mine(); }catch(e){ return false; } })();
+    return { it: it, due: due, mine: mine, d: due ? daysBetween(TODAY, due) : null };
+  }).filter(function(r){
+    if (state.mineOnly && !r.mine) return false;
+    if (state.ddayCat !== '전체'){
+      if (r.it.cat.indexOf(state.ddayCat) < 0) return false;
+    }
+    return true;
+  });
+  rows.sort(function(a,b){
+    if (a.d === null && b.d === null) return 0;
+    if (a.d === null) return 1;
+    if (b.d === null) return -1;
+    return a.d - b.d;
+  });
+  renderDdaySummary(rows);
+
+  $('#ddayCount').textContent = state.mineOnly ? '내 사업장 마감 '+rows.length+'건' : '전체 마감 '+rows.length+'건';
+
+  $('#ddayOut').innerHTML = rows.map(function(r){
+    var it = r.it;
+    var doneKey = 'done:'+it.id+':'+(r.due ? ymd(r.due) : 'x');
+    var done = lsGet(doneKey) === '1';
+    var cls = r.d === null ? '' : (r.d <= 30 ? 'red' : r.d <= 90 ? 'amber' : 'green');
+    var num = r.d === null ? '—' : (r.d === 0 ? 'D-DAY' : 'D-'+r.d);
+    var when = r.due ? fmtKorean(r.due) : '기준일 미입력';
+    var extra = '';
+    if (it.cycle){
+      extra = '<div class="daterow"><input type="date" data-base="'+it.id+'" value="'+
+        (lsGet('base:'+it.id)||'')+'" aria-label="'+esc(it.baseLabel)+'"><span>'+esc(it.baseLabel)+' 입력 → '+
+        (it.cycle%12===0 ? (it.cycle/12)+'년' : it.cycle+'개월')+'마다 자동 계산</span></div>';
+    }
+    return '<div class="dd '+cls+(done?' done':'')+'" data-id="'+it.id+'">'+
+      '<div class="left"><span class="num">'+esc(num)+'</span><span class="unit">'+(r.due?'마감':'주기')+'</span></div>'+
+      '<div class="body"><h4>'+esc(it.t)+'</h4>'+
+        '<div class="when">'+esc(when)+' · '+esc(it.cat)+'</div>'+
+        '<div class="who">'+esc(it.law)+'</div>'+
+        (extra) +
+        '<details class="docs"><summary>필요 서류 '+it.docs.length+'건</summary><ul>'+
+          it.docs.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+
+        '</ul></details>'+
+      '</div>'+
+      '<div class="right"><button class="tick" type="button" data-done="'+doneKey+'" aria-pressed="'+(done?'true':'false')+'">'+
+        (done?'완료 ✓':'완료 체크')+'</button></div>'+
+    '</div>';
+  }).join('');
+
+  $$('#ddayOut [data-done]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-done');
+      if (lsGet(k) === '1') lsDel(k); else lsSet(k, '1');
+      renderDday();
+    });
+  });
+  $$('#ddayOut [data-base]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var id = inp.getAttribute('data-base');
+      if (inp.value) lsSet('base:'+id, inp.value); else lsDel('base:'+id);
+      renderDday();
+    });
+  });
+
+  $('#ddayNote').innerHTML = '기준일 입력형 항목(<b>환경기술인 교육·취급시설 정기검사·화학사고예방관리계획서</b>)은 '+
+    '사업장마다 기산일이 달라 날짜를 직접 넣어야 합니다. 입력한 기준일과 완료 체크는 이 기기에 저장됩니다. '+
+    '마감일이 공휴일이면 다음 근무일까지 연장되는 경우가 있으니(행정기본법 제6조) 관할 기관 공고를 함께 보세요.';
+}
+
+/* ---------------- 13. 백업 / 복원 / 초기화 ---------------- */
+function collectValues(){
+  var out = {};
+  try{
+    for (var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf(NS) === 0) out[k.slice(NS.length)] = localStorage.getItem(k);
+    }
+  }catch(e){}
+  return out;
+}
+function download(name, text){
+  var blob = new Blob([text], { type:'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+$('#btnExport').addEventListener('click', function(){
+  var payload = { app:'ECO-LAW RADAR', version:1, savedAt:new Date().toISOString(), values: collectValues() };
+  var d = new Date();
+  download('ecolaw-radar-backup-'+ymd(d)+'.json', JSON.stringify(payload, null, 2));
+  $('#radarStatus').textContent = 'JSON 백업 파일을 만들었습니다.';
+});
+$('#btnImport').addEventListener('click', function(){ $('#fileImport').click(); });
+$('#fileImport').addEventListener('change', function(e){
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    try{
+      var obj = JSON.parse(String(rd.result));
+      var vals = obj.values || obj;
+      var n = 0;
+      Object.keys(vals).forEach(function(k){
+        if (typeof vals[k] === 'string'){ lsSet(k, vals[k]); n++; }
+      });
+      COND_KEYS.forEach(function(k){ var v = lsGet('cond:'+k); if (v) COND[k] = v; });
+      renderConditions(); renderRadar(); renderDday(); renderSearch();
+      $('#radarStatus').textContent = n+'개 값을 복원했습니다.';
+    }catch(err){
+      $('#radarStatus').textContent = '복원 실패 — JSON 파일 형식을 확인해 주세요.';
+    }
+    e.target.value = '';
+  };
+  rd.readAsText(f);
+});
+var resetArmed = false;
+$('#btnReset').addEventListener('click', function(){
+  if (!resetArmed){
+    resetArmed = true;
+    this.textContent = '한 번 더 누르면 초기화';
+    $('#radarStatus').textContent = '저장된 조건·완료 체크·고정이 모두 지워집니다.';
+    var self = this;
+    setTimeout(function(){ if (resetArmed){ resetArmed = false; self.textContent = '초기화'; } }, 4000);
+    return;
+  }
+  try{
+    Object.keys(collectValues()).forEach(function(k){ lsDel(k); });
+  }catch(e){}
+  COND_KEYS.forEach(function(k){ COND[k] = (k==='staff' ? 's49' : (k==='sqh' ? 'no' : 'none')); });
+  state.openIds = {};
+  resetArmed = false;
+  this.textContent = '초기화';
+  renderConditions(); renderRadar(); renderDday(); renderSearch();
+  $('#radarStatus').textContent = '초기화했습니다.';
+});
+$('#btnPrint').addEventListener('click', function(){ window.print(); });
+$('#btnCondToggle').addEventListener('click', function(){
+  condOpen = !condOpen;
+  $('#condBody').hidden = !condOpen;
+  this.textContent = condOpen ? '접기' : '조건 바꾸기';
+  this.setAttribute('aria-expanded', condOpen ? 'true' : 'false');
+});
+
+/* ---------------- 14. 검색 입력 ---------------- */
+$('#q').addEventListener('input', function(e){
+  state.q = e.target.value; renderSearchSafe();
+});
+var searchTimer = null;
+function renderSearchSafe(){ clearTimeout(searchTimer); searchTimer = setTimeout(renderSearch, 90); }
+$('#btnPinOnly').addEventListener('click', function(){
+  state.pinOnly = !state.pinOnly;
+  this.setAttribute('aria-pressed', state.pinOnly ? 'true' : 'false');
+  renderSearch();
+});
+$('#btnMine').addEventListener('click', function(){
+  state.mineOnly = !state.mineOnly;
+  this.setAttribute('aria-pressed', state.mineOnly ? 'true' : 'false');
+  renderDday();
+});
+
+/* ---------------- 14b. 뒤로가기 통일 — 브랜드 클릭 / 브라우저·기기 back ---------------- */
+/* 탭 전환·상세 펼침을 history 상태로 쌓고, 브랜드 클릭/back 이 직전 상태로 되돌아간다.
+   루트(맞춤 레이더·모든 상세 닫힘)에서 브랜드 클릭 → 포털(../) 또는 직전 페이지. */
+function elrOpenCount() { return Object.keys(state.openIds || {}).filter(function (k) { return state.openIds[k]; }).length; }
+function elrHistSnap() { return { elr: 1, tab: state.tab, nopen: elrOpenCount() }; }
+function elrHistSync() {
+  try {
+    if (!(history.state && history.state.elr === 1)) { history.replaceState(elrHistSnap(), ''); return; }
+    var s = elrHistSnap();
+    if (history.state.tab !== s.tab || history.state.nopen !== s.nopen) history.pushState(s, '');
+  } catch (e) {}
+}
+function elrRerenderAll() { try { renderRadar(); renderSearch(); renderDday(); } catch (e) {} }
+window.addEventListener('popstate', function (ev) {
+  var st = ev.state; if (!st || st.elr !== 1) return;
+  if (st.tab && st.tab !== state.tab) setTab(st.tab, true);
+  if (!st.nopen && elrOpenCount() > 0) { state.openIds = {}; elrRerenderAll(); }
+});
+(function initElrBack() {
+  var brand = document.querySelector('.brand'); if (!brand) return;
+  brand.setAttribute('role', 'button'); brand.setAttribute('tabindex', '0');
+  brand.setAttribute('title', '뒤로 — 하위 화면에서 직전 화면으로, 홈에서는 포털로');
+  brand.setAttribute('aria-label', '뒤로 가기 — ECO-LAW RADAR 홈/포털로');
+  function goBack() {
+    if (state.tab !== 'radar') { setTab('radar'); return; }
+    if (elrOpenCount() > 0) { state.openIds = {}; elrRerenderAll(); try { history.back(); } catch (e) {} return; }
+    if (/github\.io$/.test(location.hostname) || location.protocol === 'file:') { location.href = '../'; return; }
+    if (history.length > 1 && document.referrer) { history.back(); return; }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  brand.addEventListener('click', goBack);
+  brand.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goBack(); } });
+  try { history.replaceState(elrHistSnap(), ''); } catch (e) {}
+})();
+
+
+/* ---------------- 14b. 정적 배포판: 0001 잠금 · 뒤로가기 통일(브랜드 클릭 / 브라우저 back) ---------------- */
+function elrSha256(str) {
+  function rr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  var bytes = new TextEncoder().encode(String(str == null ? '' : str));
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var l = bytes.length, bitLen = l * 8;
+  var total = ((l + 9 + 63) >> 6) << 6;
+  var buf = new Uint8Array(total); buf.set(bytes); buf[l] = 0x80;
+  var dv = new DataView(buf.buffer);
+  dv.setUint32(total - 8, Math.floor(bitLen / 4294967296), false);
+  dv.setUint32(total - 4, bitLen >>> 0, false);
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var w = new Uint32Array(64);
+  for (var off = 0; off < total; off += 64) {
+    for (var i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+    for (var j = 16; j < 64; j++) {
+      var x = w[j - 15], y = w[j - 2];
+      var s0 = rr(x, 7) ^ rr(x, 18) ^ (x >>> 3), s1 = rr(y, 17) ^ rr(y, 19) ^ (y >>> 10);
+      w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (var k = 0; k < 64; k++) {
+      var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25), ch = (e & f) ^ (~e & g);
+      var t1 = (h + S1 + ch + K[k] + w[k]) >>> 0;
+      var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22), maj = (a & b) ^ (a & c) ^ (b & c);
+      var t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map(function (v) { return ('00000000' + v.toString(16)).slice(-8); }).join('');
+}
+(function initElrLock() {
+  var LOCK_HASH_KEY = 'eco_law_radar_lock_hash_v1', LOCK_ON_KEY = 'eco_law_radar_lock_on_v1', LOCK_SESSION_KEY = 'eco_law_radar_unlocked_v1';
+  var LOCK_DEFAULT_HASH = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
+  function lockHash() { var h = ''; try { h = localStorage.getItem(LOCK_HASH_KEY) || ''; } catch (e) {} return /^[0-9a-f]{64}$/.test(h) ? h : LOCK_DEFAULT_HASH; }
+  function lockEnabled() { var v = ''; try { v = localStorage.getItem(LOCK_ON_KEY) || ''; } catch (e) {} return v !== '0'; }
+  function lockUnlocked() { var v = ''; try { v = sessionStorage.getItem(LOCK_SESSION_KEY) || ''; } catch (e) {} return !!v && v === lockHash(); }
+  function showLock() {
+    var el = document.getElementById('lockScreen'); if (!el) return;
+    el.hidden = false; document.documentElement.classList.add('elr-locked');
+    var err = document.getElementById('lockErr'); if (err) err.hidden = true;
+    var inp = document.getElementById('lockInput');
+    if (inp) { inp.value = ''; inp.classList.remove('bad'); try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} } }
+  }
+  function hideLock() {
+    var el = document.getElementById('lockScreen'); if (!el) return;
+    el.hidden = true; document.documentElement.classList.remove('elr-locked');
+    var inp = document.getElementById('lockInput'); if (inp) { inp.value = ''; inp.classList.remove('bad'); }
+  }
+  function submitLock() {
+    var inp = document.getElementById('lockInput'); if (!inp) return;
+    var err = document.getElementById('lockErr'), card = document.getElementById('lockCard');
+    var val = String(inp.value || '').trim();
+    if (!val) { if (err) { err.textContent = '비밀번호를 입력해 주세요.'; err.hidden = false; } inp.classList.add('bad'); try { inp.focus(); } catch (e) {} return; }
+    if (elrSha256(val) === lockHash()) { try { sessionStorage.setItem(LOCK_SESSION_KEY, lockHash()); } catch (e) {} hideLock(); return; }
+    if (err) { err.textContent = '비밀번호가 일치하지 않습니다.'; err.hidden = false; }
+    inp.classList.add('bad'); inp.value = '';
+    if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+    try { inp.focus(); } catch (e) {}
+  }
+  var inp = document.getElementById('lockInput');
+  if (inp) inp.addEventListener('input', function () { var er = document.getElementById('lockErr'); if (er) er.hidden = true; inp.classList.remove('bad'); });
+  var form = document.getElementById('lockForm');
+  if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); submitLock(); });
+  if (lockEnabled() && !lockUnlocked()) showLock(); else hideLock();
+})();
+
+/* ---------------- 15. 부팅 ---------------- */
+renderConditions();
+renderRadar();
+renderCatChips();
+renderSearch();
+renderDday();
+setTab(state.tab);
+
+/* 테스트 훅(숨김) */
+window.__ELR = {
+  duties: DUTIES, dd: DDAYS, cond: COND,
+  counts: function(){ return { duties: activeDuties().length, ddays: DDAYS.length }; },
+  setCond: function(k,v){ COND[k]=v; renderConditions(); renderRadar(); renderDday(); }
+};
+})();
+</script>
+</body>
+</html>

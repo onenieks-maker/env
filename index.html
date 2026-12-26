@@ -1,0 +1,1935 @@
+<!doctype html>
+<html lang="ko" class="gate-locked">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+<meta name="theme-color" content="#060b14" />
+<meta name="description" content="ECO INTELLIGENCE — 환경안전 AI 통합 엔지니어링 플랫폼. IWAP · IRP · ECO-CALC PRO · EIS · SUVIOL E-ENGINE · SUVIOL E-SUPERVISION · SUVIOL AI RULES." />
+<title>ECO INTELLIGENCE · 환경안전 AI 통합 엔지니어링 플랫폼</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M16 7c4.2 5 6.6 8.6 6.6 12a6.6 6.6 0 0 1-13.2 0c0-3.4 2.4-7 6.6-12Z' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13.4 19.4a2.9 2.9 0 0 0 2.6 3' fill='none' stroke='%2338bdf8' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #060b14;
+    --bg-2: #0a1322;
+    --panel: #0b1526;
+    --card: #0d192c;
+    --card-2: #112138;
+    --line: rgba(148,179,220,0.14);
+    --line-2: rgba(148,179,220,0.24);
+    --text: #e9f0fa;
+    --text-2: #c2d0e4;
+    --muted: #8598b4;
+    --faint: #63768f;
+    --cyan: #38bdf8;
+    --cyan-2: #7dd3fc;
+    --emerald: #34d399;
+    --amber: #f0b14a;
+    --sans: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans CJK KR", "Noto Sans", "Malgun Gothic", "Apple SD Gothic Neo", "Liberation Sans", "DejaVu Sans", sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    position: relative;
+    min-height: 100dvh;
+    background:
+      radial-gradient(1100px 560px at 50% -12%, rgba(40,118,228,0.20) 0%, rgba(6,11,20,0) 62%),
+      radial-gradient(720px 420px at 100% 0%, rgba(52,211,153,0.07) 0%, rgba(6,11,20,0) 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* ── 엔지니어링 블루프린트 미세 그리드 ── */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(125,170,230,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,170,230,0.055) 1px, transparent 1px),
+      linear-gradient(rgba(125,170,230,0.024) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,170,230,0.024) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: 50% 0, 50% 0, 50% 0, 50% 0;
+    -webkit-mask-image: radial-gradient(ellipse 130% 72% at 50% 0%, #000 28%, rgba(0,0,0,0) 82%);
+    mask-image: radial-gradient(ellipse 130% 72% at 50% 0%, #000 28%, rgba(0,0,0,0) 82%);
+  }
+  .wrap {
+    position: relative; z-index: 1;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 24px calc(34px + env(safe-area-inset-bottom));
+  }
+  svg { display: block; }
+
+  /* ── 상단 유틸리티 바 ── */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    flex: none; width: 38px; height: 38px; border-radius: 10px;
+    display: grid; place-items: center;
+    color: var(--cyan);
+    background: linear-gradient(160deg, rgba(56,189,248,0.16), rgba(13,25,44,0.9) 70%);
+    border: 1px solid rgba(56,189,248,0.32);
+    box-shadow: inset 0 1px 0 rgba(180,225,255,0.12);
+  }
+  .brand-mark svg { width: 24px; height: 24px; }
+  .brand-txt { min-width: 0; }
+  .brand-txt strong { display: block; font-size: 0.98rem; font-weight: 800; letter-spacing: 0.09em; color: #f3f8fe; line-height: 1.15; }
+  .brand-txt span { display: block; margin-top: 2px; font-family: var(--mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.18em; color: var(--faint); }
+
+  .sysbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(10,19,34,0.66);
+    font-family: var(--mono); font-size: 0.58rem; font-weight: 600;
+    letter-spacing: 0.14em; color: #9db2cd;
+    white-space: nowrap;
+  }
+  .top-right { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .sys-item { display: inline-flex; align-items: center; gap: 7px; }
+  .sys-item.on { color: #a7f3d0; }
+  .sys-sep { color: rgba(133,152,180,0.55); }
+  .pulse {
+    display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--emerald);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(52,211,153,0.5); }
+    70% { box-shadow: 0 0 0 6px rgba(52,211,153,0); }
+    100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+  }
+
+  /* ── 배경음악 플레이어 캡슐 (BGM) — JuGu 포털홈과 동일한 UX: 이퀄라이저·음표·곡명·ON/OFF·음소거 사선 ── */
+  .bgm-toggle {
+    flex: none; display: inline-flex; align-items: center; gap: 8px;
+    height: 34px; padding: 0 8px 0 5px;
+    max-width: 280px; min-width: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(56,189,248,0.34);
+    background: linear-gradient(180deg, rgba(16,33,58,0.92) 0%, rgba(8,17,31,0.94) 100%);
+    color: #d8efff;
+    font: inherit; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.01em;
+    line-height: 1; white-space: nowrap; cursor: pointer;
+    transition: border-color .16s ease, color .16s ease, background .16s ease, box-shadow .16s ease, transform .1s ease;
+  }
+  .bgm-viz {
+    flex: none; position: relative;
+    width: 26px; height: 22px;
+    display: inline-flex; align-items: flex-end; justify-content: center;
+    padding: 5px 5px 4px;
+    border-radius: 8px;
+    background: linear-gradient(150deg, rgba(56,189,248,0.30), rgba(52,211,153,0.12));
+    color: #e6f6ff;
+    transition: background .18s ease, color .18s ease;
+  }
+  .bgm-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 100%; }
+  .bgm-eq i {
+    display: block; width: 2.5px; height: 100%;
+    border-radius: 2px; background: currentColor;
+    transform-origin: 50% 100%;
+    transform: scaleY(0.28);
+    opacity: .55;
+  }
+  .bgm-note {
+    position: absolute; right: -3px; top: -5px;
+    font-size: 0.76rem; line-height: 1; font-weight: 900;
+    color: #fff; opacity: .45;
+    text-shadow: 0 1px 4px rgba(6,11,20,.95);
+    pointer-events: none;
+  }
+  .bgm-mute {
+    position: absolute; left: 3px; right: 3px; top: 50%; height: 2px;
+    margin-top: -1px; border-radius: 2px;
+    background: #ff9fc2;
+    box-shadow: 0 0 0 1.5px rgba(6,11,20,.78);
+    transform: rotate(-42deg);
+    opacity: 0; transition: opacity .16s ease;
+    pointer-events: none;
+  }
+  .bgm-title { display: block; min-width: 0; overflow: hidden; text-align: left; text-overflow: ellipsis; }
+  .bgm-song { display: inline-block; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+  .bgm-state {
+    flex: none;
+    padding: 4px 6px; border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.52rem; font-weight: 800; letter-spacing: 0.09em; line-height: 1;
+    color: #c9f1ff;
+    background: rgba(56,189,248,0.20);
+    border: 1px solid rgba(56,189,248,0.42);
+    transition: background .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .bgm-toggle.is-playing {
+    border-color: rgba(56,189,248,0.62);
+    box-shadow: 0 0 14px rgba(56,189,248,0.22);
+  }
+  .bgm-toggle.is-playing .bgm-viz {
+    background: linear-gradient(150deg, rgba(56,189,248,0.56), rgba(52,211,153,0.24));
+    color: #fff;
+  }
+  .bgm-toggle.is-playing .bgm-eq i { opacity: 1; animation: bgmBar .86s ease-in-out infinite; }
+  .bgm-toggle.is-playing .bgm-eq i:nth-child(1) { animation-duration: .74s; animation-delay: -.30s; }
+  .bgm-toggle.is-playing .bgm-eq i:nth-child(2) { animation-duration: 1.02s; animation-delay: -.55s; }
+  .bgm-toggle.is-playing .bgm-eq i:nth-child(3) { animation-duration: .66s; animation-delay: -.12s; }
+  .bgm-toggle.is-playing .bgm-eq i:nth-child(4) { animation-duration: .92s; animation-delay: -.42s; }
+  .bgm-toggle.is-playing .bgm-note {
+    opacity: 1;
+    animation: bgmNote .9s cubic-bezier(.36,.07,.19,.97) infinite;
+  }
+  @keyframes bgmBar { 0%, 100% { transform: scaleY(.28); } 35% { transform: scaleY(1); } 65% { transform: scaleY(.52); } }
+  @keyframes bgmNote { 0%, 100% { transform: translateY(1px) rotate(-8deg); } 50% { transform: translateY(-4px) rotate(10deg); } }
+  .bgm-toggle:not(.is-playing) .bgm-viz { background: rgba(125,170,230,0.08); color: var(--muted); }
+  .bgm-toggle:not(.is-playing) .bgm-eq i { animation: none; transform: scaleY(0.28); opacity: .55; }
+  .bgm-toggle:not(.is-playing) .bgm-note { animation: none; opacity: .45; }
+  .bgm-toggle:not(.is-playing) .bgm-mute { opacity: 1; }
+  .bgm-toggle:not(.is-playing) .bgm-state { background: rgba(125,170,230,0.08); color: var(--muted); border-color: rgba(125,170,230,0.18); }
+  .bgm-toggle[aria-pressed="false"] {
+    color: var(--muted);
+    border-color: var(--line-2);
+    background: rgba(10,19,34,0.72);
+    box-shadow: none;
+  }
+  .bgm-toggle:hover { border-color: rgba(56,189,248,0.72); color: #e0f4ff; }
+  .bgm-toggle:active { transform: scale(0.97); }
+  .bgm-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  /* ── 로그인 계정 배지(ADMIN / DP2) + 로그아웃 ── */
+  .acct {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    height: 34px; padding: 0 4px 0 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(56,189,248,0.34);
+    background: linear-gradient(180deg, rgba(16,33,58,0.92) 0%, rgba(8,17,31,0.94) 100%);
+    color: #d8efff;
+    font-family: var(--mono); font-size: 0.62rem; font-weight: 800;
+    letter-spacing: 0.12em; line-height: 1; white-space: nowrap;
+  }
+  .acct[hidden] { display: none; }
+  .acct-ico { flex: none; width: 15px; height: 15px; color: var(--cyan-2); }
+  .acct-ico svg { width: 100%; height: 100%; }
+  .acct-badge {
+    padding: 5px 8px; border-radius: 999px;
+    background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.42);
+    color: #c9f1ff;
+  }
+  .acct-badge[data-role="DP2"] { background: rgba(240,177,74,0.14); border-color: rgba(240,177,74,0.5); color: #ffd88a; }
+  .acct-out {
+    height: 24px; padding: 0 9px; border-radius: 999px;
+    border: 1px solid rgba(148,179,220,0.30); background: rgba(10,22,42,0.8);
+    color: #cfe3fa; font-family: var(--sans); font-size: 0.64rem; font-weight: 700;
+    letter-spacing: 0.02em; line-height: 1; cursor: pointer;
+  }
+  .acct-out:hover { border-color: var(--cyan); color: #fff; }
+  .acct-out:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .acct-out:disabled { opacity: .6; cursor: progress; }
+
+  /* ── 히어로 ── */
+  .hero { margin-top: 30px; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px; margin: 0;
+    font-family: var(--mono); font-size: 0.62rem; font-weight: 600;
+    letter-spacing: 0.2em; color: var(--cyan-2);
+  }
+  .eyebrow-line { display: inline-block; width: 22px; height: 1px; background: var(--cyan); box-shadow: 0 0 8px rgba(56,189,248,0.6); }
+  .hero h1 {
+    margin: 12px 0 0;
+    font-size: clamp(1.62rem, 3.2vw, 2.34rem);
+    font-weight: 800; letter-spacing: -0.028em; line-height: 1.18;
+    color: #f3f8fe;
+  }
+  .hero-sub {
+    margin: 12px 0 0;
+    font-family: var(--mono); font-size: 0.66rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── 텔레메트리 스트립 ── */
+  .telemetry {
+    position: relative;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 22px 0 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(14,26,46,0.78) 0%, rgba(9,17,31,0.78) 100%);
+    overflow: hidden;
+  }
+  .telemetry::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+    background: linear-gradient(90deg, rgba(56,189,248,0.75) 0%, rgba(56,189,248,0.15) 26%, rgba(56,189,248,0) 60%);
+  }
+  .tm { padding: 11px 16px 12px; border-left: 1px solid var(--line); min-width: 0; }
+  .tm:first-child { border-left: 0; }
+  .tm dt { font-family: var(--mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.16em; color: var(--faint); white-space: nowrap; }
+  .tm dd {
+    margin: 3px 0 0;
+    font-size: 1.24rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1;
+    font-variant-numeric: tabular-nums; color: #eef4fc;
+  }
+  .tm:first-child dd { color: var(--cyan-2); }
+
+  /* ── 최상위 2칸: JUGU · BRIEFING ── */
+  .switcher { display: grid; gap: 14px; margin-top: 16px; }
+  .folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+  .folder-tab {
+    position: relative;
+    appearance: none;
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; min-width: 0; min-height: 92px;
+    padding: 15px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-2);
+    background: linear-gradient(180deg, var(--card) 0%, #0b1526 100%);
+    color: var(--text);
+    font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .1s ease;
+  }
+  .folder-tab::before {
+    content: ""; position: absolute; left: 16px; right: 16px; top: -1px; height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: transparent;
+    transition: background .16s ease;
+  }
+  .folder-tab:hover { border-color: rgba(56,189,248,0.5); background: linear-gradient(180deg, var(--card-2) 0%, #0d1a2e 100%); }
+  .folder-tab:active { transform: scale(0.995); }
+  .folder-tab:focus-visible, .suviol:focus-visible, a.card:focus-visible, .gate-go:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  .tab-ico {
+    flex: none; width: 46px; height: 46px; border-radius: 10px;
+    display: grid; place-items: center;
+    color: #9fc3e6;
+    background: rgba(125,170,230,0.07);
+    border: 1px solid var(--line);
+    transition: color .16s ease, border-color .16s ease, background .16s ease;
+  }
+  .tab-ico svg { width: 24px; height: 24px; }
+  .tab-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .tab-kicker { font-family: var(--mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.16em; color: var(--faint); white-space: nowrap; }
+  .folder-tab strong { display: block; font-size: clamp(1rem, 1.9vw, 1.24rem); font-weight: 800; letter-spacing: 0.01em; line-height: 1.15; color: #eef4fc; }
+  .tab-desc { display: block; margin-top: 1px; font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab-flag {
+    flex: none; align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 2px;
+    font-family: var(--mono); font-size: 0.52rem; font-weight: 700; letter-spacing: 0.16em;
+    color: var(--faint);
+  }
+  .tab-flag svg { width: 11px; height: 11px; }
+  .folder-tab[aria-selected="true"] {
+    border-color: rgba(56,189,248,0.72);
+    background: linear-gradient(180deg, rgba(24,58,98,0.92) 0%, rgba(12,27,49,0.96) 62%, rgba(9,20,37,0.98) 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.34), 0 0 0 1px rgba(56,189,248,0.12) inset;
+  }
+  .folder-tab[aria-selected="true"]::before { background: linear-gradient(90deg, var(--cyan) 0%, rgba(125,211,252,0.35) 70%, rgba(125,211,252,0) 100%); }
+  .folder-tab[aria-selected="true"] .tab-ico { color: var(--cyan-2); border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.14); }
+  .folder-tab[aria-selected="true"] .tab-kicker { color: #7cc4ec; }
+  .folder-tab[aria-selected="true"] strong { color: #f6fbff; }
+  .folder-tab[aria-selected="true"] .tab-flag { color: var(--cyan-2); }
+  .folder-tab[aria-selected="true"] .tab-flag i { width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px rgba(56,189,248,0.8); }
+  .folder-tab.brief:hover { border-color: rgba(52,211,153,0.5); }
+  .folder-tab.brief:hover .tab-ico { color: #86efac; border-color: rgba(52,211,153,0.35); }
+  .folder-tab.brief:hover .tab-flag { color: #86efac; }
+  .folder-tab.brief[aria-selected="true"] {
+    border-color: rgba(52,211,153,0.72);
+    background: linear-gradient(180deg, rgba(16,58,48,0.92) 0%, rgba(10,27,34,0.96) 62%, rgba(8,20,30,0.98) 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.34), 0 0 0 1px rgba(52,211,153,0.12) inset;
+  }
+  .folder-tab.brief[aria-selected="true"]::before { background: linear-gradient(90deg, var(--emerald) 0%, rgba(52,211,153,0.35) 70%, rgba(52,211,153,0) 100%); }
+  .folder-tab.brief[aria-selected="true"] .tab-ico { color: #86efac; border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.14); }
+  .folder-tab.brief[aria-selected="true"] .tab-kicker { color: #7fd7b0; }
+  .folder-tab.brief[aria-selected="true"] strong { color: #f6fbff; }
+  .folder-tab.brief[aria-selected="true"] .tab-flag { color: #86efac; }
+  .folder-tab.brief[aria-selected="true"] .tab-flag i { width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px rgba(52,211,153,0.8); }
+
+  /* ── BRIEFING 패널 — 5개 덱 카드 (① IWAP 10장 ② E-ENGINE 7장 ③ 스크러버 3장 ④ LOTO 9장 ⑤ 2027 위험성평가 근무자 교육 10장) ── */
+  ul.cards.brief-stack { grid-template-columns: 1fr; gap: 10px; }
+  a.card.brief-card { padding: 16px 16px 16px 16px; gap: 15px; }
+  a.card.brief-card:hover { border-color: rgba(52,211,153,0.5); }
+  a.card.brief-card:hover .arrow { color: #86efac; }
+  a.card.brief-card .ico { width: 50px; height: 50px; }
+  a.card.brief-card .txt strong { font-size: 1.02rem; white-space: normal; line-height: 1.3; }
+  a.card.brief-card .txt strong .full { font-size: 0.7rem; margin-left: 4px; }
+  a.card.brief-card .txt .desc { margin-top: 4px; font-size: clamp(0.6rem, 5.0cqw, 0.8rem); }
+  a.card.brief-card.ee { border-color: rgba(255,210,63,0.32); }
+  a.card.brief-card.ee .ico { color: #ffe082; background: linear-gradient(160deg, rgba(255,210,63,0.16), rgba(13,25,44,0.55) 74%); border-color: rgba(255,210,63,0.34); }
+  a.card.brief-card.ee .txt .chips i { border-color: rgba(255,210,63,0.28); background: rgba(255,210,63,0.07); color: #f7dd8c; }
+  a.card.brief-card.sc { border-color: rgba(56,189,248,0.3); }
+  a.card.brief-card.sc .ico { color: #7dd3fc; background: linear-gradient(160deg, rgba(56,189,248,0.16), rgba(13,25,44,0.55) 74%); border-color: rgba(56,189,248,0.32); }
+  a.card.brief-card.sc .txt .chips i { border-color: rgba(56,189,248,0.28); background: rgba(56,189,248,0.07); color: #9bd4f5; }
+  a.card.brief-card.lt { border-color: rgba(251,191,36,0.3); }
+  a.card.brief-card.lt .ico { color: #fcd34d; background: linear-gradient(160deg, rgba(251,191,36,0.16), rgba(13,25,44,0.55) 74%); border-color: rgba(251,191,36,0.32); }
+  a.card.brief-card.lt .txt .chips i { border-color: rgba(251,191,36,0.28); background: rgba(251,191,36,0.07); color: #f5d283; }
+  a.card.brief-card.rz { border-color: rgba(52,211,153,0.36); }
+  a.card.brief-card.rz .ico { color: #86efac; background: linear-gradient(160deg, rgba(52,211,153,0.16), rgba(13,25,44,0.55) 74%); border-color: rgba(52,211,153,0.40); }
+  a.card.brief-card.rz .txt .chips i { border-color: rgba(52,211,153,0.28); background: rgba(52,211,153,0.07); color: #8fe9c4; }
+  ul.cards.brief-stack > li.brief-row { gap: 10px; align-items: stretch; }
+  ul.cards.brief-stack > li.brief-row > a.card.brief-card { flex: 1 1 auto; width: auto; min-width: 0; }
+  a.brief-demo { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    border-radius: var(--radius); border: 1px solid rgba(52,211,153,0.4); background: rgba(52,211,153,0.09);
+    color: #86efac; font-size: 0.7rem; font-weight: 800; line-height: 1.25; text-align: center; text-decoration: none; padding: 8px 6px;
+    transition: background .14s ease, border-color .14s ease, transform .1s ease; }
+  a.brief-demo .emj { font-size: 1.25rem; line-height: 1; }
+  a.brief-demo:hover { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.7); }
+  a.brief-demo:active { transform: scale(0.99); }
+  a.brief-demo:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .brief-new { flex: none; align-self: flex-start; margin-top: 2px; padding: 3px 7px; border-radius: 5px; border: 1px solid rgba(52,211,153,0.4);
+    background: rgba(52,211,153,0.12); font-family: var(--mono); font-size: 0.5rem; font-weight: 700; letter-spacing: 0.1em; color: #86efac; white-space: nowrap; }
+  @media (max-width: 720px) {
+    a.card.brief-card { padding: 13px 12px; gap: 11px; }
+    a.card.brief-card .ico { width: 40px; height: 40px; }
+    a.card.brief-card .ico svg { width: 21px; height: 21px; }
+    a.card.brief-card .txt strong { font-size: 0.92rem; }
+    a.card.brief-card .txt strong .full { display: block; margin-left: 0; font-size: 0.64rem; }
+    .brief-new { display: none; }
+    ul.cards.brief-stack > li.brief-row { flex-direction: column; gap: 8px; }
+    a.brief-demo { width: 100%; flex-direction: row; justify-content: center; gap: 6px; padding: 10px 8px; font-size: 0.72rem; }
+    a.brief-demo .emj { font-size: 1.05rem; }
+  }
+
+  /* ── SUVIOL SUITE ── */
+  .suite-head { display: flex; align-items: center; gap: 12px; margin: 16px 2px 0; }
+  .suite-title { font-family: var(--mono); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.18em; color: #8aa3c1; white-space: nowrap; }
+  .suite-line { flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, rgba(148,179,220,0.22), rgba(148,179,220,0.03)); }
+  .suite-meta { font-family: var(--mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.14em; color: var(--faint); white-space: nowrap; }
+  .suite { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+  .suviol--feat { grid-column: 1 / -1; border-color: rgba(56,189,248,0.40); background: linear-gradient(120deg, rgba(12,32,60,0.95) 0%, rgba(8,20,40,0.92) 60%, rgba(20,40,72,0.86) 100%); }
+  .suviol--feat .suv-ico { color: #ffd24a; border-color: rgba(255,210,74,0.36); background: rgba(255,210,74,0.07); }
+  .suviol--feat .suv-tag { color: #ffe08a; border-color: rgba(255,210,74,0.32); background: rgba(255,210,74,0.07); }
+  .suviol {
+    display: flex; align-items: center; gap: 12px;
+    min-width: 0; min-height: 66px;
+    padding: 11px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(13,25,44,0.86) 0%, rgba(9,18,33,0.86) 100%);
+    color: inherit; text-decoration: none;
+    transition: background .14s ease, border-color .14s ease, transform .1s ease;
+  }
+  .suviol:hover { background: var(--card-2); border-color: rgba(56,189,248,0.5); }
+  .suviol:active { transform: scale(0.995); }
+  .suviol .suv-ico {
+    flex: none; width: 40px; height: 40px; border-radius: 9px;
+    display: grid; place-items: center;
+    color: #9fc3e6;
+    background: rgba(125,170,230,0.06);
+    border: 1px solid var(--line);
+  }
+  .suviol .suv-ico svg { width: 21px; height: 21px; }
+  .suviol .suv-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .suviol strong { display: block; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.01em; color: #edf3fb; white-space: nowrap; }
+  .suviol small { display: block; color: var(--muted); font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .suv-tag {
+    flex: none;
+    padding: 3px 6px; border-radius: 4px;
+    border: 1px solid rgba(125,170,230,0.2);
+    background: rgba(125,170,230,0.05);
+    font-family: var(--mono); font-size: 0.5rem; font-weight: 600; letter-spacing: 0.1em;
+    color: #8aa6c6; white-space: nowrap;
+  }
+  .suviol .arrow { flex: none; color: var(--cyan); }
+  .suviol .arrow svg { width: 17px; height: 17px; }
+  .suviol:hover .arrow { color: var(--cyan-2); }
+
+  /* ── JUGU 패널 ── */
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 18px 18px;
+    background: linear-gradient(180deg, rgba(11,22,40,0.92) 0%, rgba(8,16,30,0.92) 100%);
+    box-shadow: 0 18px 44px rgba(0,0,0,0.28);
+  }
+  .panel[hidden] { display: none; }
+  .panel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin: 0 2px 14px; }
+  .panel-title { min-width: 0; }
+  .panel-kicker { display: block; font-family: var(--mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.18em; color: var(--cyan-2); margin-bottom: 4px; }
+  .panel-head h2 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; color: #f1f7fd; }
+  .panel-meta { margin: 0; font-family: var(--mono); font-size: 0.54rem; font-weight: 600; letter-spacing: 0.14em; color: var(--faint); white-space: nowrap; }
+
+  ul.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  ul.cards > li { min-width: 0; display: flex; }
+  a.card {
+    position: relative;
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; height: 100%;
+    padding: 15px 14px 15px 15px;
+    background: linear-gradient(180deg, var(--card) 0%, #0b1526 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: inherit; text-decoration: none;
+    transition: transform .12s ease, background .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  a.card:hover {
+    background: linear-gradient(180deg, var(--card-2) 0%, #0e1c31 100%);
+    border-color: rgba(56,189,248,0.52);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    transform: translateY(-1px);
+  }
+  a.card:active { transform: scale(0.995); }
+  .ico {
+    flex: none; width: 48px; height: 48px; border-radius: 10px;
+    display: grid; place-items: center;
+    color: var(--cyan-2);
+    background: linear-gradient(160deg, rgba(56,189,248,0.14), rgba(13,25,44,0.55) 74%);
+    border: 1px solid rgba(56,189,248,0.26);
+  }
+  .ico svg { width: 25px; height: 25px; }
+  a.card:hover .ico { border-color: rgba(56,189,248,0.5); }
+
+  .txt { flex: 1 1 auto; min-width: 0; container-type: inline-size; }
+  .txt strong { display: block; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; white-space: nowrap; color: #f2f7fd; }
+  .txt strong .full {
+    font-size: 0.7rem;
+    font-size: clamp(0.42rem, 3.3cqw, 0.72rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #8ba9cb;
+    white-space: nowrap;
+  }
+  .txt .desc { display: block; color: var(--text-2); font-size: clamp(0.66rem, 5.4cqw, 0.8rem); margin-top: 3px; word-break: keep-all; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .txt .chips { display: flex; flex-wrap: nowrap; gap: 5px; margin-top: 9px; min-width: 0; overflow: hidden; }
+  .txt .chips i {
+    flex: 0 0 auto;
+    font-style: normal;
+    padding: 3px 6px;
+    border: 1px solid rgba(125,170,230,0.2);
+    border-radius: 4px;
+    background: rgba(56,189,248,0.055);
+    font-family: var(--mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em;
+    color: #93bde0; white-space: nowrap; line-height: 1.3;
+  }
+  .arrow { flex: none; color: var(--cyan); }
+  .arrow svg { width: 18px; height: 18px; }
+  a.card .arrow { transition: transform .12s ease, color .12s ease; }
+  a.card:hover .arrow { transform: translate(2px, -2px); color: var(--cyan-2); }
+
+  /* ── 푸터: © 2027 JUGU. All Rights Reserved. ── */
+  .site-footer { margin-top: 30px; padding-top: 2px; text-align: center; }
+  .footer-rule {
+    width: min(100%, 560px); height: 1px; margin: 0 auto 18px;
+    background: linear-gradient(90deg, rgba(56,189,248,0) 0%, rgba(56,189,248,0.22) 16%, rgba(200,228,255,0.6) 50%, rgba(56,189,248,0.22) 84%, rgba(56,189,248,0) 100%);
+    box-shadow: 0 0 12px rgba(56,189,248,0.25);
+  }
+  .footer-sub {
+    margin: 0 0 7px;
+    font-family: var(--mono); font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.36em; text-indent: 0.36em;
+    color: rgba(125,196,255,0.74);
+    text-transform: uppercase;
+  }
+  .footer-copy {
+    margin: 0;
+    font-size: 0.76rem; font-weight: 600;
+    letter-spacing: 0.13em; text-indent: 0.13em;
+    color: #c3d1e8;
+    touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  }
+
+  /* ── 반응형: 태블릿 ── */
+  @media (max-width: 860px) {
+    .wrap { padding: 20px 18px calc(30px + env(safe-area-inset-bottom)); }
+    .suv-tag { display: none; }
+    .tab-desc { font-size: 0.7rem; }
+  }
+  /* ── 반응형: 모바일 ── */
+  @media (max-width: 720px) {
+    .wrap { padding: 16px 14px calc(28px + env(safe-area-inset-bottom)); }
+    .topbar {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "brand bgm" "acct acct" "sys sys";
+      align-items: center; gap: 10px 8px;
+    }
+    .brand { grid-area: brand; }
+    .top-right { display: contents; }
+    .sysbar { grid-area: sys; width: 100%; justify-content: flex-start; padding: 6px 10px; font-size: 0.54rem; letter-spacing: 0.1em; gap: 6px; }
+    .bgm-toggle { grid-area: bgm; justify-self: end; height: 32px; padding: 0 7px 0 4px; font-size: 0.62rem; gap: 5px; max-width: min(54vw, 232px); }
+    .acct { grid-area: acct; justify-self: start; height: 30px; font-size: 0.56rem; }
+    .acct-out { height: 22px; font-size: 0.6rem; }
+    .bgm-viz { width: 24px; height: 20px; }
+    .bgm-state { display: none; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .brand-txt strong { font-size: 0.88rem; }
+    .brand-txt span { font-size: 0.5rem; letter-spacing: 0.15em; }
+    .hero { margin-top: 20px; }
+    .eyebrow { font-size: 0.54rem; letter-spacing: 0.16em; gap: 8px; }
+    .eyebrow-line { width: 16px; }
+    .hero h1 { margin-top: 9px; font-size: clamp(1.4rem, 6.4vw, 1.78rem); letter-spacing: -0.03em; }
+    .hero-sub { margin-top: 9px; font-size: 0.54rem; letter-spacing: 0.1em; line-height: 1.6; }
+    .telemetry { margin-top: 16px; }
+    .tm { padding: 9px 10px 10px; }
+    .tm dt { font-size: 0.46rem; letter-spacing: 0.1em; }
+    .tm dd { font-size: 1rem; margin-top: 2px; }
+    .switcher { gap: 10px; margin-top: 12px; }
+    .folders { gap: 8px; }
+    .folder-tab { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 7px; min-height: 108px; padding: 12px 11px 12px; }
+    .tab-ico { width: 36px; height: 36px; border-radius: 8px; }
+    .tab-ico svg { width: 20px; height: 20px; }
+    .tab-kicker { font-size: 0.46rem; letter-spacing: 0.1em; }
+    .folder-tab strong { font-size: clamp(0.88rem, 3.6vw, 1.04rem); }
+    .tab-desc { font-size: 0.66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
+    .tab-flag { display: none; }
+    .folder-tab::before { left: 11px; right: 11px; }
+    .suite { grid-template-columns: 1fr; gap: 8px; }
+    .suviol { min-height: 58px; padding: 9px 12px; gap: 10px; }
+    .suviol .suv-ico { width: 34px; height: 34px; border-radius: 8px; }
+    .suviol .suv-ico svg { width: 18px; height: 18px; }
+    .suviol strong { font-size: 0.84rem; }
+    .suviol small { font-size: 0.7rem; }
+    .panel { padding: 14px 12px 14px; border-radius: 12px; }
+    .panel-head { margin-bottom: 11px; }
+    .panel-kicker { font-size: 0.5rem; letter-spacing: 0.14em; }
+    .panel-head h2 { font-size: 1.02rem; }
+    .panel-meta { display: none; }
+    ul.cards { grid-template-columns: 1fr; gap: 9px; }
+    a.card { padding: 12px 11px; gap: 11px; }
+    .ico { width: 42px; height: 42px; border-radius: 9px; }
+    .ico svg { width: 22px; height: 22px; }
+    .txt strong { font-size: 0.98rem; }
+    .txt .desc { font-size: 0.76rem; margin-top: 2px; }
+    .txt .chips { margin-top: 7px; gap: 4px; }
+    .txt .chips i { font-size: 0.6rem; padding: 2px 5px; }
+    .arrow svg { width: 16px; height: 16px; }
+    .site-footer { margin-top: 24px; }
+    .footer-rule { margin-bottom: 15px; }
+    .footer-sub { font-size: 0.54rem; letter-spacing: 0.32em; text-indent: 0.32em; }
+    .footer-copy { font-size: 0.7rem; letter-spacing: 0.09em; text-indent: 0.09em; }
+  }
+  @media (max-width: 380px) {
+    .wrap { padding: 14px 12px calc(26px + env(safe-area-inset-bottom)); }
+    .bgm-toggle { height: 30px; padding: 0 6px 0 4px; font-size: 0.56rem; max-width: 50vw; }
+    .folders { gap: 6px; }
+    .folder-tab { padding: 11px 9px; min-height: 104px; }
+    .tab-desc { font-size: 0.62rem; }
+    .tm { padding: 8px 8px 9px; }
+    .tm dt { font-size: 0.42rem; letter-spacing: 0.06em; }
+    .tm dd { font-size: 0.92rem; }
+    a.card { padding: 11px 9px; gap: 9px; }
+    .ico { width: 38px; height: 38px; }
+    .ico svg { width: 20px; height: 20px; }
+    .txt strong { font-size: 0.92rem; }
+    .txt .chips { gap: 3px; }
+    .txt .chips i { font-size: 0.56rem; padding: 2px 4px; letter-spacing: 0.02em; }
+    .suviol small { font-size: 0.66rem; }
+    .footer-copy { font-size: 0.65rem; letter-spacing: 0.06em; text-indent: 0.06em; }
+  }
+  @media (max-width: 340px) {
+    .txt strong { font-size: 0.86rem; }
+    .txt strong .full { font-size: 0.4rem; }
+    .folder-tab { padding: 10px 8px; }
+    .tab-desc { font-size: 0.58rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  @supports not (background: color-mix(in srgb, #fff 10%, #000)) {
+    .folder-tab[aria-selected="true"] { background: #10233d; }
+  }
+
+  /* ══════════ 엔터프라이즈 시큐어 액세스 (GATE) ══════════ */
+  html.gate-locked { overflow: hidden; }
+  html.gate-open .gate { display: none !important; }
+  .gate {
+    position: fixed; inset: 0; z-index: 9999;
+    height: var(--vvh, 100dvh);
+    background: #050a13;
+    overflow: hidden;
+    -webkit-user-select: none; user-select: none;
+  }
+  .gate[hidden] { display: none; }
+  .gate-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(900px 560px at 50% -8%, rgba(34,108,222,0.26) 0%, rgba(5,10,19,0) 66%),
+      radial-gradient(680px 420px at 6% 104%, rgba(52,211,153,0.08) 0%, rgba(5,10,19,0) 62%),
+      radial-gradient(520px 360px at 100% 100%, rgba(56,189,248,0.07) 0%, rgba(5,10,19,0) 60%);
+  }
+  .gate-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(125,170,230,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,170,230,0.055) 1px, transparent 1px),
+      linear-gradient(rgba(125,170,230,0.026) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,170,230,0.026) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 110% 78% at 50% 42%, #000 24%, rgba(0,0,0,0.25) 70%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(ellipse 110% 78% at 50% 42%, #000 24%, rgba(0,0,0,0.25) 70%, rgba(0,0,0,0) 100%);
+  }
+  .gate-scan {
+    position: absolute; left: 0; right: 0; top: -12%; height: 24%;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(56,189,248,0) 0%, rgba(56,189,248,0.035) 46%, rgba(125,211,252,0.12) 50%, rgba(56,189,248,0.035) 54%, rgba(56,189,248,0) 100%);
+    animation: gateScan 11s linear infinite;
+  }
+  @keyframes gateScan { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(480%); opacity: 0; } }
+
+  .gate-shell {
+    position: relative; z-index: 1;
+    height: 100%;
+    display: flex; flex-direction: column;
+    padding: 22px clamp(16px, 4vw, 44px) calc(18px + env(safe-area-inset-bottom));
+    overflow-y: auto; overflow-x: hidden;
+  }
+  .gate-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .g-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 0.56rem; font-weight: 600;
+    letter-spacing: 0.16em; color: #9db2cd; white-space: nowrap;
+  }
+  .gate-main { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 20px 0; }
+
+  .gate-card {
+    position: relative;
+    width: min(100%, 628px);
+    padding: clamp(22px, 3.2vw, 40px) clamp(18px, 3.4vw, 42px) clamp(20px, 2.8vw, 32px);
+    border: 1px solid rgba(120,170,230,0.22);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(13,24,44,0.94) 0%, rgba(8,15,29,0.96) 100%);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.55), 0 1px 0 rgba(170,215,255,0.08) inset;
+    animation: gateZoom 0.9s cubic-bezier(.16,.9,.24,1) both;
+  }
+  @keyframes gateZoom {
+    from { opacity: 0; transform: translateY(8px) scale(1.012); }
+    to   { opacity: 1; transform: none; }
+  }
+  .gc { position: absolute; width: 13px; height: 13px; border: 0 solid rgba(56,189,248,0.7); pointer-events: none; }
+  .gc.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 7px; }
+  .gc.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 7px; }
+  .gc.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 7px; }
+  .gc.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 7px; }
+
+  .g-eyebrow {
+    display: flex; align-items: center; gap: 9px; margin: 0;
+    font-family: var(--mono); font-size: 0.58rem; font-weight: 600;
+    letter-spacing: 0.2em; color: var(--cyan-2);
+  }
+  .g-title {
+    margin: 14px 0 0;
+    font-size: clamp(1.7rem, 4.4vw, 2.5rem); font-weight: 800;
+    letter-spacing: 0.01em; line-height: 1.06; color: #f4f9ff;
+  }
+  .g-ko { margin: 10px 0 0; font-size: clamp(0.88rem, 1.7vw, 1.04rem); font-weight: 600; letter-spacing: -0.01em; color: #cfdcee; }
+  .g-en {
+    margin: 9px 0 0;
+    font-family: var(--mono); font-size: 0.58rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.7;
+    color: #7f94b0;
+  }
+  .g-divider { height: 1px; margin: 18px 0 14px; background: linear-gradient(90deg, rgba(148,179,220,0.26), rgba(148,179,220,0.04)); }
+  .g-modules {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 18px;
+  }
+  .g-modules li { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+  .g-modules i { flex: none; align-self: center; width: 5px; height: 5px; border-radius: 1px; background: var(--emerald); box-shadow: 0 0 6px rgba(52,211,153,0.6); }
+  .g-modules b { font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; color: #bfe0f7; white-space: nowrap; }
+  .g-modules span { font-size: 0.68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .gate-entry { position: relative; margin: 18px 0 0; }
+  .gate-enter .gate-entry { animation: gateFormIn .8s cubic-bezier(.16,.9,.24,1) .45s backwards; }
+  .gate-form {
+    position: relative;
+    width: 100%;
+    margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .gate-auth-h { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+  .gate-auth-h .gate-lock { width: 18px; height: 23px; }
+  .gate-auth-h div { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .gate-auth-h strong { font-family: var(--mono); font-size: 0.82rem; font-weight: 800; letter-spacing: 0.16em; color: #f4faff; }
+  .gate-auth-h small { font-size: 0.7rem; font-weight: 600; color: #9db2cd; letter-spacing: -0.01em; }
+  .gate-pw--id .gate-input { letter-spacing: 0.08em; text-transform: uppercase; }
+  .gate-go--submit { padding: 10px 10px 10px 14px; }
+  .gate-go--submit .gate-btn-txt strong { font-size: 1rem; }
+  .gate-go:disabled { cursor: progress; opacity: .72; }
+  @keyframes gateFormIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .gate-pw {
+    position: relative;
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 16px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #0a1729 0%, #071120 100%);
+    border: 1px solid rgba(56,189,248,0.5);
+    box-shadow: 0 0 0 1px rgba(56,189,248,0.07) inset, 0 0 26px rgba(40,120,230,0.15);
+    transition: border-color .16s ease, box-shadow .16s ease;
+  }
+  .gate-pw:focus-within { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(56,189,248,0.16), 0 0 34px rgba(40,120,230,0.24); }
+  .gate-form.is-err .gate-pw { border-color: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,0.16), 0 0 30px rgba(248,113,113,0.18); }
+  .gate-pw.shake { animation: gateShake .42s cubic-bezier(.36,.07,.19,.97) both; }
+  @keyframes gateShake {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(3px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60% { transform: translateX(6px); }
+  }
+  .gate-pw-ico { flex: none; width: 19px; height: 19px; color: var(--cyan-2); display: grid; place-items: center; filter: drop-shadow(0 0 6px rgba(125,211,252,0.3)); }
+  .gate-pw-ico svg { width: 100%; height: 100%; display: block; }
+  .gate-input {
+    flex: 1 1 auto; min-width: 0; width: 100%;
+    height: 52px; padding: 0; margin: 0;
+    border: 0; outline: 0; background: transparent;
+    color: #f4faff; caret-color: var(--cyan);
+    font-family: var(--mono); font-size: 1rem; font-weight: 700; letter-spacing: 0.14em;
+    -webkit-user-select: text; user-select: text;
+  }
+  .gate-input::placeholder { color: #7288a6; font-family: inherit; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.04em; opacity: 1; }
+  .gate-input::-ms-reveal { display: none; }
+  .gate-err {
+    display: none; margin: 0; padding: 0 4px;
+    align-items: center; gap: 6px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35;
+    color: #fca5a5;
+  }
+  .gate-err.on { display: flex; }
+  .gate-go {
+    width: 100%; display: flex; align-items: center; gap: 14px;
+    padding: 11px 11px 11px 16px; margin: 0;
+    border: 1px solid rgba(56,189,248,0.42); border-radius: 11px;
+    background: linear-gradient(180deg, rgba(14,32,62,0.92) 0%, rgba(8,18,36,0.96) 100%);
+    box-shadow: 0 0 0 1px rgba(56,189,248,0.06) inset, 0 0 22px rgba(40,120,230,0.12);
+    color: #f2f8ff; cursor: pointer;
+    font-family: inherit; text-align: left;
+    transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .1s ease;
+  }
+  .gate-go:hover { background: linear-gradient(180deg, rgba(56,189,248,0.20) 0%, rgba(28,86,170,0.16) 100%); border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(56,189,248,0.10) inset, 0 0 30px rgba(40,120,230,0.22); }
+  .gate-go:active { transform: scale(0.992); }
+  .gate-lock { flex: none; width: 21px; height: 27px; color: var(--cyan-2); filter: drop-shadow(0 0 8px rgba(125,211,252,0.35)); }
+  .gate-lock svg { display: block; width: 100%; height: 100%; }
+  .gate-btn-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.1; }
+  .gate-btn-txt strong { font-size: 1.06rem; font-weight: 800; letter-spacing: 0.01em; color: #f4faff; }
+  .gate-btn-txt small { font-family: var(--mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.24em; color: rgba(160,205,240,0.85); }
+  .gate-go-arrow {
+    flex: none; width: 42px; height: 42px;
+    display: grid; place-items: center;
+    border-radius: 8px;
+    border: 1px solid rgba(56,189,248,0.45);
+    background: rgba(56,189,248,0.10);
+    color: var(--cyan-2);
+    transition: background .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .gate-go-arrow svg { width: 19px; height: 19px; display: block; }
+  .gate-go:hover .gate-go-arrow { background: var(--cyan); color: #04101f; border-color: var(--cyan); }
+  .g-note {
+    margin: 14px 0 0; text-align: center;
+    font-family: var(--mono); font-size: 0.5rem; font-weight: 600;
+    letter-spacing: 0.16em; color: var(--faint);
+  }
+
+  .gate.gate-out { animation: gateOut 0.34s ease forwards; }
+  @keyframes gateOut { to { opacity: 0; } }
+
+  .gate-foot { flex: none; text-align: center; }
+  .gf-sub { margin: 0 0 5px; font-family: var(--mono); font-size: 0.54rem; font-weight: 700; letter-spacing: 0.34em; text-indent: 0.34em; color: rgba(125,196,255,0.7); }
+  .gf-copy { margin: 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-indent: 0.09em; color: #aebfd8; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+
+  .portal-in { animation: portalIn 0.5s ease both; }
+  @keyframes portalIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 720px) and (orientation: portrait) {
+    .gate-shell { padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); }
+    .gate-main { padding: 12px 0; }
+    .gate-card { padding: 20px 16px 18px; border-radius: 14px; }
+    .g-eyebrow { font-size: 0.5rem; letter-spacing: 0.15em; gap: 7px; }
+    .g-title { margin-top: 10px; font-size: clamp(1.5rem, 8vw, 1.9rem); }
+    .g-ko { margin-top: 8px; font-size: 0.86rem; }
+    .g-en { margin-top: 6px; font-size: 0.5rem; letter-spacing: 0.08em; line-height: 1.65; }
+    .g-divider { margin: 13px 0 11px; }
+    .g-modules { gap: 6px 10px; }
+    .g-modules li { flex-wrap: wrap; column-gap: 6px; row-gap: 0; }
+    .g-modules b { font-size: 0.56rem; }
+    .g-modules span { flex-basis: 100%; font-size: 0.58rem; padding-left: 11px; margin-top: -2px; }
+    .gate-form { gap: 9px; }
+    .gate-pw { padding: 0 13px; gap: 10px; }
+    .gate-input { height: 48px; font-size: 16px; }
+    .gate-go { padding: 10px 9px 10px 14px; gap: 11px; }
+    .gate-lock { width: 18px; height: 23px; }
+    .gate-btn-txt strong { font-size: 0.98rem; }
+    .gate-btn-txt small { font-size: 0.54rem; letter-spacing: 0.2em; }
+    .gate-go-arrow { width: 38px; height: 38px; }
+    .g-note { font-size: 0.44rem; letter-spacing: 0.1em; margin-top: 11px; }
+    .g-status { font-size: 0.5rem; letter-spacing: 0.1em; }
+  }
+  @media (max-width: 380px) {
+    .g-modules span { font-size: 0.54rem; }
+    .gate-card { padding: 18px 13px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gate-card, .gate-scan, .gate-entry, .gate-form, .gate-pw, .pulse { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<audio id="bgm" preload="none" playsinline aria-hidden="true"></audio>
+<!-- ══════════ 엔터프라이즈 시큐어 액세스 (GATE) ══════════ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="JuGu 업무 포털 입장 화면">
+  <div class="gate-bg" aria-hidden="true"></div>
+  <div class="gate-grid" aria-hidden="true"></div>
+  <div class="gate-scan" aria-hidden="true"></div>
+  <div class="gate-shell">
+    <header class="gate-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" focusable="false">
+            <path d="M16 2.6 27.5 9.2v13.6L16 29.4 4.5 22.8V9.2L16 2.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M16 8.9c3.1 3.8 4.9 6.5 4.9 9a4.9 4.9 0 0 1-9.8 0c0-2.5 1.8-5.2 4.9-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M13.7 18a2.4 2.4 0 0 0 2.3 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="brand-txt">
+          <strong>ECO INTELLIGENCE</strong>
+          <span>ENVIRONMENTAL SAFETY AI PLATFORM</span>
+        </div>
+      </div>
+      <div class="g-status"><i class="pulse" aria-hidden="true"></i>SYSTEM ONLINE</div>
+    </header>
+
+    <main class="gate-main">
+      <div class="gate-card">
+        <i class="gc tl" aria-hidden="true"></i><i class="gc tr" aria-hidden="true"></i><i class="gc bl" aria-hidden="true"></i><i class="gc br" aria-hidden="true"></i>
+        <p class="g-eyebrow"><i class="pulse" aria-hidden="true"></i>SECURE ACCESS · ENTERPRISE PORTAL</p>
+        <h1 class="g-title">ECO INTELLIGENCE</h1>
+        <p class="g-ko">환경안전 AI 통합 엔지니어링 플랫폼</p>
+        <p class="g-en">Industrial Wastewater · Risk Assessment · Regulatory Intelligence</p>
+        <div class="g-divider" aria-hidden="true"></div>
+        <ul class="g-modules" aria-label="등록 모듈">
+          <li><i aria-hidden="true"></i><b>IWAP</b><span>Wastewater AI</span></li>
+          <li><i aria-hidden="true"></i><b>IRP</b><span>Risk Platform</span></li>
+          <li><i aria-hidden="true"></i><b>ECO-CALC PRO</b><span>41 Calculators</span></li>
+          <li><i aria-hidden="true"></i><b>EIS</b><span>Regulatory Intel</span></li>
+          <li><i aria-hidden="true"></i><b>E-ENGINE</b><span>Field Data AI</span></li>
+          <li><i aria-hidden="true"></i><b>AI RULES</b><span>Compliance KB</span></li>
+        </ul>
+        <div class="gate-entry" id="gate-entry">
+          <form class="gate-form" id="gate-form" autocomplete="off" novalidate aria-label="포털 로그인 — 아이디와 비밀번호 입력">
+            <div class="gate-auth-h">
+              <span class="gate-lock" aria-hidden="true">
+                <svg viewBox="0 0 24 30" focusable="false">
+                  <path d="M7.2 12.2V7.4a4.8 4.8 0 0 1 9.6 0V8.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect x="3.2" y="12.2" width="17.6" height="15.2" rx="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/>
+                  <path d="M12 17.4a1.9 1.9 0 0 1 1 3.5v2.3h-2v-2.3a1.9 1.9 0 0 1 1-3.5z" fill="currentColor"/>
+                </svg>
+              </span>
+              <div><strong>SECURE LOGIN</strong><small>아이디와 비밀번호를 입력해 주세요</small></div>
+            </div>
+            <label class="gate-pw gate-pw--id" id="gate-id-row" for="gate-id">
+              <span class="gate-pw-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M4.8 19.6c.7-3.5 3.6-5.6 7.2-5.6s6.5 2.1 7.2 5.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input class="gate-input" id="gate-id" name="gate-id" type="text" placeholder="ID" aria-label="아이디" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="64" required>
+            </label>
+            <label class="gate-pw" id="gate-pw" for="gate-code">
+              <span class="gate-pw-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <rect x="4.2" y="10.4" width="15.6" height="10.6" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
+                  <path d="M8 10.4V7.7a4 4 0 0 1 8 0v2.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <circle cx="12" cy="15.1" r="1.5" fill="currentColor"/>
+                  <path d="M12 16.2v2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input class="gate-input" id="gate-code" name="gate-code" type="password" placeholder="PW" aria-label="비밀번호" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="128" required>
+            </label>
+            <button class="gate-go gate-go--submit" id="gate-submit" type="submit" aria-label="로그인 — 아이디와 비밀번호 확인">
+              <span class="gate-btn-txt">
+                <strong>SIGN IN</strong>
+                <small>ENTER PORTAL</small>
+              </span>
+              <span class="gate-go-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <p class="gate-err" id="gate-err" role="alert" aria-live="assertive"></p>
+          </form>
+        </div>
+        <p class="g-note">ADVISORY ONLY · HUMAN-IN-THE-LOOP · NO AUTO-CONTROL</p>
+      </div>
+    </main>
+
+    <footer class="gate-foot" aria-hidden="true">
+      <p class="gf-sub">ECO INTELLIGENCE</p>
+      <p class="gf-copy">© 2027 JuGu. All Rights Reserved.</p>
+    </footer>
+  </div>
+</div>
+
+<div class="wrap" id="portal" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" focusable="false">
+          <path d="M16 2.6 27.5 9.2v13.6L16 29.4 4.5 22.8V9.2L16 2.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M16 8.9c3.1 3.8 4.9 6.5 4.9 9a4.9 4.9 0 0 1-9.8 0c0-2.5 1.8-5.2 4.9-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M13.7 18a2.4 2.4 0 0 0 2.3 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="brand-txt">
+        <strong>ECO INTELLIGENCE</strong>
+        <span>ENVIRONMENTAL SAFETY AI PLATFORM</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="sysbar" role="status" aria-label="시스템 상태">
+        <span class="sys-item on"><i class="pulse" aria-hidden="true"></i>SYSTEM ONLINE</span>
+        <span class="sys-sep" aria-hidden="true">·</span>
+        <span class="sys-item">7 CORE MODULES</span>
+        <span class="sys-sep" aria-hidden="true">·</span>
+        <span class="sys-item">ADVISORY ONLY</span>
+      </div>
+      <button class="bgm-toggle" id="bgm-toggle" type="button" aria-pressed="true" data-playing="false" aria-label="배경음악 켜짐 — 누르면 끄기" title="포털홈 배경음악 — 사이버틱·전문가용 5곡 랜덤 재생 켜기 / 끄기" data-testid="portal-bgm-toggle">
+        <span class="bgm-viz" aria-hidden="true">
+          <span class="bgm-eq"><i></i><i></i><i></i><i></i></span>
+          <span class="bgm-note">♪</span>
+          <span class="bgm-mute"></span>
+        </span>
+        <span class="bgm-title"><span class="bgm-song">Cyber Engineering BGM</span></span>
+        <span class="bgm-state" aria-hidden="true">ON</span>
+      </button>
+      <div class="acct" id="acct" hidden>
+        <span class="acct-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M4.8 19.6c.7-3.5 3.6-5.6 7.2-5.6s6.5 2.1 7.2 5.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="acct-badge" id="acct-badge" data-role="">ADMIN</span>
+        <button class="acct-out" id="btn-logout" type="button" aria-label="로그아웃 — 현재 계정에서 나가기">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>ECO INTELLIGENCE · ENTERPRISE PORTAL</p>
+    <h1 id="hero-title">환경안전 AI 통합 엔지니어링 플랫폼</h1>
+    <p class="hero-sub">Industrial Wastewater · Risk Assessment · Regulatory Intelligence</p>
+  </section>
+
+  <dl class="telemetry" aria-label="플랫폼 현황">
+    <div class="tm"><dt>CORE MODULES</dt><dd>07</dd></div>
+    <div class="tm"><dt>RISK DB</dt><dd>2,663</dd></div>
+    <div class="tm"><dt>E-LAW Q&amp;A</dt><dd>3,124</dd></div>
+    <div class="tm"><dt>CALC TOOLS</dt><dd>41</dd></div>
+  </dl>
+
+  <nav class="switcher" aria-label="대분류 선택">
+    <div class="folders" role="tablist" aria-label="폴더">
+      <button class="folder-tab" type="button" role="tab" id="tab-jugu" aria-controls="panel-jugu" aria-selected="true" data-tab="jugu">
+        <span class="tab-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 17h6.5M17.25 13.75v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="tab-txt">
+          <span class="tab-kicker">01 · WORKSPACE</span>
+          <strong>JUGU</strong>
+          <span class="tab-desc">환경안전 실무 AI 솔루션 4종</span>
+        </span>
+        <span class="tab-flag" aria-hidden="true"><i></i>ACTIVE</span>
+      </button>
+      <button class="folder-tab brief" type="button" role="tab" id="tab-briefing" aria-controls="panel-briefing" aria-selected="false" data-tab="briefing" aria-label="BRIEFING 탭 — IWAP 10장 공식 프레젠테이션 · SUVIOL E-ENGINE 7장 · 스크러버 3장 검토 PPT · 마곡 DP2 2027 상반기 반기 LOTO 안전교육 9장 · 2027년 위험성 정기평가 근무자 안전교육 10장">
+        <span class="tab-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <rect x="3" y="4" width="18" height="12" rx="1.8" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 16v3.6M8.4 19.6h7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M7.6 12.6v-2.1M12 12.6V7.6M16.4 12.6V9.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="tab-txt">
+          <span class="tab-kicker">02 · PRESENTATION · BRIEFING</span>
+          <strong>BRIEFING</strong>
+          <span class="tab-desc">IWAP·E-ENGINE·SCR·LOTO·RA</span>
+        </span>
+        <span class="tab-flag" aria-hidden="true"><i></i>5 DECKS</span>
+      </button>
+    </div>
+
+    <div class="suite-head" aria-hidden="true">
+      <span class="suite-title">SUVIOL SUITE</span>
+      <span class="suite-line"></span>
+      <span class="suite-meta">ENTERPRISE MODULES · 03</span>
+    </div>
+    <div class="suite">
+      <a class="suviol suviol--feat" href="./e-engine/" aria-label="SUVIOL E-ENGINE — 마곡 토탈 엔진 바로 열기">
+        <span class="suv-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <path d="M12 2.6 20.4 7.3v9.4L12 21.4 3.6 16.7V7.3L12 2.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12 7.2v9.6M8.2 9.4l7.6 5.2M15.8 9.4l-7.6 5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="suv-txt"><strong>SUVIOL E-ENGINE</strong><small>사이언스파크 마곡 DP2파트 통합포털</small></span>
+        <span class="suv-tag">MAGOK TOTAL ENGINE</span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="suviol" href="./suviol-e-engine/" aria-label="SUVIOL E-SUPERVISION — 전국 통합 관제 바로 열기">
+        <span class="suv-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8.2 12h1.9l1.2-2.5 1.9 5 1.2-2.5h1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="suv-txt"><strong>SUVIOL E-SUPERVISION</strong><small>전국 통합 관제 · WWT · AIR · UTILITY Monitoring</small></span>
+        <span class="suv-tag">INTEGRATED CONTROL</span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="suviol" href="./suviol-ai-rules/" aria-label="SUVIOL AI RULES — 사내 규정 검색 시스템 바로 열기">
+        <span class="suv-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <path d="M5 4.6A1.6 1.6 0 0 1 6.6 3H18a1 1 0 0 1 1 1v14.9a1 1 0 0 1-1 1H6.6A1.6 1.6 0 0 1 5 18.3V4.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M5 17.6A1.6 1.6 0 0 1 6.6 16H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8.6 7.4h6M8.6 10.8h4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="suv-txt"><strong>SUVIOL AI RULES</strong><small>사내 규정 검색 · 경영방침 · 5대 Safety Rules</small></span>
+        <span class="suv-tag">REGULATORY KB</span>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="panel" id="panel-jugu" role="tabpanel" aria-labelledby="tab-jugu">
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="panel-kicker">CORE SOLUTIONS · 01 — 04</span>
+        <h2>환경안전 실무 AI 솔루션</h2>
+      </div>
+      <p class="panel-meta">ADVISORY ONLY · HUMAN-IN-THE-LOOP</p>
+    </div>
+    <ul class="cards">
+      <li>
+        <a class="card" href="./iwap/">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M12 2.8c2.9 3.6 4.6 6.3 4.6 8.9a4.6 4.6 0 0 1-9.2 0c0-2.6 1.7-5.3 4.6-8.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M4 20.2c1.3 0 1.3-1 2.7-1s1.3 1 2.7 1 1.3-1 2.7-1 1.3 1 2.7 1 1.3-1 2.7-1 1.3 1 2.7 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <strong>IWAP <span class="full">(Intelligent Wastewater AI Prediction)</span></strong>
+            <span class="desc">AI 이상예지 · 방류수 TOC 예측 · 3D구현</span>
+            <span class="chips"><i>3D Digital Twin</i><i>CIMON</i></span>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="./irp/">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M12 3 19.5 5.8v5.7c0 4.4-3.1 7.6-7.5 9.5-4.4-1.9-7.5-5.1-7.5-9.5V5.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8.6 12.1l2.4 2.4 4.4-4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <strong>IRP <span class="full">(Intelligent Risk Platform)</span></strong>
+            <span class="desc">지능형 AI 위험성평가 재맵핑 시스템</span>
+            <span class="chips"><i>2,663 Risk DB</i><i>AI Remapping</i></span>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="./eco-calc/">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <rect x="5" y="3" width="14" height="18" rx="2.2" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="8" y="6.2" width="8" height="3.2" rx="0.8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8.4 12.7h1.4M11.3 12.7h1.4M14.2 12.7h1.4M8.4 16.2h1.4M11.3 16.2h1.4M14.2 16.2h1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <strong>ECO-CALC PRO <span class="full">(Engineering Calculator)</span></strong>
+            <span class="desc">환경엔지니어 실무 계산기 41종</span>
+            <span class="chips"><i>41 Engineering Calc</i><i>Offline</i></span>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="./eis/">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/>
+              <ellipse cx="12" cy="12" rx="3.8" ry="8.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M3.5 12h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <strong>EIS <span class="full">(Environmental Intelligence System)</span></strong>
+            <span class="desc">환경 법령·Q&amp;A·입찰·뉴스 통합 인텔리전스</span>
+            <span class="chips"><i>3,124 E-LAW Q&amp;A</i><i>5 Sectors</i></span>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel" id="panel-briefing" role="tabpanel" aria-labelledby="tab-briefing" hidden>
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="panel-kicker">BRIEFING · PRESENTATION DECKS · 01 — 05</span>
+        <h2>IWAP 브리핑 — 공식 프레젠테이션 · E-ENGINE 7장 · 스크러버 세정 · LOTO 안전교육 · 2027 위험성평가 근무자 교육</h2>
+      </div>
+      <p class="panel-meta">OFFICIAL DECK · E-ENGINE 7P · SCRUBBER 3D · LOTO 9 · RISK 2027 10</p>
+    </div>
+    <ul class="cards brief-stack">
+      <li>
+        <a class="card brief-card" id="link-briefing" href="./briefing/" aria-label="IWAP Zero-Cost 10장 공식 프레젠테이션 열기 — 웹 슬라이드 10장 · PPTX · 43초 시연영상">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 16v3.6M8.4 19.6h7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M7.6 12.6v-2.1M12 12.6V7.6M16.4 12.6V9.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <strong>IWAP 10장 공식 프레젠테이션</strong>
+            <span class="desc">Zero-Cost × EWMA·LLM·IWAP 공식 브리핑</span>
+            <span class="chips"><i>10 Slides</i><i>Zero-Cost</i><i>PPTX</i></span>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </li>
+      <li>
+        <a class="card brief-card ee" id="link-e-engine-7p" href="./briefing/e-engine-7p/" aria-label="SUVIOL E-ENGINE 마곡 DP2 토탈 환경안전 엔진 7장 프레젠테이션 열기 — 도입·활용·편의성·확장 연계 · PPTX 다운로드">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M4 7.5 12 12l8-4.5M12 12v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <strong>SUVIOL E-ENGINE 7장 <span class="full">(마곡 토탈 엔진)</span></strong>
+            <span class="desc">6대 영역 · 3D·CAD 도면 · 작업통제 5단계</span>
+            <span class="chips"><i>7 Slides</i><i>E-ENGINE</i><i>PPTX</i></span>
+          </div>
+          <span class="brief-new" aria-hidden="true">NEW · E-ENGINE 7장</span>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </li>
+      <li class="brief-row">
+        <a class="card brief-card sc" id="link-scrubber" href="./briefing/scrubber/" aria-label="스크러버 PP 폴링 세정 사양·약품 추천 3장 검토 PPT 열기 — 웹 슬라이드 3장 · PPTX 다운로드 · 3D 세정 시연">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M9 3h6M10 3v5.2L5.6 16.6A3.2 3.2 0 0 0 8.4 21h7.2a3.2 3.2 0 0 0 2.8-4.4L14 8.2V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7.4 14.6h9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="10.2" cy="17.6" r="1" fill="currentColor"/>
+              <circle cx="13.7" cy="18.4" r=".8" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <strong>🧪 스크러버 PP 폴링 세정 사양·약품 추천 <span class="full">(3장 PPT + 3D 시연)</span></strong>
+            <span class="desc">Acid SCR(방-3)·폐수 SCR(방-5) 약품 TOP 3</span>
+            <span class="chips"><i>3 Slides</i><i>PPTX</i><i>3D 시연</i></span>
+          </div>
+          <span class="brief-new" aria-hidden="true">NEW · 3D 시연</span>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+        <a class="brief-demo" id="link-scrubber-demo" href="./briefing/scrubber-demo/" target="_blank" rel="noopener" title="🧪 3D 스크러버 세정 약품 선정 시연 — 새 탭으로 열기"><span class="emj" aria-hidden="true">🧪</span><span>3D 시연 열기</span></a>
+      </li>
+      <li>
+        <a class="card brief-card lt" id="link-loto" href="./briefing/loto/" aria-label="마곡 DP2파트 2027 상반기 반기 LOTO 안전교육 9장 프레젠테이션 열기 — 웹 슬라이드 9장 · PPTX 다운로드">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <rect x="5" y="10.5" width="14" height="9.5" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="12" cy="15.2" r="1.5" fill="currentColor"/>
+              <path d="M12 16.4v1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <strong>🔒 LOTO 안전교육 <span class="full">(마곡 DP2 · 2027 상반기 · 9장 PPT)</span></strong>
+            <span class="desc">LOTO 7단계 · 고위험 70건 · Zero Energy</span>
+            <span class="chips"><i>9 Slides</i><i>PPTX</i><i>LOTO 7-Step</i></span>
+          </div>
+          <span class="brief-new" aria-hidden="true">NEW · 2027 상반기</span>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </li>
+      <li>
+        <a class="card brief-card rz" id="link-risk-2027" href="./briefing/risk-2027/" aria-label="2027년 위험성 정기평가 근무자 안전교육 10장 프레젠테이션 열기 — 웹 슬라이드 10장 · PPTX 다운로드 · 법정 리스크 · 근무자 5원칙">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M12 3 19 6v6c0 4.2-2.8 7.6-7 9-4.2-1.4-7-4.8-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="m9 12 2.2 2.2L15.4 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="txt">
+            <strong>🦺 2027 위험성 정기평가 근무자 교육 <span class="full">(10장 PPT · 법정 리스크 · 5원칙)</span></strong>
+            <span class="desc">13개 구역 2,663건 · 법정 리스크 · 5원칙</span>
+            <span class="chips"><i>10 Slides</i><i>RA 2027</i><i>PPTX</i></span>
+          </div>
+          <span class="brief-new" aria-hidden="true">NEW · 2027 위험성평가</span>
+          <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-rule" aria-hidden="true"></div>
+    <p class="footer-sub" aria-hidden="true">ECO INTELLIGENCE</p>
+    <p class="footer-copy">© 2027 JUGU. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = { jugu: document.getElementById('panel-jugu'), briefing: document.getElementById('panel-briefing') };
+  function select(name, focus, push) {
+    if (!panels[name]) name = 'jugu';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== name; });
+    /* 뒤로가기 히스토리 — 탭 전환은 push, popstate 복원·초기 진입은 replace (하단 back → 직전 탭) */
+    try {
+      var prev = (history.state && typeof history.state === 'object') ? history.state : {};
+      var st = {}; Object.keys(prev).forEach(function (k) { st[k] = prev[k]; });
+      st.envp = 1; st.tab = name;
+      if (push) history.pushState(st, '', location.pathname + location.search);
+      else history.replaceState(st, '', location.pathname + location.search);
+    } catch (e) {}
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var name = t.getAttribute('data-tab');
+      if (history.state && history.state.envp === 1 && history.state.tab === name) return;
+      select(name, false, true);
+    });
+  });
+  window.addEventListener('popstate', function (ev) {
+    var st = ev.state;
+    if (st && st.envp === 1) select(st.tab === 'briefing' ? 'briefing' : 'jugu', false, false);
+  });
+  (function () {
+    var init = (history.state && history.state.envp === 1 && history.state.tab === 'briefing') ? 'briefing' : 'jugu';
+    select(init, false, false);
+  })();
+})();
+</script>
+<script src="./assets/supabase.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* ══ Supabase 실운영 인증 (suviol-env) — 기존 정적 비밀번호(해시) 잠금을 대체한다 ══
+     · 아이디(ADMIN / DP2 · 대소문자 무관 · 공백 trim)는 내부적으로 @suviol.local 이메일로 바꿔
+       supabase.auth.signInWithPassword({ email, password }) 로 로그인한다(@ 포함 이메일이면 그대로 사용).
+     · 세션은 supabase-js(localStorage persistSession)가 유지하며 getSession / onAuthStateChange 로
+       새로고침 후에도 로그인 세션을 복구한다.
+     · 권한 분기: admin@suviol.local → ADMIN(전체 탭·폴더·카드),
+                  dp2@suviol.local  → DP2(IWAP·IRP 2개 카드만 남기고 나머지 카드·탭·모듈은 DOM에서 제거). */
+  var SUPABASE_URL = 'https://wsyeldyjszjinhbbieyl.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_FlBXNy5Py_G6BbibembMbA_s4k53EHf';
+  var EMAIL_DOMAIN = '@suviol.local';
+  var ROLE_BY_EMAIL = { 'admin@suviol.local': 'ADMIN', 'dp2@suviol.local': 'DP2' };
+  var DP2_ALLOWED_HREFS = ['./iwap/', './irp/'];
+  var MSG_INVALID = '아이디 또는 비밀번호가 일치하지 않습니다.';
+
+  var gate = document.getElementById('gate');
+  var portal = document.getElementById('portal');
+  var form = document.getElementById('gate-form');
+  var idInput = document.getElementById('gate-id');
+  var input = document.getElementById('gate-code');
+  var pwRow = document.getElementById('gate-pw');
+  var submitBtn = document.getElementById('gate-submit');
+  var err = document.getElementById('gate-err');
+  var acct = document.getElementById('acct');
+  var acctBadge = document.getElementById('acct-badge');
+  var logoutBtn = document.getElementById('btn-logout');
+  if (!gate || !form || !input || !idInput || !portal) return;
+
+  var sb = (window.supabase && typeof window.supabase.createClient === 'function')
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'suviol.env.auth.v1' }
+      })
+    : null;
+
+  var currentRole = null, busy = false, leaving = false, loggingOut = false;
+
+  function roleFromEmail(email) {
+    var e = String(email || '').trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(ROLE_BY_EMAIL, e) ? ROLE_BY_EMAIL[e] : null;
+  }
+  function toEmail(rawId) {
+    var v = String(rawId || '').trim();
+    if (!v) return '';
+    return (v.indexOf('@') >= 0 ? v : v + EMAIL_DOMAIN).toLowerCase();
+  }
+
+  /* ── 오류 안내 / 흔들림 ── */
+  function clearError() {
+    if (err) { err.textContent = ''; err.classList.remove('on'); }
+    if (form) form.classList.remove('is-err');
+  }
+  function showError(msg) {
+    if (err) { err.textContent = msg; err.classList.add('on'); }
+    if (form) form.classList.add('is-err');
+    if (pwRow) { pwRow.classList.remove('shake'); void pwRow.offsetWidth; pwRow.classList.add('shake'); }
+  }
+
+  /* ── 로딩 중 버튼 중복 클릭 방지 ── */
+  function setBusy(on) {
+    busy = !!on;
+    if (!submitBtn) return;
+    submitBtn.disabled = !!on;
+    submitBtn.classList.toggle('is-busy', !!on);
+    submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+    var t = submitBtn.querySelector('.gate-btn-txt strong');
+    var s = submitBtn.querySelector('.gate-btn-txt small');
+    if (t) t.textContent = on ? '확인 중…' : 'SIGN IN';
+    if (s) s.textContent = on ? 'VERIFYING…' : 'ENTER PORTAL';
+  }
+
+  function showPortal(animate) {
+    gate.hidden = true;
+    gate.classList.remove('gate-out', 'gate-enter');
+    document.documentElement.classList.add('gate-open');
+    document.documentElement.classList.remove('gate-locked');
+    portal.hidden = false;
+    if (animate) {
+      portal.classList.add('portal-in');
+      setTimeout(function () { portal.classList.remove('portal-in'); }, 600);
+    }
+  }
+
+  function showGate() {
+    currentRole = null;
+    document.documentElement.classList.remove('gate-open');
+    document.documentElement.classList.add('gate-locked');
+    document.documentElement.removeAttribute('data-role');
+    if (acct) acct.hidden = true;
+    portal.hidden = true;
+    gate.hidden = false;
+    gate.classList.add('gate-enter');
+    fitViewport();
+  }
+
+  /* ── 권한 분기: ADMIN 전체 / DP2 는 IWAP·IRP 2개 카드만 (나머지는 DOM에서 제거해 노출·접근 차단) ── */
+  function applyRole(role) {
+    currentRole = role;
+    document.documentElement.setAttribute('data-role', role);
+    if (acct) acct.hidden = false;
+    if (acctBadge) { acctBadge.textContent = role; acctBadge.setAttribute('data-role', role); }
+    if (role !== 'DP2') return;
+    var items = document.querySelectorAll('#panel-jugu .cards > li');
+    Array.prototype.forEach.call(items, function (li) {
+      var a = li.querySelector('a.card[href]');
+      var href = a ? a.getAttribute('href') : '';
+      if (DP2_ALLOWED_HREFS.indexOf(href) < 0 && li.parentNode) li.parentNode.removeChild(li);
+    });
+    ['tab-briefing', 'panel-briefing'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+    });
+    /* 폴더 탭(JUGU·BRIEFING) + SUVIOL SUITE(E-ENGINE·E-SUPERVISION·AI RULES) 통째로 제거 */
+    var sw = document.querySelector('.switcher');
+    if (sw && sw.parentNode) sw.parentNode.removeChild(sw);
+    var tel = document.querySelector('.telemetry');
+    if (tel && tel.parentNode) tel.parentNode.removeChild(tel);
+    var kicker = document.querySelector('#panel-jugu .panel-kicker');
+    if (kicker) kicker.textContent = 'CORE SOLUTIONS · 01 — 02';
+    Array.prototype.forEach.call(document.querySelectorAll('.sysbar .sys-item'), function (el) {
+      if (el.textContent.replace(/\s+/g, ' ').trim() === '7 CORE MODULES') el.textContent = '2 MODULES';
+    });
+    var pj = document.getElementById('panel-jugu');
+    if (pj) pj.hidden = false;
+    try {
+      var prev = (history.state && typeof history.state === 'object') ? history.state : {};
+      var st = {}; Object.keys(prev).forEach(function (k) { st[k] = prev[k]; });
+      st.envp = 1; st.tab = 'jugu';
+      history.replaceState(st, '', location.pathname + location.search);
+    } catch (e) {}
+  }
+
+  /* ── 입장 사운드: 아이언맨 슈트 부팅·비행 — 미세 클릭 + 리듬감 있는 3박자 추진 스우시 (Web Audio API · 외부 파일 없음 · 전체 볼륨 0.30) ──
+     멜로디성 벨/음계 없음 — ① 0.00s 정밀 미세 클릭(10ms) + ② 0.04→0.11→0.18s 3박자 리펄서 펄스(bandpass 650→1400→2600Hz 스윕 + 에어 스우시) + ③ 저역 추진 험 70→140Hz 스웰(0.48초 내 소멸) */
+  var gateAudioCtx = null;
+  function playGateChime() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!gateAudioCtx) gateAudioCtx = new AC();
+      var ctx = gateAudioCtx;
+      if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e0) {} }
+      var t0 = ctx.currentTime + 0.005;
+      var master = ctx.createGain();
+      master.gain.setValueAtTime(0.30, t0);
+      master.connect(ctx.destination);
+      /* ① 정밀 미세 클릭 (0.00s, 10ms): 슈트 계통 락인 직전의 아주 작은 하이테크 틱 */
+      try {
+        var clen = Math.max(1, Math.floor(ctx.sampleRate * 0.010));
+        var cbuf = ctx.createBuffer(1, clen, ctx.sampleRate);
+        var cd = cbuf.getChannelData(0);
+        for (var ci = 0; ci < clen; ci++) cd[ci] = (Math.random() * 2 - 1) * Math.pow(1 - ci / clen, 4);
+        var cn = ctx.createBufferSource(); cn.buffer = cbuf;
+        var chp = ctx.createBiquadFilter(); chp.type = 'highpass'; chp.frequency.setValueAtTime(3800, t0); chp.Q.setValueAtTime(0.8, t0);
+        var cg = ctx.createGain();
+        cg.gain.setValueAtTime(0.14, t0);
+        cg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.010);
+        cn.connect(chp); chp.connect(cg); cg.connect(master);
+        cn.start(t0); cn.stop(t0 + 0.012);
+      } catch (e1) {}
+      /* ② 3박자 리펄서 펄스·에어 스우시 (0.04s → 0.11s → 0.18s): bandpass 650→1400→2600Hz 상승 스위프 */
+      var pulseTimes = [0.04, 0.11, 0.18];
+      var pulseFreqs = [650, 1400, 2600];
+      var pulseGains = [0.92, 0.74, 0.50];
+      for (var pi = 0; pi < 3; pi++) {
+        try {
+          var pt = t0 + pulseTimes[pi];
+          var plast = pi === 2;
+          var pdur = plast ? 0.15 : 0.075;
+          var plen = Math.floor(ctx.sampleRate * (pdur + 0.02));
+          var pbuf = ctx.createBuffer(1, plen, ctx.sampleRate);
+          var pd = pbuf.getChannelData(0);
+          for (var j = 0; j < plen; j++) pd[j] = Math.random() * 2 - 1;
+          var pn = ctx.createBufferSource(); pn.buffer = pbuf;
+          var pbp = ctx.createBiquadFilter(); pbp.type = 'bandpass';
+          pbp.Q.setValueAtTime(plast ? 1.7 : 2.0, pt);
+          pbp.frequency.setValueAtTime(pulseFreqs[pi], pt);
+          pbp.frequency.exponentialRampToValueAtTime(pulseFreqs[pi] * (plast ? 1.7 : 1.5), pt + pdur);
+          var pg = ctx.createGain();
+          pg.gain.setValueAtTime(0.0001, pt);
+          pg.gain.exponentialRampToValueAtTime(pulseGains[pi], pt + 0.008);
+          pg.gain.exponentialRampToValueAtTime(0.0001, pt + pdur);
+          pn.connect(pbp); pbp.connect(pg); pg.connect(master);
+          pn.start(pt); pn.stop(pt + pdur + 0.02);
+          /* 리펄서 추진 피치: 짧은 톱니 스윕을 좁은 밴드패스로 눌러 금속성 추진음만 남김 */
+          var posc = ctx.createOscillator(); posc.type = 'sawtooth';
+          posc.frequency.setValueAtTime(pulseFreqs[pi] * 0.25, pt);
+          posc.frequency.exponentialRampToValueAtTime(pulseFreqs[pi] * 0.45, pt + pdur);
+          var pbp2 = ctx.createBiquadFilter(); pbp2.type = 'bandpass';
+          pbp2.Q.setValueAtTime(3.0, pt);
+          pbp2.frequency.setValueAtTime(pulseFreqs[pi], pt);
+          pbp2.frequency.exponentialRampToValueAtTime(pulseFreqs[pi] * 1.4, pt + pdur);
+          var pg2 = ctx.createGain();
+          pg2.gain.setValueAtTime(0.0001, pt);
+          pg2.gain.exponentialRampToValueAtTime(pulseGains[pi] * 0.42, pt + 0.008);
+          pg2.gain.exponentialRampToValueAtTime(0.0001, pt + pdur);
+          posc.connect(pbp2); pbp2.connect(pg2); pg2.connect(master);
+          posc.start(pt); posc.stop(pt + pdur + 0.01);
+        } catch (ep) {}
+      }
+      /* ②-b 에어 스우시 테일 (0.22 ~ 0.36초): 3박자 뒤 슈트가 날아오르는 잔향 */
+      try {
+        var slen = Math.floor(ctx.sampleRate * 0.16);
+        var sbuf = ctx.createBuffer(1, slen, ctx.sampleRate);
+        var sd = sbuf.getChannelData(0);
+        for (var si = 0; si < slen; si++) sd[si] = Math.random() * 2 - 1;
+        var sn = ctx.createBufferSource(); sn.buffer = sbuf;
+        var sbp = ctx.createBiquadFilter(); sbp.type = 'bandpass';
+        sbp.Q.setValueAtTime(1.1, t0 + 0.22);
+        sbp.frequency.setValueAtTime(2600, t0 + 0.22);
+        sbp.frequency.exponentialRampToValueAtTime(5200, t0 + 0.36);
+        var sg = ctx.createGain();
+        sg.gain.setValueAtTime(0.0001, t0 + 0.22);
+        sg.gain.exponentialRampToValueAtTime(0.22, t0 + 0.24);
+        sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.36);
+        sn.connect(sbp); sbp.connect(sg); sg.connect(master);
+        sn.start(t0 + 0.22); sn.stop(t0 + 0.37);
+      } catch (e3) {}
+      /* ③ 저역 추진 험 스웰 (0.02 ~ 0.48초): 리펄서 추진감 — sine 70→140Hz + 2배 배음, lowpass 320Hz */
+      try {
+        var hum = ctx.createOscillator(); hum.type = 'sine';
+        hum.frequency.setValueAtTime(70, t0 + 0.02);
+        hum.frequency.exponentialRampToValueAtTime(140, t0 + 0.22);
+        hum.frequency.exponentialRampToValueAtTime(92, t0 + 0.46);
+        var harm = ctx.createOscillator(); harm.type = 'triangle';
+        harm.frequency.setValueAtTime(140, t0 + 0.02);
+        harm.frequency.exponentialRampToValueAtTime(280, t0 + 0.22);
+        harm.frequency.exponentialRampToValueAtTime(184, t0 + 0.46);
+        var hg = ctx.createGain(); hg.gain.setValueAtTime(0.22, t0 + 0.02);
+        var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(320, t0); lp.Q.setValueAtTime(0.7, t0);
+        var eg = ctx.createGain();
+        eg.gain.setValueAtTime(0.0001, t0 + 0.02);
+        eg.gain.exponentialRampToValueAtTime(0.40, t0 + 0.18);
+        eg.gain.setValueAtTime(0.40, t0 + 0.22);
+        eg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.48);
+        hum.connect(lp); harm.connect(hg); hg.connect(lp); lp.connect(eg); eg.connect(master);
+        hum.start(t0 + 0.02); hum.stop(t0 + 0.49);
+        harm.start(t0 + 0.02); harm.stop(t0 + 0.49);
+      } catch (e2) {}
+      try { document.dispatchEvent(new CustomEvent('env:gate-chime', {detail: {volume: 0.30, kind: 'suit-flight', pulses: 3, oscillators: 5, noise: 5}})); } catch (e4) {}
+    } catch (e) {}
+  }
+
+
+  /* ── 로그인 성공 → 대문 닫고 포털 표시(권한 적용 · 입장음 · BGM 시작 이벤트) ── */
+  function enterPortal(role, opts) {
+    opts = opts || {};
+    if (loggingOut) return;
+    if (currentRole === role && portal.hidden === false && gate.hidden) return;
+    applyRole(role);
+    if (!gate.hidden) {
+      if (leaving) return;
+      leaving = true;
+      clearError();
+      if (input) { input.value = ''; try { input.blur(); } catch (e0) {} }
+      if (opts.chime) playGateChime();
+      gate.classList.remove('gate-enter');
+      gate.classList.add('gate-out');
+      setTimeout(function () {
+        leaving = false;
+        showPortal(true);
+        try { document.dispatchEvent(new Event('env:gate-enter')); } catch (e) {}
+      }, 320);
+    } else {
+      showPortal(false);
+      try { document.dispatchEvent(new Event('env:gate-enter')); } catch (e) {}
+    }
+  }
+
+  /* ── 로그아웃(signOut) — 로컬 세션만 해제 후 새로고침해 대문으로 복귀 ── */
+  function logout() {
+    if (loggingOut) return;
+    loggingOut = true;
+    if (logoutBtn) logoutBtn.disabled = true;
+    var reload = function () { try { window.location.reload(); } catch (e) {} };
+    if (sb && sb.auth) sb.auth.signOut({ scope: 'local' }).then(reload, reload);
+    else reload();
+  }
+  if (logoutBtn) logoutBtn.addEventListener('click', logout);
+
+  /* ── 아이디 + 비밀번호 로그인 (Enter 제출 지원 · 로딩 중 중복 클릭 차단) ── */
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy || leaving || loggingOut || gate.hidden) return;
+    clearError();
+    var email = toEmail(idInput.value);
+    var pw = input.value;
+    if (!email) { showError('아이디를 입력해 주세요.'); try { idInput.focus(); } catch (e0) {} return; }
+    if (!pw) { showError('비밀번호를 입력해 주세요.'); try { input.focus(); } catch (e1) {} return; }
+    if (!sb) { showError('인증 모듈을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.'); return; }
+    setBusy(true);
+    sb.auth.signInWithPassword({ email: email, password: pw }).then(function (res) {
+      setBusy(false);
+      if (!res || res.error || !res.data || !res.data.session) {
+        var emsg = (res && res.error && res.error.message) ? String(res.error.message) : '';
+        var ecode = (res && res.error && res.error.code) ? String(res.error.code) : '';
+        var ename = (res && res.error && res.error.name) ? String(res.error.name) : '';
+        if (/rate limit|too many/i.test(emsg) || ecode === '429' || ecode === 'over_email_send_rate_limit') showError('로그인 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.');
+        else if (/fetch|network|load failed|timeout/i.test(emsg) || /RetryableFetch/i.test(ename) || (res && res.error && res.error.status === 0)) showError('네트워크 오류가 발생했습니다. 연결을 확인하고 다시 시도해 주세요.');
+        else if (/invalid|credential/i.test(emsg + ' ' + ecode)) showError(MSG_INVALID);
+        else showError('로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+        try { input.focus(); input.select(); } catch (e2) {}
+        return;
+      }
+      var user = res.data.user || (res.data.session && res.data.session.user) || {};
+      var role = roleFromEmail(user.email);
+      if (!role) {
+        try { sb.auth.signOut({ scope: 'local' }); } catch (e3) {}
+        showError('허용되지 않은 계정입니다.');
+        return;
+      }
+      enterPortal(role, { chime: true });
+    }).catch(function () {
+      setBusy(false);
+      showError('네트워크 오류가 발생했습니다. 연결을 확인하고 다시 시도해 주세요.');
+    });
+  });
+
+  idInput.addEventListener('input', function () { if (err && err.classList.contains('on')) clearError(); });
+  input.addEventListener('input', function () { if (err && err.classList.contains('on')) clearError(); });
+  if (pwRow) pwRow.addEventListener('animationend', function (e) {
+    if (e.animationName === 'gateShake') pwRow.classList.remove('shake');
+  });
+  form.addEventListener('animationend', function (e) {
+    if (e.target !== form) return;
+    if (e.animationName === 'gateFormIn') gate.classList.remove('gate-enter');
+  });
+
+  /* ── 모바일 가상 키보드: 보이는 영역(visualViewport)을 기준으로 맞춘다 ── */
+  var vv = window.visualViewport;
+  function fitViewport() {
+    if (!gate || gate.hidden) return;
+    var h = vv ? vv.height : window.innerHeight;
+    var top = vv ? vv.offsetTop : 0;
+    gate.style.setProperty('--vvh', Math.round(h) + 'px');
+    gate.style.top = Math.round(top) + 'px';
+  }
+  if (vv) { vv.addEventListener('resize', fitViewport); vv.addEventListener('scroll', fitViewport); }
+  window.addEventListener('resize', fitViewport);
+  window.addEventListener('orientationchange', function () { setTimeout(fitViewport, 150); });
+
+  /* DP2 뒤로가기: 히스토리 복원으로 panel-jugu 가 숨겨지지 않게 고정 */
+  window.addEventListener('popstate', function () {
+    if (currentRole !== 'DP2') return;
+    var pj = document.getElementById('panel-jugu');
+    if (pj && pj.hidden) {
+      pj.hidden = false;
+      try {
+        var prev = (history.state && typeof history.state === 'object') ? history.state : {};
+        var st = {}; Object.keys(prev).forEach(function (k) { st[k] = prev[k]; });
+        st.envp = 1; st.tab = 'jugu';
+        history.replaceState(st, '', location.pathname + location.search);
+      } catch (e) {}
+    }
+  });
+
+  /* ── 세션 감시: 다른 탭 로그인/로그아웃·세션 만료 반영 ── */
+  if (sb && sb.auth && typeof sb.auth.onAuthStateChange === 'function') {
+    sb.auth.onAuthStateChange(function (event, session) {
+      try {
+        if (event === 'SIGNED_OUT') {
+          if (!loggingOut && currentRole) window.location.reload();
+        } else if (event === 'SIGNED_IN' && session && session.user && !currentRole && !busy && !loggingOut) {
+          var role = roleFromEmail(session.user.email);
+          if (role) setTimeout(function () { enterPortal(role, { chime: false }); }, 0);
+        }
+      } catch (e) {}
+    });
+  }
+
+  /* ── 시작: getSession 으로 로그인 세션 복구, 없으면 대문 표시 ── */
+  function boot() {
+    showGate();
+    if (!sb) {
+      showError('인증 모듈을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.');
+      return;
+    }
+    sb.auth.getSession().then(function (res) {
+      var session = res && res.data ? res.data.session : null;
+      var role = session && session.user ? roleFromEmail(session.user.email) : null;
+      if (role) { enterPortal(role, { chime: false }); return; }
+      if (session) { try { sb.auth.signOut({ scope: 'local' }); } catch (e) {} }
+      showGate();
+    }).catch(function () { showGate(); });
+  }
+  boot();
+})();
+</script>
+<script>
+/* ══════════ 포털홈 BGM — 사이버틱·전문가용 Suno 5곡 랜덤 재생 · 입장 후 재생 · 볼륨 0.33 · JuGu 포털홈 BGM 컨트롤과 동일 UX ══════════
+   · 입장대문(ENTER PORTAL / 비밀번호 창)에서는 절대 재생하지 않는다(env:gate-enter 이벤트 또는 세션 입장 상태에서만 시작).
+   · 5곡(인스트루멘탈 사이버·테크 앰비언트) 중 1곡을 랜덤 선택해 재생하고, 곡이 끝나면 다음 랜덤 곡으로 자동 전환한다.
+   · 첫 터치 재개(자동재생 차단 환경), 탭 전환 시 일시정지·복귀, 450ms 페이드인/아웃. */
+(function () {
+  'use strict';
+  var audio = document.getElementById('bgm');
+  var toggle = document.getElementById('bgm-toggle');
+  var gate = document.getElementById('gate');
+  if (!audio || !toggle) return;
+
+  var BGM_KEY = 'env.bgm.v1';   /* '0' = 끄기(OFF), 그 외 = 재생(ON) */
+  var VOLUME = 0.33;
+  var FADE_MS = 450;
+  var muted = false;
+  try { muted = localStorage.getItem(BGM_KEY) === '0'; } catch (e) {}
+
+  /* 사이버틱·전문가용 Suno 인스트루멘탈 5곡 — 포털홈 진입 시 랜덤 1곡, 곡 종료 시 다음 랜덤 곡 */
+  var BGM_TRACKS = [
+    { f: './assets/bgm/portal_bgm_01_cyber_pulse.mp3',   t: 'Cyber Pulse' },
+    { f: './assets/bgm/portal_bgm_02_command_bridge.mp3', t: 'Command Bridge' },
+    { f: './assets/bgm/portal_bgm_03_control_room.mp3',  t: 'Control Room' },
+    { f: './assets/bgm/portal_bgm_04_neon_foundry.mp3',  t: 'Neon Foundry' },
+    { f: './assets/bgm/portal_bgm_05_data_horizon.mp3',  t: 'Data Horizon' }
+  ];
+  var trackIdx = -1;
+  audio.loop = false;
+  audio.volume = 0;
+  audio.preload = 'none';
+
+  var stateEl = toggle.querySelector('.bgm-state');
+  var songEl = toggle.querySelector('.bgm-song');
+  function pickTrack() {
+    if (BGM_TRACKS.length < 2) { trackIdx = 0; return BGM_TRACKS[0]; }
+    var i;
+    do { i = Math.floor(Math.random() * BGM_TRACKS.length); } while (i === trackIdx);
+    trackIdx = i; return BGM_TRACKS[i];
+  }
+  function setTrack(tr) {
+    try { audio.src = tr.f; audio.load(); } catch (e) {}
+    if (songEl) songEl.textContent = tr.t;
+    try { toggle.title = '포털홈 배경음악 — ' + tr.t + ' (사이버틱·전문가용 5곡 랜덤) 켜기 / 끄기'; } catch (e) {}
+    audio.setAttribute('data-track', tr.f);
+    audio.setAttribute('data-track-title', tr.t);
+  }
+  function nextTrack() {
+    var tr = pickTrack(); setTrack(tr);
+  }
+  var fadeTimer = null;
+  var gestureArmed = false;
+  var resumeOnShow = false;
+  var started = false;
+
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+
+  function syncPlaying() {
+    var playing = !audio.paused;
+    toggle.classList.toggle('is-playing', playing);
+    toggle.setAttribute('data-playing', playing ? 'true' : 'false');
+    if (stateEl) stateEl.textContent = muted ? 'OFF' : (playing ? 'ON' : 'PAUSE');
+    if (muted) toggle.setAttribute('aria-label', '배경음악 꺼짐 — 누르면 켜기');
+    else if (playing) toggle.setAttribute('aria-label', '배경음악 재생 중 — 누르면 끄기');
+    else toggle.setAttribute('aria-label', '배경음악 일시정지 — 누르면 끄기');
+  }
+
+  function setButton() {
+    toggle.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    syncPlaying();
+  }
+
+  ['play', 'playing', 'pause', 'ended', 'emptied', 'abort'].forEach(function (evt) {
+    audio.addEventListener(evt, syncPlaying);
+  });
+  /* 곡 종료 → 다음 랜덤 곡 자동 전환 */
+  audio.addEventListener('ended', function () {
+    if (!started || muted || document.hidden) return;
+    nextTrack();
+    setTimeout(function () { if (started && !muted && !document.hidden && audio.paused) play(); }, 40);
+  });
+
+  function stopFade() { if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; } }
+
+  function fadeIn() {
+    stopFade();
+    try { audio.volume = 0; } catch (e) {}
+    var t0 = now();
+    fadeTimer = setInterval(function () {
+      var k = Math.min(1, (now() - t0) / FADE_MS);
+      try { audio.volume = Math.max(0, Math.min(1, VOLUME * k)); } catch (e) {}
+      if (k >= 1) stopFade();
+    }, 40);
+  }
+
+  function play() {
+    if (!started || muted || document.hidden) return;
+    if (!audio.paused) { disarmGesture(); return; }
+    if (trackIdx < 0) nextTrack();   /* 입장 후 첫 재생: 5곡 중 랜덤 1곡 */
+    stopFade();
+    try { audio.volume = 0; } catch (e) {}
+    var p = null;
+    try { p = audio.play(); } catch (e) { p = null; }
+    if (p && typeof p.then === 'function') {
+      p.then(function () {
+        if (muted || !started) { try { audio.pause(); } catch (e) {} return; }
+        fadeIn(); disarmGesture();
+      }).catch(function () { armGesture(); });
+    } else {
+      fadeIn(); disarmGesture();
+    }
+  }
+
+  function pause() {
+    stopFade();
+    try { audio.pause(); } catch (e) {}
+    try { audio.volume = 0; } catch (e) {}
+  }
+
+  function onGesture(ev) {
+    if (ev && ev.target && ev.target.closest && ev.target.closest('#bgm-toggle')) return;
+    if (!started || muted || document.hidden) { disarmGesture(); return; }
+    if (audio.paused) play(); else disarmGesture();
+  }
+  function armGesture() {
+    if (gestureArmed) return;
+    gestureArmed = true;
+    document.addEventListener('click', onGesture, true);
+    document.addEventListener('pointerdown', onGesture, true);
+    document.addEventListener('keydown', onGesture, true);
+    document.addEventListener('touchstart', onGesture, true);
+  }
+  function disarmGesture() {
+    if (!gestureArmed) return;
+    gestureArmed = false;
+    document.removeEventListener('click', onGesture, true);
+    document.removeEventListener('pointerdown', onGesture, true);
+    document.removeEventListener('keydown', onGesture, true);
+    document.removeEventListener('touchstart', onGesture, true);
+  }
+
+  function start() {
+    if (!gate || gate.hidden) { started = true; if (!muted) play(); }
+  }
+
+  function toggleBgm() {
+    muted = !muted;
+    try { localStorage.setItem(BGM_KEY, muted ? '0' : '1'); } catch (e) {}
+    setButton();
+    if (muted) { disarmGesture(); pause(); } else { play(); }
+  }
+
+  toggle.addEventListener('click', toggleBgm);
+
+  /* 게이트 입장(제스처 안) — 여기서부터 BGM 시작 */
+  document.addEventListener('env:gate-enter', function () {
+    started = true;
+    if (!muted) play();
+  });
+
+  /* 탭 전환 시 일시정지, 돌아오면 복귀 */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (!audio.paused) { resumeOnShow = true; stopFade(); try { audio.pause(); } catch (e) {} try { audio.volume = 0; } catch (e2) {} }
+    } else if (resumeOnShow) {
+      resumeOnShow = false;
+      if (started && !muted) play();
+    }
+  });
+  window.addEventListener('pagehide', function () { stopFade(); try { audio.pause(); } catch (e) {} });
+  window.addEventListener('pageshow', function () { if (started && !muted && !document.hidden) play(); });
+
+  render();
+  function render() { setButton(); }
+
+  /* 세션 입장 상태로 새로고침된 경우(게이트 건너뜀) — 포털홈부터 재생 시도, 차단 시 첫 터치에 재개 */
+  start();
+})();
+</script>
+<script>
+/* ══════════ 푸터 © 2027 JUGU 영역 — 숨은 이동(겉으로 보이는 링크·힌트 없음) ══════════
+   · PC: 더블클릭(dblclick)  · 모바일: 350ms 이내 같은 자리 2회 탭(touchend) → https://onenieks-maker.github.io/JuGu/
+   · touch-action: manipulation 으로 모바일 브라우저의 더블탭 확대가 동작을 가로채지 않게 한다 */
+(function () {
+  'use strict';
+  var TARGET = 'https://onenieks-maker.github.io/JuGu/';
+  var lastGo = 0;
+  function go() {
+    var now = Date.now(); if (now - lastGo < 900) return; lastGo = now;
+    try { if (window.getSelection) { var s = window.getSelection(); if (s && s.removeAllRanges) s.removeAllRanges(); } } catch (e0) {}
+    try { window.location.assign(TARGET); } catch (e) {}
+  }
+  var els = document.querySelectorAll('.footer-copy, .gf-copy');
+  Array.prototype.forEach.call(els, function (el) {
+    el.style.touchAction = 'manipulation';
+    el.addEventListener('dblclick', function (ev) { ev.preventDefault(); go(); });
+    var lastT = 0, lx = 0, ly = 0;
+    el.addEventListener('touchend', function (ev) {
+      var t = ev.changedTouches && ev.changedTouches[0]; if (!t) return;
+      var now = Date.now();
+      if (lastT && now - lastT <= 350 && Math.abs(t.clientX - lx) <= 28 && Math.abs(t.clientY - ly) <= 28) {
+        ev.preventDefault(); lastT = 0; go(); return;
+      }
+      lastT = now; lx = t.clientX; ly = t.clientY;
+    }, { passive: false });
+  });
+})();
+</script>
+</body>
+</html>

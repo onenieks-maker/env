@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script src="../assets/env-auth-guard.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M9 21V11h3l4 6 4-6h3v10h-3v-5l-4 6-4-6v5H9Z' fill='%2334d399'/%3E%3C/svg%3E">
+<title>IWAP Zero-Cost AI 폐수처리 관제 — 10장 공식 프레젠테이션</title>
+<style>
+/* ══════════════════════════════════════════════════════════════
+   IWAP Zero-Cost AI 폐수처리 관제 — 10장 공식 프레젠테이션
+   · 1280×720 논리 캔버스(16:9)를 화면에 맞게 transform:scale
+   · 키보드 ←/→ · 버튼 · 모바일 스와이프 · Portal HOME
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0a1020; --card:#13203c; --card2:#18294b; --line:#2a3d66; --line2:#334a77;
+  --text:#f2f6ff; --muted:#a9b8d8; --dim:#7f91b6;
+  --emer:#34d399; --cyan:#22d3ee; --violet:#a78bfa; --amber:#fbbf24; --red:#f87171; --blue:#60a5fa;
+  --topH:52px; --botH:56px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;background:#05080f;color:var(--text);overflow:hidden;
+  font-family:"Pretendard","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
+img{display:block;}
+
+/* ── 상단 바 ─────────────────────────────────────────── */
+#topbar{position:fixed;left:0;right:0;top:0;height:var(--topH);z-index:40;display:flex;align-items:center;gap:8px;padding:0 14px;
+  background:rgba(8,14,30,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);}
+#topbar .brand{display:flex;align-items:center;gap:9px;margin-left:4px;margin-right:4px;min-width:0;}
+#topbar .mark{width:30px;height:30px;border-radius:9px;background:var(--emer);color:#061022;font-weight:900;font-size:11px;
+  display:grid;place-items:center;flex:none;}
+#topbar .ttl{font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#topbar .ttl small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);margin-top:1px;}
+#topbar .sp{flex:1;}
+.tbtn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--text);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:background .15s,border-color .15s,transform .08s;flex:none;}
+.tbtn:hover{background:var(--card2);border-color:#3c5a92;}
+.tbtn:active{transform:scale(.97);}
+.tbtn.em{border-color:#1e6b57;color:var(--emer);} .tbtn.em:hover{background:#0f2b2a;}
+.tbtn.cy{border-color:#1b5a73;color:var(--cyan);} .tbtn.cy:hover{background:#0c2533;}
+.tbtn.am{border-color:#6b531b;color:var(--amber);} .tbtn.am:hover{background:#2a2312;}
+.tbtn.home{background:transparent;}
+.tbtn kbd{font-family:inherit;font-size:9px;font-weight:700;color:var(--dim);border:1px solid var(--line);border-radius:4px;
+  padding:0 4px;line-height:14px;background:#0c1730;}
+.lbl-xs{display:none;}
+#progress{position:fixed;left:0;top:var(--topH);height:2px;background:linear-gradient(90deg,var(--emer),var(--cyan));z-index:41;
+  width:10%;transition:width .25s ease;}
+
+/* ── 무대 (16:9) ─────────────────────────────────────── */
+#viewport{position:fixed;left:0;right:0;top:var(--topH);bottom:var(--botH);overflow:hidden;
+  background:radial-gradient(1200px 600px at 50% -10%,#0e1c3a 0%,#05080f 70%);}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
+  transform:translate(-50%,-50%) scale(1);border-radius:10px;overflow:hidden;
+  box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(90,120,180,.25);}
+.slide{position:absolute;inset:0;width:1280px;height:720px;display:none;overflow:hidden;
+  background:url(./assets/bg_content.png) center/cover no-repeat;color:var(--text);}
+.slide.active{display:block;animation:slideIn .22s ease both;}
+@keyframes slideIn{from{opacity:.35;transform:translateX(10px);}to{opacity:1;transform:none;}}
+.s-cover{background-image:url(./assets/bg_title.png);}
+.s-close{background-image:url(./assets/bg_close.png);}
+
+/* ── 공통 ─────────────────────────────────────────────── */
+.hd{position:absolute;left:64px;top:38px;right:64px;display:flex;gap:14px;}
+.hd .bar{width:6px;height:50px;border-radius:3px;background:var(--emer);margin-top:2px;flex:none;}
+.hd .kicker{font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:var(--cyan);line-height:1.2;}
+.hd h2{margin:2px 0 1px;font-size:24.5px;font-weight:800;letter-spacing:-.6px;line-height:1.2;color:var(--text);}
+.hd .sub{font-size:10.8px;color:var(--muted);line-height:1.3;}
+.ft{position:absolute;left:64px;right:64px;bottom:14px;height:26px;border-top:1px solid var(--line);padding-top:8px;
+  display:flex;justify-content:space-between;align-items:flex-start;font-size:9px;color:var(--dim);}
+.ft b{color:var(--muted);font-weight:800;}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:999px;
+  font-size:10px;font-weight:800;border:1px solid var(--line);background:var(--card);white-space:nowrap;}
+.pill.em{color:var(--emer);background:#102b25;border-color:#1e6b57;}
+.pill.cy{color:var(--cyan);background:#0c2533;border-color:#1b5a73;}
+.pill.vi{color:var(--violet);background:#1e1b3a;border-color:#4c3d8a;}
+.pill.am{color:var(--amber);background:#2a2312;border-color:#6b531b;}
+.pill.rd{color:var(--red);background:#3a151a;border-color:#7f1d1d;}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;}
+.shotcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;}
+.shotcard img{width:100%;border-radius:7px;border:1px solid var(--line2);display:block;}
+.cap{font-size:9.2px;color:var(--muted);margin-top:10px;line-height:1.35;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;height:54px;display:flex;align-items:center;
+  padding:0 16px;gap:6px;font-size:9.8px;color:var(--muted);}
+.stat b{font-size:19px;font-weight:800;line-height:1;white-space:nowrap;}
+.stat .em{color:var(--emer);} .stat .cy{color:var(--cyan);} .stat .vi{color:var(--violet);} .stat .am{color:var(--amber);} .stat .rd{color:var(--red);}
+
+/* ══════════ S1 표지 ══════════ */
+.s1-brand{position:absolute;left:64px;top:52px;display:flex;gap:12px;align-items:center;}
+.s1-logo{width:44px;height:44px;border-radius:11px;background:var(--emer);color:#061022;font-weight:900;font-size:17px;
+  display:grid;place-items:center;flex:none;}
+.s1-b1{font-size:12px;font-weight:800;letter-spacing:.1px;}
+.s1-b2{font-size:10.5px;color:var(--muted);margin-top:3px;}
+.s1-video{position:absolute;right:64px;top:52px;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 16px;border-radius:999px;
+  border:1px solid #1e6b57;background:#102b25;color:var(--emer);font-size:11.5px;font-weight:800;cursor:pointer;
+  transition:background .15s,transform .08s;}
+.s1-video:hover{background:#143c33;} .s1-video:active{transform:scale(.97);}
+.s1-video small{font-size:9.5px;font-weight:700;color:var(--muted);}
+.s1-kick{position:absolute;left:64px;top:146px;font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--emer);}
+.s1-title{position:absolute;left:64px;top:166px;width:600px;}
+.s1-title .a{font-size:48px;font-weight:900;letter-spacing:-1px;line-height:1.0;color:var(--emer);}
+.s1-title .b{font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.15;margin-top:4px;}
+.s1-bar{position:absolute;left:64px;top:330px;width:96px;height:4px;border-radius:2px;background:var(--emer);}
+.s1-slogan{position:absolute;left:64px;top:350px;width:570px;font-size:18.5px;font-weight:800;line-height:1.3;letter-spacing:-.3px;}
+.s1-slogan .ew{color:var(--cyan);} .s1-slogan .ll{color:var(--violet);} .s1-slogan .iw{color:var(--emer);}
+.s1-chips{position:absolute;left:64px;top:492px;display:flex;gap:10px;}
+.s1-chips .pill{height:32px;font-size:10.5px;padding:0 18px;}
+.s1-note{position:absolute;left:64px;top:545px;font-size:10.5px;font-weight:700;color:var(--muted);}
+.s1-url{position:absolute;left:64px;top:640px;font-size:9.5px;color:var(--dim);}
+.s1-shot{position:absolute;left:660px;top:160px;width:564px;}
+.s1-shot .shotcard{padding:8px;}
+.s1-cap{font-size:9.2px;color:var(--muted);margin-top:10px;line-height:1.4;}
+
+/* ══════════ S2 문제 ══════════ */
+.s2-cards{position:absolute;left:64px;top:154px;display:grid;grid-template-columns:repeat(3,368px);gap:16px;}
+.s2-card{height:246px;padding:20px 22px;}
+.s2-card h3{margin:12px 0 0;font-size:16.5px;font-weight:800;line-height:1.2;letter-spacing:-.3px;min-height:40px;}
+.s2-items{list-style:none;margin:8px 0 0;padding:0;}
+.s2-items li{position:relative;padding-left:16px;font-size:10.2px;color:var(--muted);line-height:1.28;margin-bottom:9px;}
+.s2-items li::before{content:"";position:absolute;left:0;top:4px;width:6px;height:6px;border-radius:2px;background:var(--pc,#fbbf24);}
+.s2-so{position:absolute;left:64px;top:424px;width:1152px;height:222px;padding:22px 28px;background:#0d1a33;}
+.s2-so .k{font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:var(--emer);}
+.s2-so h3{margin:8px 0 0;font-size:21px;font-weight:800;letter-spacing:-.4px;line-height:1.25;}
+.s2-boxes{position:absolute;left:28px;right:28px;top:92px;display:grid;grid-template-columns:repeat(3,354px);gap:16px;}
+.s2-box{height:102px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:12px 18px;}
+.s2-box .v{font-size:25px;font-weight:800;line-height:1.1;}
+.s2-box .v span{font-size:11.5px;font-weight:800;color:var(--text);margin-left:8px;}
+.s2-box .d{font-size:9.8px;color:var(--muted);line-height:1.25;margin-top:7px;}
+
+/* ══════════ S3 아키텍처 ══════════ */
+.s3-cards{position:absolute;left:64px;top:150px;display:grid;grid-template-columns:repeat(3,340px);column-gap:74px;}
+.s3-card{height:364px;padding:20px 22px;}
+.s3-card .nm{font-size:36px;font-weight:900;margin-top:10px;line-height:1.05;}
+.s3-card .role{font-size:13px;font-weight:800;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.s3-card hr{border:0;border-top:1px solid var(--line);margin:14px 0 14px;}
+.s3-card ul{list-style:none;margin:0;padding:0;}
+.s3-card li{position:relative;padding-left:16px;font-size:10px;color:var(--muted);line-height:1.25;margin-bottom:11px;}
+.s3-card li::before{content:"";position:absolute;left:0;top:4px;width:6px;height:6px;border-radius:2px;background:var(--ac);}
+.s3-card .tag{position:absolute;left:22px;bottom:18px;font-size:8.8px;font-weight:800;letter-spacing:1.2px;color:var(--dim);}
+.s3-arrow{position:absolute;top:304px;width:52px;height:52px;border-radius:50%;background:var(--card2);border:1.6px solid var(--emer);
+  display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--emer);}
+.s3-slogan{position:absolute;left:64px;top:540px;width:1152px;height:86px;display:flex;align-items:center;justify-content:center;
+  background:#0d1a33;border:1.3px solid #1e6b57;border-radius:14px;font-size:17px;font-weight:800;letter-spacing:-.3px;position:absolute;}
+.s3-slogan::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:3px;background:var(--emer);}
+.s3-slogan .ew{color:var(--cyan);} .s3-slogan .ll{color:var(--violet);} .s3-slogan .iw{color:var(--emer);}
+
+/* ══════════ S4 Zero-Cost 연동 ══════════ */
+.s4-flow{position:absolute;left:64px;top:150px;display:grid;grid-template-columns:repeat(4,270px);column-gap:24px;}
+.s4-step{height:184px;padding:16px 18px;position:relative;}
+.s4-step .no{font-size:20px;font-weight:800;line-height:1.2;}
+.s4-step h3{margin:6px 0 0;font-size:15px;font-weight:800;letter-spacing:-.2px;}
+.s4-step p{margin:10px 0 0;font-size:9.2px;color:var(--muted);line-height:1.32;}
+.s4-step::after{content:"›";position:absolute;right:-23px;top:72px;font-size:24px;font-weight:800;color:var(--dim);}
+.s4-step:last-child::after{display:none;}
+.s4-panels{position:absolute;left:64px;top:358px;width:1152px;display:grid;grid-template-columns:564px 568px;column-gap:20px;}
+.s4-panel{height:224px;padding:18px 26px;}
+.s4-panel.em{border-color:#1e6b57;border-width:1.3px;} .s4-panel.cy{border-color:#1b5a73;border-width:1.3px;}
+.s4-panel .k{font-size:10px;font-weight:800;letter-spacing:1.3px;}
+.s4-panel .big{font-size:30px;font-weight:800;line-height:1.1;margin-top:6px;letter-spacing:-.4px;}
+.s4-panel .big b{font-size:38px;}
+.s4-panel .lead{font-size:12px;font-weight:800;margin-top:8px;}
+.s4-panel .sml{font-size:9.8px;color:var(--muted);margin-top:8px;line-height:1.25;}
+.s4-panel .pills{display:flex;gap:8px;margin-top:12px;}
+.s4-panel .pill{height:26px;font-size:9.3px;}
+.s4-strip{position:absolute;left:64px;top:596px;width:1152px;height:46px;display:flex;align-items:center;padding:0 24px;
+  background:#0d1a33;border:1px solid var(--line);border-radius:10px;font-size:10.2px;color:var(--muted);}
+.s4-strip b{color:var(--emer);font-size:10.5px;margin-right:6px;}
+
+/* ══════════ S5 3D 트윈 ══════════ */
+.s5-shot{position:absolute;left:56px;top:136px;width:664px;}
+.s5-cap{position:absolute;left:64px;top:560px;width:648px;font-size:9.2px;color:var(--muted);line-height:1.35;}
+.s5-list{position:absolute;left:746px;top:142px;width:470px;}
+.s5-item{margin-bottom:10px;}
+.s5-item .t{position:relative;padding-left:16px;font-size:12.3px;font-weight:800;line-height:1.25;}
+.s5-item .t::before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:2px;background:var(--emer);}
+.s5-item .d{margin:2px 0 0 16px;font-size:9.8px;color:var(--muted);line-height:1.35;}
+.s5-stats{position:absolute;left:64px;top:600px;display:grid;grid-template-columns:repeat(4,277px);gap:14px;}
+
+/* ══════════ S6 IES 10 ══════════ */
+.s6-shot{position:absolute;left:56px;top:136px;width:664px;}
+.s6-cap{position:absolute;left:64px;top:560px;width:648px;font-size:9.2px;color:var(--muted);line-height:1.35;}
+.s6-chips{position:absolute;left:748px;top:148px;width:470px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;}
+.s6-chip{height:27px;border-radius:8px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;
+  justify-content:center;font-size:9.4px;font-weight:800;white-space:nowrap;}
+.s6-list{position:absolute;left:748px;top:334px;width:468px;}
+.s6-item{margin-bottom:9px;}
+.s6-item .t{position:relative;padding-left:16px;font-size:12px;font-weight:800;line-height:1.25;}
+.s6-item .t::before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:2px;background:var(--red);}
+.s6-item .d{margin:2px 0 0 16px;font-size:9.7px;color:var(--muted);line-height:1.35;}
+.s6-stats{position:absolute;left:64px;top:600px;display:grid;grid-template-columns:repeat(3,368px);gap:24px;}
+
+/* ══════════ S7 실데이터 & TOC ══════════ */
+.s7-shotL{position:absolute;left:56px;top:132px;width:572px;}
+.s7-shotR{position:absolute;left:652px;top:132px;width:572px;}
+.s7-capL{position:absolute;left:64px;top:498px;width:556px;font-size:9.2px;color:var(--muted);line-height:1.35;}
+.s7-capR{position:absolute;left:660px;top:498px;width:556px;font-size:9.2px;color:var(--muted);line-height:1.35;}
+.s7-stats{position:absolute;left:64px;top:542px;display:grid;grid-template-columns:repeat(4,277px);gap:14px;}
+.s7-stats .stat{height:58px;}
+.s7-strip{position:absolute;left:64px;top:614px;width:1152px;height:42px;display:flex;align-items:center;padding:0 20px;
+  background:#0d1a33;border:1px solid var(--line);border-radius:9px;font-size:9.2px;color:var(--muted);white-space:nowrap;overflow:hidden;}
+.s7-strip b{color:var(--emer);font-size:9.4px;}
+
+/* ══════════ S8 AI 리포트 & 안전 ══════════ */
+.s8-left{position:absolute;left:64px;top:150px;width:560px;height:438px;padding:20px 24px;}
+.s8-right{position:absolute;left:648px;top:150px;width:568px;height:438px;padding:20px 28px;border-color:#1e6b57;border-width:1.5px;}
+.s8-left .sub{font-size:10px;color:var(--muted);margin-top:10px;}
+.s8-left .sub b{font-size:13px;color:var(--text);font-weight:800;}
+.s8-step{height:74px;border-radius:12px;background:#0f1a33;border:1px solid var(--line);margin-top:10px;display:flex;align-items:center;
+  padding:0 14px;gap:10px;}
+.s8-step .no{width:32px;font-size:22px;font-weight:800;color:var(--violet);text-align:center;flex:none;}
+.s8-step .t{font-size:12.5px;font-weight:800;}
+.s8-step .d{font-size:9.8px;color:var(--muted);margin-top:3px;line-height:1.25;}
+.s8-warn{height:68px;border-radius:12px;background:#2a2312;border:1px solid #6b531b;margin-top:10px;padding:8px 16px;}
+.s8-warn .a{font-size:12px;font-weight:800;color:var(--amber);}
+.s8-warn .a span{font-size:10px;color:var(--text);font-weight:700;margin-left:6px;}
+.s8-warn .b{font-size:9.2px;color:var(--muted);line-height:1.35;margin-top:4px;}
+.s8-k{font-size:10px;font-weight:800;letter-spacing:1.3px;color:var(--emer);}
+.s8-big{font-size:36px;font-weight:900;color:var(--emer);line-height:1.1;margin-top:6px;}
+.s8-sub{font-size:12.5px;font-weight:800;margin-top:6px;}
+.s8-right hr{border:0;border-top:1px solid var(--line);margin:14px 0;}
+.s8-row{height:52px;border-radius:10px;background:#0f1a33;border:1px solid var(--line);display:flex;align-items:center;gap:12px;
+  padding:0 14px;margin-bottom:8px;font-size:10.5px;font-weight:800;}
+.s8-row .mk{width:22px;text-align:center;font-size:14px;font-weight:800;flex:none;}
+.s8-quote{position:absolute;left:64px;top:606px;width:1152px;height:50px;display:flex;align-items:center;justify-content:center;
+  background:#0d1a33;border:1px solid var(--line);border-radius:10px;font-size:13.5px;font-weight:800;color:var(--muted);}
+
+/* ══════════ S9 비교표 ══════════ */
+.s9-table{position:absolute;left:64px;top:146px;width:1152px;}
+.s9-row{display:grid;grid-template-columns:212px 416px 512px;gap:4px;margin-bottom:6px;}
+.s9-cell{height:52px;border-radius:9px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:0 18px;
+  font-size:10.8px;color:var(--muted);}
+.s9-head .s9-cell{height:44px;font-size:12.5px;font-weight:800;}
+.s9-head .c0{background:#0f1a33;color:var(--muted);}
+.s9-head .c1{background:#2a2312;border-color:#6b531b;color:var(--amber);}
+.s9-head .c2{background:#102b25;border-color:#1e6b57;color:var(--emer);}
+.s9-row .c0{font-size:11.5px;font-weight:800;color:var(--text);}
+.s9-row .c2{border-color:#1e6b57;color:var(--emer);font-size:11.2px;font-weight:800;}
+.s9-row:nth-child(odd) .c0,.s9-row:nth-child(odd) .c1{background:#101c36;}
+.s9-note{position:absolute;left:64px;top:552px;font-size:9.2px;color:var(--dim);}
+.s9-banner{position:absolute;left:64px;top:604px;width:1152px;height:54px;display:flex;align-items:center;justify-content:center;
+  background:#102b25;border:1.3px solid #1e6b57;border-radius:12px;font-size:16px;font-weight:800;color:var(--emer);}
+
+/* ══════════ S10 마무리 ══════════ */
+.s10-kick{position:absolute;left:64px;top:60px;font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--emer);}
+.s10-pre{position:absolute;left:64px;top:92px;font-size:24px;font-weight:800;color:var(--muted);letter-spacing:-.4px;}
+.s10-title{position:absolute;left:64px;top:134px;font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1.1;}
+.s10-title span{color:var(--emer);}
+.s10-bar{position:absolute;left:64px;top:220px;width:96px;height:4px;border-radius:2px;background:var(--emer);}
+.s10-slogan{position:absolute;left:64px;top:240px;font-size:15px;font-weight:800;}
+.s10-cards{position:absolute;left:64px;top:306px;width:1152px;display:grid;grid-template-columns:568px 568px;gap:16px 16px;}
+.s10-card{height:112px;border-radius:14px;padding:14px 20px;}
+.s10-card .pill{height:24px;font-size:9.4px;padding:0 12px;}
+.s10-card .m{font-size:14.5px;font-weight:800;margin-top:8px;line-height:1.2;}
+.s10-card .s{font-size:9.8px;color:var(--muted);margin-top:5px;}
+.s10-foot{position:absolute;left:64px;top:572px;font-size:11px;font-weight:800;color:var(--muted);}
+.s10-note{position:absolute;left:64px;top:600px;font-size:10px;color:var(--dim);}
+.s10-card.s10-video{display:block;cursor:pointer;border-color:#6b531b;transition:background .15s,border-color .15s;}
+.s10-card.s10-video:hover{background:var(--card2);border-color:var(--amber);}
+.s10-play{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 12px;border-radius:999px;
+  background:#2a2312;border:1px solid #6b531b;color:var(--amber);font-size:9.4px;font-weight:800;white-space:nowrap;}
+
+/* ── 하단 바 ─────────────────────────────────────────── */
+#bottombar{position:fixed;left:0;right:0;bottom:0;height:var(--botH);z-index:40;display:flex;align-items:center;gap:10px;padding:0 14px;
+  background:rgba(8,14,30,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px);}
+#bottombar .nav{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--text);font-size:12px;font-weight:800;cursor:pointer;}
+#bottombar .nav:hover{background:var(--card2);}
+#dots{display:flex;gap:6px;align-items:center;margin:0 6px;}
+#dots button{width:22px;height:22px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--dim);
+  font-size:9.5px;font-weight:800;cursor:pointer;padding:0;}
+#dots button.on{background:var(--emer);border-color:var(--emer);color:#052e22;}
+#counter{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;}
+#hint{flex:1;text-align:right;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#hint b{color:var(--muted);}
+
+/* ── 발표 노트 패널 ──────────────────────────────────── */
+#notes{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:94vw;z-index:60;background:#0b1730;border-left:1px solid var(--line);
+  box-shadow:-18px 0 50px rgba(0,0,0,.55);display:flex;flex-direction:column;transform:translateX(104%);transition:transform .24s ease;}
+#notes.open{transform:none;}
+#notes .nh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);}
+#notes .nh b{font-size:12.5px;font-weight:800;}
+#notes .nh small{font-size:9.5px;color:var(--dim);font-weight:600;}
+#notes .nh .x{margin-left:auto;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);
+  font-size:14px;cursor:pointer;}
+#notes .body{flex:1;overflow:auto;padding:14px 18px 24px;font-size:12px;line-height:1.6;color:var(--muted);}
+#notes .body h4{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--text);}
+#notes .body .tip{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;color:var(--dim);line-height:1.5;}
+
+/* ── 도움말 ─────────────────────────────────────────── */
+#help{position:fixed;inset:0;z-index:80;background:rgba(4,8,18,.82);display:none;place-items:center;padding:20px;}
+#help.open{display:grid;}
+#help .box{width:520px;max-width:100%;background:#0c1730;border:1px solid var(--line);border-radius:18px;padding:22px 24px;}
+#help h3{margin:0 0 10px;font-size:16px;}
+#help table{width:100%;border-collapse:collapse;font-size:12px;}
+#help td{padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted);}
+#help td:first-child{width:180px;color:var(--text);font-weight:800;}
+#help kbd{font-family:inherit;font-size:10.5px;font-weight:800;border:1px solid var(--line);background:var(--card);border-radius:5px;
+  padding:1px 6px;margin-right:3px;}
+#help .close{margin-top:14px;width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);
+  font-weight:800;cursor:pointer;}
+
+/* ── 시연영상 모달 ──────────────────────────────────── */
+#videoModal{position:fixed;inset:0;z-index:90;background:rgba(4,8,18,.88);display:none;place-items:center;padding:24px;}
+#videoModal.open{display:grid;}
+#videoModal .vm-box{position:relative;width:min(1040px,96vw);background:#0c1730;border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px;
+  box-shadow:0 24px 80px rgba(0,0,0,.6);}
+#videoModal .vm-h{display:flex;align-items:center;gap:10px;padding:0 4px 10px;}
+#videoModal .vm-h b{font-size:13.5px;font-weight:800;}
+#videoModal .vm-h small{font-size:10.5px;color:var(--muted);}
+#videoModal .vm-x{margin-left:auto;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);
+  font-size:14px;cursor:pointer;}
+#videoModal video{display:block;width:100%;max-height:78vh;border-radius:12px;background:#000;}
+#videoModal video a{color:var(--cyan);text-decoration:underline;}
+
+/* ── 모바일 ─────────────────────────────────────────── */
+@media (max-width: 900px){
+  :root{--topH:48px;--botH:52px;}
+  #topbar{gap:5px;padding:0 8px;overflow-x:auto;}
+  #topbar kbd{display:none;}
+  #topbar .ttl{font-size:11.5px;} #topbar .ttl small{display:none;}
+  .tbtn{padding:0 8px;font-size:10.5px;height:30px;}
+  .tbtn .lbl{display:none;} .lbl-xs{display:inline;}
+  #hint{display:none;}
+  #dots button{width:18px;height:18px;font-size:8.5px;}
+  #notes{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;height:64vh;border-left:none;border-top:1px solid var(--line);
+    border-radius:16px 16px 0 0;transform:translateY(106%);}
+  #notes.open{transform:none;}
+  #rotateHint{display:block;}
+}
+@media (max-width: 520px){ #dots{display:none;} #counter{margin-left:auto;} }
+#rotateHint{display:none;position:fixed;left:50%;bottom:calc(var(--botH) + 10px);transform:translateX(-50%);z-index:35;font-size:10.5px;
+  font-weight:700;color:var(--muted);background:rgba(14,29,54,.9);border:1px solid var(--line);border-radius:999px;padding:5px 12px;
+  white-space:nowrap;pointer-events:none;}
+@media (max-width: 900px) and (orientation: portrait){ #rotateHint{display:block;} }
+
+@page{size:13.333in 7.5in;margin:0;}
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto;}
+  #topbar,#bottombar,#progress,#notes,#help,#rotateHint,#videoModal{display:none !important;}
+  #viewport{position:static;inset:auto;overflow:visible;background:none;height:auto;}
+  #stage{position:static;transform:none !important;width:1280px;height:auto;border-radius:0;box-shadow:none;overflow:visible;}
+  .slide{display:block !important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page;animation:none !important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .slide:last-child{page-break-after:auto;break-after:auto;}
+}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <a class="tbtn home" href="../" title="Portal HOME — JuGu 업무 포털로 돌아가기">🏠 <span class="lbl">Portal HOME</span></a>
+  <div class="brand">
+    <div class="mark">IW</div>
+    <div class="ttl">IWAP Zero-Cost AI 폐수처리 관제<small>10장 공식 프레젠테이션 · EWMA · LLM · IWAP</small></div>
+  </div>
+  <div class="sp"></div>
+  <a class="tbtn am" data-video href="./assets/IWAP_ZeroCost_홍보시연_영상.mp4" target="_blank" rel="noopener" title="IWAP Zero-Cost 홍보·시연 영상 (43초) 재생">▶ <span class="lbl">시연영상</span><span class="lbl-xs">영상</span></a>
+  <a class="tbtn em" href="../iwap/" target="_blank" rel="noopener" title="IWAP 라이브 시연 열기 (../iwap/)">▶ <span class="lbl">IWAP 라이브 시연</span><span class="lbl-xs">IWAP</span></a>
+  <a class="tbtn cy" href="./IWAP_ZeroCost_10장_프레젠테이션.pptx" download title="10장 프레젠테이션 PPTX 다운로드">⬇ <span class="lbl">PPTX</span></a>
+  <button class="tbtn" id="btnNotes" type="button" title="발표 노트 (N)">📝 <span class="lbl">발표 노트</span> <kbd>N</kbd></button>
+  <button class="tbtn" id="btnFs" type="button" title="전체화면 (F)">⛶ <span class="lbl">전체화면</span> <kbd>F</kbd></button>
+  <button class="tbtn" id="btnHelp" type="button" title="키보드 도움말">?</button>
+</header>
+<div id="progress"></div>
+
+<main id="viewport">
+<div id="stage">
+
+  <!-- ══════════ S1 표지 ══════════ -->
+  <section class="slide s-cover active">
+    <div class="s1-brand">
+      <div class="s1-logo">IW</div>
+      <div>
+        <div class="s1-b1">IWAP · Intelligent Wastewater AI Prediction</div>
+        <div class="s1-b2">수비올㈜ · 마곡 DP2</div>
+      </div>
+    </div>
+    <a class="s1-video" data-video href="./assets/IWAP_ZeroCost_홍보시연_영상.mp4" target="_blank" rel="noopener" title="IWAP Zero-Cost 홍보·시연 영상 (43초) 재생">▶ 시연영상 보기 <small>43초</small></a>
+    <div class="s1-kick">ZERO-COST AI WASTEWATER CONTROL</div>
+    <div class="s1-title">
+      <div class="a">Zero-Cost AI</div>
+      <div class="b">폐수처리 관제 — IWAP</div>
+    </div>
+    <div class="s1-bar"></div>
+    <div class="s1-slogan">
+      <span class="ew">EWMA</span>가 이상을 발견하고,<br>
+      <span class="ll">LLM</span>이 의미를 해석하며,<br>
+      <span class="iw">IWAP</span>이 조치와 모니터링을 연결합니다.
+    </div>
+    <div class="s1-chips">
+      <span class="pill em">Zero-CAPEX</span>
+      <span class="pill cy">Non-Invasive</span>
+      <span class="pill am">Advisory Only</span>
+      <span class="pill vi">100% Offline</span>
+    </div>
+    <div class="s1-note">추가 투자 0원 · 기존 PLC/CIMON 무변경 · 설비 제어 0%</div>
+    <div class="s1-url">도입 문의 · 시연: https://onenieks-maker.github.io/env/iwap/</div>
+    <div class="s1-shot">
+      <div class="shotcard"><img src="./assets/shot_twin25d.jpg" alt="IWAP 2.5D 등각 관제 실제 화면 — 6공정 폐수처리 디지털 트윈"></div>
+      <div class="s1-cap">▲ 실제 IWAP 2.5D 등각 관제 화면 — 6공정 폐수처리 디지털 트윈 (1440×900 라이브 캡처)</div>
+    </div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>01</b> / 10</span></div>
+  </section>
+
+  <!-- ══════════ S2 문제 ══════════ -->
+  <section class="slide">
+    <div class="hd">
+      <div class="bar"></div>
+      <div>
+        <div class="kicker">01 · PROBLEM</div>
+        <h2>현장의 문제 — 여전히 사람의 눈과 경험에 의존하는 관제</h2>
+        <div class="sub">폐수처리장은 24시간 돌지만, 이상 징후의 발견·해석·조치는 여전히 경보 이후의 수동 대응입니다.</div>
+      </div>
+    </div>
+    <div class="s2-cards">
+      <div class="card s2-card" style="--pc:#fbbf24">
+        <span class="pill am">01 · 사후 대응</span>
+        <h3>기준을 넘은 뒤에야 울리는 경보</h3>
+        <ul class="s2-items">
+          <li>경보는 임계치 초과 후에 발생 — 그때는 이미 조치가 늦습니다.</li>
+          <li>원인 해석과 조치 판단은 운전원의 경험에 의존합니다.</li>
+          <li>운영보고서는 매번 수작업으로 정리합니다.</li>
+        </ul>
+      </div>
+      <div class="card s2-card" style="--pc:#f87171">
+        <span class="pill rd">02 · 고가 외주 SI</span>
+        <h3>구축 5천만~+@+ · 운영비 별도</h3>
+        <ul class="s2-items">
+          <li>외주 SI 구축 견적 5,000만 원 + 운영비.</li>
+          <li>별도 서버·라이선스·유지보수 계약이 필요합니다.</li>
+          <li>기능을 바꿀 때마다 추가 비용과 일정이 붙습니다.</li>
+        </ul>
+      </div>
+      <div class="card s2-card" style="--pc:#22d3ee">
+        <span class="pill cy">03 · 폐쇄망 · 보안</span>
+        <h3>실시간 AI 도입의 높은 벽</h3>
+        <ul class="s2-items">
+          <li>OT 폐쇄망은 외부 연결이 금지됩니다.</li>
+          <li>외부 AI API 반입·사용에는 보안 검토가 필요합니다.</li>
+          <li>실측 데이터를 외부로 내보낼 수 없습니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card s2-so">
+      <div class="k">SO WHAT — 현장에 필요한 것</div>
+      <h3>이미 있는 데이터를 그대로 — 새 설비도, 새 서버도, 추가 예산도 없이.</h3>
+      <div class="s2-boxes">
+        <div class="s2-box"><div class="v" style="color:var(--emer)">0원<span>추가 투자</span></div><div class="d">구축비 0원 · 서버비 0원 — 브라우저에서 계산</div></div>
+        <div class="s2-box"><div class="v" style="color:var(--cyan)">무변경<span>PLC · CIMON</span></div><div class="d">기존 설비는 그대로, 읽기 전용 로그만 사용</div></div>
+        <div class="s2-box"><div class="v" style="color:var(--violet)">100%<span>오프라인 동작</span></div><div class="d">외부 CDN 0건 — 폐쇄망 현장 PC에서 바로 실행</div></div>
+      </div>
+    </div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>02</b> / 10</span></div>
+  </section>
+
+  <!-- ══════════ S3 아키텍처 ══════════ -->
+  <section class="slide">
+    <div class="hd">
+      <div class="bar"></div>
+      <div>
+        <div class="kicker">02 · ARCHITECTURE</div>
+        <h2>3단 지능형 구조 — 발견하고, 해석하고, 연결합니다</h2>
+        <div class="sub">통계(EWMA)로 발견 → 생성형 AI(LLM)가 해석 → 관제(IWAP)가 현장 조치로 연결하는 Zero-Cost 구조.</div>
+      </div>
+    </div>
+    <div class="s3-cards">
+      <div class="card s3-card" style="--ac:#22d3ee">
+        <span class="pill cy">STEP ①</span>
+        <div class="nm" style="color:var(--cyan)">EWMA</div>
+        <div class="role">통계 시계열 이상 탐지</div>
+        <hr>
+        <ul>
+          <li>352일 · 7,744건 실측 기준선</li>
+          <li>95% 예측 밴드로 미세 이탈 포착</li>
+          <li>완만한 추세 변화도 놓치지 않음</li>
+          <li>계산은 브라우저에서 — 서버 0</li>
+        </ul>
+        <div class="tag">STATISTICAL DETECTION</div>
+      </div>
+      <div class="card s3-card" style="--ac:#a78bfa">
+        <span class="pill vi">STEP ②</span>
+        <div class="nm" style="color:var(--violet)">LLM</div>
+        <div class="role">원인 · 의미 해석 &amp; 보고서</div>
+        <hr>
+        <ul>
+          <li>Gemini가 원인 후보와 의미를 해석</li>
+          <li>운전원용 조치 가이드·보고서 초안</li>
+          <li>503/429 지연 시 자동 폴백</li>
+          <li>API 키는 사용자 브라우저에만 보관</li>
+        </ul>
+        <div class="tag">GENERATIVE AI</div>
+      </div>
+      <div class="card s3-card" style="--ac:#34d399">
+        <span class="pill em">STEP ③</span>
+        <div class="nm" style="color:var(--emer)">IWAP</div>
+        <div class="role">3D 관제 · 음성 경보 · 현장조치</div>
+        <hr>
+        <ul>
+          <li>6공정 3D 디지털 트윈 관제</li>
+          <li>IES 10종 시뮬레이션 · 서치라이트</li>
+          <li>한국어 관제 음성 경보 + 수동 SOP</li>
+          <li>Advisory Only · 운전원 수동 조작</li>
+        </ul>
+        <div class="tag">OPERATIONS</div>
+      </div>
+    </div>
+    <div class="s3-arrow" style="left:410px">→</div>
+    <div class="s3-arrow" style="left:824px">→</div>
+    <div class="s3-slogan">
+      <span class="ew">EWMA</span>가 이상을 발견하고, <span class="ll">LLM</span>이 의미를 해석하며, <span class="iw">IWAP</span>이 조치와 모니터링을 연결합니다.
+    </div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>03</b> / 10</span></div>
+  </section>
+
+  <!-- ══════════ S4 Zero-Cost 연동 ══════════ -->
+  <section class="slide">
+    <div class="hd">
+      <div class="bar"></div>
+      <div>
+        <div class="kicker">03 · ZERO-COST · NON-INVASIVE</div>
+        <h2>기존 설비는 그대로, 데이터는 읽기만 — Non-Invasive 연동</h2>
+        <div class="sub">PLC·CIMON을 변경하지 않고, CimonD가 남기는 읽기 전용 로그를 사내 PC에서만 읽습니다.</div>
+      </div>
+    </div>
+    <div class="s4-flow">
+      <div class="card s4-step">
+        <div class="no" style="color:var(--cyan)">01</div>
+        <h3>CIMON · CimonD</h3>
+        <p>기존 DCS/PLC 무변경 · CimonD 1분 주기 live.csv 기록</p>
+      </div>
+      <div class="card s4-step">
+        <div class="no" style="color:var(--emer)">02</div>
+        <h3>읽기 전용 로그</h3>
+        <p>C:\IWAP_LOG\live.csv · EUC-KR · 마곡 DP2 37센서</p>
+      </div>
+      <div class="card s4-step">
+        <div class="no" style="color:var(--blue)">03</div>
+        <h3>로컬 수집기</h3>
+        <p>127.0.0.1:8080/api/live · 60초 폴링 · 사내 PC 전용</p>
+      </div>
+      <div class="card s4-step">
+        <div class="no" style="color:var(--violet)">04</div>
+        <h3>IWAP 관제</h3>
+        <p>브라우저 연산 · 100% 오프라인 패키지 1.5MB · CDN 0건</p>
+      </div>
+    </div>
+    <div class="s4-panels">
+      <div class="card s4-panel em">
+        <div class="k" style="color:var(--emer)">NON-INVASIVE — 설비를 건드리지 않습니다</div>
+        <div class="big">설비 제어 · 기동 <b style="color:var(--emer)">0%</b></div>
+        <div class="lead">Advisory Only — 운전원 수동 조작 전용 · 자동 인터락 없음</div>
+        <div class="sml">읽기 전용 연동 · PLC 프로그램 변경 없음 · 외부로 나가는 데이터 없음</div>
+        <div class="pills"><span class="pill em">PLC 무변경</span><span class="pill em">읽기 전용</span><span class="pill em">오프라인</span></div>
+      </div>
+      <div class="card s4-panel cy">
+        <div class="k" style="color:var(--cyan)">ZERO-COST · ZERO-CAPEX — 추가 투자 없음</div>
+        <div class="big">추가 투자 <b style="color:var(--cyan)">0원</b></div>
+        <div class="lead">구축비 0원 · 서버비 0원 · 별도 장비·소프트웨어 구매 없음</div>
+        <div class="sml">AI API는 선택 — 무료 키 기준 월 0원, 종량제 선택 시에도 월 0~2만 원 수준</div>
+        <div class="pills"><span class="pill cy">구축비 0원</span><span class="pill cy">서버비 0원</span><span class="pill cy">월 0~2만 원(선택)</span></div>
+      </div>
+    </div>
+    <div class="s4-strip"><b>현장 적용:</b> 사내 PC에서 로컬 수집기 연결만 누르면 실시간 수신 — 설치 프로그램·외부 계정 없이 Chrome에서 실행.</div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>04</b> / 10</span></div>
+  </section>
+
+  <!-- ══════════ S5 3D 트윈 ══════════ -->
+  <section class="slide">
+    <div class="hd">
+      <div class="bar"></div>
+      <div>
+        <div class="kicker">04 · DIGITAL TWIN</div>
+        <h2>HF 폐수 물리화학 6공정 입체 3D 디지털 트윈 — 보면 바로 이해되는 관제</h2>
+        <div class="sub">2.5D 등각·WebGL 3D 전환 · CC0 설비 모델 · 이상 설비 서치라이트 광선 기둥과 자동 줌인</div>
+      </div>
+    </div>
+    <div class="s5-shot">
+      <div class="shotcard"><img src="./assets/shot_twin3d.jpg" alt="IWAP WebGL 3D 관제 화면 — 6공정 홀로그램"></div>
+    </div>
+    <div class="s5-cap">▲ 실제 IWAP WebGL 3D 관제 화면 — 6공정 홀로그램 · 마곡_DP2 실측 최신값 12-17 22:00</div>
+    <div class="s5-list">
+      <div class="s5-item"><div class="t">6공정 입체 3D</div><div class="d">집수조(S-1101) → 1차 반응·중화(S-1102·1103) → 2차 반응·중화(S-1104·1105) → 응집·침전(S-1106·1107) → 여과(C-1401/1402) → 방류수조(재이용수) S-1401 + 탈수·약품</div></div>
+      <div class="s5-item"><div class="t">CC0 설비 모델 3종</div><div class="d">급수펌프·원심펌프·블로어 — 경량 GLB, 용량 68.3% 감소</div></div>
+      <div class="s5-item"><div class="t">서치라이트 광선 기둥 + 자동 줌인</div><div class="d">이상 설비·IES 발원지를 향해 광선 기둥, 현장조치 완료 시 청록색</div></div>
+      <div class="s5-item"><div class="t">2.5D 등각 기본 → WebGL 3D 원클릭</div><div class="d">WebView 제약에도 2.5D Canvas 폴백</div></div>
+      <div class="s5-item"><div class="t">투명도 0~90% · 배관/설비 레이어 · 4시점</div><div class="d">등각 Iso · 정면 Front · 측면 Side · 상부 Top</div></div>
+    </div>
+    <div class="s5-stats">
+      <div class="stat"><b class="em">6</b>공정 입체 3D</div>
+      <div class="stat"><b class="cy">37</b>센서 (12핵심+15확장)</div>
+      <div class="stat"><b class="vi">4</b>시점 · 투명도 0~90%</div>
+      <div class="stat"><b class="am">3</b>CC0 설비 모델</div>
+    </div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>05</b> / 10</span></div>
+  </section>
+
+  <!-- ══════════ S6 IES 10종 & 음성 ══════════ -->
+  <section class="slide">
+    <div class="hd">
+      <div class="bar"></div>
+      <div>
+        <div class="kicker">05 · IES 10 · VOICE</div>
+        <h2>IES 10종 이상시연 — 빨간 HUD, 반복 음성 경보, 수동 SOP</h2>
+        <div class="sub">자동으로 제어하지 않습니다. 이상을 보여주고, 소리로 알리고, 사람이 조치할 순서를 제시합니다.</div>
+      </div>
+    </div>
+    <div class="s6-shot">
+      <div class="shotcard"><img src="./assets/shot_ies.jpg" alt="IWAP IES 유량 불균형 시나리오 — 빨간 HUD와 서치라이트 광선 기둥"></div>
+    </div>
+    <div class="s6-cap">▲ 실제 화면 — IES 「유량 불균형」 시나리오 · 서치라이트 광선 기둥 + 빨간 경보 HUD</div>
+    <div class="s6-chips">
+      <div class="s6-chip">약품 누출 (D-1701)</div><div class="s6-chip">수조 월류 (S-1101)</div>
+      <div class="s6-chip">배관 파손 (본관)</div><div class="s6-chip">정전 (전체)</div>
+      <div class="s6-chip">유량 불균형 (누수·밸브)</div><div class="s6-chip">약품 소모 이상 (공회전)</div>
+      <div class="s6-chip">펌프 막힘·공회전</div><div class="s6-chip">유입 충격부하·급변</div>
+      <div class="s6-chip">중화 반응 지연</div><div class="s6-chip">송풍기 성능 저하</div>
+    </div>
+    <div class="s6-list">
+      <div class="s6-item"><div class="t">빨간 HUD + 반복 음성 경보</div><div class="d">5초 간격 자동 반복 · ✕·현장조치·정상운전·음소거 시 즉시 정지</div></div>
+      <div class="s6-item"><div class="t">한국어 관제 음성 11종</div><div class="d">IES 10종 전용 + 정상운전 + 관제실 차임벨</div></div>
+      <div class="s6-item"><div class="t">수동 SOP 체크리스트</div><div class="d">운전원 추후 조작 순서 — ① 현장조치 최우선</div></div>
+      <div class="s6-item"><div class="t">자동 제어 · 자동 인터락 금지</div><div class="d">Advisory Only · 운전원 수동 조작 전용</div></div>
+    </div>
+    <div class="s6-stats">
+      <div class="stat"><b class="rd">IES 10종</b>10대 사고 시뮬레이션</div>
+      <div class="stat"><b class="cy">관제 음성 11종</b>한국어 전용 + 차임벨</div>
+      <div class="stat"><b class="em">자동 제어 0%</b>자동 인터락 금지</div>
+    </div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>06</b> / 10</span></div>
+  </section>
+
+  <!-- ══════════ S7 실데이터 & TOC ══════════ -->
+  <section class="slide">
+    <div class="hd">
+      <div class="bar"></div>
+      <div>
+        <div class="kicker">06 · REAL DATA · TOC</div>
+        <h2>마곡_DP2 실데이터 위에서 — 방류수 TOC 예측과 외주수질 진단</h2>
+        <div class="sub">법적일지 352일 7,744건 + 외주 시험성적서 PDF·Excel을 그대로 읽어 EWMA 추세와 미래 TOC를 계산합니다.</div>
+      </div>
+    </div>
+    <div class="s7-shotL">
+      <div class="shotcard"><img src="./assets/shot_toc.jpg" alt="IWAP 방류수 TOC 예측 화면 — 30일 가상 샘플, +1h~+24h"></div>
+    </div>
+    <div class="s7-shotR">
+      <div class="shotcard"><img src="./assets/shot_qual.jpg" alt="IWAP 외주수질 입고·진단 화면 — EWMA 이상 진단"></div>
+    </div>
+    <div class="s7-capL">▲ 방류수 TOC 예측 — 가상 샘플 30일(제거율 80% 기준) · +1h ~ +24h · 95% 예측 밴드</div>
+    <div class="s7-capR">▲ 외주수질 입고·진단 — EWMA(α 0.3) · 95% 밴드 · 법적 기준 대비율</div>
+    <div class="s7-stats">
+      <div class="stat"><b class="em">352일</b>법적일지 실측 기간</div>
+      <div class="stat"><b class="cy">7,744건</b>실측 데이터</div>
+      <div class="stat"><b class="vi">37센서</b>12핵심 + 15확장</div>
+      <div class="stat"><b class="am">+1h~+24h</b>방류수 TOC 예측</div>
+    </div>
+    <div class="s7-strip"><b>간헐 운전</b> 10~40 m³/h 교정(40/44/52 초과 시 주의·경고·위험) · <b>방류수 TOC 예측</b> 제거율 η·EWMA · +1h~+24h · 실측·COD(÷2.5) 자동 전환 · 외주수질 PDF/Excel 입고·진단</div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>07</b> / 10</span></div>
+  </section>
+
+  <!-- ══════════ S8 AI 리포트 & 안전 ══════════ -->
+  <section class="slide">
+    <div class="hd">
+      <div class="bar"></div>
+      <div>
+        <div class="kicker">07 · AI REPORT · SAFETY</div>
+        <h2>AI는 판단을 돕고, 조작은 운전원이 합니다</h2>
+        <div class="sub">Gemini 기반 원인 분석·조치 가이드·보고서 — 그러나 자동 제어와 자동 인터락은 하지 않습니다.</div>
+      </div>
+    </div>
+    <div class="card s8-left">
+      <span class="pill vi">AI REPORTING · Gemini</span>
+      <div class="sub"><b>gemini-3.1-flash-lite</b> · 원인 분석 · 조치 가이드 · 보고서</div>
+      <div class="s8-step">
+        <div class="no">①</div>
+        <div><div class="t">원인 분석</div><div class="d">EWMA 이탈·추세·센서 상관으로 원인 후보와 의미를 해석합니다.</div></div>
+      </div>
+      <div class="s8-step">
+        <div class="no">②</div>
+        <div><div class="t">조치 가이드</div><div class="d">현장 확인 항목 · 수동 조치 순서 · SOP를 제안합니다.</div></div>
+      </div>
+      <div class="s8-step">
+        <div class="no">③</div>
+        <div><div class="t">보고서 자동화</div><div class="d">운영보고서 초안 · A4 인쇄 · HTML · xlsx 내보내기.</div></div>
+      </div>
+      <div class="s8-warn">
+        <div class="a">503 / 429 자동 폴백 <span>— 응답 지연 시 규칙 기반 분석으로 계속 동작</span></div>
+        <div class="b">45초 타임아웃 · API 키는 방문자 브라우저에만 보관 · 외부 전송은 선택한 요청에 한정</div>
+      </div>
+    </div>
+    <div class="card s8-right">
+      <div class="s8-k">SAFETY PRINCIPLE — 안전 원칙</div>
+      <div class="s8-big">Advisory Only</div>
+      <div class="s8-sub">운전원 수동 조작 전용 — 자동 제어 · 자동 인터락 금지</div>
+      <hr>
+      <div class="s8-row"><span class="mk" style="color:var(--red)">✕</span>자동 제어 · 자동 인터락 금지</div>
+      <div class="s8-row"><span class="mk" style="color:var(--red)">✕</span>설비 제어·기동 0% — 읽기 전용 연동</div>
+      <div class="s8-row"><span class="mk" style="color:var(--emer)">✓</span>빨간 HUD 음성 경보는 ✕·조치 완료 시 즉시 정지</div>
+      <div class="s8-row"><span class="mk" style="color:var(--emer)">✓</span>조치의 최종 판단과 조작은 운전원이 합니다</div>
+    </div>
+    <div class="s8-quote">“우리는 밸브를 자동으로 잠그지 않습니다. 보여주고, 알려주고, 사람이 조치합니다.”</div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>08</b> / 10</span></div>
+  </section>
+
+  <!-- ══════════ S9 비교표 ══════════ -->
+  <section class="slide">
+    <div class="hd">
+      <div class="bar"></div>
+      <div>
+        <div class="kicker">08 · COMPARISON</div>
+        <h2>도입 효과 — 기존 외주 SI vs IWAP (Zero-Cost)</h2>
+        <div class="sub">같은 목적, 다른 비용 구조: 구축·서버·유지보수 없이 현장에서 바로 동작합니다.</div>
+      </div>
+    </div>
+    <div class="s9-table">
+      <div class="s9-row s9-head">
+        <div class="s9-cell c0">항목</div><div class="s9-cell c1">기존 외주 SI</div><div class="s9-cell c2">IWAP (Zero-Cost)</div>
+      </div>
+      <div class="s9-row"><div class="s9-cell c0">구축비</div><div class="s9-cell c1">5,000만 원+ 견적</div><div class="s9-cell c2">0원 — 추가 투자 없음</div></div>
+      <div class="s9-row"><div class="s9-cell c0">서버 · 운영</div><div class="s9-cell c1">별도 서버 · 라이선스 · 운영비</div><div class="s9-cell c2">0원 — 사내 PC · 브라우저 연산</div></div>
+      <div class="s9-row"><div class="s9-cell c0">도입 기간</div><div class="s9-cell c1">SI 계약 · 구축 · 검증 일정</div><div class="s9-cell c2">PLC · CIMON 무변경 — 즉시 적용</div></div>
+      <div class="s9-row"><div class="s9-cell c0">유지보수</div><div class="s9-cell c1">외주 운영비 · 변경 비용</div><div class="s9-cell c2">자체 갱신 · AI API 월 0~2만 원 수준(선택)</div></div>
+      <div class="s9-row"><div class="s9-cell c0">보안 · 망</div><div class="s9-cell c1">외부 연동 시 보안 검토</div><div class="s9-cell c2">127.0.0.1 읽기 전용 · 100% 오프라인</div></div>
+      <div class="s9-row"><div class="s9-cell c0">설비 제어</div><div class="s9-cell c1">제어 연동 시 위험 · 책임 증가</div><div class="s9-cell c2">제어 · 기동 0% · Advisory Only</div></div>
+    </div>
+    <div class="s9-note">※ 외주 SI 금액은 대표님 공유 견적(5,000만 원 + 운영비) 기준 · AI API는 무료 키 기준 월 0원, 종량제 선택 시 월 0~2만 원 수준.</div>
+    <div class="s9-banner">Zero-Cost · Zero-CAPEX — 구축비 0원  ·  서버비 0원  ·  추가 투자 0원</div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>09</b> / 10</span></div>
+  </section>
+
+  <!-- ══════════ S10 마무리 ══════════ -->
+  <section class="slide s-close">
+    <div class="s10-kick">ZERO-COST AI WASTEWATER CONTROL — IWAP</div>
+    <div class="s10-pre">추가 비용 없이 현장에서 바로 돌아가는</div>
+    <div class="s10-title">실전형 AI 관제 — <span>IWAP</span></div>
+    <div class="s10-bar"></div>
+    <div class="s10-slogan">EWMA가 이상을 발견하고, LLM이 의미를 해석하며, IWAP이 조치와 모니터링을 연결합니다.</div>
+    <div class="s10-cards">
+      <div class="card s10-card">
+        <span class="pill cy">웹 접속</span>
+        <div class="m">https://onenieks-maker.github.io/env/iwap/</div>
+        <div class="s">3D 관제 · TOC 예측 · 외주수질 · AI 리포트</div>
+      </div>
+      <div class="card s10-card">
+        <span class="pill em">공식 브리핑 (웹 슬라이드)</span>
+        <div class="m">https://onenieks-maker.github.io/env/briefing/</div>
+        <div class="s">이 10장 프레젠테이션 · PC/모바일 대응</div>
+      </div>
+      <div class="card s10-card">
+        <span class="pill vi">오프라인 패키지</span>
+        <div class="m">IWAP_마곡_DP2_오프라인_패키지.zip</div>
+        <div class="s">1.5MB · Chrome 자동 실행 · 외부 CDN 0건</div>
+      </div>
+      <a class="card s10-card s10-video" data-video href="./assets/IWAP_ZeroCost_홍보시연_영상.mp4" target="_blank" rel="noopener" title="IWAP Zero-Cost 홍보·시연 영상 (43초) 재생">
+        <span class="pill am">시연 순서</span>
+        <span class="s10-play">▶ 시연영상 보기</span>
+        <div class="m">로컬 수집기 연결 → 3D 관제</div>
+        <div class="s">→ IES 10종 → 방류수 TOC 예측 → AI 리포트</div>
+      </a>
+    </div>
+    <div class="s10-foot">수비올㈜ · 마곡 DP2 · 2026. 12. 23.</div>
+    <div class="s10-note">Advisory Only — 이 시스템은 운전원의 판단과 수동 조작을 돕습니다. 설비를 자동으로 제어하지 않습니다.</div>
+    <div class="ft"><span>수비올㈜ · 마곡 DP2 파트 안정근 · Zero-Cost AI 폐수처리 관제 — IWAP</span><span><b>10</b> / 10</span></div>
+  </section>
+
+</div>
+</main>
+
+<footer id="bottombar">
+  <button class="nav" id="btnPrev" type="button">◀ 이전</button>
+  <div id="dots"></div>
+  <span id="counter">01 / 10</span>
+  <span id="hint"><b>← →</b> 이동 · <b>N</b> 노트 · <b>F</b> 전체화면 · 모바일 스와이프</span>
+  <button class="nav" id="btnNext" type="button">다음 ▶</button>
+</footer>
+
+<aside id="notes" aria-hidden="true">
+  <div class="nh"><b>발표 노트</b><small id="notesPage">01 / 10</small><button class="x" id="btnNotesClose" type="button" aria-label="닫기">✕</button></div>
+  <div class="body" id="notesBody"></div>
+</aside>
+
+<div id="help">
+  <div class="box">
+    <h3>키보드 · 조작 도움말</h3>
+    <table>
+      <tr><td>← → / Space</td><td>이전 · 다음 슬라이드</td></tr>
+      <tr><td>Home / End</td><td>첫 · 마지막 슬라이드</td></tr>
+      <tr><td>1 ~ 9, 0</td><td>슬라이드 바로 이동 (0 = 10장)</td></tr>
+      <tr><td>N</td><td>발표 노트 패널</td></tr>
+      <tr><td>F</td><td>전체화면</td></tr>
+      <tr><td>P</td><td>인쇄 / PDF 저장</td></tr>
+      <tr><td>모바일</td><td>좌우 스와이프 · 하단 이전/다음 버튼</td></tr>
+    </table>
+    <button class="close" id="helpClose" type="button">닫기</button>
+  </div>
+</div>
+
+<div id="videoModal" role="dialog" aria-modal="true" aria-label="IWAP Zero-Cost 홍보·시연 영상" aria-hidden="true">
+  <div class="vm-box">
+    <div class="vm-h"><b>IWAP Zero-Cost 홍보·시연 영상</b><small>43초 · 1920×1080 · 외부 CDN 0건</small><button class="vm-x" id="btnVideoClose" type="button" aria-label="영상 닫기">✕</button></div>
+    <video id="demoVideo" controls playsinline preload="metadata" poster="./assets/IWAP_ZeroCost_홍보시연_영상_poster.png">
+      <source src="./assets/IWAP_ZeroCost_홍보시연_영상.mp4" type="video/mp4">
+      브라우저가 영상을 재생하지 못하면 <a href="./assets/IWAP_ZeroCost_홍보시연_영상.mp4" target="_blank" rel="noopener">여기서 열기</a>.
+    </video>
+  </div>
+</div>
+
+<div id="rotateHint">가로 회전하면 슬라이드를 더 크게 볼 수 있습니다</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var viewport = document.getElementById('viewport');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var cur = 0;
+  var dotsWrap = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var notesEl = document.getElementById('notes');
+  var notesBody = document.getElementById('notesBody');
+  var notesPage = document.getElementById('notesPage');
+  var btnNotes = document.getElementById('btnNotes');
+  var videoModal = document.getElementById('videoModal');
+  var demoVideo = document.getElementById('demoVideo');
+
+  /* ==== 뒤로가기 히스토리 — 하단/브라우저 back 을 슬라이드·오버레이 단계별 복귀로 연결 ==== */
+  var BHIST = { ready: false, silent: false };
+  function bSnap(){
+    var hEl = document.getElementById('help');
+    return { brf: 1, n: cur,
+      notes: notesEl.classList.contains('open') ? 1 : 0,
+      help: (hEl && hEl.classList.contains('open')) ? 1 : 0,
+      vid: videoModal.classList.contains('open') ? 1 : 0 };
+  }
+  function bSame(a, b){
+    return !!(a && b && a.brf === 1 && b.brf === 1 && a.n === b.n
+      && a.notes === b.notes && a.help === b.help && a.vid === b.vid);
+  }
+  function bSync(){
+    try{
+      var s = bSnap();
+      if (!BHIST.ready) { history.replaceState(s, '', '#' + (cur + 1)); BHIST.ready = true; return; }
+      if (BHIST.silent) return;
+      if (bSame(history.state, s)) return;
+      history.pushState(s, '', '#' + (cur + 1));
+    }catch(e){}
+  }
+  function bConsume(key){
+    if (!BHIST.ready || BHIST.silent) return false;
+    try{
+      var st = history.state;
+      if (st && st.brf === 1 && st[key]) { history.back(); return true; }
+    }catch(e){}
+    return false;
+  }
+
+  var NOTES = [
+    'S1 · 표지 — "Zero-Cost AI 폐수처리 관제 — IWAP". 슬로건: EWMA가 이상을 발견하고, LLM이 의미를 해석하며, IWAP이 조치와 모니터링을 연결합니다. 수비올㈜ 마곡 DP2 현장 기준이며 추가 투자 0원으로 동작합니다. 우상단 ▶ 시연영상 보기 버튼으로 43초 홍보·시연 영상을 재생합니다.',
+    'S2 · 현장의 문제 — 사후 대응, 외주 SI 구축 5천만~+@+·운영비 별도, OT 폐쇄망·보안 제약. 필요한 것은 이미 있는 데이터를 그대로 쓰는 무변경·제로코스트 구조입니다.',
+    'S3 · 3단 지능형 구조 — ① EWMA가 통계적으로 이상을 발견하고, ② LLM이 원인과 의미를 해석해 보고서·조치 가이드를 만들며, ③ IWAP이 3D 관제·음성 경보·수동 SOP로 현장 조치에 연결합니다.',
+    'S4 · Zero-Cost·Non-Invasive 연동 — 기존 PLC/CIMON은 그대로 두고 CimonD가 1분 주기로 남기는 읽기 전용 live.csv를 사내 PC 로컬 수집기(127.0.0.1:8080)가 60초 폴링으로 읽습니다. 설비 제어·기동 0%, 100% 오프라인 패키지 1.5MB.',
+    'S5 · 3D/2.5D 디지털 트윈 — 마곡 HF 폐수처리장 실제 물리화학 6공정(집수조 S-1101 → 1차 반응·중화 S-1102·1103 → 2차 반응·중화 S-1104·1105 → 응집·침전 S-1106·1107 → 여과 C-1401/1402 → 방류수조(재이용수) S-1401) 입체 3D와 CC0 경량 GLB 설비 모델, 이상 설비 서치라이트 광선 기둥과 자동 줌인. 2.5D 등각 기본 → WebGL 3D 전환, 투명도 0~90%, 배관/설비 레이어, 4시점.',
+    'S6 · IES 10종 이상시연 — 약품 누출·수조 월류·배관 파손·정전·유량 불균형·약품 소모 이상·펌프 막힘/공회전·유입 충격부하·중화 반응 지연·송풍기 성능 저하. 빨간 HUD가 열려 있는 동안 5초 간격 한국어 음성 경보가 반복되고, 닫거나 조치 완료하면 즉시 정지합니다. 수동 SOP 체크리스트를 제시합니다.',
+    'S7 · 마곡_DP2 실데이터 — 법적일지 352일 7,744건, 마곡_DP2 37센서(12핵심+15확장), 간헐 운전 10~40 m³/h 기준 교정. 방류수 TOC 예측은 제거율 η·EWMA 추세로 +1h~+24h를 보여주고, 외주수질은 PDF·Excel을 입고해 EWMA 이상 징후와 법적 기준 대비율을 진단합니다.',
+    'S8 · AI 리포트와 안전 원칙 — Gemini가 원인을 분석하고 조치 가이드와 보고서를 만들며, 503/429 지연 시 자동 폴백합니다. 그러나 자동 제어·자동 인터락은 금지, Advisory Only·운전원 수동 조작 전용입니다.',
+    'S9 · 도입 효과 비교 — 기존 외주 SI는 구축 5,000만 원+운영비, 별도 서버·라이선스. IWAP은 구축비 0원·서버비 0원, 무변경 즉시 적용, 읽기 전용 오프라인, 설비 제어 0% Advisory Only입니다. AI API는 선택이며 무료 키 기준 월 0원, 종량제 월 0~2만 원 수준입니다.',
+    'S10 · 마무리 — 추가 비용 없이 현장에서 바로 돌아가는 실전형 AI 관제, IWAP. 웹 /env/iwap/, 브리핑 /env/briefing/, 오프라인 패키지 1.5MB. 시연 순서: 로컬 수집기 연결 → 3D 관제 → IES 10종 → 방류수 TOC 예측 → AI 리포트. 시연 순서 카드 또는 ▶ 시연영상 보기 버튼을 누르면 43초 홍보·시연 영상이 재생됩니다.'
+  ];
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fit(){
+    var vw = viewport.clientWidth, vh = viewport.clientHeight;
+    var s = Math.min((vw - 24) / 1280, (vh - 24) / 720);
+    if (!isFinite(s) || s <= 0) s = 1;
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s.toFixed(4) + ')';
+  }
+  function paintNotes(){
+    notesBody.innerHTML = '<h4>' + NOTES[cur].split(' — ')[0] + '</h4><p>' + NOTES[cur].replace(/^[^—]+—\s*/, '') + '</p>' +
+      '<div class="tip">키보드 <b>← →</b> 이동 · <b>N</b> 노트 · <b>F</b> 전체화면 · <b>P</b> 인쇄<br>상단 <b>🏠 Portal HOME</b>으로 /env/ 포털로 돌아갑니다.</div>';
+    notesPage.textContent = pad(cur + 1) + ' / ' + pad(total);
+  }
+  function go(n){
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === cur && slides[cur].classList.contains('active')) { paintChrome(); return; }
+    slides[cur].classList.remove('active');
+    cur = n;
+    slides[cur].classList.add('active');
+    paintChrome();
+  }
+  function paintChrome(){
+    counter.textContent = pad(cur + 1) + ' / ' + pad(total);
+    progress.style.width = ((cur + 1) / total * 100).toFixed(1) + '%';
+    Array.prototype.forEach.call(dotsWrap.children, function(b, i){
+      b.classList.toggle('on', i === cur);
+      if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    paintNotes();
+    bSync();
+  }
+  function setNotes(open){
+    notesEl.classList.toggle('open', open);
+    notesEl.setAttribute('aria-hidden', open ? 'false' : 'true');
+    btnNotes.classList.toggle('on', open);
+  }
+  function toggleNotes(force){
+    var open = (typeof force === 'boolean') ? force : !notesEl.classList.contains('open');
+    if (!open && bConsume('notes')) return;
+    setNotes(open);
+    bSync();
+  }
+  function toggleFs(){
+    try {
+      if (!document.fullscreenElement) { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+      else if (document.exitFullscreen) document.exitFullscreen();
+    } catch(e) {}
+  }
+
+  for (var i = 0; i < total; i++) {
+    (function(n){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = String(n + 1); b.title = (n + 1) + '번 슬라이드';
+      b.addEventListener('click', function(){ go(n); });
+      dotsWrap.appendChild(b);
+    })(i);
+  }
+  document.getElementById('btnPrev').addEventListener('click', function(){ go(cur - 1); });
+  document.getElementById('btnNext').addEventListener('click', function(){ go(cur + 1); });
+  btnNotes.addEventListener('click', function(){ toggleNotes(); });
+  document.getElementById('btnNotesClose').addEventListener('click', function(){ toggleNotes(false); });
+  document.getElementById('btnFs').addEventListener('click', toggleFs);
+  var helpEl = document.getElementById('help');
+  function setHelp(open){ helpEl.classList.toggle('open', open); }
+  function openHelp(){ setHelp(true); bSync(); }
+  function closeHelp(){ if (bConsume('help')) return; setHelp(false); bSync(); }
+  document.getElementById('btnHelp').addEventListener('click', openHelp);
+  document.getElementById('helpClose').addEventListener('click', closeHelp);
+  helpEl.addEventListener('click', function(e){ if (e.target === helpEl) closeHelp(); });
+  function openVideoRaw(){
+    videoModal.classList.add('open');
+    videoModal.setAttribute('aria-hidden', 'false');
+    try { demoVideo.currentTime = 0; } catch(err) {}
+    var pr = demoVideo.play();
+    if (pr && pr.catch) pr.catch(function(){});
+  }
+  function openVideo(e){
+    if (e) e.preventDefault();
+    openVideoRaw();
+    bSync();
+  }
+  function closeVideoRaw(){
+    if (!videoModal.classList.contains('open')) return;
+    try { demoVideo.pause(); } catch(err) {}
+    videoModal.classList.remove('open');
+    videoModal.setAttribute('aria-hidden', 'true');
+  }
+  function closeVideo(){
+    if (!videoModal.classList.contains('open')) return;
+    if (bConsume('vid')) return;
+    closeVideoRaw();
+    bSync();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-video]'), function(el){
+    el.addEventListener('click', openVideo);
+  });
+  document.getElementById('btnVideoClose').addEventListener('click', closeVideo);
+  videoModal.addEventListener('click', function(e){ if (e.target === videoModal) closeVideo(); });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 150); });
+
+  window.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    var k = e.key;
+    if (k === 'Escape') { closeVideo(); closeHelp(); if (notesEl.classList.contains('open')) toggleNotes(false); return; }
+    if (videoModal.classList.contains('open')) return;
+    if (tag === 'button' || tag === 'a') { if (k === ' ' || k === 'Enter') return; }
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+    else if (k === 'f' || k === 'F') { e.preventDefault(); toggleFs(); }
+    else if (k === 'n' || k === 'N') { e.preventDefault(); toggleNotes(); }
+    else if (k === 'p' || k === 'P') { e.preventDefault(); window.print(); }
+    else if (k === '?' || k === '/') { e.preventDefault(); if (helpEl.classList.contains('open')) closeHelp(); else openHelp(); }
+    else if (/^[1-9]$/.test(k)) { var n = parseInt(k, 10); if (n <= total) go(n - 1); }
+    else if (k === '0') { e.preventDefault(); go(total - 1); }
+  });
+
+  /* 터치 스와이프 */
+  var sx = 0, sy = 0, tracking = false;
+  viewport.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, {passive: true});
+  viewport.addEventListener('touchend', function(e){
+    if (!tracking) return; tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      if (dx < 0) go(cur + 1); else go(cur - 1);
+    }
+  }, {passive: true});
+
+  function fromHash(){
+    var m = /^#?(\d+)$/.exec(location.hash || '');
+    if (m) { var n = parseInt(m[1], 10); if (n >= 1 && n <= total) return n - 1; }
+    return 0;
+  }
+  window.addEventListener('hashchange', function(){ if (BHIST.silent) return; var n = fromHash(); if (n !== cur) go(n); });
+  window.addEventListener('popstate', function(ev){
+    if (!BHIST.ready) return;
+    var st = ev.state;
+    if (!st || st.brf !== 1) return;
+    BHIST.silent = true;
+    try {
+      if (st.n !== cur) go(st.n);
+      setNotes(!!st.notes);
+      setHelp(!!st.help);
+      if (st.vid) { if (!videoModal.classList.contains('open')) openVideoRaw(); }
+      else closeVideoRaw();
+    } finally { BHIST.silent = false; }
+  });
+
+  /* ── 상단 왼쪽 🏠 Portal HOME / ← 뒤로가기 — 하위(슬라이드·노트·도움말·영상·확대)에서는 직전 화면으로,
+        루트(1장)에서는 history.length>1 && referrer 면 history.back(), 아니면 포털 링크 그대로 ── */
+  (function(){
+    function isStatic(){ try { return /github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; } catch(e){ return false; } }
+    function inSub(){
+      var st = history.state;
+      return !!(st && st.brf === 1 && !(st.n === 0 && !st.notes && !st.help && !st.vid));
+    }
+    document.addEventListener('click', function(ev){
+      var a = ev.target && ev.target.closest ? ev.target.closest('a.tbtn.home') : null;
+      if (!a) return;
+      if (inSub()) { ev.preventDefault(); history.back(); return; }
+      if (history.length > 1 && document.referrer) { ev.preventDefault(); history.back(); return; }
+      if (!isStatic()) ev.preventDefault();
+    });
+  })();
+
+  fit();
+  window.addEventListener('load', fit);
+  var start = fromHash();
+  slides[0].classList.remove('active');
+  cur = start;
+  slides[cur].classList.add('active');
+  paintChrome();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+name: quality-gate
+# env(JuGu 업무 포털) 품질 게이트
+#  · push(main) / pull_request 마다 HTML 내부 리소스 경로·JS 문법·핵심 회귀 마커를 검사한다.
+#  · 검사 실패 시 이 워크플로가 실패(빨간 X)로 남아 커밋·PR을 차단 표시한다.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-gate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality-gate:
+    name: HTML/JS/리소스·회귀 검사
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+      - name: Node.js 20 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 검사 스크립트 문법 확인
+        run: python3 -m py_compile tools/ci/verify_site.py
+      - name: 정적 품질 게이트 실행
+        run: python3 tools/ci/verify_site.py

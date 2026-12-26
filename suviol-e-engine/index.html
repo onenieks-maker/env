@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<script src="../assets/env-auth-guard.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="SUVIOL E-SUPERVISION — SUVIOL E-ENGINE > 전국 통합 관제. WWT · AIR · UTILITY Monitoring · AI Prediction · Digital Twin · Integrated Control. 엑셀 환경 데이터를 3D 환경처리시설 관제와 지능형 분석으로.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23071426'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' fill='%23E53945'%3ES%3C/text%3E%3C/svg%3E">
+<title>SUVIOL E-SUPERVISION — 전국 통합 관제 | SUVIOL E-ENGINE</title>
+<link rel="stylesheet" href="./css/style.css">
+<style>
+/* ============ 정적 웹 배포판 전용: 입장 잠금 화면 · 상단바 Portal HOME 링크 ============ */
+html.se-locked, html.se-locked body { overflow: hidden; }
+html.se-locked #app { visibility: hidden; }
+.lock-screen { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  overflow-y: auto; background: radial-gradient(900px 520px at 12% -10%, rgba(25,199,216,.20), transparent 62%), radial-gradient(760px 460px at 106% 108%, rgba(169,21,42,.34), transparent 60%), linear-gradient(180deg, #071426 0%, #0B1930 55%, #050e1c 100%); }
+.lock-screen[hidden] { display: none !important; }
+.lock-card { width: 100%; max-width: 400px; background: linear-gradient(180deg, rgba(19,38,66,.96), rgba(8,22,40,.98)); border: 1px solid var(--line2); border-radius: 20px; padding: 30px 22px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.55); display: flex; flex-direction: column; align-items: center; text-align: center; font-family: var(--sans); }
+.lock-logo { background: #fff; border-radius: 14px; padding: 12px 18px; box-shadow: 0 8px 22px rgba(0,0,0,.4); line-height: 0; max-width: 100%; min-height: 58px; min-width: 150px; display: inline-flex; align-items: center; justify-content: center; }
+.lock-logo .suviol-svg { display: block; height: 34px; width: auto; max-width: 100%; color: #282d65; }
+.lock-glyph { margin-top: 14px; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(25,199,216,.5); background: rgba(25,199,216,.14); font-size: 19px; line-height: 1; }
+.lock-title { margin-top: 14px; font-family: var(--sans); font-size: 21px; letter-spacing: .04em; color: #fff; overflow-wrap: anywhere; }
+.lock-sub { margin-top: 6px; color: var(--dim); font-size: 13.5px; font-weight: 600; }
+.lock-form { width: 100%; margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.lock-input { width: 100%; min-height: 52px; text-align: center; font-size: 22px; letter-spacing: .34em; font-family: var(--mono); font-weight: 800; padding: 8px 12px; background: #0e2340; border: 1px solid var(--line2); border-radius: 12px; color: var(--ink); }
+.lock-input::placeholder { letter-spacing: 0; font-size: 13.5px; font-family: var(--sans); font-weight: 600; color: var(--dim2); }
+.lock-input:focus { border-color: var(--cyan); outline: none; box-shadow: 0 0 0 3px rgba(25,199,216,.22); }
+.lock-input.bad { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(255,48,79,.24); }
+.lock-submit { min-height: 50px; width: 100%; font-size: 15px; font-weight: 800; border-radius: 12px; }
+.lock-err { margin-top: 10px; width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,48,79,.6); background: rgba(255,48,79,.15); color: #ffc0c7; font-size: 13px; font-weight: 700; line-height: 1.45; }
+.lock-err[hidden] { display: none; }
+.lock-home { margin-top: 14px; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(6,14,38,.5); color: var(--dim); font-size: 12.5px; font-weight: 700; }
+.lock-home:hover { color: #fff; border-color: rgba(25,199,216,.55); background: rgba(25,199,216,.12); }
+.lock-foot { margin-top: 12px; font-size: 11.5px; color: var(--dim2); line-height: 1.5; }
+@keyframes lockShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.lock-card.shake { animation: lockShake .32s ease; }
+.tb-home { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(16,38,66,.7); color: var(--dim); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.tb-home:hover { color: #fff; border-color: var(--cyan); background: rgba(25,199,216,.12); }
+@media (max-width: 640px) { .tb-home { min-height: 34px; padding: 0 9px; font-size: 11.5px; } }
+
+/* ── SUVIOL E-ENGINE > SUVIOL E-SUPERVISION 브랜드 체계 ── */
+.tb-crumb { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .1em; color: #8fb6d9; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-crumb i { font-style: normal; color: var(--cyan); margin: 0 4px; }
+.suviol-sym { height: 26px; width: auto; display: block; flex: none; }
+.lock-logo .suviol-sym { height: 34px; }
+.super-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; padding: 9px 13px; border-radius: 12px; border: 1px solid rgba(25,199,216,.32); background: linear-gradient(100deg, rgba(12,34,64,.92), rgba(8,22,42,.9)); font-size: 12px; }
+.super-strip b { color: #eaf6ff; letter-spacing: .05em; }
+.super-strip .sep { color: var(--cyan); font-weight: 800; }
+.super-strip em { font-style: normal; color: #9fc4e2; font-size: 11.5px; line-height: 1.45; }
+.super-strip .pill { margin-left: auto; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(25,199,216,.4); background: rgba(25,199,216,.10); color: #9fe8f3; font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+@media (max-width: 640px) { .super-strip .pill { margin-left: 0; } .tb-crumb { display: none; } }
+@media (max-width: 1100px) { .tb-sub { max-width: 460px; } }
+.lock-crumb { margin-top: 10px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: #8fb6d9; }
+.lock-crumb i { font-style: normal; color: var(--cyan); margin: 0 5px; }
+.lock-sub2 { margin-top: 6px; color: #a9c2dd; font-size: 11.5px; font-weight: 600; line-height: 1.5; }
+</style>
+<script>
+(function () {
+  try {
+    var def = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
+    var h = localStorage.getItem('suviol_e_engine_lock_hash_v1') || def;
+    if (!/^[0-9a-f]{64}$/.test(h)) h = def;
+    var on = localStorage.getItem('suviol_e_engine_lock_on_v1');
+    var unlocked = sessionStorage.getItem('suviol_e_engine_unlocked_v1') === h;
+    if (on !== '0' && !unlocked) document.documentElement.classList.add('se-locked');
+  } catch (e) { document.documentElement.classList.add('se-locked'); }
+})();
+</script>
+</head>
+<body>
+<div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen">
+  <div class="lock-card" id="lockCard">
+    <span class="logo-slot lock-logo" aria-label="SUVIOL"></span>
+    <span class="lock-glyph" aria-hidden="true">🔒</span>
+    <div class="lock-crumb">SUVIOL E-ENGINE<i>›</i>SUVIOL E-SUPERVISION</div>
+    <h1 class="lock-title" id="lockTitle">SUVIOL E-SUPERVISION</h1>
+    <p class="lock-sub">접근 비밀번호를 입력하세요</p>
+    <p class="lock-sub2">전국 통합 관제 — WWT · AIR · UTILITY Monitoring · AI Prediction · Digital Twin · Integrated Control</p>
+    <form class="lock-form" id="lockForm" autocomplete="off" novalidate>
+      <input class="lock-input" id="lockInput" name="lockPasscode" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="비밀번호 입력" aria-label="접근 비밀번호" data-testid="lock-input">
+      <button class="btn btn-red lock-submit" id="lockSubmit" type="submit" data-testid="lock-submit">잠금 해제</button>
+    </form>
+    <div class="lock-err" id="lockErr" role="alert" hidden data-testid="lock-error">비밀번호가 일치하지 않습니다.</div>
+    <a class="lock-home" id="lockHome" href="../" data-testid="lock-home">← Portal HOME</a>
+    <div class="lock-foot">이 화면은 비밀번호로 보호됩니다.</div>
+  </div>
+</div>
+<template id="tpl-suviol-logo"><svg class="suviol-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 793 138" role="img" aria-label="SUVIOL"><title>SUVIOL</title><g fill="currentColor" fill-rule="evenodd"><path d="M20.0,13.3L13.3,20.0 12.7,21.8 11.3,23.0 8.7,28.8 7.0,30.5 7.0,32.2 5.0,36.6 5.0,39.2 4.0,40.6 4.0,54.2 5.0,55.6 5.0,59.2 7.0,62.5 7.0,65.2 8.7,67.0 10.3,70.7 11.7,72.0 12.3,73.7 13.7,75.0 15.1,77.6 20.0,82.5 21.8,83.0 24.8,85.7 23.2,87.0 4.6,87.0 4.0,87.5 4.1,133.3 4.6,133.8 94.2,133.8 97.5,131.8 101.2,131.7 106.5,128.8 108.2,128.7 110.0,127.0 111.7,126.5 113.0,125.0 114.7,124.5 122.5,116.7 123.0,115.0 126.5,110.7 127.0,108.0 128.7,106.2 128.8,103.6 130.7,99.2 130.8,95.6 131.8,94.2 131.8,85.6 130.8,84.2 130.8,80.6 129.8,79.2 129.8,76.6 128.8,75.2 128.7,72.5 127.0,70.8 126.5,68.0 125.0,66.8 122.5,62.0 115.7,55.3 113.9,54.7 111.0,51.3 111.6,50.8 129.2,50.8 131.7,49.2 131.7,4.4 131.2,4.0 39.6,4.0 38.2,5.0 35.5,5.0 32.2,7.0 30.5,7.0 26.0,9.3 21.8,12.7Z M29.8,64.6L31.7,61.2 32.1,58.9 37.9,53.1 42.6,50.8 93.2,50.8 97.8,53.1 102.7,58.0 105.0,62.5 105.0,65.2 106.0,66.6 106.0,70.2 105.0,71.5 105.0,74.2 104.0,75.5 104.0,77.2 102.3,79.0 101.7,80.8 99.8,82.7 98.0,83.3 96.8,84.7 94.2,86.0 91.6,86.0 90.2,87.0 44.6,87.0 43.2,86.0 41.5,86.0 39.0,84.7 37.7,83.3 36.0,82.7 34.0,80.8 33.5,79.0 32.0,77.8 30.8,75.2 30.7,73.5 29.8,72.2Z"/><path d="M200.0,29.3L194.3,35.0 192.0,39.5 192.0,41.2 191.0,42.6 191.0,56.2 193.0,59.5 193.0,61.2 194.3,63.7 198.2,67.7 202.8,70.0 204.5,71.7 206.2,71.8 210.6,73.8 213.2,73.8 214.6,74.8 221.2,74.8 222.5,75.7 226.2,75.8 227.6,76.8 232.2,76.8 233.6,77.8 240.2,77.8 241.6,78.8 245.2,78.8 246.6,79.8 251.2,79.8 252.5,80.7 255.2,80.8 257.8,82.1 260.7,85.0 261.0,90.2 259.7,92.8 256.8,95.7 254.5,96.0 251.2,98.0 237.6,98.0 236.2,97.0 233.6,97.0 232.2,96.0 230.5,96.0 228.7,94.3 226.9,93.7 226.0,92.8 223.5,87.0 222.2,86.0 220.7,86.8 219.2,86.0 195.6,86.0 194.7,86.8 193.2,86.0 190.5,86.0 189.0,87.5 189.0,89.2 190.0,90.5 190.0,93.2 191.0,94.5 191.0,96.2 194.3,102.7 199.0,107.5 208.5,112.7 211.2,112.8 215.5,114.7 219.2,114.8 220.6,115.8 230.2,115.8 231.6,116.8 255.2,116.8 256.6,115.8 264.2,115.8 265.6,114.8 269.2,114.8 273.5,112.8 275.2,112.7 283.7,108.5 288.5,104.7 289.0,103.0 291.5,100.7 293.7,96.2 293.8,94.5 294.8,93.2 294.8,90.5 295.8,89.2 295.8,83.6 294.8,82.2 294.8,78.6 293.8,77.2 293.7,75.5 292.0,73.8 290.5,70.0 288.7,68.3 287.0,67.7 282.7,64.3 280.5,64.0 277.2,62.0 274.6,62.0 273.2,61.0 269.6,61.0 268.2,60.0 264.6,60.0 263.2,59.0 257.6,59.0 256.2,58.0 250.6,58.0 249.2,57.0 245.6,57.0 244.2,56.0 238.6,56.0 237.2,55.0 231.6,55.0 230.2,54.0 227.6,54.0 226.2,53.0 224.5,53.0 221.8,50.2 221.8,45.6 223.1,42.9 225.0,41.0 227.5,39.8 229.2,39.7 230.6,38.8 246.2,38.8 247.5,39.7 250.2,39.8 252.8,41.1 256.7,44.9 258.6,48.8 290.2,48.7 290.8,48.2 290.8,43.6 288.8,40.2 288.7,38.5 287.0,36.8 286.5,35.0 280.7,29.3 274.2,26.0 272.5,26.0 269.2,24.0 267.5,24.0 266.2,23.0 262.6,23.0 261.2,22.0 257.6,22.0 256.2,21.0 242.6,21.0 241.2,20.0 234.6,20.0 233.2,21.0 220.6,21.0 216.2,23.0 213.6,23.0 212.2,24.0 209.5,24.0Z"/><path d="M305.3,24.0L305.0,87.2 306.0,88.5 306.0,91.2 307.0,92.5 307.0,95.2 308.7,97.0 309.3,99.7 310.7,101.0 311.3,102.7 316.0,107.5 325.5,112.7 328.2,112.8 332.5,114.7 336.2,114.8 337.6,115.8 345.2,115.8 346.6,116.8 366.2,116.8 367.6,115.8 374.2,115.8 375.6,114.8 380.2,114.8 383.5,112.8 386.2,112.7 392.7,109.5 394.0,108.0 395.7,107.5 398.5,104.7 399.0,103.0 401.5,100.7 404.7,94.2 404.8,91.6 405.7,90.2 405.8,87.6 406.8,86.2 406.8,24.6 405.7,23.3 377.6,23.0 377.0,23.5 377.0,81.2 376.0,82.5 376.0,84.2 373.7,88.8 369.8,92.7 367.5,93.0 366.2,94.0 363.5,94.0 362.2,95.0 349.6,95.0 348.2,94.0 345.6,94.0 344.2,93.0 342.5,93.0 337.0,87.8 336.7,85.5 334.8,82.2 334.7,23.4 334.2,23.0 306.6,23.0Z"/><path d="M414.9,23.3L414.3,24.7 418.0,31.5 418.0,33.2 423.0,42.5 423.0,44.2 428.0,53.5 428.0,55.2 429.3,57.7 431.0,59.5 432.0,64.2 434.0,66.5 434.0,68.2 439.0,77.5 439.0,79.2 443.0,86.5 443.0,88.2 448.0,97.5 448.0,99.2 453.0,108.5 453.0,110.2 454.7,112.0 455.1,113.3 455.6,113.8 483.7,113.5 485.7,110.2 485.8,108.5 490.7,99.2 490.8,97.5 492.0,95.0 493.7,93.2 493.8,91.5 497.7,84.2 497.8,82.5 501.7,75.2 501.8,73.5 506.7,64.2 506.8,62.5 512.7,51.2 512.8,49.5 515.7,44.2 515.8,42.5 517.5,40.7 517.8,38.5 522.7,29.2 522.8,27.5 524.7,24.2 524.7,23.4 524.2,23.0 494.6,23.0 491.0,29.5 491.0,31.2 488.0,36.5 488.0,38.2 486.0,41.5 485.0,46.2 482.0,51.5 482.0,53.2 480.0,56.5 480.0,58.2 477.0,63.5 477.0,66.2 475.0,68.5 474.0,73.2 470.7,79.8 469.1,80.8 468.0,79.8 466.8,77.2 466.7,75.5 463.8,70.2 463.7,67.5 461.8,65.2 460.7,60.5 458.8,57.2 458.7,55.5 455.8,50.2 455.7,48.5 452.8,43.2 452.7,41.5 450.8,38.2 449.7,33.5 447.8,30.2 447.5,28.0 445.8,26.2 445.5,24.0 444.2,23.0Z"/><path d="M533.5,23.0L533.0,23.6 533.0,113.2 533.6,113.8 561.2,113.7 561.8,113.2 561.7,23.5 561.2,23.0Z"/><path d="M582.3,40.0L578.0,48.5 578.0,51.2 577.0,52.6 577.0,56.2 576.0,57.6 576.0,62.2 575.0,63.6 575.0,72.2 576.0,73.6 576.0,78.2 577.0,79.6 577.0,84.2 578.0,85.5 578.0,87.2 580.0,90.5 580.0,92.3 581.7,94.0 582.3,95.7 583.7,97.0 584.3,98.7 590.0,104.5 591.8,105.0 594.0,107.5 600.5,110.7 602.2,110.8 605.5,112.7 608.2,112.8 612.5,114.7 618.2,114.8 619.6,115.8 648.2,115.8 649.6,114.8 655.2,114.8 659.5,112.8 663.2,112.7 675.7,106.5 678.9,103.1 680.7,102.5 682.5,100.7 683.1,98.9 685.5,96.7 689.7,88.2 689.8,86.5 690.8,85.2 690.8,82.5 691.8,81.2 691.8,77.6 692.8,76.2 692.8,60.6 691.8,59.2 691.8,54.6 690.8,53.2 690.8,50.6 689.8,49.2 689.7,47.5 686.5,41.0 685.0,39.8 683.7,37.2 676.7,30.3 667.2,25.0 665.5,25.0 662.2,23.0 658.5,23.0 654.2,21.0 647.6,21.0 646.2,20.0 622.6,20.0 621.2,21.0 613.6,21.0 609.2,23.0 606.6,23.0 605.2,24.0 603.5,24.0 600.2,26.0 598.5,26.0 596.8,27.7 593.0,29.3 590.8,31.7 588.2,33.1 586.3,35.0 585.7,36.8Z M625.5,39.8L642.2,39.8 643.5,40.7 645.2,40.8 651.8,44.0 656.7,49.0 660.0,55.5 660.0,57.2 661.0,58.5 661.0,64.2 662.0,65.6 662.0,72.2 661.0,73.6 661.0,78.2 658.0,83.5 658.0,85.2 650.8,92.7 648.2,94.0 646.5,94.0 643.2,96.0 625.6,96.0 624.2,95.0 622.5,95.0 618.0,92.7 616.7,91.3 615.0,90.7 612.1,87.8 611.5,86.0 610.0,84.8 609.7,82.5 607.8,79.2 607.8,76.6 606.8,75.2 606.8,60.6 607.7,59.2 607.8,56.5 609.7,53.2 609.8,51.5 612.5,48.7 613.0,47.0 615.0,45.0 616.7,44.5 618.0,43.0 620.5,41.8 622.2,41.7Z"/><path d="M705.0,23.3L704.0,24.6 704.1,113.3 704.6,113.8 788.3,113.7 788.8,113.2 788.8,91.6 788.2,91.0 734.6,91.0 733.8,90.3 733.7,24.5 732.2,23.0Z"/></g></svg></template>
+
+<div id="app">
+  <!-- ==================== 상단 바 ==================== -->
+  <header class="topbar" id="topbar">
+    <div class="tb-brand">
+      <span class="logo-slot" aria-label="SUVIOL"></span>
+      <div class="tb-titles">
+        <div class="tb-crumb">SUVIOL E-ENGINE<i>›</i>SUVIOL E-SUPERVISION</div>
+        <div class="tb-name">E-SUPERVISION</div>
+        <div class="tb-sub">전국 통합 관제 · WWT · AIR · UTILITY Monitoring · AI Prediction · Digital Twin · Integrated Control</div>
+      </div>
+      <a class="tb-home" href="../" title="Portal HOME — JuGu 통합 포털로 이동" aria-label="Portal HOME — JuGu 통합 포털로 이동" data-testid="home-link">🏠 Portal HOME</a>
+    </div>
+    <div class="tb-project">
+      <span class="tb-lbl">PROJECT</span>
+      <button type="button" id="projectNameBtn" class="project-name" title="프로젝트명 변경">—</button>
+    </div>
+    <div class="tb-controls">
+      <label class="tb-field">
+        <span>현장</span>
+        <select id="siteSelect" aria-label="현장 선택"></select>
+      </label>
+      <label class="tb-field">
+        <span>분석 기간</span>
+        <select id="periodSelect" aria-label="분석 기간"></select>
+      </label>
+      <button type="button" id="btnHeaderUpload" class="btn btn-red btn-upload" title="엑셀·CSV 파일 업로드">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+        <span>엑셀 업로드</span>
+      </button>
+      <input type="file" id="headerFileInput" accept=".xlsx,.xls,.csv" multiple hidden>
+      <div class="user-menu">
+        <button type="button" id="userBtn" class="user-btn" aria-haspopup="menu" aria-expanded="false">
+          <span class="user-avatar" aria-hidden="true">EN</span>
+          <span class="user-txt"><b>환경관리자</b><small>시연 환경</small></span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="userMenu" class="user-drop" role="menu" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ==================== 모듈 내비게이션 ==================== -->
+    <nav class="sidenav" id="sidenav" aria-label="모듈 메뉴"></nav>
+
+    <main id="main" class="main">
+      <!-- ============ MODULE 04. DASHBOARD ============ -->
+      <section class="module" id="mod-dashboard" data-module="dashboard">
+        <div class="super-strip" id="superStrip"><b>SUVIOL E-ENGINE</b><span class="sep">›</span><b>SUVIOL E-SUPERVISION</b><em>전국 통합 관제 — WWT · AIR · UTILITY Monitoring · AI Prediction · Digital Twin · Integrated Control</em><span class="pill">INTEGRATED CONTROL</span></div>
+        <div class="mod-head">
+          <div class="mod-title-row">
+            <span class="mod-no">MODULE 04</span>
+            <h1 class="mod-title">ENVIRONMENT DASHBOARD <small>환경 대시보드</small></h1>
+          </div>
+          <div id="dashBadges" class="mod-badges"></div>
+        </div>
+        <div id="dashKpis" class="kpi-grid"></div>
+        <div class="dash-hero">
+          <div class="panel fac-panel">
+            <div class="panel-head">
+              <div class="ph-title"><span class="live-dot" aria-hidden="true"></span><h2>3D 환경처리시설 관제</h2><span class="ph-sub" id="facSiteSub"></span></div>
+              <div class="fac-tools" role="group" aria-label="3D 화면 도구">
+                <button type="button" class="tool-btn" id="facToggle2D" data-testid="fac-toggle-2d" title="3D/2D 화면 전환">2D 보기</button>
+                <button type="button" class="tool-btn" id="facQuality" data-testid="fac-quality" title="고품질/저사양 전환">저사양</button>
+                <button type="button" class="tool-btn" id="facAutoRotate" data-testid="fac-autorotate" title="자동 회전">자동회전</button>
+                <button type="button" class="tool-btn" id="facReset" data-testid="fac-reset" title="시점 초기화">시점 초기화</button>
+              </div>
+            </div>
+            <div class="fac-stage">
+              <div id="facilityMount" class="fac-mount"></div>
+              <div class="fac-hud" id="facHud"></div>
+              <div class="fac-mode-badge" id="facModeBadge">3D</div>
+            </div>
+          </div>
+          <div class="dash-side">
+            <div class="panel status-panel" id="statusPanel"></div>
+            <div class="panel viz-panel" id="vizPanel"></div>
+          </div>
+        </div>
+
+        <div class="panel domain-panel">
+          <div class="panel-head">
+            <div class="ph-title"><h2>7대 분야 운영 현황</h2><span class="ph-sub" id="domainSub"></span></div>
+          </div>
+          <div class="tabs" id="domainTabs" role="tablist" aria-label="7대 분야"></div>
+          <div id="domainBody" class="domain-body"></div>
+        </div>
+
+        <div class="panel compare-panel" id="comparePanel"></div>
+      </section>
+
+      <!-- ============ MODULE 01. EXCEL UPLOAD ============ -->
+      <section class="module" id="mod-upload" data-module="upload" hidden>
+        <div class="mod-head">
+          <div class="mod-title-row">
+            <span class="mod-no">MODULE 01</span>
+            <h1 class="mod-title">EXCEL UPLOAD <small>데이터 업로드·이력 관리</small></h1>
+          </div>
+          <div class="mod-badges"><span class="badge badge-cyan">.xlsx · .xls · .csv</span><span class="badge badge-navy">브라우저 내장 파서</span></div>
+        </div>
+        <div id="uploadBody"></div>
+      </section>
+
+      <!-- ============ MODULE 02. SMART MAPPING ============ -->
+      <section class="module" id="mod-mapping" data-module="mapping" hidden>
+        <div class="mod-head">
+          <div class="mod-title-row">
+            <span class="mod-no">MODULE 02</span>
+            <h1 class="mod-title">SMART MAPPING <small>열 자동 인식·매핑 규칙</small></h1>
+          </div>
+          <div class="mod-badges"><span class="badge badge-red">자동 인식 26개 표준 항목</span></div>
+        </div>
+        <div id="mappingBody"></div>
+      </section>
+
+      <!-- ============ MODULE 03. DATA ANALYTICS ============ -->
+      <section class="module" id="mod-analytics" data-module="analytics" hidden>
+        <div class="mod-head">
+          <div class="mod-title-row">
+            <span class="mod-no">MODULE 03</span>
+            <h1 class="mod-title">DATA ANALYTICS <small>통계·집계·이상 징후 분석</small></h1>
+          </div>
+          <div class="mod-badges" id="analyticsBadges"></div>
+        </div>
+        <div id="analyticsBody"></div>
+      </section>
+
+      <!-- ============ MODULE 05. AI ANALYSIS ============ -->
+      <section class="module" id="mod-ai" data-module="ai" hidden>
+        <div class="mod-head">
+          <div class="mod-title-row">
+            <span class="mod-no">MODULE 05</span>
+            <h1 class="mod-title">AI ANALYSIS <small>엔지니어링 분석 의견·보고서 초안</small></h1>
+          </div>
+          <div class="mod-badges"><span class="badge badge-cyan">오프라인 규칙·통계 엔진</span><span class="badge badge-red">Gemini 연동(선택)</span></div>
+        </div>
+        <div id="aiBody"></div>
+      </section>
+
+      <!-- ============ MODULE 06. REPORT GENERATOR ============ -->
+      <section class="module" id="mod-report" data-module="report" hidden>
+        <div class="mod-head">
+          <div class="mod-title-row">
+            <span class="mod-no">MODULE 06</span>
+            <h1 class="mod-title">REPORT GENERATOR <small>보고서·엑셀·CSV·PDF</small></h1>
+          </div>
+          <div class="mod-badges"><span class="badge badge-cyan">A4 인쇄 최적화</span></div>
+        </div>
+        <div id="reportBody"></div>
+        <div id="reportSheet" class="report-paper" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 모바일 하단 내비게이션 -->
+  <nav class="bottomnav" id="bottomnav" aria-label="모듈 메뉴 (모바일)"></nav>
+</div>
+
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+<div id="modalWrap" class="modal-wrap" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button type="button" class="modal-x" id="modalClose" aria-label="닫기">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<script src="./js/util.js"></script>
+<script src="./js/data.js"></script>
+<script src="./js/dp2.js"></script>
+<script src="./js/xlsx.js"></script>
+<script src="./js/mapping.js"></script>
+<script src="./js/analytics.js"></script>
+<script src="./js/charts.js"></script>
+<script src="./js/vendor/three.min.js"></script>
+<script src="./js/facility3d.js"></script>
+<script src="./js/ai.js"></script>
+<script src="./js/report.js"></script>
+<script src="./js/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var LOCK_HASH_KEY = 'suviol_e_engine_lock_hash_v1';
+  var LOCK_ON_KEY = 'suviol_e_engine_lock_on_v1';
+  var LOCK_SESSION_KEY = 'suviol_e_engine_unlocked_v1';
+  var LOCK_DEFAULT_HASH = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
+  function $(s) { return document.querySelector(s); }
+  function sha256Hex(str) {
+    str = String(str == null ? '' : str);
+    var bytes;
+    if (typeof TextEncoder !== 'undefined') bytes = new TextEncoder().encode(str);
+    else { var u = unescape(encodeURIComponent(str)); bytes = new Uint8Array(u.length); for (var i = 0; i < u.length; i++) bytes[i] = u.charCodeAt(i); }
+    var K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    var rr = function (x, n) { return (x >>> n) | (x << (32 - n)); };
+    var l = bytes.length, bitLen = l * 8;
+    var total = ((l + 9 + 63) >> 6) << 6;
+    var buf = new Uint8Array(total);
+    buf.set(bytes); buf[l] = 0x80;
+    var dv = new DataView(buf.buffer);
+    dv.setUint32(total - 8, Math.floor(bitLen / 4294967296), false);
+    dv.setUint32(total - 4, bitLen >>> 0, false);
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var w = new Uint32Array(64);
+    for (var off = 0; off < total; off += 64) {
+      for (var i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+      for (var j = 16; j < 64; j++) {
+        var x = w[j - 15], y = w[j - 2];
+        var s0 = rr(x, 7) ^ rr(x, 18) ^ (x >>> 3);
+        var s1 = rr(y, 17) ^ rr(y, 19) ^ (y >>> 10);
+        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (var k = 0; k < 64; k++) {
+        var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[k] + w[k]) >>> 0;
+        var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map(function (v) { return ('00000000' + v.toString(16)).slice(-8); }).join('');
+  }
+  function lockHash() {
+    var h = '';
+    try { h = localStorage.getItem(LOCK_HASH_KEY) || ''; } catch (e) {}
+    return /^[0-9a-f]{64}$/.test(h) ? h : LOCK_DEFAULT_HASH;
+  }
+  function lockIsEnabled() {
+    var v = '';
+    try { v = localStorage.getItem(LOCK_ON_KEY) || ''; } catch (e) {}
+    return v !== '0';
+  }
+  function lockIsUnlocked() {
+    var v = '';
+    try { v = sessionStorage.getItem(LOCK_SESSION_KEY) || ''; } catch (e) {}
+    return !!v && v === lockHash();
+  }
+  function showLockScreen() {
+    var el = $('#lockScreen'); if (!el) return;
+    el.hidden = false;
+    document.documentElement.classList.add('se-locked');
+    var app = $('#app'); if (app) { try { app.inert = true; } catch (e) {} app.setAttribute('aria-hidden', 'true'); }
+    document.body.classList.add('locked');
+    var err = $('#lockErr'); if (err) err.hidden = true;
+    var inp = $('#lockInput');
+    if (inp) { inp.value = ''; inp.classList.remove('bad'); try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} } }
+  }
+  function hideLockScreen() {
+    var el = $('#lockScreen'); if (!el) return;
+    el.hidden = true;
+    document.documentElement.classList.remove('se-locked');
+    var app = $('#app'); if (app) { try { app.inert = false; } catch (e) {} app.removeAttribute('aria-hidden'); }
+    document.body.classList.remove('locked');
+    var inp = $('#lockInput'); if (inp) { inp.value = ''; inp.classList.remove('bad'); }
+  }
+  function lockSubmit() {
+    var inp = $('#lockInput'); if (!inp) return;
+    var err = $('#lockErr'), card = $('#lockCard');
+    var val = String(inp.value || '').trim();
+    if (!val) {
+      if (err) { err.textContent = '비밀번호를 입력해 주세요.'; err.hidden = false; }
+      inp.classList.add('bad'); try { inp.focus(); } catch (e) {}
+      return;
+    }
+    if (sha256Hex(val) === lockHash()) {
+      try { sessionStorage.setItem(LOCK_SESSION_KEY, lockHash()); } catch (e) {}
+      hideLockScreen();
+      return;
+    }
+    if (err) { err.textContent = '비밀번호가 일치하지 않습니다.'; err.hidden = false; }
+    inp.classList.add('bad');
+    inp.value = '';
+    if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+    try { inp.focus(); } catch (e) {}
+  }
+  function initLock() {
+    var inp = $('#lockInput');
+    if (inp) inp.addEventListener('input', function () { var er = $('#lockErr'); if (er) er.hidden = true; inp.classList.remove('bad'); });
+    var form = $('#lockForm'); if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); lockSubmit(); });
+    if (lockIsEnabled() && !lockIsUnlocked()) showLockScreen();
+    else hideLockScreen();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLock);
+  else initLock();
+})();
+</script>
+</body>
+</html>

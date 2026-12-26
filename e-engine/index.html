@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0a1730">
 <meta name="description" content="SUVIOL E-ENGINE — 마곡 토탈 엔진. 위험성평가 2,663건 · 실작업 27건 · 15대 안전교육 · 3D · 폐수 설비 37/74대 · 운영일지 · 자가측정 · W1동·SLC동 가스 · 화학물질 관리 · ONE WORK · SMART TBM · WORK PERMIT · LOTO 7단계 · CAPA.">
 <title>SUVIOL E-ENGINE — 마곡 토탈 엔진</title>
+<link rel="stylesheet" href="./modules/ee-sys.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a1730'/%3E%3Ccircle cx='50' cy='50' r='24' fill='none' stroke='%23ffd23f' stroke-width='8'/%3E%3Cpath d='M30 50h40M50 30v40' stroke='%23ff4a5c' stroke-width='5'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -580,6 +581,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
       <div class="tb-right">
         <button class="tb-brief tb-eq" id="btnEqSearchTop" type="button" data-act="eq-search-open" data-testid="tb-eq-search" title="설비 통합 검색(바로찾기) — 설비명 · TAG · 호실 · 물질명 검색">🔍 설비 검색</button>
         <button class="tb-brief" id="btnBriefTop" type="button" data-act="nav" data-arg="brief" data-testid="tb-brief" title="운영 현황 보고 — 한 화면 요약 · 인쇄 · 요약 복사">🎯 현황 브리핑</button>
+        <button class="tb-sys" id="btnSysCenter" type="button" data-act="sys-open" data-testid="ee-sys-open" title="시스템 센터 — 무결성 · 권한 · 감사 · 3D 격리 · 백업 · 성능 · 자체 진단">🛡 시스템 센터</button>
         <button class="bgm-toggle off" id="bgmToggle" type="button" aria-pressed="false" data-testid="ee-bgm-toggle" title="시연 배경음악 (Suno AI) 켜기 / 끄기">
           <span class="viz" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span id="bgmTxt">BGM OFF</span>
@@ -836,7 +838,7 @@ function render(){
   window.__EE_STATE = STATE;
   eePush();
 }
-window.__EE = { D:D, STATE:STATE, LS:LS, VIEWS:VIEWS, $:$, $$:$$, esc:esc, fmt:fmt, num:num, pad:pad, lget:lget, lset:lset, toast:toast, openModal:openModal, closeModal:closeModal, closeModalRaw:closeModalRaw, render:render, data:data, WORK_STATUS:WORK_STATUS, CAPA_STATUS:CAPA_STATUS, SAFETY_RULES:SAFETY_RULES, LOTO_STEPS:LOTO_STEPS, todayStr:todayStr, nextId:nextId, nextWorkId:nextWorkId, BASE_JSON:BASE_JSON };
+window.__EE = { D:D, STATE:STATE, LS:LS, VIEWS:VIEWS, $:$, $$:$$, esc:esc, fmt:fmt, num:num, pad:pad, lget:lget, lset:lset, toast:toast, openModal:openModal, closeModal:closeModal, closeModalRaw:closeModalRaw, render:render, data:data, WORK_STATUS:WORK_STATUS, CAPA_STATUS:CAPA_STATUS, SAFETY_RULES:SAFETY_RULES, LOTO_STEPS:LOTO_STEPS, todayStr:todayStr, nextId:nextId, nextWorkId:nextWorkId, BASE_JSON:BASE_JSON, sha256:sha256HexSync, LOCK_HASH:LOCK_HASH, LOCK_SESSION_KEY:LOCK_SESSION_KEY };
 
 /* ───────── 액션 ───────── */
 function eeJumpTo(id){
@@ -5095,5 +5097,14 @@ window.__EE_UP = { detect: upDetectType, autoMap: upAutoMap, build: buildOverrid
 
 })();
 </script>
+<!-- SUVIOL E-ENGINE 시스템 센터 — 7대 독립 모듈 (2026-12-26). 기존 17뷰·저장값과 분리된 별도 파일 -->
+<script src="./modules/ee-sys-core.js"></script>
+<script src="./modules/ee-rbac.js"></script>
+<script src="./modules/ee-audit.js"></script>
+<script src="./modules/ee-integrity.js"></script>
+<script src="./modules/ee-3dguard.js"></script>
+<script src="./modules/ee-backup.js"></script>
+<script src="./modules/ee-perf.js"></script>
+<script src="./modules/ee-diag.js"></script>
 </body>
 </html>

@@ -388,6 +388,8 @@
     a.card.brief-card .ico svg { width: 21px; height: 21px; }
     a.card.brief-card .txt strong { font-size: 0.92rem; }
     a.card.brief-card .txt strong .full { display: block; margin-left: 0; font-size: 0.64rem; }
+    /* 스크러버 카드 — 모바일에서 제목 1줄 유지 (3장 PPT·3D 시연은 아래 chips 가 표시) */
+    #link-scrubber .txt strong .full { display: none; }
     .brief-new { display: none; }
     ul.cards.brief-stack > li.brief-row { flex-direction: column; gap: 8px; }
     a.brief-demo { width: 100%; flex-direction: row; justify-content: center; gap: 6px; padding: 10px 8px; font-size: 0.72rem; }
@@ -1230,7 +1232,7 @@
         </a>
       </li>
       <li class="brief-row">
-        <a class="card brief-card sc" id="link-scrubber" href="./briefing/scrubber/" aria-label="스크러버 PP 폴링 세정 사양·약품 추천 3장 검토 PPT 열기 — 웹 슬라이드 3장 · PPTX 다운로드 · 3D 세정 시연">
+        <a class="card brief-card sc" id="link-scrubber" href="./briefing/scrubber/" aria-label="스크러버 세정 약품 추천 3장 검토 PPT 열기 — 웹 슬라이드 3장 · PPTX 다운로드 · 3D 세정 시연">
           <div class="ico" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" focusable="false">
               <path d="M9 3h6M10 3v5.2L5.6 16.6A3.2 3.2 0 0 0 8.4 21h7.2a3.2 3.2 0 0 0 2.8-4.4L14 8.2V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1240,7 +1242,7 @@
             </svg>
           </div>
           <div class="txt">
-            <strong>🧪 스크러버 PP 폴링 세정 사양·약품 추천 <span class="full">(3장 PPT + 3D 시연)</span></strong>
+            <strong>🧪 스크러버 세정 약품 추천 <span class="full">(3장 PPT + 3D 시연)</span></strong>
             <span class="desc">Acid SCR(방-3)·폐수 SCR(방-5) 약품 TOP 3</span>
             <span class="chips"><i>3 Slides</i><i>PPTX</i><i>3D 시연</i></span>
           </div>

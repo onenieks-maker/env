@@ -52,7 +52,10 @@
     function hasWebGL() {
       try {
         var c = document.createElement('canvas');
-        return !!(global.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+        var ctx = global.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'));
+        /* 탐지용 임시 캔버스의 컨텍스트는 즉시 반납한다 — getDebug() 등 반복 호출 시 WebGL 컨텍스트 누적 방지 */
+        if (ctx) { try { var lx = ctx.getExtension('WEBGL_lose_context'); if (lx) lx.loseContext(); } catch (e2) {} }
+        return !!ctx;
       } catch (e) { return false; }
     }
 

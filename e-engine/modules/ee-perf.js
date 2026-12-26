@@ -76,10 +76,13 @@ function runLarge(n, type){
     r.steps.save = ms(performance.now() - t);
     if (saved){
       t = performance.now(); if (window.__EE_APPLY_OVR) window.__EE_APPLY_OVR(); r.steps.apply = ms(performance.now() - t);
-      var views = ['home', 'brief', 'status', 'ww', 'utility']; r.views = {}; var total = 0;
+      /* 데이터가 반영된 콘텐츠 뷰(brief·status·ww·utility·capa)의 템플릿 생성 + HTML 파싱 시간을 실측한다.
+         3D 씬 해제/재구성은 데이터와 무관한 고정 비용이라 제외(EE.render 를 쓰지 않고 뷰 함수만 직접 호출). */
+      var views = ['brief', 'status', 'ww', 'utility', 'capa']; r.views = {}; var total = 0;
       views.forEach(function(v){
-        var tv = performance.now();
-        try { EE.STATE.view = v; EE.render(); } catch (e) {}
+        var tv = performance.now(); var html = '';
+        try { html = (window.__EE_VIEWS && window.__EE_VIEWS[v]) ? window.__EE_VIEWS[v]() : ''; } catch (e) {}
+        try { var tmp = document.createElement('div'); tmp.innerHTML = html; tmp = null; } catch (e2) {}
         r.views[v] = ms(performance.now() - tv); total += r.views[v];
       });
       r.steps.renderTotal = ms(total);
@@ -88,7 +91,7 @@ function runLarge(n, type){
   finally {
     try { if (before == null) localStorage.removeItem(OVR); else localStorage.setItem(OVR, before); } catch (e) {}
     try { if (window.__EE_APPLY_OVR) window.__EE_APPLY_OVR(); } catch (e) {}
-    try { EE.STATE.view = 'home'; EE.render(); } catch (e) {}
+    try { EE.render(); } catch (e) {}
   }
   r.total = ms(r.steps.gen + r.steps.build + r.steps.validate + r.steps.stringify + (r.steps.save || 0) + (r.steps.apply || 0) + (r.steps.renderTotal || 0));
   r.perSec = r.total > 0 ? Math.round(n / (r.total / 1000)) : 0;
@@ -200,7 +203,7 @@ function panel(){
       + '<div><span>무결성 검증</span><b>' + lg.steps.validate + ' ms</b></div>'
       + '<div><span>직렬화</span><b>' + lg.steps.stringify + ' ms</b></div>'
       + '<div><span>저장+적용</span><b>' + (lg.steps.save != null ? (lg.steps.save + ' + ' + (lg.steps.apply == null ? '-' : lg.steps.apply)) : '-') + ' ms</b></div>'
-      + '<div><span>화면 렌더 합계</span><b>' + (lg.steps.renderTotal != null ? lg.steps.renderTotal + ' ms (' + Object.keys(lg.views || {}).map(function(v){ return v + ' ' + lg.views[v]; }).join(' · ') + ')' : '건너뜀') + '</b></div>'
+      + '<div><span>화면 렌더 합계 (5뷰 · 3D 제외)</span><b>' + (lg.steps.renderTotal != null ? lg.steps.renderTotal + ' ms (' + Object.keys(lg.views || {}).map(function(v){ return v + ' ' + lg.views[v]; }).join(' · ') + ')' : '건너뜀') + '</b></div>'
       + '</div>'
       + (lg.note ? '<div class="banner y mt6"><span>ℹ️</span><div>' + esc(lg.note) + '</div></div>' : '')
       + '<div class="tiny mt6">측정 ' + esc(lg.at) + ' · 임시 오버라이드는 원래 값으로 되돌렸습니다.</div></div>';

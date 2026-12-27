@@ -198,6 +198,40 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cur
 .rules-list li{display:flex;gap:9px;font-size:13.5px;line-height:1.5}
 .rules-list .rn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--warn);color:#fff;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
 
+
+/* 2026-12-28 — 단기 대안 저농도 차염 · 현장 작업성 6대 항목(수동 투입) · Lab Test · 전환 4단계 */
+:root{ --c-naocl:#5b7f1e; --c-naocl-l:#e3efc4; }
+@media (prefers-color-scheme: dark){ :root{ --c-naocl:#a6d05a; --c-naocl-l:#26340f; } }
+.cand[data-agent="naocl"] .rank{background:var(--c-naocl);color:#0a1400}
+.bar-row.naocl .bar-max{background:var(--c-naocl-l)} .bar-row.naocl .bar-min{background:var(--c-naocl)}
+.sub-h{font-size:13px;font-weight:600;color:var(--muted)}
+.subh{font-size:15px;font-weight:800;display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;margin-bottom:8px}
+.work-card{margin-top:6px;border:1.5px solid var(--warn);background:linear-gradient(180deg,var(--warn-bg) 0%,var(--card) 70%)}
+.work-card h3{font-size:15.5px;font-weight:800;display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
+table.wt,table.lt{width:100%;border-collapse:collapse;font-size:12.8px}
+table.wt{min-width:860px}
+table.wt th,table.wt td,table.lt th,table.lt td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;line-height:1.45}
+table.wt thead th,table.lt thead th{background:var(--soft);font-size:12px;font-weight:800;color:var(--muted);vertical-align:middle}
+table.wt thead th span{display:block;font-weight:600;font-size:11.5px;color:var(--muted)}
+table.wt thead th.win{color:var(--good);background:var(--good-bg)}
+table.wt tbody th{white-space:nowrap;font-weight:800;font-size:12.5px}
+table.wt td.win{background:var(--good-bg)}
+table.wt td b{font-weight:800}
+table.lt{min-width:420px}
+table.lt tbody th{white-space:nowrap;font-weight:800;color:var(--accent)}
+table.lt tr.hl td,table.lt tr.hl th{background:var(--accent-soft)}
+table.lt tr.hl.ok td,table.lt tr.hl.ok th{background:var(--good-bg)}
+.judge{margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--warn-bg);border:1px solid var(--warn);font-size:13px;line-height:1.55}
+.judge b{font-weight:800}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.conv{display:flex;flex-direction:column;gap:8px;margin:0 0 8px;padding:0;list-style:none}
+.conv li{display:flex;gap:10px;align-items:flex-start}
+.conv .cn{flex:none;width:24px;height:24px;border-radius:7px;background:var(--good-bg);color:var(--good);font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--good)}
+.conv li div{display:flex;flex-direction:column;min-width:0}
+.conv li b{font-size:13.8px;font-weight:800}
+.conv li span:not(.cn){font-size:12.5px;color:var(--muted);line-height:1.45}
+@media (max-width:900px){ .lab-grid{grid-template-columns:minmax(0,1fr)} }
+
 /* 3D viewer */
 .view3d{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
 .v-left{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -323,7 +357,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
   <header class="hero">
     <div>
       <h1>스크러버 PP 폴링 세정 약품 선정 시연</h1>
-      <p class="lead">가성소다 불가 · 화관법 유해화학물질 비해당 조건을 반영한 세정 약품 TOP 3와 비용 비교. <b>겨울철 25~35℃ 온수 선용해 · 5% 이하 액상 과산화수소 말통 물량 비교 · 현장 테스트 5대 주의사항</b> 반영. 설비·수량·오염 유형을 바꾸면 바로 다시 계산됩니다.</p>
+      <p class="lead">가성소다 불가 · 화관법 유해화학물질 비해당 조건을 반영한 세정 약품 TOP 3와 비용 비교. <b>겨울철 25~35℃ 온수 선용해 · 5% 이하 액상 과산화수소 말통 물량 비교 · 현장 테스트 5대 주의사항</b> 반영. <b>2026-12-28 추가: 단기 대안 저농도 차염(NaOCl 2.0~2.4% · 4 m³ 약 480 L·20 L 24통) · 현장 작업성 6대 항목(인력 수동 투입 기준 → 과탄산나트륨 3포 75 kg 권고) · Lab Test 비교군 7구분 · 전환 4단계</b>. 설비·수량·오염 유형을 바꾸면 바로 다시 계산됩니다.</p>
     </div>
     <div class="legend" aria-label="배지 구분">
       <span class="b data">실측·자료</span><span class="legtx">자료·도면·견적 기재값</span>
@@ -390,7 +424,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
       </div>
       <div class="winter-box">
         <span class="wl">③ 액상 과탄산소다? — 단일 제품 없음</span>
-        물에 녹는 순간 <b>탄산나트륨 + 과산화수소</b>로 풀리며 산소가 기포로 빠져나가 <b>보관 자체가 안 되므로 '액상 과탄산소다' 단일 제품은 없습니다.</b> 겨울철 결정 걱정 없는 액상 대안은 <b>5% 이하 액상 과산화수소(화관법 비해당)</b> 또는 전용 액상 복합 세정제(100 L 약 180만 원)입니다.
+        물에 녹는 순간 <b>탄산나트륨 + 과산화수소</b>로 풀리며 산소가 기포로 빠져나가 <b>보관 자체가 안 되므로 '액상 과탄산소다' 단일 제품은 없습니다.</b> 겨울철 결정 걱정 없는 액상 대안은 <b>5% 이하 액상 과산화수소(화관법 비해당)</b>, <b>단기 대안 저농도 차염(NaOCl 2.0~2.4% · 4 m³ 약 480 L·20 L 24통)</b>, 전용 액상 복합 세정제(100 L 약 180만 원)입니다. 과탄산나트륨을 쓰려면 <b>25~35℃ 온수 선용해 설비(드럼·소형 순환펌프)</b>를 먼저 갖춥니다.
       </div>
     </div>
   </article>
@@ -462,6 +496,89 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
       <div class="sec-h" style="margin-top:20px"><span class="n">실가</span><h2 style="font-size:16.5px">실제 국내 유통 제품 (25 kg 포대 · 4 m³ 1대 기준)</h2></div>
       <div class="prod-grid" id="prodList"></div>
       <div class="excl-grid" id="exclList"></div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== 02b 현장 작업성 6대 항목 (2026-12-28 · 인력 수동 투입 기준) ===== -->
+  <div class="sec-h"><span class="n">02b</span><h2>현장 작업성 6대 항목 비교 <span class="sub-h">— 인력 수동 투입 기준</span></h2><span class="hint">작업자가 약품을 직접 들어서 투입하는 현장 조건 · 4 m³ 기준</span></div>
+  <section class="card work-card" aria-label="현장 작업성 6대 항목 비교">
+    <h3>🏋 현장 작업성 6대 항목 <span class="b warn">인력 수동 투입 (20 L 말통 직접 투입)</span><span class="b ok">과탄산나트륨 3포(75 kg) 권고</span></h3>
+    <div class="tbl-wrap">
+      <table class="wt">
+        <thead>
+          <tr>
+            <th scope="col">작업성 항목</th>
+            <th scope="col">저농도 차염 NaOCl 2.0~2.4%<span>20 L 말통 24개 · 480 kg</span></th>
+            <th scope="col" class="win">과탄산나트륨 25 kg × 3포 ★<span>75 kg · 3안 중 최소</span></th>
+            <th scope="col">5% H₂O₂ (과산화수소)<span>20 L 말통 40개 · 800 kg</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">① 1회 포장·용기 수</th>
+            <td><b>20 L 말통 24개 (480 kg)</b><br>기존 12% 100 L 산화당량</td>
+            <td class="win"><b>25 kg 포대 3개 (75 kg)</b><br>총 중량 3안 중 최소 (1/6 이하)</td>
+            <td><b>20 L 말통 40개 (800 kg)</b><br>물량·용기 수 최대</td></tr>
+          <tr><th scope="row">② 하역·운반</th>
+            <td><b>20 kg 말통 24개 낱개 하역</b><br>총 480 kg 수동 운반·들어 올림</td>
+            <td class="win"><b>25 kg 3포 — 총 75 kg</b><br>3안 중 운반 부담 최소</td>
+            <td><b>20 kg 말통 40개 — 총 800 kg</b><br>하역·보관 부담 최대</td></tr>
+          <tr><th scope="row">③ 투입 인원·소요시간</th>
+            <td><b>작업자 1~2명 · 24통 반복 개방·주입</b><br>수동 투입 시 수십 분~1시간+</td>
+            <td class="win"><b>1명 가능 · 3포 계량 후 1회 투입</b><br>온수 선용해 30~60분 별도</td>
+            <td><b>1~2명 · 40통 반복 주입</b><br>1시간+ · 연속 투입 부담</td></tr>
+          <tr><th scope="row">④ 저장공간·용해설비</th>
+            <td><b>약 480 L 적재 공간</b><br>용해설비 불요 · 액상 그대로 정량펌프</td>
+            <td class="win"><b>건조 보관 + 25~35℃ 온수 선용해 설비</b><br>드럼·소형 순환펌프 필요</td>
+            <td><b>약 800 L 보관 공간</b><br>장기 대량은 벌크/IBC 검토</td></tr>
+          <tr><th scope="row">⑤ 빈 용기 처리</th>
+            <td><b>빈 말통 24개</b><br>잔액·세척·폐용기 처리 부담</td>
+            <td class="win"><b>빈 포대 3개</b><br>부피·개수 최소</td>
+            <td><b>빈 말통 40개</b><br>폐용기 처리 부담 최대</td></tr>
+          <tr><th scope="row">⑥ 취급 안전</th>
+            <td><b>염소계 — 산성·H₂O₂와 혼합 절대 금지</b><br>Cl₂ 가스·격렬 반응 · 2.5%↑ 불가</td>
+            <td class="win"><b>분진·온수 화상 주의</b><br>산·염소계와 혼합 금지</td>
+            <td><b>NaOCl·유기물과 혼합 절대 금지</b><br>격렬 반응·O₂ · 벌크/IBC 검토</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="judge">
+      <b>현장 판단 (수동 투입)</b> — 20 kg 말통 24개(저농도 차염·480 kg)도 작업자가 수십 번 들어 올려 부어야 해 근골격계·소요시간·빈 말통 처리 부담이 큽니다. 총 중량이 1/6 이하(25 kg×3포)인 <b>과탄산나트륨 3포(75 kg)</b>가 운반·투입 횟수·빈 포대 부담이 가장 작으며, <b>25~35℃ 온수 선용해(드럼·소형 순환펌프)</b> 여건만 갖추면 인력 부담이 가장 적은 대안입니다. 장기적으로 액상 약품을 쓰려면 <b>IBC/벌크 전환</b>이 필요합니다.
+    </div>
+    <p class="fine">* 소요 인원·시간은 일반적인 수동 투입 기준 추정치이며, 실제로는 현장 배관·정량펌프·적재 위치 여건에 따라 달라집니다. [실측·자료] 설비·수량 / [문헌·추정] 소요시간·단가.</p>
+  </section>
+
+  <!-- ===== 02c Lab Test 비교군 & 전환 4단계 (2026-12-28) ===== -->
+  <div class="sec-h"><span class="n">02c</span><h2>Lab Test 비교군 &amp; 전환 4단계</h2><span class="hint">Tech Center 9쪽 검토 보고 · 전환 전 필수 확인 절차</span></div>
+  <section class="lab-grid" aria-label="Lab Test 비교군 및 전환 4단계">
+    <div class="card">
+      <h3 class="subh">🧪 LAB TEST 비교군 <span class="b data">7구분 · 동일 조건·산화당량 비교</span></h3>
+      <div class="tbl-wrap">
+        <table class="lt">
+          <thead><tr><th scope="col">구분</th><th scope="col">대상 약품</th><th scope="col">시험 목적</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Control</th><td>물 세정</td><td>자연 탈리 기준</td></tr>
+            <tr><th scope="row">기준군</th><td>기존 12% NaOCl</td><td>현장 세정 성능 기준</td></tr>
+            <tr class="hl"><th scope="row">Test 1</th><td><b>2.0~2.4% NaOCl (저농도 차염)</b></td><td>저농도 전환 가능성</td></tr>
+            <tr><th scope="row">Test 2</th><td>3% H₂O₂</td><td>비염소계 산화 비교</td></tr>
+            <tr><th scope="row">Test 3</th><td>5% H₂O₂</td><td>산화당량·세정력 비교</td></tr>
+            <tr class="hl ok"><th scope="row">Test 4</th><td><b>과탄산나트륨</b></td><td>알칼리·산화 복합 세정</td></tr>
+            <tr><th scope="row">Test 5</th><td>효소계 세정제</td><td>EPS 구조 분해</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">시험 조건: 기존 현장 세정액 농도·접촉시간을 확인한 후 동일 조건 및 산화당량 조건으로 비교합니다. 표기 농도는 구매 후보 농도입니다.</p>
+    </div>
+    <div class="card">
+      <h3 class="subh">🔁 전환 4단계 <span class="b est">현장 약품 전환 시 안전 및 적용성</span></h3>
+      <ol class="conv">
+        <li><span class="cn">1</span><div><b>공급 제품 적합성 확인</b><span>SDS 3·15항, 제품 성분표, 함량 보증 및 고객사 반입 승인</span></div></li>
+        <li><span class="cn">2</span><div><b>기존 설비·잔류 확인</b><span>저장탱크·정량펌프·배관·폴링 재질, 유효농도·잔류 약품 확인</span></div></li>
+        <li><span class="cn">3</span><div><b>전환 공정 위험성평가</b><span>약품 분리·잔류 확인, 설비 격리·세척 절차 수립, 작업자 보호</span></div></li>
+        <li><span class="cn">4</span><div><b>현장 Pilot / 성능 확인</b><span>차압, 악취 제거, 세정주기, 잔류 산화제, 연계 폐수 영향 평가</span></div></li>
+      </ol>
+      <p class="fine">⚠ <b>혼합 금지</b> — NaOCl + 산성 → Cl₂ 가스 · H₂O₂ + NaOCl → 격렬 반응 · H₂O₂ + 유기물 → 발열·화재 위험. 전환 시 현장 안전관리자 승인·SDS에 따른 격리·수세·잔류 확인. H₂O₂ 40통 직접 취급은 비효율 → <b>벌크/IBC</b> 공급 가능성을 먼저 확인하세요.</p>
     </div>
   </section>
 
@@ -543,7 +660,7 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
   </section>
 
   <footer>
-    <p class="fine">스크러버 PP 폴링 세정 약품 선정 시연 페이지 · [실측·자료]는 현장 자료·도면·견적 기재값, [문헌·시뮬레이션 추정]은 문헌·유통 조회 기반 추정치입니다. 2026-12-26 최신 반영: 겨울철(0~5℃) 과탄산나트륨 미용해·결정 침전 → 25~35℃ 온수 선용해 필수 · 5% 이하 액상 과산화수소 말통 물량 비교(4 m³ 유효 1.0% → 800 L·20 L 40통 vs 과탄산나트륨 25 kg×3포 75 kg·1.88%) · 현장 테스트 5대 주의사항. 실제 투입 전 현장 수위·MSDS·수질 확인 후 확정하세요.</p>
+    <p class="fine">스크러버 PP 폴링 세정 약품 선정 시연 페이지 · [실측·자료]는 현장 자료·도면·견적 기재값, [문헌·시뮬레이션 추정]은 문헌·유통 조회 기반 추정치입니다. 2026-12-26 반영: 겨울철(0~5℃) 과탄산나트륨 미용해·결정 침전 → 25~35℃ 온수 선용해 필수 · 5% 이하 액상 과산화수소 말통 물량 비교(4 m³ 유효 1.0% → 800 L·20 L 40통 vs 과탄산나트륨 25 kg×3포 75 kg·1.88%) · 현장 테스트 5대 주의사항. 2026-12-28 반영: 단기 대안 저농도 차염 NaOCl 2.0~2.4%(4 m³ 약 480 L·20 L 24통·기존 12% 100 L 당량·기존 정량펌프·배관 활용·2.5% 이상 생태유해성 기준 초과 주의) · 현장 작업성 6대 항목(인력 수동 투입 기준: 20 L 말통 24개도 수동 투입 부담 → 과탄산나트륨 3포 75 kg 권고 · 25~35℃ 온수 선용해 드럼·소형 순환펌프) · Lab Test 비교군 7구분 · 전환 4단계. 실제 투입 전 현장 수위·MSDS·수질 확인 후 확정하세요.</p>
   </footer>
 </main>
 
@@ -53656,23 +53773,40 @@ var CAND = {
     },
     extra:'효소 세정제 소량 별도(선택)'
   },
+  naocl: {
+    id:'naocl', rank:'단기 대안', kind:'naocl', short:'저농도 차염 NaOCl 2.0~2.4%',
+    title:'저농도 차아염소산나트륨 <span class="plus">NaOCl 2.0~2.4% · 단기 대안</span>',
+    product:'시판 2.0~2.4% 제품 <span>(2.5% 이상 생태유해성 기준 초과 · 제외)</span>',
+    dosePct:0.12, packL:20,
+    priceMin:100, priceMax:110,
+    badges:[['ok','화관법 비해당 (2.5% 미만)'],['est','예시 단가 · 견적']],
+    rem:{ bio:90, scale:40 },
+    notes:{
+      bio:'기존 12% NaOCl과 동일 염소계 산화 원리 → 기존 정량펌프·배관·저장탱크 활용 가능. 4 m³ 기준 약 480 L(20 L×24통) = 기존 12% 100 L 당량. 2.5% 이상 제품은 생태유해성 기준 초과로 사용 불가.',
+      scale:'무기 스케일 단독 제거력은 낮음 → 1차로 유기물·바이오필름 제거 후 물 린스, 2차 구연산 분리 세정.'
+    },
+    extra:'2.0~2.4% 제품만 · 수동 투입 시 24통(480 kg) 부담 큼 · 12% 대비 질량 5~6배 · 약품비 +67% 예시(2.4% 100원/kg 가정) · 기존 정량펌프·배관 활용'
+  },
   combo: { id:'combo', short:'2단계 조합', rem:{ bio:94, scale:90 } }
 };
 var CHK = [
   ['acid-purge', 'Acid SCR 사전 중성 치환 — 산성 순환수 배수 후 중성 물 4 m³ 1회 치환 (pH 6~8 확인)'],
   ['loto', '가동 정지 · LOTO — 블로워·순환펌프 전원 차단 후 잠금·표지'],
   ['no-mix', '산·차아염소산(락스) 혼용 금지 — 과탄산나트륨(1차) → 배수·물 린스 → 구연산(2차) 순서 분리'],
-  ['no-chlorine', '염소계(차아염소산나트륨) 사용 금지 — 산과 접촉 시 Cl₂ 염소가스 발생'],
+  ['no-chlorine', '염소계·H₂O₂ 혼합 절대 금지 — NaOCl + 산 → Cl₂ 염소가스 · H₂O₂ + NaOCl → 격렬 반응 · H₂O₂ + 유기물 → 발열·화재 위험'],
   ['warm-mix', '겨울철 온수 선용해 — 0~5℃ 한파기에는 25~35℃ 온수에 먼저 완전히 녹여(선용해) 투입 (미용해 결정 침전 방지)'],
   ['defoamer', '소포제 구비 — 과발포(거품) 대비 수처리용 소포제·수조 여유 수위 확보'],
   ['monitor', '펌프 씰·차압 모니터링 — 순환 전후 차압(mmAq)·펌프 씰·가스켓 누설 확인 (온도 40℃ 이하)'],
   ['ppe', '보호구 착용 — 보안경, 내화학장갑, 방진마스크(KF94 이상), 방수 앞치마'],
   ['confined', '수조·타워 내부 직접 작업 시 밀폐공간 산소·유해가스 측정 + 감시인 배치'],
   ['rinse', '세정 후 물 린스 2~3회 · 차압(mmAq)·pH 정상 확인 후 재가동'],
-  ['drain', '완충 분할 배수 — 폐수처리장 유입 제약 없음 · 박리 슬러지·잔류 과산화물 충격 완화를 위해 서서히 분할 이송']
+  ['drain', '완충 분할 배수 — 폐수처리장 유입 제약 없음 · 박리 슬러지·잔류 과산화물 충격 완화를 위해 서서히 분할 이송'],
+  ['workability', '현장 작업성(수동 투입) — 20 L 말통 24개(저농도 차염·480 kg)도 수동 투입 부담 큼 → 과탄산나트륨 3포(75 kg) 권고 · 25~35℃ 온수 선용해(드럼·소형 순환펌프) 여건 확인'],
+  ['convert4', '전환 4단계 — ① SDS 3·15항·성분표·반입 승인 ② 기존 설비·잔류 확인 ③ 전환 공정 위험성평가 ④ 현장 Pilot·성능 확인']
 ];
 var PRODS = [
   { badges:[['real','실가']], name:'OCI 과탄산소다 (과탄산나트륨) 25 kg', spec:'유효산소 13%↑ · 39,000~45,300원/포', price:'4 m³ 1대: 3포(75 kg) = 117,000~135,900원', calc:'약 12~14만 원 · 1순위' },
+  { badges:[['est','예시 단가·견적']], name:'저농도 차아염소산나트륨 (NaOCl 2.0~2.4%) — 단기 대안', spec:'2.5% 이상은 생태유해성 기준 초과 → 2.0~2.4% 제품만 · 기존 정량펌프·배관 활용', price:'4 m³ 1대: 약 480 L (20 L × 24통) = 기존 12% 100 L 당량', calc:'약 4.8~5.3만 원 예시 (2.4% 100원/kg 가정) · 단기 대안' },
   { badges:[['est','견적·추정']], name:'한솔케미칼 HP-05 (과산화수소 5%)', spec:'MSDS 함유량 5% → 화관법 해당 없음 · 20 L통 20~40통', price:'4 m³ 유효 0.5~1.0%: 400~800 L (20 L × 20~40통)', calc:'약 40~90만 원 추정* · 2순위' },
   { badges:[['real','실가']], name:'한내음 / HCGchem 구연산 무수 25 kg', spec:'46,500~51,040원/포', price:'4 m³ 1대: 3포(75 kg) = 139,500~153,120원', calc:'약 14~15만 원 · 3순위(2차 보조)' },
   { badges:[['est','추정']], name:'수처리용 소포제 (비이온 계면활성제)', spec:'소량 0.02~0.05% · 4 m³ 기준 0.5~1 L', price:'별도 약 1~3만 원 추정', calc:'거품 억제용 · 과탄산나트륨과 병용' }
@@ -53716,9 +53850,16 @@ function compute(){
   var eq = EQUIP[S.equip], units = eq.units, res = S.res;
   var bench = Math.round(res * BENCH_PER_M3) * units;
   var items = {};
-  ['perc','h2o2','citric'].forEach(function(id){
+  ['perc','naocl','h2o2','citric'].forEach(function(id){
     var c = CAND[id], it = { id:id };
-    if(c.kind === 'powder'){
+    if(c.kind === 'naocl'){
+      it.volMin = Math.round(res*1000*c.dosePct);
+      it.volMax = it.volMin;
+      it.packs = Math.ceil(it.volMin / c.packL);
+      it.bought = it.packs * c.packL;
+      it.costMin = Math.round(it.bought * c.priceMin) * units;
+      it.costMax = Math.round(it.bought * c.priceMax) * units;
+    } else if(c.kind === 'powder'){
       it.kgMin = res*1000*c.doseMin;
       it.kgMax = res*1000*c.doseMax;
       it.packs = Math.max(1, Math.ceil((res*1000*c.doseMid)/c.packKg));
@@ -53762,7 +53903,10 @@ function cardHTML(id, r){
   var sel = (S.agent === id);
   var badges = c.badges.map(function(b){ return '<span class="b '+b[0]+'">'+b[1]+'</span>'; }).join('');
   var rows = '';
-  if(c.kind === 'powder'){
+  if(c.kind === 'naocl'){
+    rows += kvRow('투입', '2.0~2.4% · ' + fmt(it.volMin) + ' L <span class="man">(4 m³ 기준)</span>');
+    rows += kvRow('구매', '20 L × ' + it.packs + '통 = ' + fmt(it.bought) + ' L <span class="man">(기존 12% 100 L 당량)</span>');
+  } else if(c.kind === 'powder'){
     rows += kvRow('투입', (c.doseMin*100).toFixed(1)+'~'+(c.doseMax*100).toFixed(1)+'% · '+Math.round(it.kgMin)+'~'+Math.round(it.kgMax)+' kg');
     rows += kvRow('구매', c.packKg+' kg × '+it.packs+'포 = '+it.bought+' kg <span class="man">('+it.actual.toFixed(2)+'%)</span>');
   } else {
@@ -53814,6 +53958,7 @@ function barsHTML(r){
     rows.push({ cls:'combo', name:'권장 2단계 조합 (과탄산 → 린스 → 구연산)', min:cb.costMin, max:cb.costMax, rangeTag:true });
   }
   add('perc', '1순위 과탄산나트륨 (OCI 25 kg)', r.items.perc);
+  add('naocl', '단기 대안 저농도 차염 (NaOCl 2.0~2.4%)', r.items.naocl);
   add('h2o2', '2순위 과산화수소 5%↓ (HP-05)', r.items.h2o2);
   add('citric', '3순위 구연산 (무수 25 kg)', r.items.citric);
 
@@ -53838,7 +53983,7 @@ function prodHTML(){
 }
 function exclHTML(){
   return '<div class="excl"><span class="x-mark">✕</span><div><div class="x-name">가성소다 (NaOH) — 제외</div><div class="x-reason">5% 이상 유해화학물질 + 현장 사용 불가 확정. 산성 스크러버 순환수와 중화 반응으로 약품 소모·발열 위험.</div></div></div>'
-    + '<div class="excl"><span class="x-mark">✕</span><div><div class="x-name">차아염소산나트륨 (NaOCl) — 제외</div><div class="x-reason">생태유해성 2.5% 이상 유해화학물질(시판 4~12% 제품 다수 해당). 2.5% 미만은 필요 물량이 과다하고 산 접촉 시 염소가스 위험.</div></div></div>';
+    + '<div class="excl"><span class="x-mark">✕</span><div><div class="x-name">차아염소산나트륨 (NaOCl) 2.5% 이상 — 제외</div><div class="x-reason">생태유해성 2.5% 이상 유해화학물질(시판 4~12% 제품 다수 해당). 2.5% 미만 저농도(2.0~2.4%)는 단기 대안으로 검토 — 4 m³ 약 480 L(20 L×24통)·기존 정량펌프·배관 활용 가능하나 산 접촉 시 Cl₂ 염소가스 위험.</div></div></div>';
 }
 
 function renderCalc(){
@@ -53884,7 +54029,7 @@ function renderCalc(){
   } else {
     cb.hidden = true;
   }
-  $('#candList').innerHTML = ['perc','h2o2','citric'].map(function(id){ return cardHTML(id, r); }).join('');
+  $('#candList').innerHTML = ['perc','naocl','h2o2','citric'].map(function(id){ return cardHTML(id, r); }).join('');
   $('#bars').innerHTML = barsHTML(r);
 
   // 3D note
@@ -54207,7 +54352,7 @@ function buildThree(){
   }
   gas.geo.attributes.position.needsUpdate = true;
 
-  var LIQ = { perc:new T.Color(0x56dfe8), h2o2:new T.Color(0x6fa8ff), citric:new T.Color(0xf2c463), combo:new T.Color(0x56dfe8) };
+  var LIQ = { perc:new T.Color(0x56dfe8), naocl:new T.Color(0xa6d05a), h2o2:new T.Color(0x6fa8ff), citric:new T.Color(0xf2c463), combo:new T.Color(0x56dfe8) };
   var liqVis = 0, gasVis = 0.9, tSec = 0;
 
   // resize
@@ -54260,7 +54405,8 @@ function buildThree(){
 
     // liquid colour
     var col;
-    if(S.agent === 'h2o2') col = LIQ.h2o2;
+    if(S.agent === 'naocl') col = LIQ.naocl;
+    else if(S.agent === 'h2o2') col = LIQ.h2o2;
     else if(S.agent === 'citric') col = LIQ.citric;
     else if(S.agent === 'combo'){ col = tmpCol.copy(LIQ.perc).lerp(LIQ.citric, Math.max(0, Math.min(1, (V.p - 0.48) / 0.1))); }
     else col = LIQ.perc;
@@ -54342,7 +54488,7 @@ function buildFallback(){
     ctx.fillStyle = 'rgba(44,72,96,.9)'; ctx.fillRect(tx + 2, packBot, tw - 4, bot - packBot);
     // water
     var waterTop = packBot + (bot - packBot)*0.34;
-    var liquid = S.agent === 'h2o2' ? [111,168,255] : (S.agent === 'citric' ? [242,196,99] : [86,223,232]);
+    var liquid = S.agent === 'naocl' ? [166,208,90] : (S.agent === 'h2o2' ? [111,168,255] : (S.agent === 'citric' ? [242,196,99] : [86,223,232]));
     ctx.fillStyle = rgb(liquid, 0.72);
     ctx.fillRect(tx + 6, waterTop, tw - 12, bot - 4 - waterTop);
     ctx.strokeStyle = rgb(liquid, 0.9); ctx.lineWidth = 2;

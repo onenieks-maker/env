@@ -302,7 +302,7 @@
       '<button type="button" class="um-item" data-um="project">프로젝트명 변경 <span class="um-val">' + e(S.settings.projectName.length > 12 ? S.settings.projectName.slice(0, 12) + '…' : S.settings.projectName) + '</span></button>' +
       '<button type="button" class="um-item" data-um="quality">3D 렌더링 품질 <span class="um-val">' + (S.settings.quality === 'low' ? '저사양' : '고품질') + '</span></button>' +
       '<button type="button" class="um-item" data-um="autorotate">3D 자동 회전 <span class="um-val">' + (S.settings.autoRotate ? '켜짐' : '꺼짐') + '</span></button>' +
-      '<button type="button" class="um-item" data-um="help">앱 정보 · 데이터 고지 <span class="um-val">v1.0.0</span></button>' +
+      '<button type="button" class="um-item" data-um="help">앱 정보 · 데이터 고지 <span class="um-val">v1.0.1</span></button>' +
       '<div class="um-sep"></div>' +
       '<button type="button" class="um-item danger" data-um="reset">저장 데이터 초기화</button>';
   }

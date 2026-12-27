@@ -18,6 +18,17 @@ var TW = (function () {
 
   var IDT_STYLE_KEY = 'iwap.v3.idt_style', IDT_HUD_KEY = 'iwap.v3.idt_hud';
   function _lsGetRaw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  /* P1-4: 모바일·저사양(lowFx) 프리셋 — 모바일 뷰포트·쿼드러핑거·저코어는 그림자 off · DPR 1.0 · AA off · 보조 라이트/장식 메시 생략 */
+  function t3IsMobileLow() {
+    try {
+      if (typeof window === 'undefined') return false;
+      if (window.innerWidth <= 768) return true;
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return true;
+      if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) return true;
+      if (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '')) return true;
+    } catch (e) {}
+    return false;
+  }
   var X = {
     active: false, sel: null, engine: 'auto', pref: 'auto', autoRot: false, dragging: false, t3: null, t3Blocked: false,
     style: (_lsGetRaw(IDT_STYLE_KEY) === 'cad' ? 'cad' : 'holo'), hudOn: (_lsGetRaw(IDT_HUD_KEY) !== '0'), hudTid: 0, iesHudMin: false,
@@ -2386,7 +2397,12 @@ var TW = (function () {
 
   function t3BuildWorld(ctx) {
     var T = window.THREE, pal = ctx.pal, sc = ctx.scene;
-    try { ctx.skyTex = t3SkyTexture(pal); sc.background = ctx.skyTex; } catch (eb0) { sc.background = new T.Color(pal.bg); }
+    if (ctx.forceLow) {
+      /* lowFx: 하늘 텍스처 배경(전체 화면 텍스처 샘플) 대신 단색 배경 */
+      try { var _bg = pal.bg; sc.background = new T.Color(((_bg && _bg[0] != null) ? _bg[0] : 3) / 255, ((_bg && _bg[1] != null) ? _bg[1] : 11) / 255, ((_bg && _bg[2] != null) ? _bg[2] : 22) / 255); } catch (eb0) {}
+    } else {
+      try { ctx.skyTex = t3SkyTexture(pal); sc.background = ctx.skyTex; } catch (eb0) { sc.background = new T.Color(pal.bg); }
+    }
     sc.fog = new T.Fog(pal.bg, 110, 260);
     /* 환경 반사맵(PMREM) — 금속·수면의 스펙큘러/반사로 입체감·깊이감 향상
        · 소프트웨어 렌더러(SwiftShader·llvmpipe)·저사양 모드에서는 생략해 프레임 보호 */
@@ -2404,18 +2420,22 @@ var TW = (function () {
     } catch (ee) {}
     sc.add(new T.HemisphereLight(pal.hemi, pal.hemiG, pal.hemiI));
     var dir = new T.DirectionalLight(pal.dirC, pal.dirI); dir.position.set(-26, 46, 24); sc.add(dir);
-    /* 그림자 — 주광 방향 고정, 정적 지오메트리라 필요할 때만 갱신 */
+    /* 그림자 — 주광 방향 고정, 정적 지오메트리라 필요할 때만 갱신 (lowFx 모바일에서는 끔) */
     try {
-      var _sms = (X.W >= 700 && !window.__TW_SM1024 && !ctx.softGL) ? 2048 : 1024;
-      dir.castShadow = true; dir.shadow.mapSize.set(_sms, _sms);
-      dir.shadow.camera.left = -48; dir.shadow.camera.right = 48; dir.shadow.camera.top = 34; dir.shadow.camera.bottom = -34;
-      dir.shadow.camera.near = 2; dir.shadow.camera.far = 130; dir.shadow.bias = -0.0006; dir.shadow.normalBias = 0.03;
+      if (!ctx.forceLow) {
+        var _sms = (X.W >= 700 && !window.__TW_SM1024 && !ctx.softGL) ? 2048 : 1024;
+        dir.castShadow = true; dir.shadow.mapSize.set(_sms, _sms);
+        dir.shadow.camera.left = -48; dir.shadow.camera.right = 48; dir.shadow.camera.top = 34; dir.shadow.camera.bottom = -34;
+        dir.shadow.camera.near = 2; dir.shadow.camera.far = 130; dir.shadow.bias = -0.0006; dir.shadow.normalBias = 0.03;
+      }
     } catch (e0) {}
     var dir2 = new T.DirectionalLight(pal.dir2C, pal.dir2I); dir2.position.set(32, 20, -26); sc.add(dir2);
-    /* 림라이트 — 뒤·측면에서 윤곽을 비춰 금속·수면에 홀로그램 광택 */
-    var rim = new T.DirectionalLight(pal.rimC, pal.rimI); rim.position.set(-34, 16, -30); sc.add(rim);
-    var rim2 = new T.DirectionalLight(pal.rimC, pal.rimI * 0.6); rim2.position.set(28, 10, 32); sc.add(rim2);
-    ctx.rimLights = [rim, rim2];
+    /* 림라이트 — 뒤·측면에서 윤곽을 비춰 금속·수면에 홀로그램 광택 (lowFx에서는 생략 — 조명 수가 픽셀 비용) */
+    if (!ctx.forceLow) {
+      var rim = new T.DirectionalLight(pal.rimC, pal.rimI); rim.position.set(-34, 16, -30); sc.add(rim);
+      var rim2 = new T.DirectionalLight(pal.rimC, pal.rimI * 0.6); rim2.position.set(28, 10, 32); sc.add(rim2);
+      ctx.rimLights = [rim, rim2];
+    } else { ctx.rimLights = []; }
     // ground
     var ground = new T.Mesh(new T.PlaneGeometry(110, 66), new T.MeshStandardMaterial({ color: pal.ground, roughness: 0.96, metalness: 0.02 }));
     ground.rotation.x = -Math.PI / 2; ground.position.set(2.4, -0.02, 0.6); ground.receiveShadow = true; sc.add(ground);
@@ -2428,12 +2448,14 @@ var TW = (function () {
     if (grid.material) { grid.material.transparent = true; grid.material.opacity = 0.30; grid.material.depthWrite = false; }
     sc.add(grid);
     ctx.grid = grid;
-    // 바닥 홀로그램 글로우 (방사형 그라디언트 평면)
+    // 바닥 홀로그램 글로우 (방사형 그라디언트 평면) — lowFx에서는 전체 화면 블렌딩 비용을 줄여 생략
     try {
-      ctx.glowTex = t3RadialTexture();
-      var glow = new T.Mesh(new T.PlaneGeometry(100, 58), new T.MeshBasicMaterial({ map: ctx.glowTex, color: pal.accent, transparent: true, opacity: 0.34 * (pal.glow == null ? 1 : pal.glow), depthWrite: false, blending: pal.holo ? T.AdditiveBlending : T.NormalBlending }));
-      glow.rotation.x = -Math.PI / 2; glow.position.set(2.4, 0.022, 0.9); glow.renderOrder = -1; sc.add(glow);
-      ctx.glow = glow;
+      if (!ctx.forceLow) {
+        ctx.glowTex = t3RadialTexture();
+        var glow = new T.Mesh(new T.PlaneGeometry(100, 58), new T.MeshBasicMaterial({ map: ctx.glowTex, color: pal.accent, transparent: true, opacity: 0.34 * (pal.glow == null ? 1 : pal.glow), depthWrite: false, blending: pal.holo ? T.AdditiveBlending : T.NormalBlending }));
+        glow.rotation.x = -Math.PI / 2; glow.position.set(2.4, 0.022, 0.9); glow.renderOrder = -1; sc.add(glow);
+        ctx.glow = glow;
+      }
     } catch (eg) {}
     // pad border lines
     var bm = new T.LineBasicMaterial({ color: pal.accent, transparent: true, opacity: 0.55 });
@@ -2528,7 +2550,7 @@ var TW = (function () {
         water: null, waterMat: null, waterTex: null, pad: pad, sx: sx, sy: sy, sz: sz, url: url, sev: 'normal', selected: false, blink: false, etaSoon: false,
         waterTargetY: null, _wy: null, iesHit: false, iesSrc: false, gritAdded: false, grit: null, gritWaterMat: null };
       ctx.units[id] = unit; ctx.order.push(id);
-      if (d.kind === 'dehyd' || d.mix || d.kind === 'blower' || d.kind === 'chem') { try { t3AddDetail(ctx, unit); } catch (ed) {} }
+      if (!ctx.forceLow && (d.kind === 'dehyd' || d.mix || d.kind === 'blower' || d.kind === 'chem')) { try { t3AddDetail(ctx, unit); } catch (ed) {} }
       if (d.tank || d.chem) unit.water = t3AddWater(ctx, unit);
       t3RequestModel(ctx, unit);
     }
@@ -2797,13 +2819,15 @@ var TW = (function () {
       ft.repeat.set(Math.max(2, len / 1.6), 1);
       var fmat = new T.MeshBasicMaterial({ map: ft, color: colFlow[def.kind], transparent: true, opacity: 0.95, blending: T.AdditiveBlending, depthWrite: false });
       var fgeo = new T.TubeGeometry(curve, segs, rad * 1.05, rseg, false);
-      var flow = new T.Mesh(fgeo, fmat); flow.renderOrder = 3; ctx.pipeGroup.add(flow);
+      /* lowFx: 흐름 오버레이 메시(가산 블렌딩 28개 드로우) 생략 — 배관 알림 색은 baseMat 으로 표시 */
+      if (!ctx.forceLow) { var flow = new T.Mesh(fgeo, fmat); flow.renderOrder = 3; ctx.pipeGroup.add(flow); }
       // bend joints
       for (var j = 1; j < pts.length - 1; j++) {
         var jm = new T.Mesh(new T.SphereGeometry(rad * 1.18, 8, 6), bmat); jm.position.copy(pts[j]); ctx.pipeGroup.add(jm);
       }
-      /* [v2.9] 배관 플랜지 — 관 양단 + 약 2.4m 간격 중간 플랜지(곡선 접선에 수직 정렬) */
+      /* [v2.9] 배관 플랜지 — 관 양단 + 약 2.4m 간격 중간 플랜지(곡선 접선에 수직 정렬) · lowFx에서는 생략(드로우콜·삼각형 대량 감축) */
       try {
+        if (!ctx.forceLow) {
         ctx.fgeo = ctx.fgeo || {}; ctx.fmat = ctx.fmat || {};
         var fg = ctx.fgeo[rad] || (ctx.fgeo[rad] = new T.TorusGeometry(rad * 1.55, rad * 0.36, 6, 14));
         var fm = ctx.fmat[def.kind] || (ctx.fmat[def.kind] = new T.MeshStandardMaterial({ color: colBase[def.kind], metalness: 0.65, roughness: 0.32, emissive: colBase[def.kind], emissiveIntensity: 0.1 }));
@@ -2816,6 +2840,7 @@ var TW = (function () {
           var fp = curve.getPointAt(tt), ftg = curve.getTangentAt(tt).normalize();
           var fmesh = new T.Mesh(fg, fm); fmesh.position.copy(fp);
           fmesh.quaternion.setFromUnitVectors(zAxis, ftg); ctx.pipeGroup.add(fmesh);
+        }
         }
       } catch (ef) {}
       ctx.flows.push({ tex: ft, mat: fmat, baseMat: bmat, geo: fgeo, curve: curve, segs: segs, rad: rad, rseg: rseg,
@@ -3128,7 +3153,7 @@ var TW = (function () {
         f.mat.color.setHex(facol);
         if (f.baseMat) { f.baseMat.emissive.setHex(facol); f.baseMat.emissiveIntensity = fal === 'caution' ? 0.55 : 0.9; }
         f.speed = Math.max(f.speed * (fal === 'caution' ? 1.5 : 2.3), fal === 'caution' ? 1.6 : 2.4);
-        try { t3FlowAura(ctx, f); } catch (ea) {}
+        if (!ctx.forceLow) { try { t3FlowAura(ctx, f); } catch (ea) {} }
         if (f.aura) { f.aura.visible = true; f.auraMat.color.setHex(facol); }
       } else {
         f.alert = ''; f.alertCol = 0;
@@ -3316,7 +3341,7 @@ var TW = (function () {
         if (!ctx.lowFx) { ctx.lowFx = true; try { ctx.renderer.setPixelRatio(Math.max(0.75, ctx.dpr * 0.8)); ctx.renderer.setSize(X.W, X.H, false); ctx.scene.environment = null; } catch (el) {} }
       } else if (fps < 42 && ctx.dpr > 1) {
         ctx.dpr = Math.max(1, Math.round((ctx.dpr - 0.25) * 100) / 100); ctx.renderer.setPixelRatio(ctx.dpr); ctx.renderer.setSize(X.W, X.H, false);
-      } else if (fps > 55 && ctx.lowFx) {
+      } else if (fps > 55 && ctx.lowFx && !ctx.forceLow) {
         ctx.lowFx = false;
         try { ctx.renderer.setPixelRatio(ctx.dpr); ctx.renderer.setSize(X.W, X.H, false); if (ctx.envTex) ctx.scene.environment = ctx.envTex; } catch (eh) {}
       }
@@ -3327,7 +3352,8 @@ var TW = (function () {
   function t3Resize() {
     var ctx = T3; if (!ctx) return;
     if (!X.W || !X.H) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, X.W < 700 ? 1.5 : 1.75);
+    var capDpr = ctx.forceLow ? 1.0 : (X.W < 700 ? 1.5 : 1.75);
+    var dpr = Math.min(window.devicePixelRatio || 1, capDpr);
     if (ctx.dpr && ctx.dpr < dpr) dpr = ctx.dpr; // keep adaptive reduction
     ctx.dpr = dpr;
     ctx.renderer.setPixelRatio(dpr);
@@ -3520,15 +3546,23 @@ var TW = (function () {
     if (!X.model) X.model = model();
     var pal = t3Palette();
     var renderer;
+    var _lowMob = t3IsMobileLow();
     try {
-      renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+      renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !_lowMob, alpha: false, powerPreference: _lowMob ? 'default' : 'high-performance' });
     } catch (e) { return false; }
     try { renderer.outputColorSpace = T.SRGBColorSpace; } catch (e) {}
     var _softGL = false;
     try { var _gl = renderer.getContext(); var _rx = _gl.getExtension('WEBGL_debug_renderer_info'); var _rn = _rx ? _gl.getParameter(_rx.UNMASKED_RENDERER_WEBGL) : ''; _softGL = /swiftshader|llvmpipe|software/i.test(String(_rn || '')); } catch (_es) {}
-    try { renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.16; } catch (e) {}
-    try { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; } catch (e) {}
+    try {
+      if (_lowMob) { renderer.toneMapping = T.NoToneMapping; }
+      else { renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.16; }
+    } catch (e) {}
+    try {
+      if (_lowMob) { renderer.shadowMap.enabled = false; }
+      else { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; }
+    } catch (e) {}
     var ctx = {
+      forceLow: _lowMob, lowFx: _lowMob,
       renderer: renderer, pal: pal, view: 'overview', autoFocus: true, camTween: null,
       scene: new T.Scene(), camera: new T.PerspectiveCamera(38, (X.W || 1) / Math.max(1, X.H || 1), 0.1, 600),
       units: {}, order: [], flows: [], iesGroup: null, iesKey: '', iesTid: 0, beams: null, beamTex: null,
@@ -3558,7 +3592,8 @@ var TW = (function () {
       ctx.dashTex = t3DashTexture();
       ctx.waterTex = t3WaterTexture();
       ctx.beamTex = t3BeamGradientTex();
-      try { ctx.shadowTex = t3ShadowTexture(); ctx.contactMat = new T.MeshBasicMaterial({ map: ctx.shadowTex, color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false }); } catch (es) {}
+      try { ctx.dashTex = t3DashTexture(); ctx.waterTex = t3WaterTexture(); ctx.beamTex = t3BeamGradientTex(); } catch (eT) {}
+      try { if (!ctx.forceLow) { ctx.shadowTex = t3ShadowTexture(); ctx.contactMat = new T.MeshBasicMaterial({ map: ctx.shadowTex, color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false }); } } catch (es) {}
       t3BuildWorld(ctx);
       t3BuildUnits(ctx);
       t3BuildPipes(ctx);
@@ -4319,7 +4354,7 @@ var TW = (function () {
       if (Math.abs(X.vel.pitch) < 0.02) X.vel.pitch = 0;
     }
     X.frames++;
-    if (now - X.fpsT > 1000) { X.fps = Math.round(X.frames * 1000 / (now - X.fpsT)); X.frames = 0; X.fpsT = now; X.lowFx = X.fps > 0 && X.fps < 24; updateBadge(); }
+    if (now - X.fpsT > 1000) { X.fps = Math.round(X.frames * 1000 / (now - X.fpsT)); X.frames = 0; X.fpsT = now; X.lowFx = (X.t3 && X.t3.forceLow) || (X.fps > 0 && X.fps < 24); updateBadge(); }
     if (X.engine === 'three' && X.t3) {
       var cb3;
       try { cb3 = t3Frame(dt, now); } catch (err) {

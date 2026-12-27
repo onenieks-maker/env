@@ -373,11 +373,25 @@ html.elr-locked body > *:not(#lockScreen) { visibility: hidden; }
     var h = localStorage.getItem('eco_law_radar_lock_hash_v1') || def;
     if (!/^[0-9a-f]{64}$/.test(h)) h = def;
     var on = localStorage.getItem('eco_law_radar_lock_on_v1');
-    var unlocked = sessionStorage.getItem('eco_law_radar_unlocked_v1') === h;
+    /* P1-3: 단순 해시 문자열 주입은 통과하지 못한다(서명된 v2 토큰 구조·만료만 선검사, 본문에서 서명 재검증) */
+    var unlocked = false;
+    try { var tk = JSON.parse(sessionStorage.getItem('eco_law_radar_unlocked_v1') || 'null'); unlocked = !!(tk && tk.v === 2 && typeof tk.n === 'string' && tk.n.length >= 16 && Number(tk.exp) > Date.now() && typeof tk.sig === 'string' && tk.sig.length === 64); } catch (eTk) {}
     if (on !== '0' && !unlocked) document.documentElement.classList.add('elr-locked');
   } catch (e) { document.documentElement.classList.add('elr-locked'); }
 })();
 </script>
+<style id="env-mobile-a11y">
+/* 2026-12-27 · P2-1 모바일 터치 영역 44px · P3 소형 텍스트 가독성 보정 */
+@media (max-width: 768px), (pointer: coarse) {
+  button, a[href], input:not([type=hidden]), select, textarea, summary,
+  [role="button"], [role="tab"], [data-act],
+  button[class], a[href][class], input[class], select[class], [data-act][class] { min-height: 44px !important; }
+  button, a[href], input:not([type=hidden]), select, textarea,
+  button[class], a[href][class],
+  .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .btn.sm, .btn.xs, .chip, .tb-pill, .ver-badge { min-width: 44px !important; }
+  .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
+}
+</style>
 </head>
 <body>
 
@@ -1752,13 +1766,36 @@ function elrSha256(str) {
   var LOCK_DEFAULT_HASH = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
   function lockHash() { var h = ''; try { h = localStorage.getItem(LOCK_HASH_KEY) || ''; } catch (e) {} return /^[0-9a-f]{64}$/.test(h) ? h : LOCK_DEFAULT_HASH; }
   function lockEnabled() { var v = ''; try { v = localStorage.getItem(LOCK_ON_KEY) || ''; } catch (e) {} return v !== '0'; }
-  function lockUnlocked() { var v = ''; try { v = sessionStorage.getItem(LOCK_SESSION_KEY) || ''; } catch (e) {} return !!v && v === lockHash(); }
+  /* P1-3: PIN 잠금 서강 — 서명된 v2 세션 토큰 + 실패 5회/30초 쿨다운 */
+  var LOCK_TOKEN_SALT = 'eco-law-lock-token-v2', LOCK_FAIL_KEY = 'eco_law_radar_lock_fail_v1', LOCK_MAX_FAILS = 5, LOCK_COOLDOWN_MS = 30000, LOCK_TTL_MS = 8 * 3600 * 1000;
+  function lockRandHex() { try { var a = new Uint8Array(16); (window.crypto && crypto.getRandomValues ? crypto : { getRandomValues: function (x) { for (var i = 0; i < x.length; i++) x[i] = Math.floor(Math.random() * 256); return x; } }).getRandomValues(a); var s = ''; for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2); return s; } catch (e) { return (String(Math.random()).slice(2) + Date.now()).slice(0, 32); } }
+  function lockMakeToken(hash) { var n = lockRandHex(), exp = Date.now() + LOCK_TTL_MS; return JSON.stringify({ v: 2, n: n, exp: exp, sig: elrSha256(LOCK_TOKEN_SALT + '|' + n + '|' + exp + '|' + hash) }); }
+  function lockCheckToken(token, hash) { try { if (!token || token.charAt(0) !== '{') return false; var o = JSON.parse(token); if (!o || o.v !== 2 || typeof o.n !== 'string' || o.n.length < 16 || !o.exp || Number(o.exp) < Date.now() || Number(o.exp) > Date.now() + LOCK_TTL_MS + 60000) return false; return o.sig === elrSha256(LOCK_TOKEN_SALT + '|' + o.n + '|' + o.exp + '|' + hash); } catch (e) { return false; } }
+  function lockFails() { try { var o = JSON.parse(localStorage.getItem(LOCK_FAIL_KEY) || 'null'); if (o && typeof o === 'object') return { n: Number(o.n) || 0, until: Number(o.until) || 0 }; } catch (e) {} return { n: 0, until: 0 }; }
+  function lockSaveFails(o) { try { localStorage.setItem(LOCK_FAIL_KEY, JSON.stringify(o)); } catch (e) {} }
+  function lockResetFails() { try { localStorage.removeItem(LOCK_FAIL_KEY); } catch (e) {} }
+  function lockBlockedMs() { var f = lockFails(); return f.until > Date.now() ? (f.until - Date.now()) : 0; }
+  function lockOnFail() { var f = lockFails(); if (f.until && f.until <= Date.now()) f = { n: 0, until: 0 }; f.n = (f.n || 0) + 1; if (f.n >= LOCK_MAX_FAILS) { f.until = Date.now() + LOCK_COOLDOWN_MS; f.n = 0; } lockSaveFails(f); return f; }
+  function lockCooldownUi() {
+    var inp = document.getElementById('lockInput'), btn = document.getElementById('lockSubmit'), err = document.getElementById('lockErr'); if (!inp) return;
+    var ms = lockBlockedMs();
+    if (ms <= 0) {
+      if (lockCooldownUi.tid) { clearInterval(lockCooldownUi.tid); lockCooldownUi.tid = 0; }
+      if (inp.dataset.cd) { inp.dataset.cd = ''; inp.disabled = false; if (btn) btn.disabled = false; if (err && err.textContent.indexOf('초 후') >= 0) err.hidden = true; }
+      return;
+    }
+    inp.dataset.cd = '1'; inp.disabled = true; if (btn) btn.disabled = true;
+    if (err) { err.textContent = '시도 횟수를 초과했습니다. ' + Math.ceil(ms / 1000) + '초 후 다시 시도해 주세요.'; err.hidden = false; }
+    if (!lockCooldownUi.tid) lockCooldownUi.tid = setInterval(function () { lockCooldownUi(); }, 500);
+  }
+  function lockUnlocked() { var v = ''; try { v = sessionStorage.getItem(LOCK_SESSION_KEY) || ''; } catch (e) {} return lockCheckToken(v, lockHash()); }
   function showLock() {
     var el = document.getElementById('lockScreen'); if (!el) return;
     el.hidden = false; document.documentElement.classList.add('elr-locked');
     var err = document.getElementById('lockErr'); if (err) err.hidden = true;
     var inp = document.getElementById('lockInput');
     if (inp) { inp.value = ''; inp.classList.remove('bad'); try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} } }
+    try { lockCooldownUi(); } catch (e3) {}
   }
   function hideLock() {
     var el = document.getElementById('lockScreen'); if (!el) return;
@@ -1768,11 +1805,13 @@ function elrSha256(str) {
   function submitLock() {
     var inp = document.getElementById('lockInput'); if (!inp) return;
     var err = document.getElementById('lockErr'), card = document.getElementById('lockCard');
+    if (lockBlockedMs() > 0) { lockCooldownUi(); return; }
     var val = String(inp.value || '').trim();
     if (!val) { if (err) { err.textContent = '비밀번호를 입력해 주세요.'; err.hidden = false; } inp.classList.add('bad'); try { inp.focus(); } catch (e) {} return; }
-    if (elrSha256(val) === lockHash()) { try { sessionStorage.setItem(LOCK_SESSION_KEY, lockHash()); } catch (e) {} hideLock(); return; }
-    if (err) { err.textContent = '비밀번호가 일치하지 않습니다.'; err.hidden = false; }
-    inp.classList.add('bad'); inp.value = '';
+    if (elrSha256(val) === lockHash()) { lockResetFails(); try { sessionStorage.setItem(LOCK_SESSION_KEY, lockMakeToken(lockHash())); } catch (e) {} hideLock(); return; }
+    var f = lockOnFail();
+    if (f.until && f.until > Date.now()) { lockCooldownUi(); inp.classList.add('bad'); inp.value = ''; }
+    else { if (err) { err.textContent = '비밀번호가 일치하지 않습니다.' + (f.n ? (' (' + f.n + '/' + LOCK_MAX_FAILS + ')') : ''); err.hidden = false; } inp.classList.add('bad'); inp.value = ''; }
     if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
     try { inp.focus(); } catch (e) {}
   }
@@ -1797,6 +1836,62 @@ window.__ELR = {
   counts: function(){ return { duties: activeDuties().length, ddays: DDAYS.length }; },
   setCond: function(k,v){ COND[k]=v; renderConditions(); renderRadar(); renderDday(); }
 };
+})();
+</script>
+<script id="env-tiny-font-boost">
+/* P3: 모바일에서 11px 미만 본문 텍스트를 11px 로 보정(초기·동적 렌더·해제 후 재스캔, SVG text 포함) */
+(function () {
+  try {
+    /* 모든 뷰포트에서 11px 미만 본문 텍스트 보정(P3) */
+    var BOOST = 11;
+    function fixEl(e) {
+      if (!e || e.nodeType !== 1) return;
+      if (e.children && e.children.length) return;
+      var tag = e.tagName;
+      var ns = e.namespaceURI || '';
+      if (ns.indexOf('svg') >= 0 && tag !== 'text' && tag !== 'tspan') return;
+      if (/^(SCRIPT|STYLE|NOSCRIPT|CANVAS|PATH|RECT|CIRCLE|LINE|POLYGON|POLYLINE|ELLIPSE|USE|DEFS)$/.test(tag)) return;
+      var cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      var fs = parseFloat(cs.fontSize);
+      if (fs > 0 && fs < BOOST) e.style.setProperty('font-size', BOOST + 'px', 'important');
+    }
+    function scan(root) {
+      if (!root || root.nodeType !== 1) return;
+      fixEl(root);
+      var els = root.querySelectorAll('*');
+      for (var i = 0; i < els.length; i++) fixEl(els[i]);
+    }
+    var pending = [], tid = null;
+    function flush() {
+      tid = null;
+      var list = pending; pending = [];
+      for (var i = 0; i < list.length; i++) { try { scan(list[i]); } catch (e) {} }
+    }
+    function schedule(nodes) {
+      for (var i = 0; i < nodes.length; i++) if (nodes[i] && nodes[i].nodeType === 1) pending.push(nodes[i]);
+      if (!tid && pending.length) tid = setTimeout(flush, 60);
+    }
+    function fullSoon(ms) { setTimeout(function () { try { scan(document.body); } catch (e) {} }, ms); }
+    function start() {
+      try { scan(document.body); } catch (e) {}
+      fullSoon(350); fullSoon(1200); fullSoon(3000);
+      document.addEventListener('click', function () { fullSoon(90); }, true);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) fullSoon(90); });
+      try {
+        new MutationObserver(function (ms) {
+          var add = [];
+          for (var i = 0; i < ms.length; i++) {
+            var m = ms[i];
+            if (m.type === 'childList' && m.addedNodes && m.addedNodes.length) add = add.concat([].slice.call(m.addedNodes));
+            else if (m.type === 'characterData' && m.target && m.target.parentElement) fixEl(m.target.parentElement);
+          }
+          if (add.length) schedule(add);
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  } catch (e) {}
 })();
 </script>
 </body>

@@ -549,6 +549,18 @@ body.locked{overflow:hidden}
 .tb-home[hidden]{display:none}
 @media(max-width:420px){ .tb-home{padding:0 8px;font-size:11.5px} }
 </style>
+<style id="env-mobile-a11y">
+/* 2026-12-27 · P2-1 모바일 터치 영역 44px · P3 소형 텍스트 가독성 보정 */
+@media (max-width: 768px), (pointer: coarse) {
+  button, a[href], input:not([type=hidden]), select, textarea, summary,
+  [role="button"], [role="tab"], [data-act],
+  button[class], a[href][class], input[class], select[class], [data-act][class] { min-height: 44px !important; }
+  button, a[href], input:not([type=hidden]), select, textarea,
+  button[class], a[href][class],
+  .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .btn.sm, .btn.xs, .chip, .tb-pill, .ver-badge { min-width: 44px !important; }
+  .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
+}
+</style>
 </head>
 <body>
 <div class="lock-screen" id="lockScreen" hidden role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen">
@@ -1259,12 +1271,34 @@ function lockIsEnabled() {
   if (v === '0') return false;
   return STANDALONE; /* 기본값: GitHub 정적판 사용 · 피클 미니앱 미사용 */
 }
-function lockSessionSet(h) { try { sessionStorage.setItem(LOCK_SESSION_KEY, h); } catch (e) {} }
+/* P1-3: PIN 잠금 서강 — 서명된 v2 세션 토큰 + 실패 5회/30초 쿨다운 */
+const LOCK_TOKEN_SALT = 'ai-rules-lock-token-v2', LOCK_FAIL_KEY = 'suviol_ai_rules_lock_fail_v1', LOCK_MAX_FAILS = 5, LOCK_COOLDOWN_MS = 30000, LOCK_TTL_MS = 8 * 3600 * 1000;
+function lockRandHex() { try { const a = new Uint8Array(16); (window.crypto && crypto.getRandomValues ? crypto : { getRandomValues: function (x) { for (let i = 0; i < x.length; i++) x[i] = Math.floor(Math.random() * 256); return x; } }).getRandomValues(a); let s = ''; for (let i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2); return s; } catch (e) { return (String(Math.random()).slice(2) + Date.now()).slice(0, 32); } }
+function lockMakeToken(hash) { const n = lockRandHex(), exp = Date.now() + LOCK_TTL_MS; return JSON.stringify({ v: 2, n: n, exp: exp, sig: sha256Hex(LOCK_TOKEN_SALT + '|' + n + '|' + exp + '|' + hash) }); }
+function lockCheckToken(token, hash) { try { if (!token || token.charAt(0) !== '{') return false; const o = JSON.parse(token); if (!o || o.v !== 2 || typeof o.n !== 'string' || o.n.length < 16 || !o.exp || Number(o.exp) < Date.now() || Number(o.exp) > Date.now() + LOCK_TTL_MS + 60000) return false; return o.sig === sha256Hex(LOCK_TOKEN_SALT + '|' + o.n + '|' + o.exp + '|' + hash); } catch (e) { return false; } }
+function lockFails() { try { const o = JSON.parse(localStorage.getItem(LOCK_FAIL_KEY) || 'null'); if (o && typeof o === 'object') return { n: Number(o.n) || 0, until: Number(o.until) || 0 }; } catch (e) {} return { n: 0, until: 0 }; }
+function lockSaveFails(o) { try { localStorage.setItem(LOCK_FAIL_KEY, JSON.stringify(o)); } catch (e) {} }
+function lockResetFails() { try { localStorage.removeItem(LOCK_FAIL_KEY); } catch (e) {} }
+function lockBlockedMs() { const f = lockFails(); return f.until > Date.now() ? (f.until - Date.now()) : 0; }
+function lockOnFail() { let f = lockFails(); if (f.until && f.until <= Date.now()) f = { n: 0, until: 0 }; f.n = (f.n || 0) + 1; if (f.n >= LOCK_MAX_FAILS) { f.until = Date.now() + LOCK_COOLDOWN_MS; f.n = 0; } lockSaveFails(f); return f; }
+function lockCooldownUi() {
+  const inp = $('#lockInput'), btn = $('#lockSubmit'), err = $('#lockErr'); if (!inp) return;
+  const ms = lockBlockedMs();
+  if (ms <= 0) {
+    if (lockCooldownUi.tid) { clearInterval(lockCooldownUi.tid); lockCooldownUi.tid = 0; }
+    if (inp.dataset.cd) { inp.dataset.cd = ''; inp.disabled = false; if (btn) btn.disabled = false; if (err && err.textContent.indexOf('초 후') >= 0) err.hidden = true; }
+    return;
+  }
+  inp.dataset.cd = '1'; inp.disabled = true; if (btn) btn.disabled = true;
+  if (err) { err.textContent = '시도 횟수를 초과했습니다. ' + Math.ceil(ms / 1000) + '초 후 다시 시도해 주세요.'; err.hidden = false; }
+  if (!lockCooldownUi.tid) lockCooldownUi.tid = setInterval(function () { lockCooldownUi(); }, 500);
+}
+function lockSessionSet(h) { try { sessionStorage.setItem(LOCK_SESSION_KEY, lockMakeToken(h)); } catch (e) {} }
 function lockSessionClear() { try { sessionStorage.removeItem(LOCK_SESSION_KEY); } catch (e) {} }
 function lockIsUnlocked() {
   let v = '';
   try { v = sessionStorage.getItem(LOCK_SESSION_KEY) || ''; } catch (e) {}
-  return !!v && v === lockHash();
+  return lockCheckToken(v, lockHash());
 }
 function lockIsShown() { const el = $('#lockScreen'); return !!(el && !el.hidden); }
 function showLockScreen() {
@@ -2900,12 +2934,13 @@ function initLock() {
   const tbHome = $('#tbHome'); if (tbHome) tbHome.hidden = !STANDALONE;
   const inp = $('#lockInput');
   if (inp) inp.addEventListener('input', () => { const er = $('#lockErr'); if (er) er.hidden = true; inp.classList.remove('bad'); });
-  if (lockIsEnabled() && !lockIsUnlocked()) showLockScreen();
+  if (lockIsEnabled() && !lockIsUnlocked()) { showLockScreen(); try { lockCooldownUi(); } catch (e) {} }
   else hideLockScreen();
 }
 function lockSubmit() {
   const inp = $('#lockInput'); if (!inp) return;
   const err = $('#lockErr'), card = $('#lockCard');
+  if (lockBlockedMs() > 0) { lockCooldownUi(); return; }
   const val = String(inp.value || '').trim();
   if (!val) {
     if (err) { err.textContent = '비밀번호를 입력해 주세요.'; err.hidden = false; }
@@ -2913,14 +2948,15 @@ function lockSubmit() {
     return;
   }
   if (sha256Hex(val) === lockHash()) {
+    lockResetFails();
     lockSessionSet(lockHash());
     hideLockScreen();
     toast('잠금을 해제했습니다.', 'green');
     return;
   }
-  if (err) { err.textContent = '비밀번호가 일치하지 않습니다.'; err.hidden = false; }
-  inp.classList.add('bad');
-  inp.value = '';
+  const f = lockOnFail();
+  if (f.until && f.until > Date.now()) { lockCooldownUi(); inp.classList.add('bad'); inp.value = ''; }
+  else { if (err) { err.textContent = '비밀번호가 일치하지 않습니다.' + (f.n ? (' (' + f.n + '/' + LOCK_MAX_FAILS + ')') : ''); err.hidden = false; } inp.classList.add('bad'); inp.value = ''; }
   if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
   try { inp.focus(); } catch (e) {}
 }
@@ -3197,6 +3233,62 @@ boot().catch(err => {
   const el = document.getElementById('toast'); if (el) { el.textContent = '초기화 오류: ' + String((err && err.message) || err); el.className = 'toast red'; el.hidden = false; }
 });
 
+</script>
+<script id="env-tiny-font-boost">
+/* P3: 모바일에서 11px 미만 본문 텍스트를 11px 로 보정(초기·동적 렌더·해제 후 재스캔, SVG text 포함) */
+(function () {
+  try {
+    /* 모든 뷰포트에서 11px 미만 본문 텍스트 보정(P3) */
+    var BOOST = 11;
+    function fixEl(e) {
+      if (!e || e.nodeType !== 1) return;
+      if (e.children && e.children.length) return;
+      var tag = e.tagName;
+      var ns = e.namespaceURI || '';
+      if (ns.indexOf('svg') >= 0 && tag !== 'text' && tag !== 'tspan') return;
+      if (/^(SCRIPT|STYLE|NOSCRIPT|CANVAS|PATH|RECT|CIRCLE|LINE|POLYGON|POLYLINE|ELLIPSE|USE|DEFS)$/.test(tag)) return;
+      var cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      var fs = parseFloat(cs.fontSize);
+      if (fs > 0 && fs < BOOST) e.style.setProperty('font-size', BOOST + 'px', 'important');
+    }
+    function scan(root) {
+      if (!root || root.nodeType !== 1) return;
+      fixEl(root);
+      var els = root.querySelectorAll('*');
+      for (var i = 0; i < els.length; i++) fixEl(els[i]);
+    }
+    var pending = [], tid = null;
+    function flush() {
+      tid = null;
+      var list = pending; pending = [];
+      for (var i = 0; i < list.length; i++) { try { scan(list[i]); } catch (e) {} }
+    }
+    function schedule(nodes) {
+      for (var i = 0; i < nodes.length; i++) if (nodes[i] && nodes[i].nodeType === 1) pending.push(nodes[i]);
+      if (!tid && pending.length) tid = setTimeout(flush, 60);
+    }
+    function fullSoon(ms) { setTimeout(function () { try { scan(document.body); } catch (e) {} }, ms); }
+    function start() {
+      try { scan(document.body); } catch (e) {}
+      fullSoon(350); fullSoon(1200); fullSoon(3000);
+      document.addEventListener('click', function () { fullSoon(90); }, true);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) fullSoon(90); });
+      try {
+        new MutationObserver(function (ms) {
+          var add = [];
+          for (var i = 0; i < ms.length; i++) {
+            var m = ms[i];
+            if (m.type === 'childList' && m.addedNodes && m.addedNodes.length) add = add.concat([].slice.call(m.addedNodes));
+            else if (m.type === 'characterData' && m.target && m.target.parentElement) fixEl(m.target.parentElement);
+          }
+          if (add.length) schedule(add);
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>

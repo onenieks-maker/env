@@ -25,6 +25,17 @@
     var state = JSON.parse(JSON.stringify(DEFAULT_STATE));
     var mode = '2d';
     var quality = opts.quality || 'high';
+    /* P1-4: 모바일 뷰포트(≤768px·터치·저코어)에서는 자동 lowFx — 그림자 off · DPR 1 · AA off · 점광원/안개 생략 */
+    function isMobileFx() {
+      try {
+        if (global.innerWidth <= 768) return true;
+        if (global.matchMedia && global.matchMedia('(pointer: coarse)').matches) return true;
+        if (global.navigator && global.navigator.hardwareConcurrency && global.navigator.hardwareConcurrency <= 4) return true;
+        if (global.navigator && /Mobi|Android|iPhone|iPad|iPod/i.test(global.navigator.userAgent || '')) return true;
+      } catch (eM) {}
+      return false;
+    }
+    function effectiveLow() { return quality === 'low' || isMobileFx(); }
     var autoRotate = opts.autoRotate !== false;
     var onMode = opts.onModeChange || function () {};
     var destroyed = false;
@@ -65,7 +76,7 @@
     function initThree() {
       var THREE = global.THREE;
       if (!THREE) throw new Error('three.js 없음');
-      var low = (quality === 'low');
+      var low = effectiveLow();
       var renderer;
       try {
         renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !low, alpha: false, powerPreference: low ? 'low-power' : 'high-performance' });
@@ -78,18 +89,19 @@
       }
       renderer.setPixelRatio(low ? 1 : Math.min(global.devicePixelRatio || 1, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      if (low) { renderer.toneMapping = THREE.NoToneMapping; }
+      else { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08; }
       renderer.shadowMap.enabled = !low;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      try { renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = !low; } catch (eSm) {}
 
       var scene = new THREE.Scene();
       scene.background = new THREE.Color(0x071426);
-      scene.fog = new THREE.Fog(0x071426, 26, 48);
+      scene.fog = low ? null : new THREE.Fog(0x071426, 26, 48);
 
       var camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 120);
 
-      // 조명
+      // 조명 (low: 점광원 3개 생략 — 전면 픽셀당 조명 비용 절감)
       var hemi = new THREE.HemisphereLight(0x8fd3ff, 0x06101f, 1.05);
       scene.add(hemi);
       var dir = new THREE.DirectionalLight(0xdcefff, 2.3);
@@ -103,15 +115,18 @@
         dir.shadow.bias = -0.0006;
       }
       scene.add(dir);
-      var redLight = new THREE.PointLight(0xFF304F, 190, 30, 2);
-      redLight.position.set(-9, 5.2, 7);
-      scene.add(redLight);
-      var cyanLight = new THREE.PointLight(0x19C7D8, 180, 30, 2);
-      cyanLight.position.set(8, 4.6, -6);
-      scene.add(cyanLight);
-      var redLight2 = new THREE.PointLight(0xE53945, 90, 20, 2);
-      redLight2.position.set(9, 3.2, 6.5);
-      scene.add(redLight2);
+      var redLight = null, cyanLight = null, redLight2 = null;
+      if (!low) {
+        redLight = new THREE.PointLight(0xFF304F, 190, 30, 2);
+        redLight.position.set(-9, 5.2, 7);
+        scene.add(redLight);
+        cyanLight = new THREE.PointLight(0x19C7D8, 180, 30, 2);
+        cyanLight.position.set(8, 4.6, -6);
+        scene.add(cyanLight);
+        redLight2 = new THREE.PointLight(0xE53945, 90, 20, 2);
+        redLight2.position.set(9, 3.2, 6.5);
+        scene.add(redLight2);
+      }
 
       // 바닥
       var groundMat = new THREE.MeshStandardMaterial({ color: 0x0a1b33, metalness: 0.55, roughness: 0.55 });
@@ -506,6 +521,8 @@
         if (destroyed) return;
         raf = global.requestAnimationFrame(frame);
         if (mode !== '3d') return;
+        /* P2-3/P1-4: 대시보드 모듈이 숨겨져 있거나 백그라운드 탭이면 렌더·애니메이션을 건너뛴다(모듈 전환 지연·배터리 절감) */
+        if ((global.document && global.document.hidden) || !container.offsetParent || container.clientWidth < 2) { lastT = performance.now(); return; }
         var now = performance.now();
         var dt = Math.min(0.06, (now - lastT) / 1000);
         lastT = now;
@@ -561,8 +578,8 @@
         });
         ringMat.color.copy(curColor); ringMat.emissive.copy(curColor);
         ringMat.emissiveIntensity = curStatus === 'normal' ? 1.0 : 0.8 + Math.abs(Math.sin(t * 2.4)) * 1.6;
-        redLight.intensity = 170 + Math.sin(t * 1.7) * 30;
-        cyanLight.intensity = 165 + Math.sin(t * 2.1 + 1) * 25;
+        if (redLight) redLight.intensity = 170 + Math.sin(t * 1.7) * 30;
+        if (cyanLight) cyanLight.intensity = 165 + Math.sin(t * 2.1 + 1) * 25;
 
         // 버블
         if (bubbles) {
@@ -601,10 +618,11 @@
         resetView: function () { view.theta = 0.52; view.phi = 1.0; view.radius = 17.0; viewTarget.theta = 0.52; viewTarget.phi = 1.0; viewTarget.radius = 17.0; lastInteract = performance.now(); },
         setQuality: function (q) {
           quality = q;
-          var low = q === 'low';
+          var low = effectiveLow();
           renderer.setPixelRatio(low ? 1 : Math.min(global.devicePixelRatio || 1, 2));
           renderer.shadowMap.enabled = !low;
           if (dir) dir.castShadow = !low;
+          renderer.shadowMap.needsUpdate = !low;
           resize();
         },
         dispose: function () {
@@ -791,7 +809,7 @@
     self.getDebug = function () {
       var d = {
         mode: mode, status: state.status, color: state.color, levels: state.levels, chemLevels: state.chemLevels,
-        hasThree: !!global.THREE, webgl: hasWebGL(), autoRotate: autoRotate, quality: quality
+        hasThree: !!global.THREE, webgl: hasWebGL(), autoRotate: autoRotate, quality: effectiveLow() ? 'low' : quality
       };
       if (T) {
         var c = T.camera.position;

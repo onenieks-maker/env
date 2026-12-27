@@ -144,6 +144,18 @@ img{display:block;}
   .slide:last-child{page-break-after:auto;break-after:auto;}
 }
 </style>
+<style id="env-mobile-a11y">
+/* 2026-12-27 · P2-1 모바일 터치 영역 44px · P3 소형 텍스트 가독성 보정 */
+@media (max-width: 768px), (pointer: coarse) {
+  button, a[href], input:not([type=hidden]), select, textarea, summary,
+  [role="button"], [role="tab"], [data-act],
+  button[class], a[href][class], input[class], select[class], [data-act][class] { min-height: 44px !important; }
+  button, a[href], input:not([type=hidden]), select, textarea,
+  button[class], a[href][class],
+  .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .btn.sm, .btn.xs, .chip, .tb-pill, .ver-badge { min-width: 44px !important; }
+  .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
+}
+</style>
 </head>
 <body>
 
@@ -185,7 +197,7 @@ img{display:block;}
   <button class="nav" id="btnPrev" type="button">◀ 이전</button>
   <div id="dots"></div>
   <span id="counter">01 / 03</span>
-  <span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
+  <span class="ver-badge" id="env-deck-ver" title="BRIEFING DECK v5.4" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(120,180,255,.35);border-radius:99px;color:#7dd3fc;margin:0 4px">v5.4</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
   <button class="nav" id="btnNext" type="button">다음 ▶</button>
 </footer>
 
@@ -470,6 +482,62 @@ img{display:block;}
   slides[cur].classList.add('active');
   paintChrome();
   hPush();
+})();
+</script>
+<script id="env-tiny-font-boost">
+/* P3: 모바일에서 11px 미만 본문 텍스트를 11px 로 보정(초기·동적 렌더·해제 후 재스캔, SVG text 포함) */
+(function () {
+  try {
+    /* 모든 뷰포트에서 11px 미만 본문 텍스트 보정(P3) */
+    var BOOST = 11;
+    function fixEl(e) {
+      if (!e || e.nodeType !== 1) return;
+      if (e.children && e.children.length) return;
+      var tag = e.tagName;
+      var ns = e.namespaceURI || '';
+      if (ns.indexOf('svg') >= 0 && tag !== 'text' && tag !== 'tspan') return;
+      if (/^(SCRIPT|STYLE|NOSCRIPT|CANVAS|PATH|RECT|CIRCLE|LINE|POLYGON|POLYLINE|ELLIPSE|USE|DEFS)$/.test(tag)) return;
+      var cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      var fs = parseFloat(cs.fontSize);
+      if (fs > 0 && fs < BOOST) e.style.setProperty('font-size', BOOST + 'px', 'important');
+    }
+    function scan(root) {
+      if (!root || root.nodeType !== 1) return;
+      fixEl(root);
+      var els = root.querySelectorAll('*');
+      for (var i = 0; i < els.length; i++) fixEl(els[i]);
+    }
+    var pending = [], tid = null;
+    function flush() {
+      tid = null;
+      var list = pending; pending = [];
+      for (var i = 0; i < list.length; i++) { try { scan(list[i]); } catch (e) {} }
+    }
+    function schedule(nodes) {
+      for (var i = 0; i < nodes.length; i++) if (nodes[i] && nodes[i].nodeType === 1) pending.push(nodes[i]);
+      if (!tid && pending.length) tid = setTimeout(flush, 60);
+    }
+    function fullSoon(ms) { setTimeout(function () { try { scan(document.body); } catch (e) {} }, ms); }
+    function start() {
+      try { scan(document.body); } catch (e) {}
+      fullSoon(350); fullSoon(1200); fullSoon(3000);
+      document.addEventListener('click', function () { fullSoon(90); }, true);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) fullSoon(90); });
+      try {
+        new MutationObserver(function (ms) {
+          var add = [];
+          for (var i = 0; i < ms.length; i++) {
+            var m = ms[i];
+            if (m.type === 'childList' && m.addedNodes && m.addedNodes.length) add = add.concat([].slice.call(m.addedNodes));
+            else if (m.type === 'characterData' && m.target && m.target.parentElement) fixEl(m.target.parentElement);
+          }
+          if (add.length) schedule(add);
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  } catch (e) {}
 })();
 </script>
 </body>

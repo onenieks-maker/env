@@ -549,6 +549,22 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .to-top.on{display:inline-flex}
 .to-top:active{transform:scale(.94)}
 </style>
+<style id="env-mobile-a11y">
+/* 2026-12-27 · P2-1 모바일 터치 영역 44px · P3 소형 텍스트 가독성 보정 */
+@media (max-width: 768px), (pointer: coarse) {
+  button, a[href], input:not([type=hidden]), select, textarea, summary,
+  [role="button"], [role="tab"], [data-act],
+  button[class], a[href][class], input[class], select[class], [data-act][class] { min-height: 44px !important; }
+  button, a[href], input:not([type=hidden]), select, textarea,
+  button[class], a[href][class],
+  .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .btn.sm, .btn.xs, .chip, .tb-pill, .ver-badge { min-width: 44px !important; }
+  .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
+}
+</style>
+<style id="env-eengine-mobile-links">
+@media (max-width: 768px), (pointer: coarse) { footer.foot a[href] { display: inline-flex; align-items: center; justify-content: center; min-height: 44px !important; min-width: 44px !important; } }
+</style>
+<style id="env-ver-badge">.ver-badge{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid var(--line,rgba(120,180,255,.3));border-radius:99px;color:var(--cyan,#7dd3fc);vertical-align:middle}</style>
 </head>
 <body class="locked">
 <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen">
@@ -573,7 +589,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
       <div class="brand">
         <span class="brand-sym"><img src="./assets/suviol_symbol.png" alt="SUVIOL 심볼"></span>
         <div class="brand-tt">
-          <div class="crumb">SUVIOL E-ENGINE · MAGOK TOTAL ENGINE</div>
+          <div class="crumb">SUVIOL E-ENGINE · MAGOK TOTAL ENGINE <span class="ver-badge" id="env-eengine-ver" title="SUVIOL E-ENGINE v2.0">v2.0</span></div>
           <strong>SUVIOL <i>E-ENGINE</i></strong>
           <span class="en">MAGOK TOTAL · RISK · WWT · GAS · CHEM · ONE WORK</span>
         </div>
@@ -714,15 +730,40 @@ function sha256HexSync(str){
   }
   var hex=''; for(i=0;i<8;i++) hex += ('00000000'+(H[i]>>>0).toString(16)).slice(-8); return hex;
 }
-function lockIsUnlocked(){ try{ return sessionStorage.getItem(LOCK_SESSION_KEY) === LOCK_HASH; }catch(e){ return false; } }
-function showLock(){ var l = $('#lockScreen'); if(l) l.hidden = false; $('#app').hidden = true; document.body.classList.add('locked'); var i = $('#lockInput'); if(i){ i.value=''; i.classList.remove('bad'); try{ i.focus(); }catch(e){} } }
+/* P1-3: PIN 잠금 보강 — 시도 횟수 제한·쿨다운 + 서명된 세션 토큰(단순 해시 sessionStorage 주입 차단) */
+var LOCK_TOKEN_SALT = 'se-ee-lock-token-v2', LOCK_FAIL_KEY = 'suviol_e_engine_ee_lock_fail_v1', LOCK_MAX_FAILS = 5, LOCK_COOLDOWN_MS = 30000, LOCK_TTL_MS = 8 * 3600 * 1000;
+function lockRandHex(){ try{ var a = new Uint8Array(16); (window.crypto && crypto.getRandomValues ? crypto : { getRandomValues: function(x){ for(var i=0;i<x.length;i++) x[i]=Math.floor(Math.random()*256); return x; } }).getRandomValues(a); var s=''; for(var i=0;i<a.length;i++) s += ('0'+a[i].toString(16)).slice(-2); return s; }catch(e){ return (String(Math.random()).slice(2) + Date.now()).slice(0, 32); } }
+function lockMakeToken(hash){ var n = lockRandHex(), exp = Date.now() + LOCK_TTL_MS; return JSON.stringify({ v:2, n:n, exp:exp, sig: sha256HexSync(LOCK_TOKEN_SALT + '|' + n + '|' + exp + '|' + hash) }); }
+function lockCheckToken(token, hash){ try{ if(!token || token.charAt(0) !== '{') return false; var o = JSON.parse(token); if(!o || o.v !== 2 || typeof o.n !== 'string' || o.n.length < 16 || !o.exp || Number(o.exp) < Date.now() || Number(o.exp) > Date.now() + LOCK_TTL_MS + 60000) return false; return o.sig === sha256HexSync(LOCK_TOKEN_SALT + '|' + o.n + '|' + o.exp + '|' + hash); }catch(e){ return false; } }
+function lockFails(){ try{ var o = JSON.parse(localStorage.getItem(LOCK_FAIL_KEY) || 'null'); if(o && typeof o === 'object') return { n: Number(o.n)||0, until: Number(o.until)||0 }; }catch(e){} return { n:0, until:0 }; }
+function lockSaveFails(o){ try{ localStorage.setItem(LOCK_FAIL_KEY, JSON.stringify(o)); }catch(e){} }
+function lockResetFails(){ try{ localStorage.removeItem(LOCK_FAIL_KEY); }catch(e){} }
+function lockBlockedMs(){ var f = lockFails(); if(f.until <= Date.now()) return 0; return f.until - Date.now(); }
+function lockOnFail(){ var f = lockFails(); if(f.until && f.until <= Date.now()) f = { n:0, until:0 }; f.n = (f.n||0) + 1; if(f.n >= LOCK_MAX_FAILS){ f.until = Date.now() + LOCK_COOLDOWN_MS; f.n = 0; } lockSaveFails(f); return f; }
+function lockCooldownUi(){
+  var inp = $('#lockInput'), btn = $('#lockSubmit'), err = $('#lockErr'); if(!inp) return;
+  var ms = lockBlockedMs();
+  if(ms <= 0){
+    if(lockCooldownUi.tid){ clearInterval(lockCooldownUi.tid); lockCooldownUi.tid = 0; }
+    if(inp.dataset.cd){ inp.dataset.cd = ''; inp.disabled = false; if(btn) btn.disabled = false; if(err && err.textContent.indexOf('초 후') >= 0){ err.hidden = true; } }
+    return;
+  }
+  inp.dataset.cd = '1'; inp.disabled = true; if(btn) btn.disabled = true;
+  if(err){ err.textContent = '시도 횟수를 초과했습니다. ' + Math.ceil(ms / 1000) + '초 후 다시 시도해 주세요.'; err.hidden = false; }
+  if(!lockCooldownUi.tid) lockCooldownUi.tid = setInterval(function(){ lockCooldownUi(); }, 500);
+}
+function lockIsUnlocked(){ try{ return lockCheckToken(sessionStorage.getItem(LOCK_SESSION_KEY), LOCK_HASH); }catch(e){ return false; } }
+function showLock(){ var l = $('#lockScreen'); if(l) l.hidden = false; $('#app').hidden = true; document.body.classList.add('locked'); var i = $('#lockInput'); if(i){ i.value=''; i.classList.remove('bad'); try{ i.focus(); }catch(e){} } lockCooldownUi(); }
 function hideLock(){ var l = $('#lockScreen'); if(l) l.hidden = true; $('#app').hidden = false; document.body.classList.remove('locked'); startApp(); }
 function lockSubmit(){
   var inp = $('#lockInput'), err = $('#lockErr'), card = $('#lockCard'); if(!inp) return;
+  if(lockBlockedMs() > 0){ lockCooldownUi(); return; }
   var v = String(inp.value||'').trim();
   if(!v){ err.textContent='비밀번호를 입력해 주세요.'; err.hidden=false; return; }
-  if(sha256HexSync(v) === LOCK_HASH){ try{ sessionStorage.setItem(LOCK_SESSION_KEY, LOCK_HASH); }catch(e){} hideLock(); return; }
-  err.textContent='비밀번호가 일치하지 않습니다.'; err.hidden=false; inp.classList.add('bad'); inp.value='';
+  if(sha256HexSync(v) === LOCK_HASH){ lockResetFails(); try{ sessionStorage.setItem(LOCK_SESSION_KEY, lockMakeToken(LOCK_HASH)); }catch(e){} hideLock(); return; }
+  var f = lockOnFail();
+  if(f.until && f.until > Date.now()){ lockCooldownUi(); inp.classList.add('bad'); inp.value=''; }
+  else { err.textContent='비밀번호가 일치하지 않습니다.' + (f.n ? (' (' + f.n + '/' + LOCK_MAX_FAILS + ')') : ''); err.hidden=false; inp.classList.add('bad'); inp.value=''; }
   if(card){ card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
 }
 function initLock(){
@@ -2241,7 +2282,7 @@ document.addEventListener('input', function(e){
 });
 
 /* ═══════════════════ SUVIOL 3D CORE — 마곡 토탈 뷰 (v2.0 Digital Twin) ═══════════════════ */
-var T3 = null, FB2D = false;
+var T3 = null, FB2D = false, __EE_GL_OK_CACHE = null;
 var __UI = window.__EE_UI || {};
 var CHEM_SHORT = __UI.CHEM_SHORT || {};
 var ZONE_TABS = __UI.ZONE_TABS || [];
@@ -2259,6 +2300,8 @@ function stop3D(){
   T3 = null;   /* 먼저 비워 webglcontextlost 핸들러가 2D 폴백을 그리지 않게 한다 */
   try{ cancelAnimationFrame(t.raf); }catch(e){}
   try{ if(t.ro) t.ro.disconnect(); }catch(e){}
+  /* P1-2: 매 진입마다 캔버스에 쌓이던 포인터·휠·컨텍스트 리스너를 한 번에 제거(클로저가 scene·camera·텍스처를 붙잡지 않게) */
+  try{ if(t.ac) t.ac.abort(); }catch(e){}
   try{ if(t.scene && window.THREE){ t.scene.traverse(function(o){ if(o.geometry && o.geometry.dispose) o.geometry.dispose(); var ms = o.material ? (Array.isArray(o.material)?o.material:[o.material]) : []; ms.forEach(function(m){ try{ if(m.map && m.map.dispose) m.map.dispose(); if(m.dispose) m.dispose(); }catch(e){} }); }); } }catch(e){}
   try{
     if(t.renderer){
@@ -2268,6 +2311,8 @@ function stop3D(){
       try{ if(t.renderer.forceContextLoss) t.renderer.forceContextLoss(); }catch(e){}
     }
   }catch(e){}
+  /* 장면 참조 배열 해제 — 마지막 프레임 이후 남은 클로저·타이머가 큰 장면 그래프를 붙잡지 않게 */
+  try{ t.scene = null; t.camera = null; t.renderer = null; t.canvas = null; t.meshes = null; t.pulses = null; t.flows = null; t.detailLabels = null; t.zoneLabels = null; t.goal = null; t.dxy = null; t.ro = null; t.ac = null; }catch(e){}
 }
 function roundRect(x, a, b, w, h, r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
 function labelSprite(text, sub, color, sx, sy){
@@ -2774,16 +2819,16 @@ function init3D(){
     FB2D = false; stage.classList.remove('fallback'); if(tog) tog.textContent = '2D 보기';
     var T = window.THREE, renderer;
     /* 모바일(≤720px)은 안티알리어싱·픽셀비율을 낮춰 GPU 부하를 줄인다(면적 25~45% 절감) */
-    var smallScreen = false; try{ smallScreen = window.innerWidth <= 720; }catch(e){}
-    try{ renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !smallScreen, alpha: false, powerPreference: 'high-performance' }); }catch(e){ drawFallback(); return; }
+    var smallScreen = false; try{ smallScreen = window.innerWidth <= 720 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches); }catch(e){}
+    try{ renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !smallScreen, alpha: false, powerPreference: smallScreen ? 'default' : 'high-performance' }); }catch(e){ drawFallback(); return; }
     var w = Math.max(300, stage.clientWidth), h = Math.max(240, stage.clientHeight);
-    var dpr0 = Math.min(smallScreen ? 1.5 : 1.75, window.devicePixelRatio || 1);
+    var dpr0 = Math.min(smallScreen ? 1 : 1.75, window.devicePixelRatio || 1);
     renderer.setPixelRatio(dpr0); renderer.setSize(w, h, false);
     if('outputColorSpace' in renderer && T.SRGBColorSpace) renderer.outputColorSpace = T.SRGBColorSpace;
     var scene = new T.Scene(); var camera = new T.PerspectiveCamera(40, w / h, 0.1, 500);
     var built = SITE.build(T, scene);
     var fk = SITE.focus(zkey(), w / h);
-    T3 = { renderer: renderer, scene: scene, camera: camera, canvas: canvas, raf: 0, yaw: fk.yaw, pitch: fk.pitch, dist: fk.dist, tx: fk.tx, ty: fk.ty, tz: fk.tz, goal: null, spin: false, lost: false, meshes: built.meshes, pulses: built.pulses, flows: built.flows, detailLabels: built.detailLabels, zoneLabels: built.zoneLabels, ro: null, dragging: false, dxy: null, moved: 0, pr: dpr0, lowRes: false, acc: 0, frames: 0, lastTs: 0 };
+    T3 = { renderer: renderer, scene: scene, camera: camera, canvas: canvas, raf: 0, ac: (typeof AbortController !== 'undefined') ? new AbortController() : null, yaw: fk.yaw, pitch: fk.pitch, dist: fk.dist, tx: fk.tx, ty: fk.ty, tz: fk.tz, goal: null, spin: false, lost: false, meshes: built.meshes, pulses: built.pulses, flows: built.flows, detailLabels: built.detailLabels, zoneLabels: built.zoneLabels, ro: null, dragging: false, dxy: null, moved: 0, pr: dpr0, lowRes: false, acc: 0, frames: 0, lastTs: 0 };
     applyLabelMode(zkey());
     function cam(){ var cp = Math.cos(T3.pitch), sp = Math.sin(T3.pitch); camera.position.set(T3.tx + T3.dist * Math.sin(T3.yaw) * cp, T3.ty + T3.dist * sp, T3.tz + T3.dist * Math.cos(T3.yaw) * cp); camera.lookAt(T3.tx, T3.ty, T3.tz); }
     function lerpGoal(dt){
@@ -2824,7 +2869,9 @@ function init3D(){
     }
     function onWheel(e){ if(!T3) return; e.preventDefault(); T3.goal = null; T3.dist = Math.max(14, Math.min(120, T3.dist * (1 + (e.deltaY > 0 ? 0.08 : -0.08)))); }
     function onDbl(){ if(!T3) return; T3.goal = focusScaled(zkey(), T3.camera.aspect); }
-    canvas.addEventListener('pointerdown', onDown); canvas.addEventListener('pointermove', onMove); canvas.addEventListener('pointerup', onUp); canvas.addEventListener('pointercancel', onUp); canvas.addEventListener('wheel', onWheel, { passive: false }); canvas.addEventListener('dblclick', onDbl);
+    var _sig = T3.ac ? { signal: T3.ac.signal } : undefined;
+    var _sigW = T3.ac ? { signal: T3.ac.signal, passive: false } : { passive: false };
+    canvas.addEventListener('pointerdown', onDown, _sig); canvas.addEventListener('pointermove', onMove, _sig); canvas.addEventListener('pointerup', onUp, _sig); canvas.addEventListener('pointercancel', onUp, _sig); canvas.addEventListener('wheel', onWheel, _sigW); canvas.addEventListener('dblclick', onDbl, _sig);
     canvas.addEventListener('webglcontextlost', function(ev){ ev.preventDefault(); if(T3 && T3.canvas === canvas){ T3.lost = true; setBadge('2D 대체 화면 · WebGL 손실'); drawFallback(); } }, false);
     canvas.addEventListener('webglcontextrestored', function(){ if(T3 && T3.canvas === canvas){ T3.lost = false; FB2D = false; stage.classList.remove('fallback'); if(tog) tog.textContent = '2D 보기'; setBadge('3D · Three.js'); } }, false);
     try{ T3.ro = new ResizeObserver(function(){ if(!T3 || T3.renderer !== renderer) return; var ww = Math.max(300, stage.clientWidth), hh = Math.max(240, stage.clientHeight); renderer.setSize(ww, hh, false); camera.aspect = ww / hh; camera.updateProjectionMatrix(); }); T3.ro.observe(stage); }catch(e){}
@@ -2840,9 +2887,13 @@ function init3D(){
   }
 
   if(!window.THREE){ drawFallback(); return; }
-  var glOk = (function(){ try{ var c = document.createElement('canvas'); var g = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'); if(!g) return false; try{ var lx = g.getExtension('WEBGL_lose_context'); if(lx) lx.loseContext(); }catch(e2){} return true; }catch(e){ return false; } })();
+  var glOk = __EE_GL_OK_CACHE;
+  if(glOk === null){
+    glOk = (function(){ try{ var c = document.createElement('canvas'); var g = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'); if(!g) return false; try{ var lx = g.getExtension('WEBGL_lose_context'); if(lx) lx.loseContext(); }catch(e2){} return true; }catch(e){ return false; } })();
+    __EE_GL_OK_CACHE = glOk;
+  }
   if(!glOk){ drawFallback(); return; }
-  start3D(false);
+  start3D(true);
   window.__EE_3D = {
     toggle: function(){ if(FB2D){ stop3D(); start3D(true); } else { stop3D(); drawFallback(); } },
     is2d: function(){ return FB2D; },
@@ -5106,5 +5157,61 @@ window.__EE_UP = { detect: upDetectType, autoMap: upAutoMap, build: buildOverrid
 <script src="./modules/ee-backup.js"></script>
 <script src="./modules/ee-perf.js"></script>
 <script src="./modules/ee-diag.js"></script>
+<script id="env-tiny-font-boost">
+/* P3: 모바일에서 11px 미만 본문 텍스트를 11px 로 보정(초기·동적 렌더·해제 후 재스캔, SVG text 포함) */
+(function () {
+  try {
+    /* 모든 뷰포트에서 11px 미만 본문 텍스트 보정(P3) */
+    var BOOST = 11;
+    function fixEl(e) {
+      if (!e || e.nodeType !== 1) return;
+      if (e.children && e.children.length) return;
+      var tag = e.tagName;
+      var ns = e.namespaceURI || '';
+      if (ns.indexOf('svg') >= 0 && tag !== 'text' && tag !== 'tspan') return;
+      if (/^(SCRIPT|STYLE|NOSCRIPT|CANVAS|PATH|RECT|CIRCLE|LINE|POLYGON|POLYLINE|ELLIPSE|USE|DEFS)$/.test(tag)) return;
+      var cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      var fs = parseFloat(cs.fontSize);
+      if (fs > 0 && fs < BOOST) e.style.setProperty('font-size', BOOST + 'px', 'important');
+    }
+    function scan(root) {
+      if (!root || root.nodeType !== 1) return;
+      fixEl(root);
+      var els = root.querySelectorAll('*');
+      for (var i = 0; i < els.length; i++) fixEl(els[i]);
+    }
+    var pending = [], tid = null;
+    function flush() {
+      tid = null;
+      var list = pending; pending = [];
+      for (var i = 0; i < list.length; i++) { try { scan(list[i]); } catch (e) {} }
+    }
+    function schedule(nodes) {
+      for (var i = 0; i < nodes.length; i++) if (nodes[i] && nodes[i].nodeType === 1) pending.push(nodes[i]);
+      if (!tid && pending.length) tid = setTimeout(flush, 60);
+    }
+    function fullSoon(ms) { setTimeout(function () { try { scan(document.body); } catch (e) {} }, ms); }
+    function start() {
+      try { scan(document.body); } catch (e) {}
+      fullSoon(350); fullSoon(1200); fullSoon(3000);
+      document.addEventListener('click', function () { fullSoon(90); }, true);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) fullSoon(90); });
+      try {
+        new MutationObserver(function (ms) {
+          var add = [];
+          for (var i = 0; i < ms.length; i++) {
+            var m = ms[i];
+            if (m.type === 'childList' && m.addedNodes && m.addedNodes.length) add = add.concat([].slice.call(m.addedNodes));
+            else if (m.type === 'characterData' && m.target && m.target.parentElement) fixEl(m.target.parentElement);
+          }
+          if (add.length) schedule(add);
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

@@ -39,7 +39,8 @@ var TW = (function () {
     ev: [], ro: null, ptrs: {}, pinch0: 0, tap: null, selAt: 0, lastLblT: 0,
     vel: {yaw: 0, pitch: 0}, autoBlend: 0, ptrT: 0,
     sceneVer: 0, c2d: null, sprCache: {},
-    proc: null, opacity: 0, layers: {units: true, pipes: true}, lastFocus: null, focusSeq: 0
+    proc: null, opacity: 0, layers: {units: true, pipes: true}, lastFocus: null, focusSeq: 0,
+    tour: false, tourT: 0, tourIdx: -1, q: 'high', qLock: false, m3d: null, dprCap: 2
   };
 
   /* ------------------------------------------------------------ 스타일 팔레트 */
@@ -3338,10 +3339,10 @@ var TW = (function () {
     if (ctx.fpsAcc > 1.5) {
       var fps = ctx.fpsN / ctx.fpsAcc; ctx.fpsAcc = 0; ctx.fpsN = 0;
       if (fps < 26) {
-        if (!ctx.lowFx) { ctx.lowFx = true; try { ctx.renderer.setPixelRatio(Math.max(0.75, ctx.dpr * 0.8)); ctx.renderer.setSize(X.W, X.H, false); ctx.scene.environment = null; } catch (el) {} }
-      } else if (fps < 42 && ctx.dpr > 1) {
+        if (!ctx.lowFx && !ctx.qLock) { ctx.lowFx = true; try { ctx.renderer.setPixelRatio(Math.max(0.75, ctx.dpr * 0.8)); ctx.renderer.setSize(X.W, X.H, false); ctx.scene.environment = null; } catch (el) {} }
+      } else if (fps < 42 && ctx.dpr > 1 && !ctx.qLock) {
         ctx.dpr = Math.max(1, Math.round((ctx.dpr - 0.25) * 100) / 100); ctx.renderer.setPixelRatio(ctx.dpr); ctx.renderer.setSize(X.W, X.H, false);
-      } else if (fps > 55 && ctx.lowFx && !ctx.forceLow) {
+      } else if (fps > 55 && ctx.lowFx && !ctx.forceLow && !ctx.qLock) {
         ctx.lowFx = false;
         try { ctx.renderer.setPixelRatio(ctx.dpr); ctx.renderer.setSize(X.W, X.H, false); if (ctx.envTex) ctx.scene.environment = ctx.envTex; } catch (eh) {}
       }
@@ -3491,6 +3492,7 @@ var TW = (function () {
   function t3Dispose() {
     var ctx = T3; if (!ctx) return;
     T3 = null; X.t3 = null;
+    try { if (ctx.m3d && window.Mini3D) Mini3D.dispose('iwap-twin3d'); } catch (eMd) {}
     try { if (ctx.canvasEl && ctx.onLost) ctx.canvasEl.removeEventListener('webglcontextlost', ctx.onLost, false); } catch (e) {}
     try { if (ctx.camTween && ctx.camTween.kill) ctx.camTween.kill(); } catch (e) {}
     try { if (ctx.alarmT) clearTimeout(ctx.alarmT); } catch (e) {}
@@ -3606,6 +3608,36 @@ var TW = (function () {
       if (window.console && console.warn) console.warn('TW3 build', e);
       return false;
     }
+    /* Phase 1 — Mini3D Runtime(env) 부착: 품질 가드·FPS 감시·컨텍스트 복구·2.5D 등각 폴백 계약 */
+    if (window.Mini3D) {
+      try {
+        Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' });
+        ctx.m3d = Mini3D.attach({
+          id: 'iwap-twin3d', canvas: canvas, renderer: renderer, scene: ctx.scene, camera: ctx.camera,
+          applyQuality: function (q, budget) {
+            if (T3 !== ctx) return;
+            ctx.q = q; ctx.qLock = !!(Mini3D.state && Mini3D.state.mode !== 'auto');
+            var low = (q === 'low') || ctx.forceLow;
+            ctx.lowFx = low;
+            var cap = Math.min(window.devicePixelRatio || 1, budget.dprCap);
+            X.dprCap = cap;
+            ctx.dpr = Math.min(ctx.dpr || cap, cap);
+            try { ctx.renderer.setPixelRatio(ctx.dpr); ctx.renderer.setSize(X.W, X.H, false); } catch (e1) {}
+            try { ctx.scene.environment = low ? null : (ctx.envTex || null); } catch (e2) {}
+            try { if (ctx.renderer.shadowMap) ctx.renderer.shadowMap.enabled = !low; } catch (e3) {}
+            try { refreshBar(); } catch (e4) {}
+          },
+          fallback: function (reason) {
+            try { X.pref = 'iso'; X.t3Blocked = true; mount(true); if (typeof toast === 'function') toast('3D 엔진을 사용할 수 없어 2.5D 등각 엔진으로 전환했습니다', 'err'); } catch (eF) {}
+          },
+          onContextLost: function () {},
+          restore: function () { return true; }
+        });
+        Mini3D.registerScene('iwap-twin3d', { type: '3d', rendererType: 'three', priority: 1, fallbackType: '2.5d' });
+        Mini3D.registerScene('iwap-iso25d', { type: '2d', fallback: true });
+        Mini3D.activateScene('iwap-twin3d'); Mini3D.clearFallback();
+      } catch (eM) {}
+    }
     return true;
   }
 
@@ -3663,7 +3695,12 @@ var TW = (function () {
       var isSel = id === X.sel;
       if (narrow && !d.major && !isSel) { if (el._vis !== false) { el.style.display = 'none'; el._vis = false; } continue; }
       var q6 = p(d.x, d.h + 0.85, d.z);
-      var vis = q6[2] > 1 && q6[0] > -60 && q6[0] < X.W + 60 && q6[1] > -10 && q6[1] < X.H + 40;
+      var dist = q6[2];
+      /* Phase 1 — 라벨 거리 LOD·거리 페이드: Low품질·모바일에서는 major만, 원거리 minor는 숨김, 중거리는 페이드 */
+      var _low = !!X.lowFx;
+      var maxD = narrow ? 95 : 150;
+      if (!isSel && ((_low && !d.major) || (dist > maxD && !d.major) || dist > maxD * 1.7)) { if (el._vis !== false) { el.style.display = 'none'; el._vis = false; } continue; }
+      var vis = dist > 1 && q6[0] > -60 && q6[0] < X.W + 60 && q6[1] > -10 && q6[1] < X.H + 40;
       if (vis) {
         var w = el._w || 32, h = 19;
         var x0 = q6[0] - w / 2, x1 = q6[0] + w / 2, y0 = q6[1] - h, y1 = q6[1];
@@ -3674,6 +3711,8 @@ var TW = (function () {
       }
       if (!vis) { if (el._vis !== false) { el.style.display = 'none'; el._vis = false; } continue; }
       if (el._vis !== true) { el.style.display = ''; el._vis = true; }
+      var _op = (dist > maxD * 0.6) ? Math.max(0.22, Math.min(1, 1 - (dist - maxD * 0.6) / (maxD * 0.85 - maxD * 0.6))) : 1;
+      if (el._op !== _op) { el._op = _op; el.style.opacity = (_op >= 0.999) ? '' : String(Math.round(_op * 100) / 100); }
       var px = Math.round(q6[0] * 10) / 10, py = Math.round(q6[1] * 10) / 10;
       if (el._px !== px || el._py !== py) {
         el._px = px; el._py = py;
@@ -3892,12 +3931,15 @@ var TW = (function () {
       var pk = T3_VIEW_LIST[pi][0], pn = T3_VIEW_LIST[pi][1];
       procBtns += '<button class="btn sm' + (X.proc === pk ? ' on' : '') + '" data-act="tw-view" data-arg="' + pk + '" data-view="' + pk + '" title="' + pn + ' 공정으로 이동 · 투명도 범위 선택">' + pn + '</button>';
     }
+    var qInfo = null; try { qInfo = (typeof Mini3D !== 'undefined' && Mini3D.getMetrics) ? Mini3D.getMetrics() : null; } catch (eq) {}
+    var qLabel = qInfo ? ((qInfo.qualityMode === 'auto' ? '자동 ' : '수동 ') + qInfo.qualityLabel) : '—';
     var views = [['iso', '사선 Iso'], ['front', '정면 Front'], ['side', '측면 Side'], ['top', '상부 Top']];
     var vbtns = '';
     for (var vi = 0; vi < views.length; vi++) {
       var vk = views[vi][0];
       vbtns += '<button class="btn sm' + (curView === vk ? ' on' : '') + '" data-act="tw-view" data-arg="' + vk + '" data-view="' + vk + '" title="' + views[vi][1] + ' 시점으로 전환">' + views[vi][1] + '</button>';
     }
+    vbtns += '<button class="btn sm' + (X.tour ? ' on' : '') + '" data-act="tw-view" data-arg="tour" data-testid="tw-tour-btn" aria-pressed="' + (X.tour ? 'true' : 'false') + '" title="시점 프리셋 투어 — 전체→유입→반응→침전→여과→방류→보조 순환">🎬 투어</button>';
     var op = Math.round(X.opacity || 0);
     var layered = '<button class="btn sm' + (X.layers.pipes ? ' on' : '') + '" data-act="tw-layer" data-arg="pipes" aria-pressed="' + (X.layers.pipes ? 'true' : 'false') + '" title="배관·밸브·유체 흐름 레이어 ON/OFF">🧵 배관 ' + (X.layers.pipes ? 'ON' : 'OFF') + '</button>' +
       '<button class="btn sm' + (X.layers.units ? ' on' : '') + '" data-act="tw-layer" data-arg="units" aria-pressed="' + (X.layers.units ? 'true' : 'false') + '" title="설비·구조물 레이어 ON/OFF">🏭 설비 ' + (X.layers.units ? 'ON' : 'OFF') + '</button>';
@@ -3912,7 +3954,7 @@ var TW = (function () {
       '</div>' +
       '<div class="tw-grp tw-laygrp">' + layered + '</div>' +
       '<div class="tw-grp tw-alarmgrp"><button class="btn sm' + ((alarmN || iesOn) ? ' warnon' : '') + '" data-act="tw-goto-alarm" title="이상 발생 위치로 카메라 자동 이동 (AI 이상예지 · IES)">🎯 이상 위치' + (alarmN ? ' ' + alarmN : '') + '</button></div>' +
-      '<div class="tw-grp tw-datagrp" aria-label="데이터 구분 표기"><span class="tw-dchip meas" id="tw-dchip-meas">' + (LIVE.on ? '테스트 데이터(LIVE)' : '실측/업로드') + '</span><span class="tw-dchip ai">AI 예측</span><span class="tw-dchip sim">시뮬레이션</span></div>' +
+      '<div class="tw-grp tw-datagrp" aria-label="데이터 구분 표기"><span class="tw-dchip meas" id="tw-dchip-meas">' + (LIVE.on ? '테스트 데이터(LIVE)' : '실측/업로드') + '</span><span class="tw-dchip ai">AI 예측</span><span class="tw-dchip sim">시뮬레이션</span><span class="tw-dchip cur" id="tw-dchip-cur" title="현재값 — 태그 최신 수신값(스냅샷/실시간)">현재값</span><span class="tw-dchip cum" id="tw-dchip-cum" title="누적 — 운영일지·기간 집계(현재값과 단위 혼용 금지)">누적(기간)</span></div>' +
     '</div>';
     return '<div class="tw-grp tw-procgrp" role="group" aria-label="전체 공정 · 개별 공정 선택">' + procBtns + '</div>' +
       '<div class="tw-grp tw-viewgrp" role="group" aria-label="사선·정면·측면·상부 4시점 전환">' + vbtns + '</div>' +
@@ -3925,6 +3967,8 @@ var TW = (function () {
       '<div class="tw-grp tw-enggrp">' +
       '<button class="btn sm' + (X.pref === 'iso' ? ' on' : '') + '" data-act="tw-engine" data-arg="iso" title="Canvas2D 2.5D 등각 엔진">2.5D 등각</button>' +
       '<button class="btn sm' + (X.pref !== 'iso' ? ' on' : '') + '" data-act="tw-engine" data-arg="auto" title="WebGL 3D 엔진 (미지원 시 자동 폴백)">WebGL 3D</button>' +
+      '<button class="btn sm" data-act="tw-view" data-arg="quality" data-testid="tw-quality-btn" data-quality="' + (qInfo ? qInfo.quality : '') + '" title="3D 품질 자동/High/Medium/Low 순환 (Mini3D)">품질 ' + qLabel + '</button>' +
+      '<button class="btn sm" data-act="tw-view" data-arg="audio" id="tw-audio-btn" data-suviol-mute aria-pressed="' + ((typeof SuviolAudio !== 'undefined' && SuviolAudio.isMuted && SuviolAudio.isMuted()) ? 'true' : 'false') + '" title="관제 효과음·경보음 음소거">' + ((typeof SuviolAudio !== 'undefined' && SuviolAudio.isMuted && SuviolAudio.isMuted()) ? '🔇 관제음 소리 켜기' : '🔊 관제음 소리 끄기') + '</button>' +
       '</div>' +
       '<div class="tw-grp tw-stylegrp" role="group" aria-label="IDT 3D 뷰 스타일">' +
       '<button class="btn sm' + (holo ? ' on' : '') + '" data-act="tw-style" data-arg="holo" title="관제실 홀로그램 — 수비올 짙은 남색 기반 산업용 3D">🌌 홀로그램</button>' +
@@ -4154,7 +4198,7 @@ var TW = (function () {
     X.model = model();
     var h = idtHeaderHtml();
     h += idtReplayCardHtml();
-    h += '<div class="alertbar normal"><span>◈</span><span><b>IDT 디지털 트윈 (3D 관제 · Intelligent Digital Twin)</b> — 실제 SCADA 공정 구성(유입·집수조 S-1101 → 1차 반응·중화 S-1102·1103 → 2차 반응·중화 S-1104·1105 → 응집·침전 S-1106·1107 → 여과시설 C-1401/1402 → 방류수조(재이용수) S-1401, 약품 D-1701~1704, 슬러지 S-1501 → DH-1501)을 입체로 표시하고 IWAP 적재 센서·EWMA/AI 예측·13종 시나리오 이상예지·IES 10종·과거 재생과 연동합니다. <b>실측/업로드 데이터와 시뮬레이션(LIVE 데모·IES)을 구분 표기</b>하며, PLC/SCADA 실시간 연결은 되어 있지 않습니다.</span></div>';
+    h += '<div class="alertbar normal"><span>◈</span><span><b>IDT 3D 공정 관제 — 운영 데이터 연계형 3D 공정 모델</b> (도식 배치 · 실측 디지털 트윈 아님 · Intelligent Digital Twin) — 실제 SCADA 공정 구성(유입·집수조 S-1101 → 1차 반응·중화 S-1102·1103 → 2차 반응·중화 S-1104·1105 → 응집·침전 S-1106·1107 → 여과시설 C-1401/1402 → 방류수조(재이용수) S-1401, 약품 D-1701~1704, 슬러지 S-1501 → DH-1501)을 입체로 표시하고 IWAP 적재 센서·EWMA/AI 예측·13종 시나리오 이상예지·IES 10종·과거 재생과 연동합니다. <b>실측/업로드 데이터와 시뮬레이션(LIVE 데모·IES)을 구분 표기</b>하며, <b>현재값(태그 최신값)과 누적(기간 집계)을 혼용하지 않습니다</b>. PLC/SCADA 실시간 연결은 되어 있지 않습니다.</span></div>';
     h += '<section class="sec"><div class="card tw-card">' +
       '<div class="tw-bar" id="tw-bar">' + barHtml() + '</div>' +
       '<div class="tw-stagewrap">' +
@@ -4355,6 +4399,8 @@ var TW = (function () {
     }
     X.frames++;
     if (now - X.fpsT > 1000) { X.fps = Math.round(X.frames * 1000 / (now - X.fpsT)); X.frames = 0; X.fpsT = now; X.lowFx = (X.t3 && X.t3.forceLow) || (X.fps > 0 && X.fps < 24); updateBadge(); }
+    /* Phase 1 — 시점 프리셋 투어(전체→유입→반응→침전→여과→방류→보조 순환, 사용자 조작 시 정지) */
+    if (X.tour && !X.dragging) { if (!X.tourT || now > X.tourT) tourNext(now); }
     if (X.engine === 'three' && X.t3) {
       var cb3;
       try { cb3 = t3Frame(dt, now); } catch (err) {
@@ -4392,6 +4438,7 @@ var TW = (function () {
     onEv(st, 'contextmenu', function (e) { e.preventDefault(); });
     onEv(st, 'pointerdown', function (e) {
       if (e.target && e.target.closest && e.target.closest('[data-act]')) return;
+      if (X.tour) stopTour();
       try { st.setPointerCapture(e.pointerId); } catch (er) {}
       t3KillCamTween();
       X.vel.yaw = 0; X.vel.pitch = 0; X.ptrT = 0;
@@ -4586,6 +4633,7 @@ var TW = (function () {
     else { X.engine = 'iso'; X.glr = null; X.ctx2d = X.canvas.getContext('2d'); }
     if (!X.ctx2d && X.engine !== 'three' && !X.glr) { X.engine = 'iso'; X.ctx2d = X.canvas.getContext('2d'); }
     X.active = true;
+    try { if (window.Mini3D) { if (X.engine === 'three') { Mini3D.activateScene('iwap-twin3d'); Mini3D.clearFallback(); } else Mini3D.activateScene('iwap-iso25d'); } } catch (eM) {}
     applyStageAttrs();
     if (!X.camInit) resetCam('iso', false); else if (X.engine !== 'three') updateFit();
     bindInput();
@@ -4623,6 +4671,7 @@ var TW = (function () {
   function refreshBar() { var b = document.getElementById('tw-bar'); if (b) b.innerHTML = barHtml(); }
   function state() {
     var m = X.model || model(), out = {engine: X.engine, active: X.active, sel: X.sel, fps: X.fps, autoRot: X.autoRot,
+      tour: !!X.tour, quality: (window.Mini3D && Mini3D.getMetrics ? Mini3D.getMetrics().quality : null), qualityMode: (window.Mini3D && Mini3D.getMetrics ? Mini3D.getMetrics().qualityMode : null),
       style: X.style, hudOn: X.hudOn, ies: (IES && IES.id) || 'none', iesT0: (IES && IES.t0) || 0,
       view: (X.t3 && T3) ? T3.view : (X.proc || 'overview'), three: !!(X.t3 && T3), pref: X.pref,
       proc: X.proc || null, opacity: Math.round(X.opacity || 0), layers: {units: !!X.layers.units, pipes: !!X.layers.pipes},
@@ -4668,6 +4717,29 @@ var TW = (function () {
   }
   function zoom(k) { X.cam.zoom = clampN(X.cam.zoom * k, 0.4, 8.0); }
   function toggleRot() { X.autoRot = !X.autoRot; }
+  /* Phase 1 — 시점 프리셋 투어 */
+  function tourNext(now) {
+    X.tourIdx = (X.tourIdx + 1) % T3_VIEW_LIST.length;
+    var k = T3_VIEW_LIST[X.tourIdx][0];
+    try {
+      if (X.engine === 'three' && X.t3) { if (k === 'overview') t3SetView('overview', true); else t3FocusProc(k, true); }
+      else { if (k === 'overview') setProc('overview'); else setProc(k); }
+    } catch (e) {}
+    X.tourT = now + 3200;
+    try { if (window.SuviolAudio) SuviolAudio.play('transition'); } catch (e2) {}
+    try { refreshBar(); } catch (e3) {}
+  }
+  function toggleTour() {
+    X.tour = !X.tour; X.tourT = 0; X.tourIdx = -1;
+    try { refreshBar(); } catch (e) {}
+    try { if (window.SuviolAudio) SuviolAudio.play(X.tour ? 'confirm' : 'cancel'); } catch (e2) {}
+    return X.tour;
+  }
+  function stopTour() {
+    if (!X.tour) return;
+    X.tour = false; X.tourT = 0;
+    try { refreshBar(); } catch (e) {}
+  }
 
   /* QA·디버그용: 현재 3D 강조 상태(이상 설비·연결 배관·확산 링) */
   function alertState() {
@@ -4685,7 +4757,7 @@ var TW = (function () {
   }
 
   return {viewHtml: viewHtml, barHtml: barHtml, mount: function () { mount(false); }, unmount: unmount, isActive: function () { return X.active; }, unitsRaw: unitDefsRaw,
-    alertState: alertState,
+    alertState: alertState, toggleTour: toggleTour, stopTour: stopTour, metrics: function () { return (window.Mini3D && Mini3D.getMetrics) ? Mini3D.getMetrics() : null; },
     select: select, onLiveTick: onLiveTick, state: state, model: model, resetCam: resetCam, refreshBar: refreshBar,
     setView: function (k) { setProc(k); },
     focus: function (id) { if (X.engine === 'three' && X.t3) t3FocusUnit(id, true); },

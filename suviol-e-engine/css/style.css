@@ -668,3 +668,20 @@ p { margin: 0; }
   #reportSheet .rp-head { page-break-after: avoid; }
   #reportSheet .rp-title { font-size: 18px !important; }
 }
+
+/* ═══ Phase 1: 3D 시점 프리셋 · 설비 인스펙터 · 관제음 음소거 ═══ */
+.fac-presets { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+.fac-presets .tool-btn { min-height: 32px; padding: 4px 10px; font-size: 11.5px; }
+.fac-presets .tool-btn.is-preset { color: #fff; border-color: var(--cyan); background: rgba(25, 199, 216, .18); }
+.fac-inspector { margin-top: 8px; border: 1px solid rgba(25, 199, 216, .25); border-radius: 12px; background: rgba(7, 20, 38, .72); padding: 9px 11px; display: none; }
+.fac-inspector.is-on { display: block; }
+.fac-inspector .fi-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; }
+.fac-inspector .fi-h b { font-size: 13.5px; color: #fff; }
+.fac-inspector .fi-sub { font-size: 11px; color: var(--muted, #9fb6d4); }
+.fac-inspector .fi-close { margin-left: auto; }
+.fac-inspector .fi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+.fac-inspector .fi-cell { border: 1px solid rgba(25, 199, 216, .18); border-radius: 9px; padding: 6px 8px; min-width: 0; background: rgba(12, 30, 52, .55); }
+.fac-inspector .fi-cell b { display: block; font-size: 13px; color: #fff; overflow-wrap: anywhere; }
+.fac-inspector .fi-cell span { display: block; font-size: 10px; color: var(--muted, #9fb6d4); }
+.fac-inspector .fi-basis { margin-top: 6px; font-size: 10.5px; color: var(--muted, #9fb6d4); line-height: 1.5; }
+@media (max-width: 640px) { .fac-inspector .fi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fac-presets .tool-btn { min-height: 38px; } }

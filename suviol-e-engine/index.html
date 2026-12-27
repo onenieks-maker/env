@@ -171,8 +171,18 @@ html.se-locked #app { visibility: hidden; }
                 <button type="button" class="tool-btn" id="facQuality" data-testid="fac-quality" title="고품질/저사양 전환">저사양</button>
                 <button type="button" class="tool-btn" id="facAutoRotate" data-testid="fac-autorotate" title="자동 회전">자동회전</button>
                 <button type="button" class="tool-btn" id="facReset" data-testid="fac-reset" title="시점 초기화">시점 초기화</button>
+                <button type="button" class="tool-btn" id="facAudioMute" data-suviol-mute data-testid="fac-audio-mute" aria-pressed="false" title="관제 효과음·경보음 음소거">🔊 관제음 소리 끄기</button>
               </div>
             </div>
+            <div class="fac-presets" role="group" aria-label="3D 카메라 시점 프리셋 (개요·유입·반응·침전·방류·약품)">
+              <button type="button" class="tool-btn is-preset" data-fac-preset="overview" data-testid="fac-preset-overview" aria-pressed="true">개요</button>
+              <button type="button" class="tool-btn" data-fac-preset="inlet" data-testid="fac-preset-inlet" aria-pressed="false">유입조</button>
+              <button type="button" class="tool-btn" data-fac-preset="bio" data-testid="fac-preset-bio" aria-pressed="false">반응조</button>
+              <button type="button" class="tool-btn" data-fac-preset="clarifier" data-testid="fac-preset-clarifier" aria-pressed="false">침전조</button>
+              <button type="button" class="tool-btn" data-fac-preset="out" data-testid="fac-preset-out" aria-pressed="false">방류조</button>
+              <button type="button" class="tool-btn" data-fac-preset="chem" data-testid="fac-preset-chem" aria-pressed="false">약품탱크</button>
+            </div>
+            <div class="fac-inspector" id="facInspector" data-testid="fac-inspector" aria-live="polite"></div>
             <div class="fac-stage">
               <div id="facilityMount" class="fac-mount"></div>
               <div class="fac-hud" id="facHud"></div>
@@ -280,6 +290,8 @@ html.se-locked #app { visibility: hidden; }
 <script src="./js/mapping.js"></script>
 <script src="./js/analytics.js"></script>
 <script src="./js/charts.js"></script>
+<script src="./assets/mini3d-runtime.js"></script>
+<script src="./assets/suviol-control-audio.js"></script>
 <script src="./js/vendor/three.min.js"></script>
 <script src="./js/facility3d.js"></script>
 <script src="./js/ai.js"></script>

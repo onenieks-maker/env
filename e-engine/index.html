@@ -565,6 +565,48 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 @media (max-width: 768px), (pointer: coarse) { footer.foot a[href] { display: inline-flex; align-items: center; justify-content: center; min-height: 44px !important; min-width: 44px !important; } }
 </style>
 <style id="env-ver-badge">.ver-badge{display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid var(--line,rgba(120,180,255,.3));border-radius:99px;color:var(--cyan,#7dd3fc);vertical-align:middle}</style>
+<style id="ee-phase1-css">
+/* ── Phase 1: Mini3D 관제 3D 보강 (설비 상태·프리셋·투어·품질·데이터 구분) ── */
+.stage3d .ctl{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px)}
+.stage3d .ctl button[aria-pressed="true"]{border-color:var(--yellow);color:var(--yellow)}
+@media(max-width:720px){.stage3d .ctl{max-width:calc(100% - 16px)}}
+.z3-dsplit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.ds-item{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;background:rgba(6,15,32,.5);padding:7px 9px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ds-item.cum{border-left-color:var(--yellow)}
+.ds-item.ai{border-left-color:var(--green)}
+.ds-item .ds-tag{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.04em;color:#9fd0ff}
+.ds-item.cum .ds-tag{color:var(--yellow)} .ds-item.ai .ds-tag{color:#5be8a8}
+.ds-item b{font-size:12px;color:#fff;line-height:1.3;overflow-wrap:anywhere}
+.ds-item span{font-size:11px;color:var(--dim);line-height:1.35}
+.ds-item em{font-style:normal;font-size:10.5px;color:var(--dim2)}
+@media(max-width:720px){.z3-dsplit{grid-template-columns:1fr}}
+.u3-panel{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:rgba(8,19,40,.6);padding:8px 9px}
+.u3-head{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.u3-head b{font-size:12px}
+.u3-head span{font-size:10.5px;color:var(--dim2)}
+.u3-grid{display:flex;gap:5px;flex-wrap:wrap}
+.u3-chip{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 9px;border-radius:999px;border:1px solid var(--line-2);background:rgba(12,27,56,.8);color:var(--dim);font-size:11.5px;font-weight:700;max-width:100%}
+.u3-chip i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,#8498bd);box-shadow:0 0 6px var(--c,#8498bd)}
+.u3-chip.st-ok{--c:#22e58a;color:#c9ffe4;border-color:rgba(34,229,138,.45)}
+.u3-chip.st-warn{--c:#ffd23f;color:#fff3c4;border-color:var(--yellow-line)}
+.u3-chip.st-danger{--c:#ff4a5c;color:#ffd0d5;border-color:var(--red-line)}
+.u3-chip.st-unknown{--c:#8498bd;color:#c9d4e6}
+.u3-chip.on{outline:2px solid var(--yellow);outline-offset:1px}
+.u3-chip span{font-size:10.5px;color:var(--dim2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
+.u3-insp .u3-insp-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.u3-insp .u3-insp-h b{font-size:15px}
+.u3-st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--c,#8498bd)}
+.u3-st i{width:9px;height:9px;border-radius:50%;background:var(--c,#8498bd);box-shadow:0 0 8px var(--c,#8498bd)}
+.u3-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.u3-kpi{border:1px solid var(--line);border-radius:10px;background:rgba(6,15,32,.5);padding:7px 8px;min-width:0}
+.u3-kpi b{display:block;font-family:var(--mono);font-size:13.5px;line-height:1.25;color:#fff;overflow-wrap:anywhere}
+.u3-kpi span{display:block;font-size:10.5px;color:var(--dim2);margin-top:1px}
+@media(max-width:560px){.u3-kpis{grid-template-columns:1fr}}
+.eq-row{display:flex;gap:6px;align-items:stretch}
+.eq-row .eq-item{flex:1 1 auto;min-width:0}
+.eq-3dbtn{flex:none;min-width:44px;padding:0 8px;border-radius:10px;border:1px solid var(--blue-line);background:rgba(108,171,255,.12);color:#cfe4ff;font-size:11px;font-weight:800;white-space:nowrap}
+.eq-3dbtn:hover{border-color:var(--yellow);color:#fff}
+</style>
 </head>
 <body class="locked">
 <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen">
@@ -628,6 +670,8 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 <script src="./vendor/xlsx.full.min.js"></script>
 <script src="./assets/data.js"></script>
 <script src="./assets/dp2_data.js"></script>
+<script src="./assets/mini3d-runtime.js"></script>
+<script src="./assets/suviol-control-audio.js"></script>
 <script src="./vendor/three.min.js"></script>
 <script>
 (function(){
@@ -1333,12 +1377,14 @@ function homeView(){
   h += '<div class="stage3d" id="stage3d">'
     + '<canvas id="ee3dCanvas" tabindex="0" aria-label="SUVIOL E-ENGINE 3D 마곡 토탈 뷰 — 드래그 회전, 휠 확대, 건물·설비 클릭 시 구역 포커스"></canvas>'
     + '<canvas class="fb2d" id="ee3dFb" aria-label="2D 대체 화면"></canvas>'
-    + '<div class="hud"><span class="chip y">SUVIOL 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span></div>'
-    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button></div>'
-    + '<div class="hint3d" id="ee3dHint">구역 탭 · <b>W1동</b>·<b>SLC동</b>·<b>폐수</b>·<b>가스·화학</b> 클릭 → 카메라 포커스 + 아래 <b>퀵 인스펙터</b>에 실데이터 표시</div>'
+    + '<div class="hud"><span class="chip y">SUVIOL 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span><span class="chip">운영 데이터 연계형 3D 공정 모델(도식 배치)</span></div>'
+    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-suviol-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button></div>'
+    + '<div class="hint3d" id="ee3dHint">구역 탭 · <b>W1동</b>·<b>SLC동</b>·<b>폐수</b>·<b>가스·화학</b>·<b>설비</b> 클릭 → 카메라 포커스 + 아래 <b>설비/구역 인스펙터</b>에 실데이터 표시 · 상태 링: <b style="color:#22e58a">정상</b>/<b style="color:#ffd23f">주의</b>/<b style="color:#ff4a5c">위험</b>/<b style="color:#8498bd">미확인</b></div>'
     + '<div class="badge3d" id="ee3dBadge">3D · Three.js</div>'
     + '</div>';
-  h += '<div class="z3-insp" id="ee3dInspector" data-testid="z3-inspector" aria-live="polite">' + __UI.zoneInspectorHtml(zk) + '</div>';
+  h += '<div class="z3-dsplit" id="ee3dDataSplit" data-testid="ee3d-datasplit">' + (__UI.eeDataSplitHtml ? __UI.eeDataSplitHtml() : '') + '</div>';
+  h += '<div class="u3-panel" id="ee3dUnits" data-testid="ee3d-units">' + (__UI.eeUnitsStripHtml ? __UI.eeUnitsStripHtml() : '') + '</div>';
+  h += '<div class="z3-insp" id="ee3dInspector" data-testid="z3-inspector" aria-live="polite">' + ((S.u3sel && __UI.eeUnitInspectorHtml) ? __UI.eeUnitInspectorHtml(S.u3sel) : __UI.zoneInspectorHtml(zk)) + '</div>';
 
   /* ── 현장 설비·물질 3종 ── */
   h += '<div class="sec-h"><h2>현장 설비 · 물질</h2><span class="line"></span><span class="hint">폐수(수질) · 가스 및 질소 · 수질 약품탱크 — 실데이터 스냅샷</span></div>';
@@ -2298,6 +2344,8 @@ var ZONE_FOCUS = {
 function stop3D(){
   var t = T3; if(!t) return;
   T3 = null;   /* 먼저 비워 webglcontextlost 핸들러가 2D 폴백을 그리지 않게 한다 */
+  try{ if(t.m3d && window.Mini3D) Mini3D.dispose('ee3d'); }catch(e){}
+  try{ if(t.tour) { t.tour = 0; } }catch(e){}
   try{ cancelAnimationFrame(t.raf); }catch(e){}
   try{ if(t.ro) t.ro.disconnect(); }catch(e){}
   /* P1-2: 매 진입마다 캔버스에 쌓이던 포인터·휠·컨텍스트 리스너를 한 번에 제거(클로저가 scene·camera·텍스처를 붙잡지 않게) */
@@ -2337,13 +2385,21 @@ function refreshZoneUI(key){
   try{
     var tabs = document.querySelectorAll('.z3-tab');
     for(var i = 0; i < tabs.length; i++){ var on = (tabs[i].getAttribute('data-arg') === k); tabs[i].classList.toggle('on', on); tabs[i].setAttribute('aria-selected', on ? 'true' : 'false'); tabs[i].setAttribute('aria-pressed', on ? 'true' : 'false'); }
-    var ins = document.getElementById('ee3dInspector'); if(ins){ var site = ee3dSite(); ins.innerHTML = (site && site.inspector ? site.inspector(k) : zoneInspectorHtml(k)); }
+    var ins = document.getElementById('ee3dInspector');
+    if(ins){
+      if(S.u3sel && typeof eeUnitInspectorHtml === 'function') ins.innerHTML = eeUnitInspectorHtml(S.u3sel);
+      else { var site = ee3dSite(); ins.innerHTML = (site && site.inspector ? site.inspector(k) : zoneInspectorHtml(k)); }
+    }
+    var up = document.getElementById('ee3dUnits'); if(up && typeof eeUnitsStripHtml === 'function') up.innerHTML = eeUnitsStripHtml();
   }catch(e){}
 }
 
 function buildScene(T, scene){
   var meshes = [], pulses = [], flows = [], detailLabels = [], zoneLabels = [];
-  var geoCache = {};
+  var units = [], geoCache = {};
+  /* Phase 1: 설비 단위 상태 매핑 레지스트리 — 설비 메시에 userData.unit 부여 + 상태 링 */
+  function unit(id, name, sub, zone, x, y, z, extra){ var u = { id: id, name: name, sub: sub || '', zone: zone, x: x, y: y, z: z, meshes: [], extra: extra || {}, status: 'unknown', ring: null, ringMat: null }; units.push(u); return u; }
+  function tag(mesh, u){ if (mesh && u) { mesh.userData.unit = u.id; u.meshes.push(mesh); } return mesh; }
   function gBox(w, h, d){ var k = 'b' + w.toFixed(2) + '_' + h.toFixed(2) + '_' + d.toFixed(2); if(!geoCache[k]) geoCache[k] = new T.BoxGeometry(w, h, d); return geoCache[k]; }
   function gCyl(rt, rb, h, seg){ var k = 'c' + rt.toFixed(2) + '_' + rb.toFixed(2) + '_' + h.toFixed(2) + '_' + (seg || 14); if(!geoCache[k]) geoCache[k] = new T.CylinderGeometry(rt, rb, h, seg || 14); return geoCache[k]; }
   function mat(c, o){ o = o || {}; var m = new T.MeshStandardMaterial({ color: c, roughness: o.r != null ? o.r : 0.62, metalness: o.m != null ? o.m : 0.25, emissive: (o.e != null ? o.e : c), emissiveIntensity: o.ei != null ? o.ei : 0.08, transparent: !!o.t, opacity: o.o != null ? o.o : 1 }); if(o.t) m.depthWrite = false; return m; }
@@ -2395,16 +2451,18 @@ function buildScene(T, scene){
   box(38.4, 0.16, 8.2, -1.0, 0.0, wwtZ, 0x0f2748, null, { r: 0.95, m: 0.05, ei: 0.01, edge: 0x2c5b96, edgeOp: 0.3 });
   (function(){ /* 1 집수조 (HF 폐수 집수조 S-1101) */
     var x = wwtX[0], z = wwtZ;
-    box(4.4, 1.5, 4.8, x, 0.16, z, conc, 'ww', { edge: blue, edgeOp: 0.4 });
-    box(3.7, 0.14, 4.1, x, 1.66, z, waterC, 'ww', { ei: 0.4, r: 0.25, m: 0.1 });
+    var U = unit('ww-s1101', '집수조', 'S-1101 · HF 폐수 집수', 'ww', x, 3.0, z, { ringR: 2.7, sensor: 'LT-1101' });
+    tag(box(4.4, 1.5, 4.8, x, 0.16, z, conc, 'ww', { edge: blue, edgeOp: 0.4 }), U);
+    tag(box(3.7, 0.14, 4.1, x, 1.66, z, waterC, 'ww', { ei: 0.4, r: 0.25, m: 0.1 }), U);
     for(var i = 0; i < 5; i++) box(0.08, 0.46, 4.0, x - 1.1 + i * 0.55, 1.6, z, 0xa9c9ea, 'ww', { m: 0.7, r: 0.3, ei: 0.15 });
     pipe(0.24, 3.0, x, 1.0, z - 3.7, 0x4f8fe0, 'z', 'ww');
     label('집수조', 'S-1101 · HF 폐수 집수', '#6cabff', x, 3.0, z, 2.5, 0.66, 'ww', true);
   })();
   (function(){ /* 2 1·2차 반응·중화조 (S-1102~S-1105) */
     var x = wwtX[1], z = wwtZ;
-    box(4.4, 1.7, 4.8, x, 0.16, z, conc, 'ww', { edge: blue, edgeOp: 0.4 });
-    box(3.8, 0.14, 4.2, x, 1.86, z, waterC, 'ww', { ei: 0.45, r: 0.25, m: 0.1 });
+    var U = unit('ww-s1102', '1·2차 반응·중화조', 'S-1102~1105 · pH 조정·반응', 'ww', x, 3.2, z, { ringR: 2.7, sensor: 'AT-1101A/B/C' });
+    tag(box(4.4, 1.7, 4.8, x, 0.16, z, conc, 'ww', { edge: blue, edgeOp: 0.4 }), U);
+    tag(box(3.8, 0.14, 4.2, x, 1.86, z, waterC, 'ww', { ei: 0.45, r: 0.25, m: 0.1 }), U);
     for(var i = 0; i < 3; i++){
       var rg = new T.Mesh(new T.TorusGeometry(0.5, 0.07, 6, 18), mat(0x6fe6ff, { r: 0.3, m: 0.1, ei: 0.8 })); rg.rotation.x = Math.PI / 2; rg.position.set(x - 1.2 + i * 1.2, 1.98, z);
       add(rg, 'ww'); pulsePush(rg.material, 0.3, 0.65, 2.4 + i * 0.5, i * 1.1);
@@ -2414,8 +2472,9 @@ function buildScene(T, scene){
   })();
   (function(){ /* 3 응집·침전조 (S-1106·S-1107) */
     var x = wwtX[2], z = wwtZ;
-    cyl(2.1, 2.1, 1.8, x, 0.16, z, 0x3f6aa3, 'ww', { seg: 28, edge: blue, edgeOp: 0.45 });
-    cyl(1.85, 1.85, 0.1, x, 1.98, z, waterC, 'ww', { seg: 28, ei: 0.4 });
+    var U = unit('ww-clar', '응집·침전조', 'S-1106·1107 · 고액분리', 'ww', x, 3.5, z, { ringR: 2.8 });
+    tag(cyl(2.1, 2.1, 1.8, x, 0.16, z, 0x3f6aa3, 'ww', { seg: 28, edge: blue, edgeOp: 0.45 }), U);
+    tag(cyl(1.85, 1.85, 0.1, x, 1.98, z, waterC, 'ww', { seg: 28, ei: 0.4 }), U);
     cyl(0.18, 0.18, 2.3, x, 1.96, z, 0xb9c8e4, 'ww', { seg: 10, m: 0.6 });
     box(4.4, 0.12, 0.42, x, 2.22, z, 0xb9c8e4, 'ww', { m: 0.5, ei: 0.2, edge: 0xdfe9ff, edgeOp: 0.4 });
     ring(2.15, 0.06, x, 2.05, z, blue, 'ww');
@@ -2423,7 +2482,8 @@ function buildScene(T, scene){
   })();
   (function(){ /* 4 여과기 */
     var x = wwtX[3], z = wwtZ;
-    box(4.0, 0.35, 3.4, x, 0.16, z, 0x2a4468, 'ww', { edge: blue, edgeOp: 0.3 });
+    var U = unit('ww-filt', '여과기', 'C-1401·1402 · 샌드·활성탄', 'ww', x, 3.5, z, { ringR: 2.4 });
+    tag(box(4.0, 0.35, 3.4, x, 0.16, z, 0x2a4468, 'ww', { edge: blue, edgeOp: 0.3 }), U);
     box(0.3, 1.5, 3.4, x - 1.6, 0.5, z, 0x35557f, 'ww');
     box(0.3, 1.5, 3.4, x + 1.6, 0.5, z, 0x35557f, 'ww');
     [-0.55, 0.2, 0.85].forEach(function(dz, i){ pipe(0.36, 3.4, x, 1.9 + (i === 1 ? 0.55 : 0), z + dz, 0x6f9bd6, 'x', 'ww', { seg: 14, ei: 0.22 }); });
@@ -2432,7 +2492,8 @@ function buildScene(T, scene){
   })();
   (function(){ /* 5 탈수기 */
     var x = wwtX[4], z = wwtZ;
-    box(4.2, 0.4, 2.6, x, 0.16, z, 0x4a3a16, 'ww', { edge: 0xffd23f, edgeOp: 0.3 });
+    var U = unit('ww-dew', '탈수기', 'DEW · DH-1501 필터프레스', 'ww', x, 3.6, z, { ringR: 2.5 });
+    tag(box(4.2, 0.4, 2.6, x, 0.16, z, 0x4a3a16, 'ww', { edge: 0xffd23f, edgeOp: 0.3 }), U);
     box(0.35, 2.1, 2.0, x - 1.9, 0.56, z, 0x8a6a1e, 'ww');
     box(0.35, 2.1, 2.0, x + 1.9, 0.56, z, 0x8a6a1e, 'ww');
     box(4.0, 0.22, 0.22, x, 2.6, z + 0.8, 0xffd23f, 'ww', { m: 0.4, ei: 0.35 });
@@ -2444,7 +2505,8 @@ function buildScene(T, scene){
   })();
   (function(){ /* 6 방류수조(재이용수) · 방류펌프 */
     var x = wwtX[5], z = wwtZ;
-    box(4.4, 2.0, 4.4, x, 0.16, z, 0x1d3b6d, 'ww', { edge: blue, edgeOp: 0.45 });
+    var U = unit('ww-out', '방류수조(재이용수)', 'S-1401 · 방류펌프 G-1401A/B', 'ww', x, 3.6, z, { ringR: 2.7, sensor: 'AT-1402' });
+    tag(box(4.4, 2.0, 4.4, x, 0.16, z, 0x1d3b6d, 'ww', { edge: blue, edgeOp: 0.45 }), U);
     box(4.0, 0.16, 0.06, x, 1.5, z + 2.22, 0x9fd0ff, 'ww', { ei: 0.7, r: 0.2 });
     cyl(0.42, 0.42, 0.9, x - 0.9, 0.16, z + 2.7, blue, 'ww', { seg: 14 });
     cyl(0.42, 0.42, 0.9, x + 0.9, 0.16, z + 2.7, blue, 'ww', { seg: 14 });
@@ -2473,10 +2535,11 @@ function buildScene(T, scene){
   box(0.24, 0.55, 7.2, -1.6, 0.1, chemZ, null, 'tank', { mat: bundMat });
   (D.chem || []).slice(0, 4).forEach(function(c, i){
     var x = chemX[i], col = chemCol[i] || 0xf3b200, hh = 2.9, lv = Math.max(2, Math.min(100, Number(c.level_pct) || 0));
-    cyl(1.05, 1.05, hh, x, 0.14, chemZ, col, 'tank', { seg: 20, r: 0.5, m: 0.35, ei: 0.12, edge: col, edgeOp: 0.35 });
-    var dm = new T.Mesh(new T.SphereGeometry(1.05, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat(col, { r: 0.5, m: 0.35, ei: 0.12 })); dm.scale.y = 0.45; dm.position.set(x, 0.14 + hh, chemZ); add(dm, 'tank');
+    var U = unit('tank-' + c.id, CHEM_SHORT[c.id] || c.name, c.id + ' · ' + (c.cap || '') + ' · 폐수 약품탱크', 'tank', x, 3.4, chemZ, { ringR: 1.5, chemId: c.id, sensor: 'LT-' + String(1700 + i + 1) });
+    tag(cyl(1.05, 1.05, hh, x, 0.14, chemZ, col, 'tank', { seg: 20, r: 0.5, m: 0.35, ei: 0.12, edge: col, edgeOp: 0.35 }), U);
+    var dm = new T.Mesh(new T.SphereGeometry(1.05, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat(col, { r: 0.5, m: 0.35, ei: 0.12 })); dm.scale.y = 0.45; dm.position.set(x, 0.14 + hh, chemZ); add(dm, 'tank'); tag(dm, U);
     box(0.2, 2.2, 0.05, x, 0.45, chemZ + 1.1, 0x0a1730, 'tank', { r: 0.8, m: 0.1, ei: 0.02 });
-    box(0.12, 2.2 * lv / 100, 0.06, x, 0.45, chemZ + 1.12, col, 'tank', { r: 0.3, m: 0.1, e: col, ei: 0.8 });
+    tag(box(0.12, 2.2 * lv / 100, 0.06, x, 0.45, chemZ + 1.12, col, 'tank', { r: 0.3, m: 0.1, e: col, ei: 0.8 }), U);
     pipe(0.09, 2.6, x, 0.5, chemZ + 2.35, 0x9fb8e0, 'z', 'tank', { ei: 0.2 });
     label(CHEM_SHORT[c.id] || c.name, c.id + ' · ' + c.level_pct + '% · ' + (c.cap || ''), '#ffd23f', x, 4.2, chemZ, 2.5, 0.66, 'tank', true);
   });
@@ -2489,7 +2552,8 @@ function buildScene(T, scene){
   box(18.4, 0.14, 6.6, 8.6, 0.0, gasZ, 0x16325a, null, { r: 0.95, m: 0.05, ei: 0.01, edge: 0x2c5b96, edgeOp: 0.3 });
   (function(){ /* 봄베 랙 + 가스캐비닛 */
     var x = 2.6, z = gasZ;
-    box(4.8, 0.3, 2.8, x, 0.14, z, 0x3a2a10, 'gaschem', { edge: 0xffb54a, edgeOp: 0.45 });
+    var U = unit('gas-cyl', '가스 봄베·캐비닛', '봄베 62개(감지 0) · 캐비닛 32개(감지 114)', 'gaschem', x, 3.2, z, { ringR: 3.0 });
+    tag(box(4.8, 0.3, 2.8, x, 0.14, z, 0x3a2a10, 'gaschem', { edge: 0xffb54a, edgeOp: 0.45 }), U);
     box(0.16, 1.9, 2.6, x - 2.3, 0.44, z, 0x8a6a2a, 'gaschem');
     box(0.16, 1.9, 2.6, x + 2.3, 0.44, z, 0x8a6a2a, 'gaschem');
     box(4.7, 0.14, 2.6, x, 2.34, z, 0x8a6a2a, 'gaschem', { edge: 0xffb54a, edgeOp: 0.4 });
@@ -2499,7 +2563,7 @@ function buildScene(T, scene){
       cyl(0.08, 0.08, 0.22, bx, 2.02, bz, 0x9aa6b8, 'gaschem', { seg: 6, r: 0.3, m: 0.6, ei: 0.1 });
     }
     box(1.3, 1.7, 0.9, x - 1.55, 0.44, z + 2.0, 0x27466f, 'gaschem', { edge: 0x9fd0ff, edgeOp: 0.4 });
-    box(1.3, 1.7, 0.9, x + 0.35, 0.44, z + 2.0, 0x27466f, 'gaschem', { edge: 0x9fd0ff, edgeOp: 0.4 });
+    tag(box(1.3, 1.7, 0.9, x + 0.35, 0.44, z + 2.0, 0x27466f, 'gaschem', { edge: 0x9fd0ff, edgeOp: 0.4 }), U);
     box(1.1, 0.8, 0.05, x - 1.55, 1.1, z + 2.46, 0x9fd0ff, 'gaschem', { ei: 0.6, r: 0.2 });
     box(1.1, 0.8, 0.05, x + 0.35, 1.1, z + 2.46, 0x9fd0ff, 'gaschem', { ei: 0.6, r: 0.2 });
     var beacon = new T.Mesh(new T.SphereGeometry(0.2, 10, 8), mat(0xff4a5c, { r: 0.2, m: 0.1, ei: 1.0 })); beacon.position.set(x, 2.95, z); add(beacon, 'gaschem');
@@ -2510,7 +2574,8 @@ function buildScene(T, scene){
   })();
   (function(){ /* LN2 탱크 */
     var x = 8.6, z = gasZ;
-    cyl(1.35, 1.35, 4.4, x, 0.14, z, 0xcfe0f7, 'gaschem', { seg: 24, r: 0.35, m: 0.55, ei: 0.08, edge: 0x9fd0ff, edgeOp: 0.35 });
+    var U = unit('gas-ln2', 'LN2 탱크', '액화질소 · 수직 저장탱크', 'gaschem', x, 6.4, z, { ringR: 1.9 });
+    tag(cyl(1.35, 1.35, 4.4, x, 0.14, z, 0xcfe0f7, 'gaschem', { seg: 24, r: 0.35, m: 0.55, ei: 0.08, edge: 0x9fd0ff, edgeOp: 0.35 }), U);
     var dm = new T.Mesh(new T.SphereGeometry(1.35, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xcfe0f7, { r: 0.35, m: 0.55, ei: 0.08 })); dm.scale.y = 0.5; dm.position.set(x, 4.54, z); add(dm, 'gaschem');
     cyl(1.45, 1.45, 0.2, x, 0.14, z, 0x8ea7c9, 'gaschem', { seg: 24, m: 0.4, r: 0.5 });
     box(0.1, 3.6, 0.5, x - 1.42, 0.3, z, 0x9fb8e0, 'gaschem', { m: 0.5, ei: 0.2 });
@@ -2520,7 +2585,8 @@ function buildScene(T, scene){
   })();
   (function(){ /* 스크러버 타워 */
     var x = 14.4, z = gasZ;
-    cyl(1.15, 1.15, 5.2, x, 0.14, z, 0x9fb8e0, 'gaschem', { seg: 22, r: 0.45, m: 0.45, ei: 0.1, edge: 0x6fb4ff, edgeOp: 0.35 });
+    var U = unit('gas-scrubber', '스크러버 타워', '배기가스 처리 · 진공펌프', 'gaschem', x, 8.1, z, { ringR: 1.7 });
+    tag(cyl(1.15, 1.15, 5.2, x, 0.14, z, 0x9fb8e0, 'gaschem', { seg: 22, r: 0.45, m: 0.45, ei: 0.1, edge: 0x6fb4ff, edgeOp: 0.35 }), U);
     [1.6, 2.8, 4.0].forEach(function(hh){ ring(1.28, 0.07, x, 0.14 + hh, z, blue, 'gaschem'); });
     cyl(0.62, 0.62, 0.5, x, 5.34, z, blue, 'gaschem', { seg: 18, ei: 0.35 });
     cyl(0.3, 0.34, 1.3, x, 5.84, z, 0x8ea7c9, 'gaschem', { seg: 14, ei: 0.2 });
@@ -2532,11 +2598,13 @@ function buildScene(T, scene){
 
   /* ══════ D. 대기방지시설 · UT·PCW — zone 'all' ══════ */
   (function(){
-    box(3.8, 2.6, 3.0, -6.5, 0.14, 14.9, 0x1d3b6d, 'all', { edge: blue, edgeOp: 0.35 });
+    var Ua = unit('air-stack', '대기방지시설', 'AIR · 배기 스택', 'all', -6.5, 4.3, 14.9, { ringR: 2.3 });
+    tag(box(3.8, 2.6, 3.0, -6.5, 0.14, 14.9, 0x1d3b6d, 'all', { edge: blue, edgeOp: 0.35 }), Ua);
     cyl(0.28, 0.34, 4.6, -5.0, 2.74, 14.9, 0x8ea7c9, 'all', { seg: 14, ei: 0.15 });
     box(1.2, 0.9, 1.2, -7.6, 2.74, 15.2, blue, 'all', { ei: 0.2 });
     label('대기방지시설', 'AIR · 배기 스택', '#9fb8e0', -6.5, 4.3, 14.9, 2.9, 0.8, 'all');
-    box(3.8, 2.2, 3.0, 5.5, 0.14, 14.9, 0x1d3b6d, 'all', { edge: blue, edgeOp: 0.35 });
+    var Ub = unit('util-pcw', 'UT·PCW', '유틸리티 · 냉각수', 'all', 5.5, 3.6, 14.9, { ringR: 2.3 });
+    tag(box(3.8, 2.2, 3.0, 5.5, 0.14, 14.9, 0x1d3b6d, 'all', { edge: blue, edgeOp: 0.35 }), Ub);
     cyl(0.9, 0.9, 1.8, 7.9, 0.14, 15.4, blue, 'all', { seg: 16, ei: 0.2 });
     label('UT · PCW', '유틸리티 · 냉각수', '#9fb8e0', 5.5, 3.6, 14.9, 2.6, 0.72, 'all');
   })();
@@ -2544,8 +2612,9 @@ function buildScene(T, scene){
   /* ══════ D2. 화학물질 관리 — 화학물질 저장소(위험물 저장소) · 실험실 — zone 'chem' ══════ */
   (function(){
     var cx = -15.5, cz = 14.9;
+    var U = unit('chem-store', '화학물질 관리', '화학물질 저장소(위험물) · 실험실 · EESH Portal(CMS) · GHS', 'chem', cx, 4.2, cz, { ringR: 2.6 });
     box(5.0, 0.14, 3.8, cx, 0.0, cz, 0x16325a, null, { r: 0.95, m: 0.05, ei: 0.01, edge: 0x2c5b96, edgeOp: 0.3 });
-    box(4.6, 2.8, 3.2, cx, 0.14, cz, 0x1d3b6d, 'chem', { edge: 0xffb54a, edgeOp: 0.45 });
+    tag(box(4.6, 2.8, 3.2, cx, 0.14, cz, 0x1d3b6d, 'chem', { edge: 0xffb54a, edgeOp: 0.45 }), U);
     box(4.7, 0.12, 3.3, cx, 2.94, cz, 0x8a6a2a, 'chem', { edge: 0xffb54a, edgeOp: 0.4 });
     for(var i = 0; i < 4; i++) cyl(0.26, 0.26, 0.7, cx - 1.6 + i * 1.05, 0.14, cz + 1.9, i % 2 ? 0xffb54a : 0x6fd3f7, 'chem', { seg: 12, r: 0.4, m: 0.4, ei: 0.25 });
     box(0.9, 1.5, 0.06, cx + 1.75, 1.2, cz + 1.64, 0xffb54a, 'chem', { ei: 0.5, r: 0.3 });
@@ -2553,8 +2622,9 @@ function buildScene(T, scene){
   })();
 
   /* ══════ E. W1동(3~6F) · SLC동(B2F~4F) 입체 건축물 ══════ */
-  function buildTower(zone, cx, cz, w, d, levels, colorBody){
+  function buildTower(zone, cx, cz, w, d, levels, colorBody, unitRec){
     var plinth = box(w + 1.5, 0.42, d + 1.5, cx, 0.05, cz, 0x12294c, zone, { edge: 0x6fb4ff, edgeOp: 0.4 });
+    if (unitRec) tag(plinth, unitRec);
     var y0 = 0.47, cur = y0;
     var glassH = 0;
     levels.forEach(function(lv){ glassH += lv.h; });
@@ -2628,7 +2698,7 @@ function buildScene(T, scene){
     }
     return lv;
   });
-  var w1Top = buildTower('w1', -8.0, 21.5, 8.4, 5.2, w1Levels, 0x1d3b6d);
+  var w1Top = buildTower('w1', -8.0, 21.5, 8.4, 5.2, w1Levels, 0x1d3b6d, unit('bldg-w1', 'W1동 6F~B2F', '7개 층 · 키포인트 26 · 봄베 ' + w1Tot.cylN + '(감지 ' + w1Tot.cylDet + ') · 캐비닛 ' + w1Tot.cabN, 'w1', -8.0, 6.5, 21.5, { ringR: 5.2 }));
   label('W1동 · 6F~B2F', '7개 층 · 키포인트 26 · 봄베 ' + w1Tot.cylN + '(감지 ' + w1Tot.cylDet + ') · 캐비닛 ' + w1Tot.cabN, '#ffb54a', -8.0, w1Top + 2.3, 21.5, 6.2, 1.65, 'w1');
 
   /* ── DP2: 층별 덕트(방-3·4·5) · 일반배기 · 폐수 배관 라인 + 키포인트 마커 ── */
@@ -2708,11 +2778,22 @@ function buildScene(T, scene){
       slcLevels.push({ floor: r.floor, lbl: r.floor, cylN: r.cylN, cylDet: r.cylDet, cabN: r.cabN, cabDet: r.cabDet, gas: r.cylGas, h: 1.14 });
     }
   });
-  var slcTop = buildTower('slc', 8.0, 21.5, 8.4, 5.2, slcLevels, 0x1d3b6d);
+  var slcTop = buildTower('slc', 8.0, 21.5, 8.4, 5.2, slcLevels, 0x1d3b6d, unit('bldg-slc', 'SLC동 B2F~4F', '봄베 ' + slcTot.cylN + '개(감지 ' + slcTot.cylDet + ') · 캐비닛 ' + slcTot.cabN + '개(감지 ' + slcTot.cabDet + ')', 'slc', 8.0, 6.5, 21.5, { ringR: 5.2 }));
   label('SLC동 · B2F~4F', '봄베 ' + slcTot.cylN + '개(감지 ' + slcTot.cylDet + ') · 캐비닛 ' + slcTot.cabN + '개(감지 ' + slcTot.cabDet + ')', '#ffb54a', 8.0, slcTop + 2.3, 21.5, 5.6, 1.5, 'slc');
 
 
-  return { meshes: meshes, pulses: pulses, flows: flows, detailLabels: detailLabels, zoneLabels: zoneLabels };
+  /* Phase 1: 설비 상태 링(단위 상태 색상 매핑) — 초기색 미확인(회색), 상태 데이터 적용 시 색상 변경 */
+  units.forEach(function(u){
+    var rr = (u.extra && u.extra.ringR) || 1.6;
+    var rm = new T.MeshBasicMaterial({ color: 0x8498bd, transparent: true, opacity: 0.9 });
+    var ringM = new T.Mesh(new T.TorusGeometry(rr, 0.08, 6, 40), rm);
+    ringM.rotation.x = Math.PI / 2; ringM.position.set(u.x, 0.16, u.z);
+    ringM.userData.unit = u.id; ringM.userData.zone = u.zone;
+    scene.add(ringM); meshes.push(ringM);
+    u.ring = ringM; u.ringMat = rm;
+  });
+
+  return { meshes: meshes, pulses: pulses, flows: flows, detailLabels: detailLabels, zoneLabels: zoneLabels, units: units };
 }
 
 function focusScaled(k, aspect){
@@ -2720,6 +2801,199 @@ function focusScaled(k, aspect){
   var m = Math.max(1, 2.05 / (aspect || 2.96));
   return { tx: f.tx, ty: f.ty, tz: f.tz, dist: f.dist * m, yaw: f.yaw, pitch: f.pitch };
 }
+/* ═══════════════════ Phase 1 — 설비 단위 상태 매핑 · 데이터 구분 · 프리셋/투어 ═══════════════════ */
+var EE_UNITS_DEF = [
+  { id:'ww-s1101', name:'집수조', zone:'ww' },
+  { id:'ww-s1102', name:'1·2차 반응·중화조', zone:'ww' },
+  { id:'ww-clar', name:'응집·침전조', zone:'ww' },
+  { id:'ww-filt', name:'여과기', zone:'ww' },
+  { id:'ww-dew', name:'탈수기', zone:'ww' },
+  { id:'ww-out', name:'방류수조(재이용수)', zone:'ww' },
+  { id:'tank-D-1701', name:'황산 탱크', zone:'tank' },
+  { id:'tank-D-1702', name:'가성소다 탱크', zone:'tank' },
+  { id:'tank-D-1703', name:'염화제이철 탱크', zone:'tank' },
+  { id:'tank-D-1704', name:'염화칼슘 탱크', zone:'tank' },
+  { id:'gas-cyl', name:'가스 봄베·캐비닛', zone:'gaschem' },
+  { id:'gas-ln2', name:'LN2 탱크', zone:'gaschem' },
+  { id:'gas-scrubber', name:'스크러버 타워', zone:'gaschem' },
+  { id:'chem-store', name:'화학물질 관리', zone:'chem' },
+  { id:'air-stack', name:'대기방지시설', zone:'all' },
+  { id:'util-pcw', name:'UT·PCW', zone:'all' },
+  { id:'bldg-w1', name:'W1동 6F~B2F', zone:'w1' },
+  { id:'bldg-slc', name:'SLC동 B2F~4F', zone:'slc' }
+];
+var EE_TOUR_ZONES = ['all', 'ww', 'tank', 'gaschem', 'chem', 'w1', 'slc'];
+var EE_STATUS_COL = { ok:'#22e58a', warn:'#ffd23f', danger:'#ff4a5c', unknown:'#8498bd' };
+var EE_STATUS_HEX = { ok:0x22e58a, warn:0xffd23f, danger:0xff4a5c, unknown:0x8498bd };
+var EE_STATUS_LABEL = { ok:'정상', warn:'주의', danger:'위험', unknown:'미수신·미확인' };
+function eeSeriesLatest(tag){ try { var s = (D.log && D.log.seriesLatest) || {}; var v = s[tag]; return (v && isFinite(Number(v[1]))) ? { at: String(v[0] || ''), v: Number(v[1]) } : null; } catch (e) { return null; } }
+function eeUnitStatus(){
+  var m = {};
+  var snap = (D.log && D.log.snapshot) || (D.meta && D.meta.built) || '';
+  function put(id, o){ m[id] = o; }
+  function mk(status, value, updated, src, kind, basis){ return { status: status, label: EE_STATUS_LABEL[status], value: value || '—', updated: updated || snap, src: src || '스냅샷', kind: kind || 'snapshot', basis: basis || '' }; }
+  var chemTag = { 'D-1701':'LT-1701', 'D-1702':'LT-1702', 'D-1703':'LT-1703', 'D-1704':'LT-1704' };
+  (D.chem || []).forEach(function(c){
+    var lt = eeSeriesLatest(chemTag[c.id]);
+    var lv = lt ? lt.v : Number(c.level_pct);
+    var st = lv < 25 ? 'danger' : (lv < 40 ? 'warn' : 'ok');
+    put('tank-' + c.id, mk(st, '잔량 ' + lv + '%', lt ? lt.at : snap, 'IWAP 약품탱크 스냅샷' + (lt ? ' · ' + chemTag[c.id] : ''), 'snapshot', lv < 25 ? '잔량 25% 미만 — 보충 필요' : (lv < 40 ? '잔량 25~40% — 보충 계획 확인' : '잔량 40% 이상')));
+  });
+  var gt = data.gasTotals();
+  put('gas-cyl', mk((gt.cylN > 0 && gt.cylDet === 0) ? 'danger' : (gt.cylDet < gt.cylN ? 'warn' : 'ok'),
+    '봄베 ' + gt.cylN + '개 / 감지 ' + gt.cylDet + ' · 캐비닛 ' + gt.cabN + ' / ' + gt.cabDet, snap, 'E-ENGINE 가스 백자료(' + gt.floors + '개 층)', 'static',
+    (gt.cylN > 0 && gt.cylDet === 0) ? '단독용기 감지기 0개 — 질식·누출 관리 포인트' : '가스 감지기 커버리지 확인'));
+  put('gas-ln2', mk('unknown', 'LN2 탱크 · 실시간 계측 미연동', snap, '가스 상세자료', 'static', '실시간 수위·압력 태그 없음 — 현장 확인'));
+  put('gas-scrubber', mk('unknown', '1차 스크러버 · 실시간 운전값 미연동', snap, '가스 상세자료', 'static', '운전 상태 태그 없음 — 현장 확인'));
+  var chemCnt = ((window.SE_EE_DP2 || {}).chem || []).length;
+  put('chem-store', mk('unknown', '화학물질 ' + (chemCnt || 48) + '종 목록 · 실시간 입출고 미연동', snap, 'E-ENGINE 화학물질 목록', 'static', 'MSDS·실사 자료 — 실시간 계측 아님'));
+  var pHlim = (D.wq && D.wq.limits && D.wq.limits.pH) || { lo: 5.8, hi: 8.6 };
+  function phStatus(v){ if (v == null || !isFinite(v)) return 'unknown'; return (v < pHlim.lo || v > pHlim.hi) ? 'danger' : (Math.abs(v - (pHlim.lo + pHlim.hi) / 2) > 0.9 ? 'warn' : 'ok'); }
+  var lt1101 = eeSeriesLatest('LT-1101');
+  put('ww-s1101', mk(lt1101 ? (lt1101.v < 20 ? 'warn' : 'ok') : 'unknown', lt1101 ? ('수위 ' + lt1101.v + '%') : '수위 태그 없음', lt1101 ? lt1101.at : snap, 'IWAP 운영일지 ' + (lt1101 ? 'LT-1101' : ''), 'snapshot', '집수조 수위 — 스냅샷'));
+  var phArr = [eeSeriesLatest('AT-1101A'), eeSeriesLatest('AT-1101B'), eeSeriesLatest('AT-1101C')].filter(Boolean);
+  var phVals = phArr.map(function(x){ return x.v; });
+  var phWorst = phVals.length ? (phVals.some(function(v){ return phStatus(v) === 'danger'; }) ? 'danger' : (phVals.some(function(v){ return phStatus(v) === 'warn'; }) ? 'warn' : 'ok')) : 'unknown';
+  put('ww-s1102', mk(phWorst, phVals.length ? ('pH ' + phVals.map(function(v){ return v.toFixed(2); }).join(' / ')) : 'pH 태그 없음', phArr[0] ? phArr[0].at : snap, 'IWAP 운영일지 AT-1101A/B/C', 'snapshot', 'pH 기준 ' + pHlim.lo + '~' + pHlim.hi + ' · 1·2차 반응·중화'));
+  var outPh = eeSeriesLatest('AT-1402'), outFt = eeSeriesLatest('FT-1401'), inFt = eeSeriesLatest('FT-1101');
+  put('ww-clar', mk(outPh ? phStatus(outPh.v) : 'unknown', outPh ? ('방류 pH ' + outPh.v) : '태그 없음', outPh ? outPh.at : snap, 'IWAP 운영일지 AT-1402', 'snapshot', '응집·침전 후 방류 pH 기준 ' + pHlim.lo + '~' + pHlim.hi));
+  put('ww-filt', mk('unknown', '여과기 C-1401·1402 · 실시간 차압 미연동', snap, '설비이력 ' + fmt(D.equipStats && D.equipStats.records) + '건', 'static', '차압·탁도 태그 없음 — 점검 주기 관리'));
+  put('ww-dew', mk('unknown', '탈수기 DH-1501 · 실시간 운전값 미연동', snap, '설비이력', 'static', '운전·케이크 함수율 태그 없음'));
+  put('ww-out', mk(outPh ? phStatus(outPh.v) : 'unknown', (outPh ? ('pH ' + outPh.v) : 'pH —') + (outFt ? (' · 유량 ' + outFt.v + ' m³/h') : '') + (inFt ? (' · 유입 ' + inFt.v + ' m³/h') : ''), outPh ? outPh.at : snap, 'IWAP 운영일지 AT-1402·FT-1401·FT-1101', 'snapshot', '방류수질 — 자가측정 최신 ' + ((D.wq && D.wq.lastDate) || '—')));
+  ['w1', 'slc'].forEach(function(k){
+    var bn = k === 'w1' ? 'W1동' : 'SLC동';
+    var rows = data.gasRows(bn), tt = { cylN:0, cylDet:0, cabN:0, cabDet:0 };
+    rows.forEach(function(r){ tt.cylN += r.cylN; tt.cylDet += r.cylDet; tt.cabN += r.cabN; tt.cabDet += r.cabDet; });
+    var danger = (tt.cylN > 0 && tt.cylDet === 0);
+    put('bldg-' + k, mk(danger ? 'danger' : (tt.cabN > 0 && tt.cabDet === 0 ? 'warn' : 'ok'),
+      '봄베 ' + tt.cylN + ' / 감지 ' + tt.cylDet + ' · 캐비닛 ' + tt.cabN + ' / ' + tt.cabDet, snap, '가스 백자료 ' + rows.length + '개 층', 'static',
+      danger ? '단독용기 감지기 0 — 작업 전 가스측정·강제환기' : '가스 감지기 커버리지 확인'));
+  });
+  put('air-stack', mk('ok', '대기방지시설 5기 정상 가동(방-3·4 12h · 방-5~7 24h)', snap, '운영기록부 기준', 'static', '가동상태 스냅샷'));
+  put('util-pcw', mk('unknown', 'UT·PCW — 일일점검 수기 기준', snap, 'UT 일일점검 기준', 'static', '실시간 계측 태그 미연동'));
+  return m;
+}
+function applyUnitStatusTo(t, map){
+  if (!t || !t.units) return;
+  t.units.forEach(function(u){
+    var st = map[u.id] || { status:'unknown' };
+    u.status = st.status;
+    var hex = EE_STATUS_HEX[st.status] != null ? EE_STATUS_HEX[st.status] : EE_STATUS_HEX.unknown;
+    if (u.ringMat && u.ringMat.color) u.ringMat.color.setHex(hex);
+  });
+}
+function eeFindUnit(id){
+  try { if (T3 && T3.units) { for (var i = 0; i < T3.units.length; i++) if (T3.units[i].id === id) return T3.units[i]; } } catch (e) {}
+  for (var j = 0; j < EE_UNITS_DEF.length; j++) if (EE_UNITS_DEF[j].id === id) return { id: EE_UNITS_DEF[j].id, name: EE_UNITS_DEF[j].name, zone: EE_UNITS_DEF[j].zone, sub:'', extra:{} };
+  return null;
+}
+function eeUnitInspectorHtml(id){
+  var u = eeFindUnit(id); if (!u) return '';
+  var map = eeUnitStatus(); var st = map[id] || { status:'unknown', label:EE_STATUS_LABEL.unknown, value:'—', updated:'—', src:'—', kind:'unknown', basis:'' };
+  var col = EE_STATUS_COL[st.status] || EE_STATUS_COL.unknown;
+  var zoneLabel = (ZONE_TABS.filter(function(z){ return z.id === u.zone; })[0] || {}).label || u.zone;
+  var kindTxt = st.kind === 'snapshot' ? '스냅샷' : (st.kind === 'static' ? '정적 백자료' : '미확인');
+  var h = '<div class="u3-insp" data-testid="u3-insp">'
+    + '<div class="u3-insp-h"><button type="button" class="btn xs gh" data-act="ee3d-unit-back" data-testid="u3-back">← 구역 정보</button>'
+    + '<b data-testid="u3-title">' + esc(u.name) + '</b><span class="u3-st" style="--c:' + col + '" data-testid="u3-status"><i></i>' + esc(st.label) + '</span></div>'
+    + '<div class="u3-kpis"><div class="u3-kpi"><b style="color:' + col + '">' + esc(st.value) + '</b><span>현재값 (스냅샷)</span></div>'
+    + '<div class="u3-kpi"><b>' + esc(st.updated) + '</b><span>마지막 수신</span></div>'
+    + '<div class="u3-kpi"><b>' + kindTxt + '</b><span>데이터 신뢰도</span></div></div>'
+    + '<div class="z3-rows"><div class="z3-row"><b>판정 근거</b><span>' + esc(st.basis || '—') + '</span></div>'
+    + '<div class="z3-row"><b>출처</b><span>' + esc(st.src || '—') + ' · 실시간 스트림 아님</span></div>'
+    + (u.sub ? '<div class="z3-row"><b>설명</b><span>' + esc(u.sub) + '</span></div>' : '')
+    + '<div class="z3-row"><b>구역</b><span>' + esc(zoneLabel) + '</span></div></div>'
+    + '<div class="z3-acts"><button type="button" class="btn sm gh" data-act="ee3d-unit-zone" data-arg="' + esc(u.zone) + '">📍 구역으로 보기</button>'
+    + '<button type="button" class="btn sm pri" data-act="ee3d-unit-3d" data-arg="' + esc(u.id) + '" data-testid="u3-3d">🧊 3D에서 이 설비로</button></div>'
+    + '<div class="tiny mt" style="color:var(--dim2)">현재값 = 최신 수신 스냅샷(' + esc((D.log && D.log.snapshot) || '') + ') · 누적값은 위 데이터 구분 참고 · 실시간 스트림 아님</div></div>';
+  return h;
+}
+function eeUnitsStripHtml(){
+  var map = eeUnitStatus();
+  var zk = (S && S.z3 && ZONE_FOCUS[S.z3]) ? S.z3 : 'all';
+  var list = EE_UNITS_DEF.filter(function(u){ return zk === 'all' || u.zone === zk; });
+  var cnt = { ok:0, warn:0, danger:0, unknown:0 };
+  list.forEach(function(u){ var st = map[u.id] ? map[u.id].status : 'unknown'; cnt[st] = (cnt[st] || 0) + 1; });
+  var h = '<div class="u3-head"><b>🧭 설비 단위 상태 매핑</b><span>' + (zk === 'all' ? '전체 구역' : ((ZONE_TABS.filter(function(z){ return z.id === zk; })[0] || {}).label || zk))
+    + ' · <b style="color:#22e58a">정상 ' + cnt.ok + '</b> · <b style="color:#ffd23f">주의 ' + cnt.warn + '</b> · <b style="color:#ff4a5c">위험 ' + cnt.danger + '</b> · <b style="color:#8498bd">미확인 ' + cnt.unknown + '</b></span>'
+    + '<span>누르면 3D 카메라 포커스 + 설비 인스펙터</span></div><div class="u3-grid" data-testid="u3-grid">';
+  list.forEach(function(u){
+    var st = map[u.id] || { status:'unknown', value:'—' };
+    var on = (S && S.u3sel === u.id) ? ' on' : '';
+    h += '<button type="button" class="u3-chip st-' + st.status + on + '" data-act="ee3d-unit" data-arg="' + esc(u.id) + '" data-testid="u3-chip-' + esc(u.id) + '" title="' + esc(u.name + ' · ' + st.label + ' · ' + st.value) + '"><i></i><b>' + esc(u.name) + '</b><span>' + esc(st.value) + '</span></button>';
+  });
+  h += '</div>';
+  return h;
+}
+function eeDataSplitHtml(){
+  var snap = (D.log && D.log.snapshot) || (D.meta && D.meta.built) || '';
+  var wqDate = (D.wq && D.wq.lastDate) || '';
+  var inFt = eeSeriesLatest('FT-1101'), outPh = eeSeriesLatest('AT-1402');
+  var es = D.equipStats || {}, lg = D.log || {}, mc = D.meta || {};
+  return '<div class="ds-item live" data-testid="ds-live"><span class="ds-tag">현재값 · 스냅샷</span><b>기준 ' + esc(snap || mc.built || '—') + '</b>'
+    + '<span>유입 ' + (inFt ? inFt.v + ' m³/h' : '—') + ' · 방류 pH ' + (outPh ? outPh.v : '—') + ' · 자가측정 최신 ' + esc(wqDate) + '</span>'
+    + '<em>실시간 스트림 아님(마지막 수신 스냅샷)</em></div>'
+    + '<div class="ds-item cum" data-testid="ds-cum"><span class="ds-tag">누적 · 기간 합계</span><b>운영일지 ' + fmt(lg.records) + '건 / ' + fmt(lg.days) + '일</b>'
+    + '<span>설비이력 ' + fmt(es.records) + '건 · 자가측정 ' + fmt((D.wq || {}).rows) + '건 · 위험성평가 ' + fmt(mc.hazards) + '건</span>'
+    + '<em>기간 누적값 — 현재값과 단위 혼용 금지</em></div>'
+    + '<div class="ds-item ai" data-testid="ds-ai"><span class="ds-tag">AI 분석 · 예측 근거</span><b>TOC 예측 = 제거율(η) 항등식 + EWMA</b>'
+    + '<span>이상예지 10종 = EWMA 잔차 관리한계 · 기준 ' + esc(snap) + '</span>'
+    + '<em>Advisory Only — 자동 제어 없음 · 근거는 IWAP 엔진 계산식</em></div>';
+}
+function eeUnitGoal(u, aspect){
+  var f = ZONE_FOCUS[u.zone] || ZONE_FOCUS.all;
+  var m = Math.max(1, 2.05 / (aspect || 2.96));
+  var d = Math.max(13, Math.min(42, ((u.extra && u.extra.ringR) || 1.6) * 7.5)) * m;
+  return { tx: u.x, ty: Math.max(1, u.y - 0.9), tz: u.z, dist: d, yaw: f.yaw, pitch: Math.max(0.3, Math.min(0.58, f.pitch)) };
+}
+function eeSyncSpinBtn(on){ try { var sb = document.getElementById('ee3dSpinBtn'); if (sb) { sb.setAttribute('aria-pressed', on ? 'true' : 'false'); sb.textContent = on ? '■ 정지' : '↻ 회전'; } } catch (e) {} }
+function eeStopTour(){ try { if (T3) { T3.tour = 0; T3.tourNext = 0; } var tb = document.getElementById('ee3dTourBtn'); if (tb) { tb.setAttribute('aria-pressed', 'false'); tb.textContent = '▶ 투어'; } } catch (e) {} }
+function eeToggleTour(on){
+  if (!T3) return false;
+  var tb = document.getElementById('ee3dTourBtn');
+  var want = (on === undefined) ? !T3.tour : !!on;
+  if (want) {
+    T3.tour = 1; T3.tourIdx = EE_TOUR_ZONES.indexOf(S.z3 || 'all'); T3.tourNext = 0; T3.spin = false; eeSyncSpinBtn(false);
+    if (tb) { tb.setAttribute('aria-pressed', 'true'); tb.textContent = '■ 투어 정지'; }
+    try { if (window.SuviolAudio) SuviolAudio.play('transition'); } catch (e) {}
+  } else eeStopTour();
+  return !!T3.tour;
+}
+function eeUpdateQualityBtn(){
+  try {
+    var b = document.getElementById('ee3dQualityBtn'); if (!b) return;
+    if (!window.Mini3D) { b.textContent = '품질 —'; return; }
+    var m = Mini3D.getMetrics();
+    var tag = m.qualityMode === 'auto' ? ('자동 ' + m.qualityLabel) : ('수동 ' + m.qualityLabel);
+    b.textContent = '품질 ' + tag;
+    b.setAttribute('data-mode', m.qualityMode || 'auto');
+    b.setAttribute('data-quality', m.quality || '');
+  } catch (e) {}
+}
+function focusUnit(id){
+  var u = eeFindUnit(id); if (!u) return false;
+  S.z3 = (ZONE_FOCUS[u.zone]) ? u.zone : 'all';
+  S.u3sel = id;
+  eeStopTour();
+  refreshZoneUI(S.z3);
+  if (T3) { T3.goal = eeUnitGoal(u, T3.camera.aspect); T3.spin = false; eeSyncSpinBtn(false); }
+  if (FB2D) { try { drawFallbackSafe(); } catch (e) {} }
+  try { if (window.SuviolAudio) SuviolAudio.play('confirm'); } catch (e2) {}
+  try { var st = document.getElementById('stage3d'); if (st && st.scrollIntoView) st.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (e3) {}
+  return true;
+}
+/* 모듈 로드 시 한 번 등록 — 3D 씬 / 2D 대체 씬 */
+if (window.Mini3D) {
+  try {
+    Mini3D.registerScene('ee3d-3d', { type:'3d', rendererType:'three', priority:1, fallbackType:'2d', dataBinding: function(){ return eeUnitStatus(); }, restoreCamera: function(){ var s = ee3dSite(); if (T3 && s) T3.goal = s.focus((S.z3 && s.zones[S.z3]) ? S.z3 : 'all', T3.camera.aspect); } });
+    Mini3D.registerScene('ee3d-2d', { type:'2d', fallback:true });
+  } catch (eReg) {}
+}
+function drawFallbackSafe(){ try { if (window.Mini3D) Mini3D.activateScene('ee3d-2d'); } catch (e) {} }
+__UI.eeDataSplitHtml = eeDataSplitHtml;
+__UI.eeUnitsStripHtml = eeUnitsStripHtml;
+__UI.eeUnitInspectorHtml = eeUnitInspectorHtml;
+
 /* 마곡 DP2 사업장 3D 모듈 등록 — 향후 타 사업장 추가 시 아래 한 줄 등록으로 확장 */
 EE3D.sites['magok-dp2'] = {
   id: 'magok-dp2', name: '마곡 DP2 사업장',
@@ -2732,6 +3006,8 @@ EE3D.sites['magok-dp2'] = {
 function init3D(){
   var stage = document.getElementById('stage3d'); if(!stage) return;
   var SITE = ee3dSite(); if(!SITE) return;
+  /* Phase 1: 홈 재렌더 시 이전 3D 렌더러·컨텍스트를 먼저 정리한다(중복 컨텍스트 누적 방지) */
+  try { if (T3) stop3D(); } catch (ePrev) {}
   var cv = document.getElementById('ee3dCanvas'), fb = document.getElementById('ee3dFb');
   var badge = document.getElementById('ee3dBadge'), tog = document.getElementById('ee3dToggle');
   function setBadge(txt){ if(badge) badge.textContent = txt; }
@@ -2740,6 +3016,10 @@ function init3D(){
   /* ── 2D 대체 화면 (상단 전개도) ── */
   function drawFallback(){
     FB2D = true; stage.classList.add('fallback'); setBadge('2D 대체 화면'); if(tog) tog.textContent = '3D 보기';
+    try{ if(window.Mini3D) Mini3D.activateScene('ee3d-2d'); }catch(eM){}
+    try{ var up0 = document.getElementById('ee3dUnits'); if(up0) up0.innerHTML = eeUnitsStripHtml(); }catch(eU){}
+    try{ eeUpdateQualityBtn(); }catch(eQ){}
+    try{ eeSyncAudioBtn(); }catch(eA2){}
     if(!fb) return;
     var r = stage.getBoundingClientRect(); var dpr = Math.min(2, window.devicePixelRatio || 1);
     fb.width = Math.max(300, Math.round(r.width * dpr)); fb.height = Math.max(240, Math.round(r.height * dpr));
@@ -2811,7 +3091,7 @@ function init3D(){
     x.fillText('구역 탭을 누르면 해당 구역이 강조됩니다 · 3D 보기로 복귀', 14 * dpr, H - 14 * dpr);
   }
 
-  function applyLabelMode(k){ try{ if(!T3) return; var i; if(T3.detailLabels){ for(i = 0; i < T3.detailLabels.length; i++){ var d = T3.detailLabels[i]; d.sp.visible = (k !== 'all' && d.zone === k); } } if(T3.zoneLabels){ for(i = 0; i < T3.zoneLabels.length; i++){ var zl = T3.zoneLabels[i]; zl.sp.visible = (k === 'all') || (zl.zone === k); } } }catch(e){} }
+  function applyLabelMode(k){ try{ if(!T3) return; var i; var low = (T3.q === 'low'); if(T3.detailLabels){ for(i = 0; i < T3.detailLabels.length; i++){ var d = T3.detailLabels[i]; d.sp.visible = (!low && k !== 'all' && d.zone === k); } } if(T3.zoneLabels){ for(i = 0; i < T3.zoneLabels.length; i++){ var zl = T3.zoneLabels[i]; zl.sp.visible = (k === 'all') || (zl.zone === k); } } }catch(e){} }
   function start3D(fresh){
     if(typeof window.THREE === 'undefined'){ drawFallback(); return; }
     var canvas = cv;
@@ -2828,8 +3108,57 @@ function init3D(){
     var scene = new T.Scene(); var camera = new T.PerspectiveCamera(40, w / h, 0.1, 500);
     var built = SITE.build(T, scene);
     var fk = SITE.focus(zkey(), w / h);
-    T3 = { renderer: renderer, scene: scene, camera: camera, canvas: canvas, raf: 0, ac: (typeof AbortController !== 'undefined') ? new AbortController() : null, yaw: fk.yaw, pitch: fk.pitch, dist: fk.dist, tx: fk.tx, ty: fk.ty, tz: fk.tz, goal: null, spin: false, lost: false, meshes: built.meshes, pulses: built.pulses, flows: built.flows, detailLabels: built.detailLabels, zoneLabels: built.zoneLabels, ro: null, dragging: false, dxy: null, moved: 0, pr: dpr0, lowRes: false, acc: 0, frames: 0, lastTs: 0 };
+    T3 = { renderer: renderer, scene: scene, camera: camera, canvas: canvas, raf: 0, ac: (typeof AbortController !== 'undefined') ? new AbortController() : null, yaw: fk.yaw, pitch: fk.pitch, dist: fk.dist, tx: fk.tx, ty: fk.ty, tz: fk.tz, goal: null, spin: false, lost: false, meshes: built.meshes, pulses: built.pulses, flows: built.flows, detailLabels: built.detailLabels, zoneLabels: built.zoneLabels, units: built.units || [], dataMap: null, q: (window.Mini3D ? Mini3D.getQuality() : 'high'), tour: 0, tourNext: 0, tourIdx: -1, m3d: null, ro: null, dragging: false, dxy: null, moved: 0, pr: dpr0, lowRes: false, acc: 0, frames: 0, lastTs: 0 };
+    /* Phase 1 — 설비 단위 상태 매핑 실제 연동(상태 링 색상) */
+    T3.dataMap = eeUnitStatus(); applyUnitStatusTo(T3, T3.dataMap);
     applyLabelMode(zkey());
+    /* Phase 1 — Mini3D Runtime(env): 품질 가드 · FPS 감시 · 컨텍스트 복구 · 2D 폴백 계약 */
+    if (window.Mini3D) {
+      try {
+        Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' });
+        var _eeApplyQ = function (q, budget, reason) {
+            if (!T3) return;
+            try {
+              var ww = Math.max(300, stage.clientWidth), hh = Math.max(240, stage.clientHeight);
+              var dpr = Math.min(window.devicePixelRatio || 1, budget.dprCap);
+              T3.pr = dpr; T3.q = q; T3.lowRes = (q === 'low');
+              renderer.setPixelRatio(dpr); renderer.setSize(ww, hh, false);
+              camera.aspect = ww / hh; camera.updateProjectionMatrix();
+              for (var fi2 = 0; fi2 < T3.flows.length; fi2++) T3.flows[fi2].m.visible = (q !== 'low' || (fi2 % 2 === 0));
+              applyLabelMode(zkey());
+              var autoTag = (Mini3D.state && Mini3D.state.mode === 'auto') ? ' (자동)' : '';
+              setBadge('3D · Three.js · ' + budget.label + autoTag);
+              eeUpdateQualityBtn();
+            } catch (eQ) {}
+          };
+        T3.reapplyQ = function () { try { var qq = Mini3D.getQuality(); _eeApplyQ(qq, Mini3D.budgets[qq] || Mini3D.budgets.high, 'restore'); } catch (e) {} };
+        T3.m3d = Mini3D.attach({
+          id: 'ee3d', canvas: canvas, renderer: renderer, scene: scene, camera: camera,
+          applyQuality: _eeApplyQ,
+          fallback: function (reason) {
+            if (!T3) return;
+            try { stop3D(); } catch (eF) {}
+            drawFallback();
+            try { if (window.SuviolAudio && reason && reason.indexOf('fps') === 0) SuviolAudio.alarm(1); } catch (eA) {}
+            eeUpdateQualityBtn();
+          },
+          onContextLost: function () { if (T3) T3.lost = true; },
+          onContextRestored: function () { return true; },
+          restore: function () {
+            if (!T3) return false;
+            T3.lost = false; T3.lastTs = 0; FB2D = false; stage.classList.remove('fallback');
+            if (tog) tog.textContent = '2D 보기';
+            setBadge('3D · Three.js');
+            try { T3.reapplyQ(); } catch (eR2) {}
+            return true;
+          }
+        });
+        Mini3D.activateScene('ee3d-3d');
+        Mini3D.clearFallback();
+      } catch (eM) { try { console.warn('Mini3D attach', eM); } catch (e0) {} }
+      try { eeUpdateQualityBtn(); } catch (e1) {}
+    }
+    if (window.SuviolAudio) { try { if (typeof eeSyncAudioBtn === 'function') eeSyncAudioBtn(); } catch (eA) {} }
     function cam(){ var cp = Math.cos(T3.pitch), sp = Math.sin(T3.pitch); camera.position.set(T3.tx + T3.dist * Math.sin(T3.yaw) * cp, T3.ty + T3.dist * sp, T3.tz + T3.dist * Math.cos(T3.yaw) * cp); camera.lookAt(T3.tx, T3.ty, T3.tz); }
     function lerpGoal(dt){
       if(!T3.goal) return;
@@ -2843,19 +3172,20 @@ function init3D(){
       T3.raf = requestAnimationFrame(loop);
       if(T3.lost || document.hidden) return;
       var dt = T3.lastTs ? (ts - T3.lastTs) : 16; T3.lastTs = ts;
+      if(T3.tour && !T3.dragging && ts > T3.tourNext){ T3.tourIdx = (T3.tourIdx + 1) % EE_TOUR_ZONES.length; focusZone(EE_TOUR_ZONES[T3.tourIdx], true); T3.tourNext = ts + 3000; try { if (window.SuviolAudio) SuviolAudio.play('transition'); } catch(eT){} }
       if(T3.spin && !T3.dragging) T3.yaw += 0.0026;
       lerpGoal(dt);
       var tt = ts / 1000;
-      for(var i = 0; i < T3.pulses.length; i++){ var p = T3.pulses[i]; p.m.emissiveIntensity = p.base + p.amp * (0.5 + 0.5 * Math.sin(tt * p.spd + p.ph)); }
-      for(var f = 0; f < T3.flows.length; f++){ var fl = T3.flows[f]; fl.m.position.x = -19 + ((fl.x0 + 19 + tt * fl.spd) % 37.5); }
+      if(T3.q !== 'low'){ for(var i = 0; i < T3.pulses.length; i++){ var p = T3.pulses[i]; p.m.emissiveIntensity = p.base + p.amp * (0.5 + 0.5 * Math.sin(tt * p.spd + p.ph)); } }
+      for(var f = 0; f < T3.flows.length; f++){ var fl = T3.flows[f]; if(!fl.m.visible) continue; fl.m.position.x = -19 + ((fl.x0 + 19 + tt * fl.spd) % 37.5); }
       cam(); renderer.render(scene, camera);
       T3.frames++; T3.acc += dt;
       if(T3.frames >= 45){ if(!T3.lowRes && T3.acc / T3.frames > 40 && T3.pr > 1){ T3.lowRes = true; T3.pr = 1; renderer.setPixelRatio(1); var ww2 = Math.max(300, stage.clientWidth), hh2 = Math.max(240, stage.clientHeight); renderer.setSize(ww2, hh2, false); updateInfo(); } T3.frames = 0; T3.acc = 0; }
     }
     function updateInfo(){ try{ var r = renderer.getContext(); if(r && r.isContextLost && r.isContextLost()) return; renderer.render(scene, camera); }catch(e){} }
-    cam(); loop(performance.now()); setBadge('3D · Three.js');
+    cam(); loop(performance.now()); setBadge('3D · Three.js' + (window.Mini3D && Mini3D.budgets[Mini3D.getQuality()] ? (' · ' + Mini3D.budgets[Mini3D.getQuality()].label + (Mini3D.state.mode === 'auto' ? ' (자동)' : '')) : ''));
 
-    function onDown(e){ if(!T3) return; T3.dragging = true; T3.moved = 0; T3.goal = null; T3.dxy = { x: e.clientX, y: e.clientY, yaw: T3.yaw, pitch: T3.pitch }; try{ canvas.setPointerCapture(e.pointerId); }catch(er){} }
+    function onDown(e){ if(!T3) return; eeStopTour(); T3.dragging = true; T3.moved = 0; T3.goal = null; T3.dxy = { x: e.clientX, y: e.clientY, yaw: T3.yaw, pitch: T3.pitch }; try{ canvas.setPointerCapture(e.pointerId); }catch(er){} }
     function onMove(e){ if(!T3 || !T3.dragging || !T3.dxy) return; var dx = e.clientX - T3.dxy.x, dy = e.clientY - T3.dxy.y; T3.moved += Math.abs(dx) + Math.abs(dy); T3.yaw = T3.dxy.yaw - dx * 0.0075; T3.pitch = Math.max(0.15, Math.min(1.3, T3.dxy.pitch + dy * 0.005)); }
     function onUp(e){
       if(!T3) return; var wasDrag = T3.moved > 8; T3.dragging = false; T3.dxy = null;
@@ -2864,25 +3194,27 @@ function init3D(){
         var r = canvas.getBoundingClientRect(); var nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = -(((e.clientY - r.top) / r.height) * 2 - 1);
         var ray = new T.Raycaster(); ray.setFromCamera({ x: nx, y: ny }, camera);
         var hits = ray.intersectObjects(T3.meshes, false);
-        if(hits && hits.length){ var z = hits[0].object.userData.zone; if(z && ZONE_FOCUS[z]) focusZone(z); }
+        if(hits && hits.length){ var hitO = hits[0].object; var uid = hitO.userData && hitO.userData.unit; var z = hitO.userData && hitO.userData.zone; if (uid) { focusUnit(uid); } else if (z && ZONE_FOCUS[z]) focusZone(z); }
       }catch(er){}
     }
-    function onWheel(e){ if(!T3) return; e.preventDefault(); T3.goal = null; T3.dist = Math.max(14, Math.min(120, T3.dist * (1 + (e.deltaY > 0 ? 0.08 : -0.08)))); }
+    function onWheel(e){ if(!T3) return; e.preventDefault(); eeStopTour(); T3.goal = null; T3.dist = Math.max(14, Math.min(120, T3.dist * (1 + (e.deltaY > 0 ? 0.08 : -0.08)))); }
     function onDbl(){ if(!T3) return; T3.goal = focusScaled(zkey(), T3.camera.aspect); }
     var _sig = T3.ac ? { signal: T3.ac.signal } : undefined;
     var _sigW = T3.ac ? { signal: T3.ac.signal, passive: false } : { passive: false };
     canvas.addEventListener('pointerdown', onDown, _sig); canvas.addEventListener('pointermove', onMove, _sig); canvas.addEventListener('pointerup', onUp, _sig); canvas.addEventListener('pointercancel', onUp, _sig); canvas.addEventListener('wheel', onWheel, _sigW); canvas.addEventListener('dblclick', onDbl, _sig);
-    canvas.addEventListener('webglcontextlost', function(ev){ ev.preventDefault(); if(T3 && T3.canvas === canvas){ T3.lost = true; setBadge('2D 대체 화면 · WebGL 손실'); drawFallback(); } }, false);
-    canvas.addEventListener('webglcontextrestored', function(){ if(T3 && T3.canvas === canvas){ T3.lost = false; FB2D = false; stage.classList.remove('fallback'); if(tog) tog.textContent = '2D 보기'; setBadge('3D · Three.js'); } }, false);
+    canvas.addEventListener('webglcontextlost', function(ev){ ev.preventDefault(); if(T3 && T3.canvas === canvas){ T3.lost = true; setBadge('WebGL 컨텍스트 복구 중…'); } }, false);
+    canvas.addEventListener('webglcontextrestored', function(){ if(T3 && T3.canvas === canvas){ T3.lost = false; T3.lastTs = 0; FB2D = false; stage.classList.remove('fallback'); if(tog) tog.textContent = '2D 보기'; setBadge('3D · Three.js'); try { if (T3.reapplyQ) T3.reapplyQ(); } catch(eR) {} } }, false);
     try{ T3.ro = new ResizeObserver(function(){ if(!T3 || T3.renderer !== renderer) return; var ww = Math.max(300, stage.clientWidth), hh = Math.max(240, stage.clientHeight); renderer.setSize(ww, hh, false); camera.aspect = ww / hh; camera.updateProjectionMatrix(); }); T3.ro.observe(stage); }catch(e){}
   }
 
-  function focusZone(key){
+  function focusZone(key, fromTour){
     var k = (key && SITE.zones[key]) ? key : 'all';
-    S.z3 = k; refreshZoneUI(k); applyLabelMode(k);
-    var f = SITE.zones[k];
-    if(T3){ T3.goal = SITE.focus(k, T3.camera.aspect); T3.spin = false; var sb = document.getElementById('ee3dSpinBtn'); if(sb){ sb.setAttribute('aria-pressed', 'false'); sb.textContent = '↻ 회전'; } }
+    S.z3 = k; S.u3sel = null;
+    if (!fromTour) eeStopTour();
+    refreshZoneUI(k); applyLabelMode(k);
+    if(T3){ T3.goal = SITE.focus(k, T3.camera.aspect); T3.spin = false; eeSyncSpinBtn(false); }
     if(FB2D){ drawFallback(); }
+    if (!fromTour) { try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch (eS) {} }
     return k;
   }
 
@@ -2902,6 +3234,13 @@ function init3D(){
     lossCtx: function(){ try{ var gl = T3.renderer.getContext(); var ext = gl.getExtension('WEBGL_lose_context'); if(ext) ext.loseContext(); }catch(e){} },
     screenOf: function(gx, gy, gz){ try{ var v = T3.camera.position.clone().set(gx, gy, gz); v.project(T3.camera); var r = T3.canvas.getBoundingClientRect(); return [ r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height ]; }catch(e){ return null; } },
     focus: function(k){ return focusZone(k); },
+    focusUnit: function(id){ return focusUnit(id); },
+    clearUnit: function(){ S.u3sel = null; refreshZoneUI(S.z3 || 'all'); },
+    units: function(){ return (T3 && T3.units) ? T3.units.map(function(u){ return { id:u.id, name:u.name, zone:u.zone, status:u.status }; }) : EE_UNITS_DEF.slice(); },
+    unitStatus: function(){ return eeUnitStatus(); },
+    quality: function(q){ if (window.Mini3D) { if (q) Mini3D.setQuality(q); eeUpdateQualityBtn(); return Mini3D.getQuality(); } return null; },
+    metrics: function(){ return window.Mini3D ? Mini3D.getMetrics() : null; },
+    tour: function(on){ return eeToggleTour(on); },
     zone: function(){ return zkey(); },
     inspector: function(){ return SITE.inspector(zkey()); }
   };
@@ -2913,7 +3252,28 @@ ACTS['ee3d-spin'] = function(el){ if(T3){ T3.spin = !T3.spin; el.setAttribute('a
 ACTS['ee3d-focus'] = function(el, arg){
   var s = ee3dSite(); var k = (arg && s && s.zones[arg]) ? arg : 'all';
   if(window.__EE_3D && window.__EE_3D.focus){ window.__EE_3D.focus(k); }
-  else { S.z3 = k; refreshZoneUI(k); }
+  else { S.z3 = k; S.u3sel = null; refreshZoneUI(k); }
+};
+ACTS['ee3d-tour'] = function(el){ try { eeToggleTour(); } catch(e){} };
+ACTS['ee3d-quality'] = function(el){ if (!window.Mini3D) return; Mini3D.cycleQuality(); eeUpdateQualityBtn(); };
+function eeSyncAudioBtn(){ try { var b = document.getElementById('ee3dAudioBtn'); if (!b || !window.SuviolAudio) return; var mu = SuviolAudio.isMuted(); b.setAttribute('aria-pressed', mu ? 'true' : 'false'); b.textContent = mu ? '🔇 관제음 소리 켜기' : '🔊 관제음 소리 끄기'; } catch (e) {} }
+ACTS['ee3d-audio'] = function(el){ if (window.SuviolAudio) { var mu = SuviolAudio.toggleMute(); if (!mu) SuviolAudio.play('confirm'); eeSyncAudioBtn(); } };
+ACTS['ee3d-unit'] = function(el, arg){ if (arg) { focusUnit(arg); try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch(e){} } };
+ACTS['ee3d-unit-back'] = function(){ S.u3sel = null; refreshZoneUI(S.z3 || 'all'); };
+ACTS['ee3d-unit-zone'] = function(el, arg){ S.u3sel = null; if (window.__EE_3D && window.__EE_3D.focus) window.__EE_3D.focus(arg || 'all'); };
+ACTS['ee3d-unit-3d'] = function(el, arg){ if (arg) focusUnit(arg); };
+ACTS['eq-3d'] = function(el, arg){
+  var p = String(arg || '').split('|'); var unit = p[0] || '', zone = p[1] || 'all';
+  S.view = 'home'; S.z3 = (ZONE_FOCUS[zone]) ? zone : 'all'; S.u3sel = unit || null;
+  EE.render();
+  setTimeout(function(){
+    try {
+      if (unit && window.__EE_3D && window.__EE_3D.focusUnit) window.__EE_3D.focusUnit(unit);
+      else if (window.__EE_3D && window.__EE_3D.focus) window.__EE_3D.focus(S.z3 || 'all');
+      var st = document.getElementById('stage3d'); if (st && st.scrollIntoView) st.scrollIntoView({ behavior:'smooth', block:'center' });
+    } catch(e){}
+    try { eqFlash(document.getElementById('stage3d')); } catch(e2){}
+  }, 120);
 };
 window.__EE_STOP3D = stop3D;
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -5016,18 +5376,35 @@ function eqSearch(q){
   return { total: hit.length, items: hit.slice(0, EQ_LIMIT) };
 }
 
+function eq3dTarget(x){
+  var tg = x.tg, a = x.arg || '';
+  if (tg === '약품탱크') { var mm = /^D-170[1-4]$/.test(a) ? a : ''; return { unit: mm ? ('tank-' + mm) : '', zone: 'tank' }; }
+  if (tg === '폐수설비') return { zone: 'ww' };
+  if (tg === '수질관리') return { zone: (a === 'chem') ? 'tank' : 'ww' };
+  if (tg === '가스') return { zone: 'gaschem' };
+  if (tg === '대기방지' || tg === 'UT') return { zone: 'all' };
+  if (tg === '화학물질') return { zone: 'chem' };
+  if (tg === '층별도면') return { zone: (a.indexOf('SLC') === 0) ? 'slc' : 'w1' };
+  if (tg === '세안세척') return { zone: (a.indexOf('SLC') === 0) ? 'slc' : 'w1' };
+  if (tg === '담당영역' && a === 'chem') return { zone: 'chem' };
+  return null;
+}
 function eqResultsHtml(q){
   var qs = String(q == null ? '' : q).trim();
   if (!qs) return '<div class="eq-empty tiny">설비명 · TAG · 호실 · 물질명을 입력하면 전체 데이터에서 바로 찾아 이동합니다 — 예: <b>방-3</b> · <b>LGE-SC-002</b> · <b>펌프</b> · <b>VMB</b> · <b>공냉식 열교환기</b> · <b>폐수중계조</b> · <b>세안세척</b> · <b>A601</b> · <b>KOH</b></div>';
   var r = eqSearch(qs);
   if (!r.total) return '<div class="eq-empty tiny">검색 결과가 없습니다. 다른 키워드(설비명 · TAG · 호실 · 물질명)로 검색해 보세요.</div>';
   var html = r.items.map(function(x, n){
-    return '<button type="button" class="eq-item" data-act="eq-open" data-arg="' + esc(x.act + '|' + x.arg) + '" data-testid="eq-res-' + n + '">'
+    var t3d = eq3dTarget(x);
+    return '<div class="eq-row">'
+      + '<button type="button" class="eq-item" data-act="eq-open" data-arg="' + esc(x.act + '|' + x.arg) + '" data-testid="eq-res-' + n + '">'
       + '<span class="eq-badge">' + esc(x.tg) + '</span>'
       + '<span class="eq-body"><span class="eq-k">' + esc(x.k) + '</span><span class="eq-s">' + esc(x.s || '—') + '</span></span>'
-      + '<span class="eq-go">이동 →</span></button>';
+      + '<span class="eq-go">이동 →</span></button>'
+      + (t3d ? '<button type="button" class="eq-3dbtn" data-act="eq-3d" data-arg="' + esc((t3d.unit || '') + '|' + t3d.zone) + '" data-testid="eq-3d-' + n + '" title="3D에서 이 설비·구역으로 포커스" aria-label="3D에서 보기">🧊 3D</button>' : '')
+      + '</div>';
   }).join('');
-  html += '<div class="eq-count">총 ' + fmt(r.total) + '건' + (r.total > r.items.length ? ' · 상위 ' + r.items.length + '건 표시' : '') + ' — 결과를 누르면 해당 탭 · 설비 모달 · 층별 도면으로 바로 이동합니다.</div>';
+  html += '<div class="eq-count">총 ' + fmt(r.total) + '건' + (r.total > r.items.length ? ' · 상위 ' + r.items.length + '건 표시' : '') + ' — 결과를 누르면 해당 탭 · 설비 모달 · 층별 도면으로 바로 이동합니다. 🧊 3D 버튼은 3D 토탈 뷰에서 해당 설비·구역으로 카메라를 이동합니다.</div>';
   return html;
 }
 

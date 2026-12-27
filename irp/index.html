@@ -1587,8 +1587,21 @@ html[data-theme="dark"] .dm-heat.dash-heat{box-shadow:0 16px 40px rgba(0,0,0,.32
 .devlocked .devlock-t{font-size:16px}
 .devlocked .devlock-s{max-width:430px;margin:6px auto 0}
 </style>
+<style id="irp-phase1-css">
+/* ═══ Phase 1: 3D 히트맵 시점 프리셋 · 레이어 토글 · 품질 · 관제음 ═══ */
+.heat-presets{display:flex;flex-direction:column;gap:6px;margin-top:8px;min-width:0}
+.heat-presets .hp-grp{display:flex;gap:5px;flex-wrap:wrap}
+.heat-presets .hp-zones{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.hp-btn{flex:none;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.hp-btn:hover{color:var(--ink);border-color:var(--blue)}
+.hp-btn.on{color:#fff;border-color:var(--blue);background:linear-gradient(160deg,#2f7fe0,#1e57b5);box-shadow:0 0 0 2px var(--blue-bg)}
+.hp-z{font-size:11px;padding:0 9px}
+@media(max-width:640px){.hp-btn{min-height:38px}}
+</style>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/xlsx.full.min.js"></script>
+<script src="./assets/mini3d-runtime.js"></script>
+<script src="./assets/suviol-control-audio.js"></script>
 <style id="irp-narrow-css">
 /* 2026-12-24: 초협소(≤359px — Galaxy Fold 커버 등) 상단 툴바 2열 고정폭 넘침 방지 — 1열 전환 */
 @media (max-width:359px){
@@ -5401,7 +5414,112 @@ const HEAT_LV = [
 const HEAT = { renderer:null, scene:null, camera:null, canvas:null, stage:null, target:null, raf:0, yaw:0.62, pitch:0.78, dist:44, baseDist:44,
   spin:false, ptrs:new Map(), drag:null, pinch0:0, dist0:0, moved:0, meshes:[], zoneObjs:{}, sel:'', t0:0, last:0, ro:null, limit:30, _gl:null, lost:false,
   narrow:false, init:false, goal:null, animMats:[], flows:[], bubbles:[], spinObjs:[], dust:null, holoMats:[],
-  pipes:[], pipeLinks:[] };
+  pipes:[], pipeLinks:[], preset:'all', layers:{pipes:true, units:true}, lowQ:false, m3d:null };
+const HEAT_GROUPS = {
+  all:   { label:'전체',       zones: HEAT_ZONES.map(z=>z.id) },
+  ww:    { label:'폐수',       zones: ['INLET','AER','CLAR','FILT','DEW','PUMP'] },
+  nonww: { label:'비폐수',     zones: ['TANKS','CHEM','AIR','GASCAB','LN2','SCRUB','UTIL'] },
+  chem:  { label:'화학·가스',  zones: ['TANKS','CHEM','GASCAB','LN2'] }
+};
+function heatPresetGoal(key){
+  if (!key || key==='all' || HEAT_GROUPS[key]) return heatGroupGoal(key || 'all');
+  const z = HEAT_ZONES.find(x=>x.id===key); return z ? heatZoneGoal(z) : heatGroupGoal('all');
+}
+function heatZoneGoal(z){
+  const aspect = (HEAT.camera ? HEAT.camera.aspect : 1.6);
+  const m = Math.max(1, 1.5 / (aspect || 1.6));
+  const cx = z.x + (z.dx || 0) * 0.5, cz = z.z;
+  const span = Math.max(z.w || 4.2, z.d || 4.5);
+  return { tx: cx, ty: 1.3, tz: cz, yaw: 0.62, pitch: 0.74, dist: Math.max(15, Math.min(40, span * 4.4)) * m };
+}
+function heatGroupGoal(key){
+  if (!key || key==='all') return heatHomeGoal();
+  const ids = (HEAT_GROUPS[key] ? HEAT_GROUPS[key].zones : []);
+  const zs = HEAT_ZONES.filter(z=>ids.indexOf(z.id)>=0);
+  if (!zs.length) return heatHomeGoal();
+  let minx=1e9, maxx=-1e9, minz=1e9, maxz=-1e9;
+  zs.forEach(z=>{ const cx=z.x+(z.dx||0)*0.5; minx=Math.min(minx,cx-z.w/2); maxx=Math.max(maxx,cx+z.w/2); minz=Math.min(minz,z.z-z.d/2); maxz=Math.max(maxz,z.z+z.d/2); });
+  const cx=(minx+maxx)/2, cz=(minz+maxz)/2, sx=maxx-minx, sz=maxz-minz;
+  const aspect = (HEAT.camera ? HEAT.camera.aspect : 1.6);
+  const m = Math.max(1, 1.5 / (aspect || 1.6));
+  const dist = Math.max(24, Math.min(72, Math.max(sx * 1.15, sz * 1.55) + 12)) * m;
+  return { tx: cx, ty: 1.4, tz: cz, yaw: 0.62, pitch: 0.78, dist: dist };
+}
+function heatPresetBarHtml(){
+  const cur = HEAT.preset || 'all';
+  let h = '<div class="heat-presets" role="group" aria-label="3D 카메라 시점 프리셋" data-testid="heat-presets">';
+  h += '<div class="hp-grp" role="group" aria-label="구역 묶음 프리셋">';
+  [['all','전체'],['ww','폐수'],['nonww','비폐수'],['chem','화학·가스']].forEach(g=>{
+    h += '<button type="button" class="hp-btn'+(cur===g[0]?' on':'')+'" data-act="heatPreset" data-p="'+g[0]+'" aria-pressed="'+(cur===g[0]?'true':'false')+'" data-testid="heat-preset-'+g[0]+'">'+g[1]+'</button>';
+  });
+  h += '</div><div class="hp-grp hp-zones" role="group" aria-label="13개 구역 시점 프리셋">';
+  HEAT_ZONES.forEach(z=>{
+    h += '<button type="button" class="hp-btn hp-z'+(cur===z.id?' on':'')+'" data-act="heatPresetZone" data-z="'+z.id+'" aria-pressed="'+(cur===z.id?'true':'false')+'" data-testid="heat-preset-zone-'+z.id+'" title="'+esc(z.name)+' 구역으로 카메라 이동">'+esc(HEAT_SHORT[z.id]||z.name)+'</button>';
+  });
+  h += '</div></div>';
+  return h;
+}
+function heatPresetZone(zid){
+  const z = HEAT_ZONES.find(x=>x.id===zid); if (!z) return false;
+  HEAT.spin = false; heatSyncSpinBtn();
+  HEAT.preset = zid; HEAT.goal = heatZoneGoal(z);
+  heatSyncPresetUI();
+  try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch(e) {}
+  return true;
+}
+function heatSetPreset(key){
+  if (!key || key==='all' || HEAT_GROUPS[key]) {
+    HEAT.preset = key || 'all'; HEAT.spin = false; heatSyncSpinBtn(); HEAT.goal = heatGroupGoal(HEAT.preset);
+    heatSyncPresetUI();
+    try { if (window.SuviolAudio) SuviolAudio.play('transition'); } catch(e) {}
+    return true;
+  }
+  return heatPresetZone(key);
+}
+function heatToggleLayer(k){
+  if (!HEAT.layers) HEAT.layers = { pipes:true, units:true };
+  HEAT.layers[k] = !HEAT.layers[k];
+  heatApplyLayers(); heatSyncPresetUI();
+  try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch(e) {}
+}
+function heatApplyLayers(){
+  if (!HEAT.scene) return;
+  const sp = !!(HEAT.layers && HEAT.layers.pipes), su = !!(HEAT.layers && HEAT.layers.units);
+  try { HEAT.pipes.forEach(m=>{ m.visible = sp; }); } catch(e) {}
+  try { Object.keys(HEAT.zoneObjs).forEach(id=>{ const o=HEAT.zoneObjs[id]; if (o && o.group) o.group.visible = su; }); } catch(e2) {}
+}
+function heatSyncPresetUI(){
+  try {
+    document.querySelectorAll('[data-act="heatPreset"]').forEach(b=>{ const on = (b.dataset.p === (HEAT.preset||'all')); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    document.querySelectorAll('[data-act="heatPresetZone"]').forEach(b=>{ const on = (b.dataset.z === HEAT.preset); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    document.querySelectorAll('[data-act="heatLayer"]').forEach(b=>{ const on = !!(HEAT.layers && HEAT.layers[b.dataset.l]); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    const qb = document.getElementById('heatQualityBtn');
+    if (qb && window.Mini3D) { const m = Mini3D.getMetrics(); qb.textContent = '품질 ' + (m.qualityMode==='auto'?'자동 ':'수동 ') + m.qualityLabel; qb.dataset.quality = m.quality || ''; }
+    if (window.SuviolAudio) { const ab = document.getElementById('heatAudioBtn'); if (ab) SuviolAudio.bindButton(ab); }
+  } catch(e) {}
+}
+function heatCycleQuality(){
+  if (!window.Mini3D) return;
+  Mini3D.cycleQuality();
+  heatSyncPresetUI();
+  try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch(e) {}
+}
+function heatSetLowFx(low){
+  HEAT.lowQ = !!low;
+  try { HEAT.flows.forEach(f=>{ f.mesh.visible = !HEAT.lowQ; }); } catch(e) {}
+  try { HEAT.bubbles.forEach(b=>{ b.mesh.visible = !HEAT.lowQ; }); } catch(e) {}
+  try { Object.values(HEAT.zoneObjs).forEach(o=>{ if(o.edges) o.edges.forEach(e=>{ e.visible = !HEAT.lowQ; }); }); } catch(e) {}
+}
+window.__IRP_HEAT = {
+  metrics: ()=> (window.Mini3D ? Mini3D.getMetrics() : null),
+  setPreset: (k)=>heatSetPreset(k),
+  focusZone: (z)=>heatPresetZone(z),
+  toggleLayer: (k)=>heatToggleLayer(k),
+  getPreset: ()=>HEAT.preset,
+  is3d: ()=>!!HEAT.renderer,
+  simulateContextLoss: ()=> (window.Mini3D ? Mini3D.simulateContextLoss('irp-heat3d') : false),
+  quality: (q)=>{ if (window.Mini3D) { Mini3D.setQuality(q); heatSyncPresetUI(); } return window.Mini3D ? Mini3D.getQuality() : null; }
+};
 
 function heatHashIdx(s, n){
   let h=2166136261; s=String(s||'');
@@ -6624,12 +6742,17 @@ function heatLoop(ts){
   if(HEAT.spin) HEAT.yaw += dt*0.28;
   heatStepCam(Math.min(0.45, rawDt));
   for(let i=0;i<HEAT.animMats.length;i++){ const m=HEAT.animMats[i]; if(m && m.uniforms && m.uniforms.uTime) m.uniforms.uTime.value = tt; }
-  for(let i=0;i<HEAT.flows.length;i++){ const f=HEAT.flows[i]; const t=((tt*f.speed + f.off)%1+1)%1; const p=f.curve.getPointAt(t); if(p) f.mesh.position.copy(p); }
-  for(let i=0;i<HEAT.bubbles.length;i++){ const b=HEAT.bubbles[i]; const t=((tt*b.sp + b.ph)%1+1)%1; b.mesh.position.y = b.y0 + (b.y1-b.y0)*t; b.mesh.scale.setScalar(0.5 + 0.7*Math.sin(Math.PI*t)); }
+  if(!HEAT.lowQ){ for(let i=0;i<HEAT.flows.length;i++){ const f=HEAT.flows[i]; const t=((tt*f.speed + f.off)%1+1)%1; const p=f.curve.getPointAt(t); if(p) f.mesh.position.copy(p); }
+  for(let i=0;i<HEAT.bubbles.length;i++){ const b=HEAT.bubbles[i]; const t=((tt*b.sp + b.ph)%1+1)%1; b.mesh.position.y = b.y0 + (b.y1-b.y0)*t; b.mesh.scale.setScalar(0.5 + 0.7*Math.sin(Math.PI*t)); } }
   for(let i=0;i<HEAT.spinObjs.length;i++){ const s=HEAT.spinObjs[i]; s.obj.rotation[s.axis||'y'] = tt*(s.speed||0.2); }
   if(HEAT.dust){ HEAT.dust.rotation.y = tt*0.012; }
+  const _su = !HEAT.layers || HEAT.layers.units !== false;
+  const _sp = !HEAT.layers || HEAT.layers.pipes !== false;
+  if (HEAT.pipes) for(let pi=0; pi<HEAT.pipes.length; pi++) HEAT.pipes[pi].visible = _sp;
   for(const id in HEAT.zoneObjs){
     const o=HEAT.zoneObjs[id]; if(!o) continue;
+    if(o.group) o.group.visible = _su;
+    if(!_su){ if(o.beam) o.beam.visible=false; for(let ri=0; ri<o.rings.length; ri++) o.rings[ri].visible=false; if(o.sprite) o.sprite.visible=false; continue; }
     const sel=(id===HEAT.sel);
     let dim = 1;
     if(!o.inLv) dim = 0.11;
@@ -6646,6 +6769,7 @@ function heatLoop(ts){
     }
     for(let i=0;i<o.edges.length;i++){
       o.edges[i].material.opacity = o.edgeOps[i]*dim*((o.lv===2 && !o.empty)?(0.8+0.3*Math.sin(tt*2.8+o.phase)):1)*(sel?1.25:1);
+      o.edges[i].visible = !HEAT.lowQ;
     }
     /* 서치라이트 광선 기둥 */
     const bm=o.beam;
@@ -6659,7 +6783,7 @@ function heatLoop(ts){
         else if(o.lv===1 && !o.empty) inten=0.17;
       }
       else if(o.lv===2 && !o.empty){ inten=0.2; }
-      bm.visible = inten>0.01 && !o.empty;
+      bm.visible = inten>0.01 && !o.empty && (!HEAT.lowQ || sel);
       if(bm.visible){
         bm.material.uniforms.uInt.value=inten;
         bm.material.uniforms.uCol.value.setHex(col);
@@ -6668,7 +6792,7 @@ function heatLoop(ts){
     /* 바닥 펄스 링 */
     for(let i=0;i<o.rings.length;i++){
       const r=o.rings[i];
-      const active = o.inLv && !o.empty && (sel || o.lv===2);
+      const active = o.inLv && !o.empty && (sel || (o.lv===2 && !HEAT.lowQ));
       r.visible = active;
       if(active){
         const t = ((tt * (r.userData.sp||0.55) + (r.userData.off||0)) % 1 + 1) % 1;
@@ -6680,7 +6804,7 @@ function heatLoop(ts){
     }
     if(o.barMat) o.barMat.opacity = o.empty ? 0.12 : (0.72 + 0.18*Math.sin(tt*3+o.phase))*dim;
     if(o.sprite){
-      o.sprite.visible = true;
+      o.sprite.visible = !(HEAT.lowQ && HEAT.sel && !sel);
       if(o.sprite.material) o.sprite.material.opacity = ((!HEAT.sel||sel)?1:0.45) * (o.empty?0.32:1) * (o.inLv?1:0.28);
     }
   }
@@ -6719,6 +6843,36 @@ function heatInit3D(){
   heatBindControls(canvas);
   heatSelectScene((S.filter && S.filter.heatZone) || '');
   heatSyncSpinBtn();
+  heatApplyLayers();
+  if (HEAT.preset && HEAT.preset !== 'all') { try { HEAT.goal = heatPresetGoal(HEAT.preset); } catch(eG) {} }
+  /* Phase 1 — Mini3D Runtime(env) 부착: 품질 가드·FPS 감시·컨텍스트 복구·2D 폴백 */
+  if (window.Mini3D) {
+    try {
+      Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' });
+      HEAT.m3d = Mini3D.attach({
+        id: 'irp-heat3d', canvas: canvas, renderer: renderer, scene: scene, camera: camera,
+        applyQuality: function (q, budget) {
+          if (HEAT.renderer !== renderer) return;
+          HEAT.quality = q;
+          const dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, budget.dprCap);
+          try { renderer.setPixelRatio(dpr); heatResize(); } catch (eQ) {}
+          HEAT.lowQ = (q === 'low');
+          heatSetLowFx(HEAT.lowQ);
+          if (HEAT.dust) HEAT.dust.visible = !HEAT.lowQ;
+          heatSyncPresetUI();
+        },
+        fallback: function (reason) {
+          try { if (S.tab) S.tab.heatmap = '2d'; heatRerender(); } catch (eF) {}
+        },
+        onContextLost: function () { HEAT.lost = true; },
+        restore: function () { HEAT.lost = false; return true; }
+      });
+      Mini3D.registerScene('irp-heat3d', { type: '3d', rendererType: 'three', priority: 1, fallbackType: '2d' });
+      Mini3D.registerScene('irp-heat2d', { type: '2d', fallback: true });
+      Mini3D.activateScene('irp-heat3d'); Mini3D.clearFallback();
+    } catch (eM) {}
+  }
+  heatSyncPresetUI();
   setTimeout(()=>{ try{ heatResize(); }catch(e){} }, 80);
   canvas.addEventListener('webglcontextlost', (ev)=>{ ev.preventDefault(); if(HEAT.canvas===canvas) HEAT.lost=true; }, false);
   canvas.addEventListener('webglcontextrestored', ()=>{ if(HEAT.canvas===canvas){ HEAT.lost=false; if(S.focus3d) renderFocus3d(); else if(S.dashMode) renderDashMode(); else if(S.view==='heatmap'||S.view==='dashboard') render(); } }, false);
@@ -6728,6 +6882,7 @@ function heatInit3D(){
   heatLoop(HEAT.t0);
 }
 function heatDispose3D(){
+  try { if (window.Mini3D) { Mini3D.dispose('irp-heat3d'); if (typeof S !== 'undefined' && S && S.tab && S.tab.heatmap === '2d') Mini3D.activateScene('irp-heat2d'); } } catch (eM) {}
   if(HEAT.raf){ try{ cancelAnimationFrame(HEAT.raf); }catch(e){} HEAT.raf=0; }
   if(HEAT.ro){ try{ HEAT.ro.disconnect(); }catch(e){} HEAT.ro=null; }
   const sc=HEAT.scene;
@@ -6754,6 +6909,7 @@ function heatDispose3D(){
   HEAT.renderer=null; HEAT.scene=null; HEAT.camera=null; HEAT.canvas=null; HEAT.stage=null;
   HEAT.meshes=[]; HEAT.zoneObjs={}; HEAT.sel=''; HEAT.drag=null; HEAT.ptrs=new Map(); HEAT.pinch0=0; HEAT.lost=false;
   HEAT.animMats=[]; HEAT.flows=[]; HEAT.bubbles=[]; HEAT.spinObjs=[]; HEAT.dust=null; HEAT.pipes=[]; HEAT.pipeLinks=[];
+  HEAT.lowQ=false;
 }
 function heatScope(){
   if(typeof S!=='undefined' && typeof document!=='undefined'){
@@ -6869,9 +7025,14 @@ function heatSectionHtml(opts){
             +'<button type="button" data-act="heatZoom" data-d="1" aria-label="확대" title="확대">＋</button>'
             +'<button type="button" data-act="heatZoom" data-d="-1" aria-label="축소" title="축소">－</button>'
             +'<button type="button" data-act="heatReset" title="시점 초기화">⟲ 초기화</button>'
+            +'<button type="button" data-act="heatLayer" data-l="pipes" id="heatLayerPipes" aria-pressed="true" title="배관·유체 흐름 레이어 ON/OFF">🧵 배관</button>'
+            +'<button type="button" data-act="heatLayer" data-l="units" id="heatLayerUnits" aria-pressed="true" title="설비 레이어 ON/OFF">🏭 설비</button>'
+            +'<button type="button" data-act="heatQuality" id="heatQualityBtn" title="3D 품질 자동/High/Medium/Low 순환">품질 자동</button>'
+            +'<button type="button" data-act="heatAudio" id="heatAudioBtn" data-suviol-mute aria-pressed="false" title="관제 효과음 음소거">🔊 관제음 소리 끄기</button>'
           +'</div>'
           +'<div class="heat-hint">드래그 회전 · 휠/핀치 확대 · 구역 클릭 · 더블클릭 초기화</div>'
         +'</div>'
+        + heatPresetBarHtml()
         +'<div style="font-size:10.5px;color:var(--dim2);margin-top:6px;line-height:1.5">※ 5대 위험 분류는 평가 항목의 세부작업·위험요인 문구를 규칙으로 판정한 참고 분류이고, 12개 구역 집계는 공정명·세부작업·위험요인 문구를 규칙으로 분류한 참고값입니다. 일반 작업(운전·점검·사고) 항목은 항목 ID 기준으로 폐수 설비에 고르게 분류됩니다.</div>'
       +'</div>'
       +'<div class="heat-panel" id="heatPanel">'+heatPanelInner(agg, sel)+'</div>'
@@ -15202,7 +15363,12 @@ const CLICK_ACTS={
   heatLv:(el)=>heatSetLv(el.dataset.l||''),
   heatGrade:(el)=>heatSetGrade(el.dataset.g||''),
   heatClearAll:()=>heatClearAll(),
-  heatReset:()=>heatResetView(),
+  heatReset:()=>{ HEAT.preset='all'; heatResetView(); heatSyncPresetUI(); },
+  heatPreset:(el)=>heatSetPreset(el.dataset.p||'all'),
+  heatPresetZone:(el)=>heatPresetZone(el.dataset.z||''),
+  heatLayer:(el)=>heatToggleLayer(el.dataset.l||''),
+  heatQuality:()=>heatCycleQuality(),
+  heatAudio:()=>{ if(window.SuviolAudio){ const m=SuviolAudio.toggleMute(); if(!m) SuviolAudio.play('confirm'); } },
   heatZoom:(el)=>{ HEAT.goal=null; HEAT.dist=Math.max(9,Math.min(84,HEAT.dist*(el.dataset.d==='1'?0.84:1.19))); },
   heatSpin:()=>{ HEAT.spin=!HEAT.spin; heatSyncSpinBtn(); },
   heatMore:()=>{ HEAT.limit=(HEAT.limit||30)+40; const p=heatScope().querySelector('#heatPanel'); if(p) p.innerHTML=heatPanelInner(heatAgg(), (S.filter&&S.filter.heatZone)||''); },
@@ -15243,7 +15409,7 @@ const CLICK_ACTS={
   quickXlsx:()=>quickXlsx('all'),
   quickXlsxSel:()=>quickXlsx('sel'),
   printLegalCheck:()=>printLegalCheck(),
-  tab:(el)=>{ const v=el.dataset.v||S.view; if(S.dashMode && (v==='heatmap'||v===S.view)){ S.tab.heatmap=el.dataset.t; S.page=S.page||{}; S.page.heatTable=0; renderDashMode(); return; } if(v==='heatmap' && S.view==='dashboard'){ S.tab.heatmap=el.dataset.t; render(); return; } if(v!==S.view){ S.view=v; S.q=''; S.filter={}; } S.tab[v]=el.dataset.t; S.q=''; render(); },
+  tab:(el)=>{ const v=el.dataset.v||S.view; if(S.focus3d && v==='heatmap'){ S.tab.heatmap=el.dataset.t; S.page=S.page||{}; S.page.heatTable=0; renderFocus3d(); try{ histPush(); }catch(e){} return; } if(S.dashMode && (v==='heatmap'||v===S.view)){ S.tab.heatmap=el.dataset.t; S.page=S.page||{}; S.page.heatTable=0; renderDashMode(); return; } if(v==='heatmap' && S.view==='dashboard'){ S.tab.heatmap=el.dataset.t; render(); return; } if(v!==S.view){ S.view=v; S.q=''; S.filter={}; } S.tab[v]=el.dataset.t; S.q=''; render(); },
   pickProject:(el)=>{ S.filter.projectId=el.value; rerender(); },
   roleMenu:()=>roleSheet(),
   closeDrawer:()=>closeDrawer(),

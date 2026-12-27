@@ -18,6 +18,8 @@ try { window.pdfjsLib = __iwapPdfjs; } catch (e) {}
 </script>
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="models/iwap_models.js"></script>
+<script src="./assets/mini3d-runtime.js"></script>
+<script src="./assets/suviol-control-audio.js"></script>
 <script src="vendor/iwap_twin3d.js"></script>
 <script src="assets/photos/photos_data.js"></script>
 <script>
@@ -9574,6 +9576,9 @@ ACTIONS['tw-view'] = function (arg) {
   else if (arg === 'in') TW.zoom(1.25);
   else if (arg === 'out') TW.zoom(0.8);
   else if (arg === 'rot') TW.toggleRot();
+  else if (arg === 'tour') TW.toggleTour();
+  else if (arg === 'quality') { if (window.Mini3D) Mini3D.cycleQuality(); }
+  else if (arg === 'audio') { if (window.SuviolAudio) { var _mu = SuviolAudio.toggleMute(); if (!_mu) SuviolAudio.play('confirm'); } }
   else TW.setView(arg);
   TW.refreshBar();
 };

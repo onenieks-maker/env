@@ -53,7 +53,7 @@
     aiRule: null, aiGemini: null, aiStatus: { type: '', text: '' },
     geminiBusy: false, geminiKeySession: '',
     report: null, analyticsTab: 'monthly', module: 'dashboard',
-    facility: null, initError: null
+    facility: null, initError: null, facSel: ''
   };
 
   /* ============================================================
@@ -403,13 +403,63 @@
       S.facility = SE.FacilityView(mount, {
         quality: S.settings.quality,
         autoRotate: S.settings.autoRotate,
-        onModeChange: function () { updateFacilityChrome(); }
+        onModeChange: function () { updateFacilityChrome(); },
+        onSelect: function (uid, info) {
+          S.facSel = uid;
+          renderFacilityInspector();
+          try { if (window.SuviolAudio) SuviolAudio.play('confirm'); } catch (eA) {}
+        },
+        onPresetChange: function (name) { syncFacPreset(name); }
       });
       S.facility.update(S.facilityState);
+      syncFacPreset(S.facility.getPreset ? S.facility.getPreset() : 'overview');
+      renderFacilityInspector();
     } catch (err) {
       console.warn('[SUVIOL E-ENGINE] 시설 뷰 초기화 오류:', err);
       S.facility = null;
     }
+  }
+
+  function syncFacPreset(name) {
+    document.querySelectorAll('[data-fac-preset]').forEach(function (b) {
+      var on = b.getAttribute('data-fac-preset') === name;
+      b.classList.toggle('is-preset', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function renderFacilityInspector() {
+    var el = document.getElementById('facInspector'); if (!el) return;
+    var uid = S.facSel || '';
+    if (!uid || !S.facilityState) { el.classList.remove('is-on'); el.innerHTML = ''; return; }
+    var info = {
+      inlet: { name: '유입조', sub: 'INLET' }, bio: { name: '생물반응조', sub: 'BIOREACTOR' },
+      clarifier: { name: '침전조', sub: 'CLARIFIER' }, out: { name: '방류조', sub: 'DISCHARGE' },
+      pac: { name: 'PAC 약품탱크', sub: '응집제' }, naoh: { name: 'NaOH 약품탱크', sub: '가성소다' },
+      polymer: { name: '고분자 약품탱크', sub: 'POLYMER' }, pump1: { name: '유입 이송펌프', sub: 'PUMP 1' }, pump2: { name: '반응조 이송펌프', sub: 'PUMP 2' }
+    }[uid] || { name: uid, sub: '' };
+    var fs = S.facilityState, st = S.status || { status: 'normal', label: '정상' };
+    var lv = (fs.levels || {})[uid], ch = (fs.chemLevels || {})[uid];
+    var valTxt = '—', valLabel = '수위';
+    if (lv !== undefined) { valTxt = Math.round((lv || 0) * 100) + ' %'; valLabel = '수위(상대)'; }
+    else if (ch !== undefined) { valTxt = Math.round((ch || 0) * 100) + ' %'; valLabel = '약품 잔량(상대)'; }
+    else if (uid === 'pump1' || uid === 'pump2') { valTxt = (fs.flowSpeed != null ? fs.flowSpeed : 1) + ' ×'; valLabel = '유량 계수'; }
+    var A = S.analysis || {};
+    var snapAt = (SE.DP2 && SE.DP2.meta && SE.DP2.meta.iwapSnapshot) || (A.lastDate || '—');
+    var srcTxt = (A.site && A.site.real) ? '실데이터 매핑(IWAP·IRP·E-ENGINE DP2)' : (A.source ? (A.source.type === 'upload' ? '업로드 데이터' : '전국 통합 관제 데모(가상)') : '—');
+    var cls = st.status === 'danger' ? 'is-danger' : st.status === 'caution' ? 'is-caution' : 'is-normal';
+    var col = st.status === 'danger' ? '#FF5A68' : st.status === 'caution' ? '#FF9F2E' : '#19C7D8';
+    el.innerHTML = '<div class="fi-h"><b data-testid="fi-name">' + e(info.name) + '</b><span class="fi-sub">' + e(info.sub) + ' · 설비 핫스팟</span>'
+      + '<span class="hud-chip is-status ' + cls + '" data-testid="fi-status" style="color:' + col + '">● ' + e(st.label || '정상') + '</span>'
+      + '<button type="button" class="tool-btn fi-close" data-fi-close="1" data-testid="fi-close">✕ 닫기</button></div>'
+      + '<div class="fi-grid">'
+      + '<div class="fi-cell"><b data-testid="fi-value">' + e(valTxt) + '</b><span>' + e(valLabel) + ' (현재값)</span></div>'
+      + '<div class="fi-cell"><b>' + e(snapAt) + '</b><span>마지막 수신(스냅샷)</span></div>'
+      + '<div class="fi-cell"><b>스냅샷</b><span>데이터 신뢰도 · 실시간 아님</span></div>'
+      + '<div class="fi-cell"><b>' + e((fs.levels && fs.levels[uid] !== undefined) ? '수위 연동' : '상태 색상 연동') + '</b><span>3D 상태 연동</span></div>'
+      + '</div>'
+      + '<div class="fi-basis">근거: ' + e(srcTxt) + ' · ' + e(A.range ? A.range.label : '—') + ' · 현재값=최신 스냅샷, 누적·추이는 대시보드 기간 분석 참고 · Advisory Only</div>';
+    el.classList.add('is-on');
   }
 
   function updateFacilityChrome() {
@@ -441,7 +491,8 @@
         '<span class="hud-chip">기준일 <b>' + e(SE.DP2.meta.iwapSnapshot.slice(0, 10)) + '</b></span>' +
         '<span class="hud-chip">유입 <b>' + f(lD['FT-1101'], 1) + '</b> m³/h</span>' +
         '<span class="hud-chip">방류 pH <b>' + f(lD['AT-1402'], 2) + '</b></span>' +
-        '<span class="hud-chip">방류 TOC <b>' + f(wD.items[2].v, 1) + '</b> mg/L 자가측정</span>';
+        '<span class="hud-chip">방류 TOC <b>' + f(wD.items[2].v, 1) + '</b> mg/L 자가측정</span>' +
+        '<span class="hud-chip" data-testid="fac-datasplit"><b>값 구분</b> 현재값=스냅샷 · 누적=기간 분석</span>';
       var subD = document.getElementById('facSiteSub');
       if (subD) subD.textContent = '마곡 DP2 · 실측 매핑 · IWAP 7,744값 · ' + SE.DP2.meta.iwapSnapshot + ' 기준';
       return;
@@ -452,7 +503,8 @@
       '<span class="hud-chip">기준일 <b>' + e(A.lastDate || '—') + '</b></span>' +
       '<span class="hud-chip">유입 <b>' + fi(fs.values.inflow) + '</b> m³/d</span>' +
       '<span class="hud-chip">방류 COD <b>' + f(fs.values.codOut, 1) + '</b> mg/L</span>' +
-      '<span class="hud-chip">DO <b>' + f(A.domain.wastewater.doAvg, 2) + '</b></span>';
+      '<span class="hud-chip">DO <b>' + f(A.domain.wastewater.doAvg, 2) + '</b></span>' +
+      '<span class="hud-chip" data-testid="fac-datasplit"><b>값 구분</b> 현재값=스냅샷 · 누적=기간 분석</span>';
     var sub = document.getElementById('facSiteSub');
     if (sub) sub.textContent = A.site.name + ' · ' + A.site.type + ' · ' + (A.source.type === 'upload' ? '업로드 데이터' : (A.source.type === 'real' ? '실데이터 매핑 · IWAP·IRP·E-ENGINE DP2' : '전국 통합 관제 데모(가상)'));
   }
@@ -462,6 +514,7 @@
     S.facility.update(S.facilityState);
     updateFacilityChrome();
     renderFacilityHud();
+    renderFacilityInspector();
   }
 
   /* ============================================================
@@ -1289,7 +1342,8 @@
         '<div class="ph-sub">' + e(rule ? rule.badge : '') + ' · ' + e(A.site.name) + ' · ' + e(A.range.label) + ' · 생성 ' + e(rule ? rule.generatedAt : '') + '</div></div>' +
         '<div class="mod-badges"><button type="button" class="btn btn-sm" data-ai-act="regen" data-testid="ai-generate">분석 다시 생성</button>' +
         '<button type="button" class="btn btn-sm btn-cyan" data-ai-act="to-report">보고서에 반영</button></div></div>' +
-        '<div data-testid="ai-rule-result">' + secHtml + '</div></div>' + geminiPanel +
+        '<div data-testid="ai-rule-result">' + secHtml + '</div>' +
+        '<div class="table-note" data-testid="ai-basis">분석 근거: 데이터 출처 ' + e(A.site && A.site.real ? '실데이터 매핑(IWAP·IRP·E-ENGINE DP2)' : (A.source ? (A.source.type === 'upload' ? '업로드 데이터(' + (A.source.name || '') + ')' : '전국 통합 관제 데모(가상)') : '—')) + ' · 기간 ' + e(A.range ? A.range.label : '—') + ' (' + (A.n || 0) + '일) · 통계 Z-score ±2σ/±3σ 및 관리기준 초과 · 생성 ' + e(rule ? rule.generatedAt : '—') + ' · 규칙·통계 기반(Advisory Only — 자동 제어 없음)</div></div>' + geminiPanel +
       '</div>' +
       '<div class="panel ai-side"><h2 style="font-size:14.5px;display:flex;align-items:center;gap:7px">Gemini 심층 분석 <span class="badge badge-red">선택</span></h2>' +
         '<p class="small muted">현재 분석 통계 요약을 Gemini에 전달해 더 깊은 해석과 보고서 초안을 받습니다. <b>오프라인 규칙 분석은 API 없이 항상 동작</b>합니다.</p>' +
@@ -1508,6 +1562,7 @@
         S.settings.quality = S.settings.quality === 'low' ? 'high' : 'low';
         saveSettings();
         if (S.facility) S.facility.setQuality(S.settings.quality);
+        try { if (window.Mini3D) Mini3D.setQuality(S.settings.quality === 'low' ? 'low' : 'high'); } catch (eQ) {}
         updateFacilityChrome(); renderUserMenu();
         toast('3D 렌더링 품질: ' + (S.settings.quality === 'low' ? '저사양' : '고품질'), 'ok');
       } else if (act === 'autorotate') {
@@ -1547,6 +1602,7 @@
       S.settings.quality = S.settings.quality === 'low' ? 'high' : 'low';
       saveSettings();
       if (S.facility) S.facility.setQuality(S.settings.quality);
+      try { if (window.Mini3D) Mini3D.setQuality(S.settings.quality === 'low' ? 'low' : 'high'); } catch (eQ) {}
       updateFacilityChrome(); renderUserMenu();
       toast('3D 렌더링 품질: ' + (S.settings.quality === 'low' ? '저사양 (그림자·고해상도 끄기)' : '고품질'), 'ok');
     });
@@ -1556,8 +1612,25 @@
       updateFacilityChrome(); renderUserMenu();
     });
     document.getElementById('facReset').addEventListener('click', function () {
-      if (S.facility) { S.facility.resetView(); toast('3D 시점을 초기화했습니다.', 'ok'); }
+      if (S.facility) { S.facility.resetView(); syncFacPreset('overview'); toast('3D 시점을 초기화했습니다.', 'ok'); }
     });
+    /* Phase 1 — 카메라 시점 프리셋 6종(개요·유입·반응·침전·방류·약품) */
+    document.querySelectorAll('[data-fac-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!S.facility) return;
+        var nm = btn.getAttribute('data-fac-preset');
+        S.facility.setPreset(nm);
+        syncFacPreset(nm);
+        try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch (eA) {}
+      });
+    });
+    var facIns = document.getElementById('facInspector');
+    if (facIns) facIns.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-fi-close]'); if (!b) return;
+      S.facSel = ''; renderFacilityInspector();
+      if (S.facility && S.facility.setPreset) { S.facility.setPreset('overview'); syncFacPreset('overview'); }
+    });
+    try { if (window.SuviolAudio) { var fm = document.getElementById('facAudioMute'); if (fm) SuviolAudio.bindButton(fm); } } catch (eM) {}
     // 7대 분야 탭
     document.getElementById('domainTabs').addEventListener('click', function (ev) {
       var b = ev.target.closest('.dtab'); if (!b) return;

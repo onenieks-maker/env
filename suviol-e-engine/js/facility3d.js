@@ -38,7 +38,31 @@
     function effectiveLow() { return quality === 'low' || isMobileFx(); }
     var autoRotate = opts.autoRotate !== false;
     var onMode = opts.onModeChange || function () {};
+    var onSelect = opts.onSelect || function () {};
     var destroyed = false;
+    var selectables = [];
+    var selectedUnit = '';
+    var UNIT_PRESET = { inlet: 'inlet', bio: 'bio', clarifier: 'clarifier', out: 'out', pac: 'chem', naoh: 'chem', polymer: 'chem', pump1: 'inlet', pump2: 'bio' };
+    var UNIT_INFO = {
+      inlet: { name: '유입조', sub: 'INLET', key: 'inlet', kind: 'level' },
+      bio: { name: '생물반응조', sub: 'BIOREACTOR', key: 'bio', kind: 'level' },
+      clarifier: { name: '침전조', sub: 'CLARIFIER', key: 'clarifier', kind: 'level' },
+      out: { name: '방류조', sub: 'DISCHARGE', key: 'out', kind: 'level' },
+      pac: { name: 'PAC 약품탱크', sub: '응집제', key: 'pac', kind: 'chem' },
+      naoh: { name: 'NaOH 약품탱크', sub: '가성소다', key: 'naoh', kind: 'chem' },
+      polymer: { name: '고분자 약품탱크', sub: 'POLYMER', key: 'polymer', kind: 'chem' },
+      pump1: { name: '유입 이송펌프', sub: 'PUMP 1', key: 'inlet', kind: 'level' },
+      pump2: { name: '반응조 이송펌프', sub: 'PUMP 2', key: 'bio', kind: 'level' }
+    };
+    var VIEW_PRESETS = {
+      overview:  { label: '개요',   theta: 0.52,  phi: 1.00, radius: 17.0, tx: 0.8,  ty: 1.3, tz: 0.6 },
+      inlet:     { label: '유입조', theta: 0.62,  phi: 1.00, radius: 8.4,  tx: -6.4, ty: 1.1, tz: 1.6 },
+      bio:       { label: '반응조', theta: 0.30,  phi: 0.98, radius: 10.4, tx: -1.8, ty: 1.2, tz: 1.4 },
+      clarifier: { label: '침전조', theta: 0.18,  phi: 0.94, radius: 8.6,  tx: 4.0,  ty: 1.1, tz: 1.8 },
+      out:       { label: '방류조', theta: -0.26, phi: 1.00, radius: 8.2,  tx: 8.0,  ty: 1.0, tz: 1.2 },
+      chem:      { label: '약품탱크', theta: 0.12, phi: 0.94, radius: 8.8,  tx: -5.7, ty: 1.2, tz: -2.7 }
+    };
+    var curPreset = 'overview', camAnim = null;
 
     /* ---------- DOM ---------- */
     container.innerHTML = '';
@@ -234,6 +258,7 @@
         var wInfo = { mat: waterMat, mesh: water, baseY: 0.16, h: h - 0.05 };
         waters.push(wInfo);
         g.position.set(cfg.cx, 0, cfg.cz);
+        if (cfg.unitId) { g.userData.unitId = cfg.unitId; selectables.push(g); }
         scene.add(g);
         return { group: g, water: wInfo, levelKey: cfg.levelKey };
       }
@@ -281,6 +306,7 @@
         var wInfo = { mat: waterMat, mesh: water, baseY: 0.16, h: h - 0.05, round: true };
         waters.push(wInfo);
         g.position.set(cfg.cx, 0, cfg.cz);
+        if (cfg.unitId) { g.userData.unitId = cfg.unitId; selectables.push(g); }
         scene.add(g);
         return { group: g, water: wInfo, levelKey: cfg.levelKey };
       }
@@ -306,6 +332,7 @@
         label.scale.set(2.0, 0.5, 1);
         label.position.set(0, h + 0.9, 0); g.add(label);
         g.position.set(cfg.cx, 0, cfg.cz);
+        if (cfg.unitId) { g.userData.unitId = cfg.unitId; selectables.push(g); }
         scene.add(g);
         return { group: g, water: wInfo, levelKey: cfg.levelKey };
       }
@@ -324,6 +351,7 @@
         updaters.push(function (t, dt) { wheel.rotation.z -= dt * 4.2 * state.flowSpeed; spoke.rotation.z = wheel.rotation.z; });
         g.position.set(cfg.cx, 0, cfg.cz);
         g.rotation.y = cfg.ry || 0;
+        if (cfg.unitId) { g.userData.unitId = cfg.unitId; selectables.push(g); }
         scene.add(g);
         return g;
       }
@@ -370,10 +398,10 @@
 
       /* ---------- 조 탱크 배치 ---------- */
       var tanks = [];
-      tanks.push(boxTank({ cx: -6.4, cz: 1.6, w: 2.8, d: 2.4, h: 1.8, name: '유입조', sub: 'INLET', levelKey: 'inlet' }));
-      tanks.push(boxTank({ cx: -1.8, cz: 1.4, w: 5.2, d: 3.2, h: 2.1, name: '생물반응조', sub: 'BIOREACTOR', levelKey: 'bio' }));
-      tanks.push(roundTank({ cx: 4.0, cz: 1.8, r: 1.95, h: 1.9, name: '침전조', sub: 'CLARIFIER', levelKey: 'clarifier' }));
-      tanks.push(boxTank({ cx: 8.0, cz: 1.2, w: 2.6, d: 2.4, h: 1.7, name: '방류조', sub: 'DISCHARGE', levelKey: 'out' }));
+      tanks.push(boxTank({ cx: -6.4, cz: 1.6, w: 2.8, d: 2.4, h: 1.8, name: '유입조', sub: 'INLET', levelKey: 'inlet', unitId: 'inlet' }));
+      tanks.push(boxTank({ cx: -1.8, cz: 1.4, w: 5.2, d: 3.2, h: 2.1, name: '생물반응조', sub: 'BIOREACTOR', levelKey: 'bio', unitId: 'bio' }));
+      tanks.push(roundTank({ cx: 4.0, cz: 1.8, r: 1.95, h: 1.9, name: '침전조', sub: 'CLARIFIER', levelKey: 'clarifier', unitId: 'clarifier' }));
+      tanks.push(boxTank({ cx: 8.0, cz: 1.2, w: 2.6, d: 2.4, h: 1.7, name: '방류조', sub: 'DISCHARGE', levelKey: 'out', unitId: 'out' }));
 
       // 생물반응조 내부 산기관(버블)
       var bubbleCount = low ? 36 : 90;
@@ -392,13 +420,13 @@
 
       // 약품 탱크 3기
       var chemTanks = [];
-      chemTanks.push(chemTank({ cx: -7.4, cz: -2.7, name: 'PAC', sub: '응집제', color: 0xFFB84D, levelKey: 'pac' }));
-      chemTanks.push(chemTank({ cx: -5.7, cz: -2.7, name: 'NaOH', sub: '가성소다', color: 0x6FD0FF, levelKey: 'naoh' }));
-      chemTanks.push(chemTank({ cx: -4.0, cz: -2.7, name: '고분자', sub: 'POLYMER', color: 0xE8ECFF, levelKey: 'polymer' }));
+      chemTanks.push(chemTank({ cx: -7.4, cz: -2.7, name: 'PAC', sub: '응집제', color: 0xFFB84D, levelKey: 'pac', unitId: 'pac' }));
+      chemTanks.push(chemTank({ cx: -5.7, cz: -2.7, name: 'NaOH', sub: '가성소다', color: 0x6FD0FF, levelKey: 'naoh', unitId: 'naoh' }));
+      chemTanks.push(chemTank({ cx: -4.0, cz: -2.7, name: '고분자', sub: 'POLYMER', color: 0xE8ECFF, levelKey: 'polymer', unitId: 'polymer' }));
 
       // 펌프
-      pump({ cx: -9.0, cz: 1.6 });
-      pump({ cx: 1.42, cz: 2.65 });
+      pump({ cx: -9.0, cz: 1.6, unitId: 'pump1' });
+      pump({ cx: 1.42, cz: 2.65, unitId: 'pump2' });
 
       // 배관망
       addPipe([[-9.0, 0.72, 1.6], [-8.55, 0.72, 1.6], [-8.1, 0.85, 1.6], [-7.8, 1.0, 1.6]], 0.15, 6);
@@ -428,6 +456,39 @@
       var view = { theta: 0.52, phi: 1.0, radius: 17.0, target: new THREE.Vector3(0.8, 1.3, 0.6) };
       var viewTarget = { theta: 0.52, phi: 1.0, radius: 17.0 };
       var dragging = false, pointers = {}, pinchDist = 0, lastInteract = 0;
+      var downInfo = null;
+
+      function easeIO(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function applyPreset(name, animate) {
+        var p = VIEW_PRESETS[name] || VIEW_PRESETS.overview;
+        curPreset = VIEW_PRESETS[name] ? name : 'overview';
+        lastInteract = performance.now();
+        if (animate === false) {
+          camAnim = null;
+          view.theta = p.theta; view.phi = p.phi; view.radius = p.radius; view.target.set(p.tx, p.ty, p.tz);
+          viewTarget.theta = p.theta; viewTarget.phi = p.phi; viewTarget.radius = p.radius;
+        } else {
+          camAnim = { t0: performance.now(), dur: 720, from: { theta: view.theta, phi: view.phi, radius: view.radius, x: view.target.x, y: view.target.y, z: view.target.z }, to: p };
+        }
+        if (typeof opts.onPresetChange === 'function') { try { opts.onPresetChange(curPreset); } catch (eP) {} }
+      }
+      function pickUnit(clientX, clientY) {
+        if (!global.THREE) return;
+        var rect = canvas.getBoundingClientRect(); if (!rect.width || !rect.height) return;
+        try {
+          var ray = new THREE.Raycaster();
+          var nx = ((clientX - rect.left) / rect.width) * 2 - 1, ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
+          ray.setFromCamera({ x: nx, y: ny }, camera);
+          var hits = ray.intersectObjects(selectables, true);
+          if (!hits || !hits.length) return;
+          var o = hits[0].object, uid = '';
+          for (var g = 0; g < 8 && o; g++) { if (o.userData && o.userData.unitId) { uid = o.userData.unitId; break; } o = o.parent; }
+          if (!uid) return;
+          selectedUnit = uid;
+          if (UNIT_PRESET[uid]) applyPreset(UNIT_PRESET[uid], true);
+          try { onSelect(uid, UNIT_INFO[uid] || null); } catch (eS) {}
+        } catch (e) {}
+      }
 
       function applyCamera() {
         var aspect = camera.aspect || 1.6;
@@ -446,13 +507,15 @@
       function onDown(e) {
         try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
         pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-        if (Object.keys(pointers).length === 1) dragging = true;
+        if (Object.keys(pointers).length === 1) { dragging = true; downInfo = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 }; }
         if (Object.keys(pointers).length === 2) {
           var ids = Object.keys(pointers);
           var a = pointers[ids[0]], b = pointers[ids[1]];
-          pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+          pinchDist = Math.hypot(a.x - b.x, a.y - b.y); downInfo = null;
         }
         lastInteract = performance.now();
+        camAnim = null; curPreset = 'free';
+        if (typeof opts.onPresetChange === 'function') { try { opts.onPresetChange('free'); } catch (eP) {} }
         e.preventDefault();
       }
       function onMove(e) {
@@ -460,6 +523,7 @@
         if (!p) return;
         var dx = e.clientX - p.x, dy = e.clientY - p.y;
         p.x = e.clientX; p.y = e.clientY;
+        if (downInfo) downInfo.moved += Math.abs(dx) + Math.abs(dy);
         var ids = Object.keys(pointers);
         if (ids.length === 2) {
           var a = pointers[ids[0]], b = pointers[ids[1]];
@@ -475,12 +539,15 @@
         e.preventDefault();
       }
       function onUp(e) {
+        var di = downInfo; downInfo = null;
         delete pointers[e.pointerId];
         if (!Object.keys(pointers).length) { dragging = false; pinchDist = 0; }
+        if (di && di.moved < 8 && (performance.now() - di.t) < 600) { try { pickUnit(e.clientX, e.clientY); } catch (e2) {} }
         lastInteract = performance.now();
       }
       function onWheel(e) {
         e.preventDefault();
+        camAnim = null; curPreset = 'free';
         view.radius = SE.clamp(view.radius * Math.exp(e.deltaY * 0.0011), 9, 34);
         viewTarget.radius = view.radius;
         lastInteract = performance.now();
@@ -528,8 +595,21 @@
         lastT = now;
         var t = now / 1000;
 
+        // 시점 프리셋 부드러운 전환
+        if (camAnim) {
+          var p = Math.min(1, (now - camAnim.t0) / camAnim.dur);
+          var e3 = easeIO(p), f0 = camAnim.from, to = camAnim.to;
+          view.theta = f0.theta + (to.theta - f0.theta) * e3;
+          view.phi = f0.phi + (to.phi - f0.phi) * e3;
+          view.radius = f0.radius + (to.radius - f0.radius) * e3;
+          view.target.set(f0.x + (to.tx - f0.x) * e3, f0.y + (to.ty - f0.y) * e3, f0.z + (to.tz - f0.z) * e3);
+          viewTarget.theta = view.theta; viewTarget.phi = view.phi; viewTarget.radius = view.radius;
+          if (p >= 1) camAnim = null;
+          lastInteract = now;
+        }
+
         // 자동 회전
-        if (autoRotate && !dragging && (now - lastInteract) > 2200) {
+        if (autoRotate && !dragging && !camAnim && (now - lastInteract) > 2200) {
           view.theta += dt * 0.11;
           viewTarget.theta = view.theta;
         }
@@ -615,11 +695,19 @@
       T = {
         THREE: THREE, renderer: renderer, scene: scene, camera: camera, view: view, viewTarget: viewTarget,
         resize: resize,
-        resetView: function () { view.theta = 0.52; view.phi = 1.0; view.radius = 17.0; viewTarget.theta = 0.52; viewTarget.phi = 1.0; viewTarget.radius = 17.0; lastInteract = performance.now(); },
+        resetView: function () { applyPreset('overview', true); },
+        setPreset: function (name) { applyPreset(name, true); },
+        getPreset: function () { return curPreset; },
+        presets: VIEW_PRESETS,
+        unitInfo: UNIT_INFO,
+        selectUnit: function (uid) { selectedUnit = uid || ''; if (uid && UNIT_PRESET[uid]) applyPreset(UNIT_PRESET[uid], true); },
+        getSelected: function () { return selectedUnit; },
+        getMetrics: function () { return (global.Mini3D && Mini3D.getMetrics) ? Mini3D.getMetrics() : null; },
         setQuality: function (q) {
           quality = q;
           var low = effectiveLow();
-          renderer.setPixelRatio(low ? 1 : Math.min(global.devicePixelRatio || 1, 2));
+          var cap = Math.min(global.devicePixelRatio || 1, low ? 1 : 2);
+          renderer.setPixelRatio(cap);
           renderer.shadowMap.enabled = !low;
           if (dir) dir.castShadow = !low;
           renderer.shadowMap.needsUpdate = !low;
@@ -627,6 +715,7 @@
         },
         dispose: function () {
           destroyed = true;
+          try { if (T && T.m3d && global.Mini3D) Mini3D.dispose('fac3d'); } catch (eD) {}
           if (raf) global.cancelAnimationFrame(raf);
           if (ro) ro.disconnect();
           global.removeEventListener('resize', resize);
@@ -634,6 +723,7 @@
         },
         teardown: function () {
           /* 컨텍스트 손실 후 재초기화를 위해 destroyed 플래그 없이 정리만 한다 */
+          try { if (T && T.m3d && global.Mini3D) Mini3D.dispose('fac3d'); } catch (eD) {}
           if (raf) { try { global.cancelAnimationFrame(raf); } catch (e) {} raf = null; }
           if (ro) { try { ro.disconnect(); } catch (e) {} ro = null; }
           global.removeEventListener('resize', resize);
@@ -659,6 +749,31 @@
         } catch (e3) {}
         setMode('2d');
       });
+
+      /* Mini3D Runtime(env) 부착 — 품질 가드·FPS 감시·컨텍스트 복구·2D 폴백 계약 */
+      if (global.Mini3D) {
+        try {
+          Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' });
+          T.m3d = Mini3D.attach({
+            id: 'fac3d', canvas: canvas, renderer: renderer, scene: scene, camera: camera,
+            applyQuality: function (q, budget) {
+              quality = q;
+              var low = effectiveLow();
+              renderer.setPixelRatio(low ? 1 : Math.min(global.devicePixelRatio || 1, budget.dprCap));
+              renderer.shadowMap.enabled = !low;
+              if (dir) dir.castShadow = !low;
+              renderer.shadowMap.needsUpdate = !low;
+              resize();
+            },
+            fallback: function (reason) { try { setMode('2d'); } catch (eF) {} },
+            onContextLost: function () { try { if (global.SuviolAudio) SuviolAudio.alarm(1); } catch (eA) {} },
+            restore: function () { return true; }
+          });
+          Mini3D.registerScene('fac-3d', { type: '3d', rendererType: 'three', priority: 1, fallbackType: '2d' });
+          Mini3D.registerScene('fac-2d', { type: '2d', fallback: true });
+          Mini3D.activateScene('fac-3d'); Mini3D.clearFallback();
+        } catch (eM) {}
+      }
 
       raf = global.requestAnimationFrame(frame);
       lastT = performance.now();
@@ -780,6 +895,7 @@
           canvas.hidden = false; svgWrap.hidden = true; container.classList.remove('is-2d'); container.classList.add('is-3d');
           hint.hidden = false;
           T.resize();
+          try { if (global.Mini3D) { Mini3D.activateScene('fac-3d'); Mini3D.clearFallback(); } } catch (eM) {}
         } else { m = '2d'; }
       }
       if (m === '2d') {
@@ -787,6 +903,7 @@
         canvas.hidden = true; svgWrap.hidden = false; container.classList.add('is-2d'); container.classList.remove('is-3d');
         hint.hidden = true;
         render2D();
+        try { if (global.Mini3D) Mini3D.activateScene('fac-2d'); } catch (eM2) {}
       }
       if (!silent) onMode(mode);
       return mode;
@@ -804,12 +921,20 @@
     self.getMode = function () { return mode; };
     self.setQuality = function (q) { quality = q; if (T) T.setQuality(q); };
     self.setAutoRotate = function (b) { autoRotate = !!b; };
-    self.resetView = function () { if (T) T.resetView(); };
+    self.resetView = function () { if (T) T.resetView(); else applyPreset('overview', false); };
+    self.setPreset = function (name) { if (T) T.setPreset(name); else applyPreset(name, false); };
+    self.getPreset = function () { return curPreset; };
+    self.getPresets = function () { return Object.keys(VIEW_PRESETS).map(function (k) { return { id: k, label: VIEW_PRESETS[k].label }; }); };
+    self.selectUnit = function (uid) { selectedUnit = uid || ''; if (T) T.selectUnit(uid); if (uid) { try { onSelect(uid, UNIT_INFO[uid] || null); } catch (eS) {} } };
+    self.getSelected = function () { return selectedUnit; };
+    self.getMetrics = function () { return (global.Mini3D && Mini3D.getMetrics) ? Mini3D.getMetrics() : null; };
+    self.simulateContextLoss = function () { return (global.Mini3D && Mini3D.simulateContextLoss) ? Mini3D.simulateContextLoss('fac3d') : false; };
     self.getState = function () { return state; };
     self.getDebug = function () {
       var d = {
         mode: mode, status: state.status, color: state.color, levels: state.levels, chemLevels: state.chemLevels,
-        hasThree: !!global.THREE, webgl: hasWebGL(), autoRotate: autoRotate, quality: effectiveLow() ? 'low' : quality
+        hasThree: !!global.THREE, webgl: hasWebGL(), autoRotate: autoRotate, quality: effectiveLow() ? 'low' : quality,
+        preset: curPreset, selected: selectedUnit
       };
       if (T) {
         var c = T.camera.position;
@@ -817,6 +942,7 @@
         d.camera = { x: c.x, y: c.y, z: c.z };
         d.canvasSize = { w: canvas.width, h: canvas.height };
         d.shadowEnabled = T.renderer.shadowMap.enabled;
+        d.metrics = self.getMetrics();
       }
       return d;
     };

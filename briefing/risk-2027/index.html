@@ -156,6 +156,20 @@ img{display:block;}
   .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
 }
 </style>
+<style id="env-briefing-mobile-fix">
+/* 2026-12-29 Phase A · 모바일 상단바 제목 잘림 해소 + 축소 슬라이드 내 표지 CTA 숨김(상단 44px 영상 버튼으로 일원화) + 소형 라벨 11px */
+@media (max-width: 900px) {
+  #topbar .brand { flex: 0 0 auto; }
+  #topbar .ttl { white-space: nowrap; overflow: visible; text-overflow: clip; }
+  #topbar .sp { flex: 1 0 0; min-width: 0; }
+  #topbar .tbtn { font-size: 11px; }
+  .ft { font-size: 11px; }
+  #notes .body .tip, .tip { font-size: 11px; }
+}
+@media (max-width: 768px), (pointer: coarse) {
+  .s1-video { display: none !important; }
+}
+</style>
 </head>
 <body>
 

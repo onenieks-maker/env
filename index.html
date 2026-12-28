@@ -555,7 +555,7 @@
     .brand { grid-area: brand; }
     .top-right { display: contents; }
     .sysbar { grid-area: sys; width: 100%; justify-content: flex-start; padding: 6px 10px; font-size: 0.54rem; letter-spacing: 0.1em; gap: 6px; }
-    .bgm-toggle { grid-area: bgm; justify-self: end; height: 32px; padding: 0 7px 0 4px; font-size: 0.62rem; gap: 5px; max-width: min(54vw, 232px); }
+    .bgm-toggle { grid-area: bgm; justify-self: end; height: 44px; padding: 0 8px 0 5px; font-size: 0.69rem; gap: 6px; max-width: min(54vw, 232px); }
     .acct { grid-area: acct; justify-self: start; height: 30px; font-size: 0.56rem; }
     .acct-out { height: 22px; font-size: 0.6rem; }
     .bgm-viz { width: 24px; height: 20px; }
@@ -618,7 +618,7 @@
   }
   @media (max-width: 380px) {
     .wrap { padding: 14px 12px calc(26px + env(safe-area-inset-bottom)); }
-    .bgm-toggle { height: 30px; padding: 0 6px 0 4px; font-size: 0.56rem; max-width: 50vw; }
+    .bgm-toggle { height: 44px; padding: 0 6px 0 4px; font-size: 0.69rem; max-width: 52vw; }
     .folders { gap: 6px; }
     .folder-tab { padding: 11px 9px; min-height: 104px; }
     /* 320~380px: kicker 자간 축소 + 단어 중간 줄바꿈 허용으로 최소 폭(320px)에서도 가로 넘침 0 */
@@ -696,7 +696,7 @@
   .gate-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .g-status {
     display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 0.56rem; font-weight: 600;
+    font-family: var(--mono); font-size: 0.69rem; font-weight: 600;
     letter-spacing: 0.16em; color: #9db2cd; white-space: nowrap;
   }
   .gate-main { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; padding: 20px 0; }
@@ -723,7 +723,7 @@
 
   .g-eyebrow {
     display: flex; align-items: center; gap: 9px; margin: 0;
-    font-family: var(--mono); font-size: 0.58rem; font-weight: 600;
+    font-family: var(--mono); font-size: 0.69rem; font-weight: 600;
     letter-spacing: 0.2em; color: var(--cyan-2);
   }
   .g-title {
@@ -858,7 +858,7 @@
     .gate-shell { padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); }
     .gate-main { padding: 12px 0; }
     .gate-card { padding: 20px 16px 18px; border-radius: 14px; }
-    .g-eyebrow { font-size: 0.5rem; letter-spacing: 0.15em; gap: 7px; }
+    .g-eyebrow { font-size: 0.69rem; letter-spacing: 0.12em; gap: 7px; }
     .g-title { margin-top: 10px; font-size: clamp(1.5rem, 8vw, 1.9rem); }
     .g-ko { margin-top: 8px; font-size: 0.86rem; }
     .g-en { margin-top: 6px; font-size: 0.5rem; letter-spacing: 0.08em; line-height: 1.65; }
@@ -876,7 +876,7 @@
     .gate-btn-txt small { font-size: 0.54rem; letter-spacing: 0.2em; }
     .gate-go-arrow { width: 38px; height: 38px; }
     .g-note { font-size: 0.44rem; letter-spacing: 0.1em; margin-top: 11px; }
-    .g-status { font-size: 0.5rem; letter-spacing: 0.1em; }
+    .g-status { font-size: 0.69rem; letter-spacing: 0.1em; }
   }
   @media (max-width: 380px) {
     .g-modules span { font-size: 0.54rem; }

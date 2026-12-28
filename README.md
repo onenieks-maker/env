@@ -16,7 +16,8 @@
 | `briefing/iwap-manual/` | IWAP 사용설명서 3장 매뉴얼 — 개요·16탭 · 통합 업로드·3D·TOC 예측·IES 10종 · 보고서·주의·연계 (웹 슬라이드 3장 + PPTX) |
 | `briefing/irp-manual/` | IRP 사용설명서 3장 매뉴얼 — 개요·21메뉴 · 평가 15단계·3D 히트맵·15대 안전교육 · 15종 문서·아웃풋 (웹 슬라이드 3장 + PPTX) |
 | `briefing/e-engine-7p/` | SUVIOL E-ENGINE 7장 프레젠테이션 — 도입·활용·편의성·확장 연계 (웹 슬라이드 7장 + PPTX) |
-| `briefing/scrubber/` | 스크러버 PP 폴링 세정 사양·약품 추천 3장 검토 PPT (웹 슬라이드 3장 · 클릭 확대 · PPTX 다운로드) |
+| `briefing/scrubber-chemical/` | 스크러버 세정 약품 1장 요약 — 현장 실증 12% 차염 10통 · 약품별 동일 산화력 환산표 · 결론·운전 원칙 (웹 슬라이드 1장 + PPTX · 3D 시연 링크) |
+| `briefing/scrubber/` | 스크러버 PP 폴링 세정 사양·약품 추천 3장 상세 검토 PPT (웹 슬라이드 3장 · 클릭 확대 · PPTX 다운로드) |
 | `briefing/scrubber-demo/` | 3D 스크러버 폴링 세정 약품 선정 시연 (단일 HTML · Three.js 인라인 · 오프라인) |
 | `briefing/risk-2027/` | 2027 위험성 정기평가 근무자 안전교육 10장 (법정 리스크 · IRP 13개 구역 2,663건 · 5원칙 · 웹 슬라이드 10장 + PPTX) |
 | `e-engine/` | SUVIOL E-ENGINE — 마곡 DP2 토탈 엔진 (0001 잠금) |

@@ -351,6 +351,21 @@ def main():
     ok(all(('id="%s"' % _cid) in portal for _cid in ('link-ee-manual', 'link-iwap-manual', 'link-irp-manual')),
        '포털: BRIEFING 사용설명서 3장 카드 3종(E-ENGINE·IWAP·IRP)')
 
+    # BRIEFING — 스크러버 세정 약품 1장 요약 (2026-12-29)
+    _sh = H('briefing/scrubber-chemical/index.html')
+    ok(len(re.findall(r'class="slide[ \\"]', _sh)) == 1 and 'id="counter">01 / 01<' in _sh and 'id="zmNo">1 / 1</b>' in _sh,
+       'BRIEFING 스크러버 요약: 1슬라이드 · 카운터 01/01')
+    ok(('./스크러버_세정약품_요약_1장.pptx') in _sh and
+       os.path.exists(os.path.join(ROOT, 'briefing', 'scrubber-chemical', '스크러버_세정약품_요약_1장.pptx')),
+       'BRIEFING 스크러버 요약: PPTX 링크·존재')
+    ok(os.path.exists(os.path.join(ROOT, 'briefing', 'scrubber-chemical', 'assets', 'slide-1.webp')),
+       'BRIEFING 스크러버 요약: 슬라이드 webp 1장')
+    ok(all(t in _sh for t in ('12% 차염', '10통(200L)', '2.4% 저농도 차염', '50통(1,000L)', '5% 과산화수소', '11~12통(220~240L)',
+                             '35% 과산화수소', '2통(28~40L)', '과탄산나트륨', '2~3포(50~75kg)', '한겨울 긴급 대응')),
+       'BRIEFING 스크러버 요약: 핵심 수치·결론(12% 차염 10통·2.4% 50통·5% H2O2 11~12통·35% H2O2 2통·과탄산나트륨 2~3포)')
+    ok('id="link-scrubber"' in portal and './briefing/scrubber-chemical/' in portal and '<i>1 Slide</i>' in portal and '1장 요약' in portal,
+       '포털: BRIEFING 스크러버 1장 요약 카드(1 Slide·PPTX·3D 시연)')
+
     # 결과 출력
     print('PASS %d · FAIL %d · WARN %d' % (len(passes), len(fails), len(warns)))
     for w in warns: print('  WARN', w)

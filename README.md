@@ -11,7 +11,6 @@
 | `irp/` | IRP — Intelligent Risk Platform (지능형 AI 위험성평가) |
 | `eco-calc/` | ECO-CALC PRO — 환경엔지니어 실무 계산기 41종 |
 | `eis/` | EIS — Environmental Intelligence System (법령·Q&A·입찰·뉴스) |
-| `itp/` | ITP → IWAP 방류수 TOC 예측 탭 리다이렉트 |
 | `briefing/` | IWAP Zero-Cost 10장 공식 프레젠테이션 (Zero-Cost × EWMA·LLM·IWAP · 웹 슬라이드 + PPTX) |
 | `briefing/e-engine-7p/` | SUVIOL E-ENGINE 7장 프레젠테이션 — 도입·활용·편의성·확장 연계 (웹 슬라이드 7장 + PPTX) |
 | `briefing/scrubber/` | 스크러버 PP 폴링 세정 사양·약품 추천 3장 검토 PPT (웹 슬라이드 3장 · 클릭 확대 · PPTX 다운로드) |

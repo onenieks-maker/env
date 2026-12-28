@@ -92,7 +92,7 @@ def main():
 
     # 1) 필수 페이지
     PAGES = ['index.html', 'briefing/index.html',
-             'iwap/index.html', 'irp/index.html', 'itp/index.html',
+             'iwap/index.html', 'irp/index.html',
              'eco-calc/index.html', 'eis/index.html', 'suviol-ai-rules/index.html', 'suviol-e-engine/index.html']
     for p in PAGES:
         ok(os.path.exists(os.path.join(ROOT, p)), '페이지 존재 %s' % p)
@@ -169,10 +169,10 @@ def main():
             if err: bad_js.append('block %d: %s' % (idx, (err[0] if isinstance(err, list) else err)[:120]))
         ok(not bad_js, '[%s] 인라인 JS/JSON 문법 %s' % (rel, bad_js[:2] if bad_js else ''))
 
-    # 1-2) env 하위 페이지 인증 가드 연결(GitHub Pages 비인증 접근 차단 — 대문 index.html·리다이렉트 itp 제외)
+    # 1-2) env 하위 페이지 인증 가드 연결(GitHub Pages 비인증 접근 차단 — 대문 index.html 제외)
     for path in html_files:
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
-        if rel in ('index.html', 'itp/index.html'): continue
+        if rel == 'index.html': continue
         depth = rel.count('/')
         want = '../' * depth + 'assets/env-auth-guard.js'
         raw = open(path, encoding='utf-8', errors='replace').read()
@@ -284,10 +284,8 @@ def main():
        '포털: 개인·게임·음악·여행 카드 제거(업무 전용)')
     ok('GAME(study)' not in portal, '포털: 옛 GAME(study) 표기 없음')
     ok('Portal HOME' in H('eis/index.html') and 'id="eisHome"' in H('eis/index.html'), 'EIS: 🏠 Portal HOME 링크')
-    itp_red = H('itp/index.html')
-    ok(('http-equiv="refresh"' in itp_red) and ('url=../iwap/#toc' in itp_red) and ("location.replace('../iwap/#toc')" in itp_red)
-       and ('href="../iwap/#toc"' in itp_red), 'ITP: IWAP 방류수 TOC 예측 탭 자동 리다이렉트 — /env/itp/ → /env/iwap/#toc')
-    ok('JuGu 업무 포털' in itp_red and 'href="../"' in itp_red, 'ITP: 리다이렉트 안내에 JuGu 업무 포털 링크')
+    ok(not os.path.exists(os.path.join(ROOT, 'itp')) and not os.path.exists(os.path.join(ROOT, 'eco-law-radar')),
+       '구버전 폴더 삭제: itp/ · eco-law-radar/ (방류수 TOC는 IWAP·법규는 EIS로 통합 · 리다이렉트 스텁·구 스냅샷 미잔존)')
     ok('Portal HOME' in H('irp/index.html') and 'btnPortalHome' in H('irp/index.html') and 'href="../"' in H('irp/index.html'), 'IRP: Portal HOME 링크(../ = /env/)')
     ok('Portal HOME' in H('eco-calc/index.html') and 'id="ecHome"' in H('eco-calc/index.html'), 'ECO-CALC: 🏠 Portal HOME 링크')
     ok('Portal HOME' in H('iwap/index.html') and 'home-pill' in H('iwap/index.html'), 'IWAP: 🏠 Portal HOME 링크')

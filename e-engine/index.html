@@ -978,20 +978,11 @@ document.addEventListener('click', function(e){
   paint();
 })();
 
-/* ───────── 상단 왼쪽 뒤로가기 — 포털로 바로 튕기지 않고 직전 화면으로 ─────────
-   · 하위 화면(모달 포함)에서는 history.back() / 앱 루트(home)에서는 history.length>1 && referrer 면 history.back(),
-     아니면(정적 GitHub Pages) Portal HOME 링크(../) 그대로. 미니앱 단독 실행 등에서는 루트 유지. */
-function eeStaticSite(){ try { return /github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; } catch (e) { return false; } }
-function eeBackOrPortal(ev){
-  var st = history.state;
-  if (st && st.ee === 1 && !eeIsRoot(st)) { ev.preventDefault(); history.back(); return; }
-  if (history.length > 1 && document.referrer) { ev.preventDefault(); history.back(); return; }
-  if (!eeStaticSite()) ev.preventDefault();
-}
+/* ───────── 상단 왼쪽 로고(브랜드) 클릭 — 직전 화면으로 ─────────
+   · 하위 화면(모달 포함)에서는 history.back()
+   · 🏠 Portal HOME(a.tb-home, #lockHome)은 클릭을 가로채지 않는다 — 항상 href="../" = env 메인 포털(/env/)로 바로 이동(2026-12-29) */
 document.addEventListener('click', function (e) {
   var t = e.target; if (!t || !t.closest) return;
-  var homeLink = t.closest('a.tb-home, #lockHome');
-  if (homeLink) { eeBackOrPortal(e); return; }
   var brand = t.closest('.topbar .brand');
   if (brand && !t.closest('button, a')) {
     var st = history.state;

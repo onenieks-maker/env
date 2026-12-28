@@ -1864,24 +1864,16 @@
   }
 
   /* ============================================================
-     상단 왼쪽 뒤로가기 통일 — 브랜드 · Portal HOME
+     상단 왼쪽 로고(브랜드) 클릭 뒤로가기 통일
      · 하위 모듈/모달에서는 직전 모듈로(history.back())
-     · 루트(dashboard)에서는 history.length>1 && referrer 면 history.back(), 아니면 포털 링크 그대로
+     · 🏠 Portal HOME(a.tb-home, #lockHome)은 클릭을 가로채지 않는다 — 항상 href="../" = env 메인 포털(/env/)로 바로 이동(2026-12-29)
      ============================================================ */
   function seAtRoot(){
     var st = history.state;
     return !!(st && st.se === 1 && st.mod === 'dashboard' && !st.modal);
   }
-  function seStatic(){ try { return /github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; } catch (e) { return false; } }
-  function seBackOrPortal(ev){
-    if (!seAtRoot()) { ev.preventDefault(); history.back(); return; }
-    if (history.length > 1 && document.referrer) { ev.preventDefault(); history.back(); return; }
-    if (!seStatic()) ev.preventDefault();
-  }
   document.addEventListener('click', function (ev) {
     var t = ev.target; if (!t || !t.closest) return;
-    var home = t.closest('a.tb-home, #lockHome');
-    if (home) { seBackOrPortal(ev); return; }
     var brand = t.closest('.tb-brand');
     if (brand && !t.closest('a, button, input, select, textarea, label')) {
       if (!seAtRoot()) { ev.preventDefault(); history.back(); }

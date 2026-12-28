@@ -387,13 +387,14 @@ img{display:block;}
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', function(){ setTimeout(fit, 150); });
 
-  /* ── 상단 왼쪽 뒤로가기(Portal HOME · ← BRIEFING) — 하위(확대·다른 장)에서는 직전 화면으로,
-        루트(1장·확대 아님)에서는 history.length>1 && referrer 면 history.back(), 아니면 링크 그대로 ── */
+  /* ── 상단 왼쪽 ← BRIEFING — 하위(확대·다른 장)에서는 직전 화면으로,
+        루트(1장·확대 아님)에서는 history.length>1 && referrer 면 history.back(), 아니면 링크 그대로
+        · 🏠 Portal HOME(a.tbtn.home)은 클릭을 가로채지 않는다 — 항상 href="../../" = env 메인 포털(/env/)로 바로 이동(2026-12-29) ── */
   (function(){
     function isStatic(){ try { return /github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; } catch(e){ return false; } }
     function inSub(){ var st = history.state; return !!(st && st.bsc === 1 && !(st.n === 0 && !st.zm)); }
     document.addEventListener('click', function(ev){
-      var a = ev.target && ev.target.closest ? ev.target.closest('a.tbtn.home, #btnBriefing') : null;
+      var a = ev.target && ev.target.closest ? ev.target.closest('#btnBriefing') : null;
       if (!a) return;
       if (inSub()) { ev.preventDefault(); history.back(); return; }
       if (history.length > 1 && document.referrer) { ev.preventDefault(); history.back(); return; }

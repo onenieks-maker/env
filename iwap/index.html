@@ -4506,26 +4506,17 @@ function iwHistApply(st) {
   } finally { IWH.silent = false; }
 }
 window.addEventListener('popstate', function (ev) { var st = ev.state; if (!st || st.iw !== 1) return; iwHistApply(st); });
-/* ── 상단 왼쪽 뒤로가기 통일 — 탭(dash) 루트 판별 + Portal HOME(🏠) 링크 ──
+/* ── 상단 왼쪽 뒤로가기 통일 — 탭(dash) 루트 판별 (IWAP 로고 클릭용) ──
    · 하위 탭·시설현황·모달·드로어·설비상세에서는 history.back() 으로 직전 화면 복귀
-   · 루트(종합 관제)에서는 history.length>1 && referrer 면 history.back(), 아니면 포털 링크 그대로, 단독 실행은 루트 유지 */
+   · 🏠 Portal HOME(a.home-pill)은 클릭을 가로채지 않는다 — 항상 href="../" = env 메인 포털(/env/)로 바로 이동(2026-12-29) */
 function iwAtRoot() {
   var st = history.state;
   return !!(st && st.iw === 1 && st.tab === 'dash' && !st.pres && !st.modal && !st.nav && !st.eq && st.dtab === 'status');
 }
-function iwStaticSite() { try { return /github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; } catch (e) { return false; } }
 function iwBackFromSub() {
   try { if (IWH.t) { clearTimeout(IWH.t); IWH.t = null; } } catch (e) {}
   history.back();
 }
-document.addEventListener('click', function (ev) {
-  var t = ev.target; if (!t || !t.closest) return;
-  var hp = t.closest('a.home-pill');
-  if (!hp) return;
-  if (!iwAtRoot()) { ev.preventDefault(); iwBackFromSub(); return; }
-  if (history.length > 1 && document.referrer) { ev.preventDefault(); iwBackFromSub(); return; }
-  if (!iwStaticSite()) ev.preventDefault();
-}, true);
 function closeModalRaw() { document.getElementById('overlay').classList.remove('on'); try { document.body.classList.remove('modal-open'); } catch (e) {} var sh = document.getElementById('sheet'); if (sh) sh.classList.remove('wide'); S.modalAction = null; try { if (typeof audRepAlertClosed === 'function' && typeof AUD !== 'undefined' && AUD && AUD.modalAlert != null) audRepAlertClosed(); } catch (eM) {} }
 function closeModal(consume) {
   var ov = document.getElementById('overlay');

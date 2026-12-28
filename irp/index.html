@@ -1125,7 +1125,7 @@ table.ag-tbl{border-collapse:collapse;width:100%;min-width:1166px;font-size:11px
   .topbar .shield svg{width:18px;height:18px}
   .topbar .brand{gap:6px}
   .topbar .brand b{font-size:17px;letter-spacing:.03em}
-  .topbar #btnPortalHome{display:none !important}
+  /* 2026-12-29: Portal HOME 버튼을 모바일에서도 표시(env 포털 복귀 통일) — 기존 display:none 제거 */
 }
 @media(max-width:340px){
   .topbar{padding-left:6px;padding-right:6px;gap:1px}
@@ -1741,7 +1741,7 @@ body.focus3d-on{overflow:hidden}
       <button class="iconbtn tb-pill dashbtn" id="btnDashMode" data-act="dashToggle" title="통합대시 모드 — 발표용 전체 화면 현황" aria-label="통합대시 모드" aria-pressed="false">📊<span class="lbl">통합대시 모드</span></button>
       <button class="iconbtn tb-pill savebtn" id="btnSaveNow" data-act="saveNow" title="지금 저장 — IndexedDB·localStorage에 즉시 기록 (Ctrl+S)" aria-label="지금 저장">💾<span class="lbl">저장</span></button>
       <button class="iconbtn tb-pill devbtn" id="btnDevMode" data-act="devToggle" title="개발자 모드 — 전체 필드 자유 편집" aria-label="개발자 모드" style="display:none">🔧<span class="lbl">개발자</span></button>
-      <a class="iconbtn" id="btnPortalHome" href="../" target="_blank" rel="noopener" aria-label="Portal HOME" title="Portal HOME — JuGu 업무 포털로 이동" style="display:none;text-decoration:none">
+      <a class="iconbtn" id="btnPortalHome" href="../" aria-label="Portal HOME" title="Portal HOME — ECO INTELLIGENCE 업무 포털로 이동" style="display:none;text-decoration:none">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
       </a>
       <button class="iconbtn ai-mode" id="btnAiMode" data-act="tab" data-v="settings" data-t="ai" aria-label="AI 연동 상태" title="AI 연동 상태">
@@ -8891,24 +8891,12 @@ window.addEventListener('popstate', function(ev){
   if(!st || st.irp !== 1) return; /* 앱 밖(포털 홈 등)으로 이동 — 가로채지 않음 */
   applyHistState(st);
 });
-/* ── 상단 왼쪽 뒤로가기 통일 — IRP 로고·브랜드(홈) · 🏠 Portal HOME(상단·드로어) ──
-   · 하위 화면·시트·드로어·대시모드·3D 전체화면에서는 history.back() 으로 직전 화면 복귀
-   · 루트(통합 대시보드)에서는 history.length>1 && referrer 면 history.back(), 아니면 포털 링크 그대로, 단독 실행은 유지 */
+/* ── 상단 왼쪽 IRP 로고·브랜드(홈) 클릭 — 하위 화면·시트·드로어·대시모드·3D 전체화면에서는 history.back() 으로 직전 화면 복귀
+   · 🏠 Portal HOME(#btnPortalHome · 드로어 Portal HOME)은 클릭을 가로채지 않는다 — 항상 href="../" = env 메인 포털(/env/)로 같은 탭에서 바로 이동(2026-12-29) */
 function irpAtRoot(){
   const st = history.state;
   return !!(st && st.irp === 1 && st.view === 'dashboard' && !st.tab && !st.sheet && !st.drawer && !st.dash && !st.focus);
 }
-function irpStaticSite(){ try{ return /github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; }catch(e){ return false; } }
-function irpBackOrPortal(ev){
-  if(!irpAtRoot()){ ev.preventDefault(); history.back(); return; }
-  if(history.length > 1 && document.referrer){ ev.preventDefault(); history.back(); return; }
-  if(!irpStaticSite()) ev.preventDefault();
-}
-document.addEventListener('click', function(ev){
-  const t = ev.target; if(!t || !t.closest) return;
-  const home = t.closest('#btnPortalHome, a[href="../"][target="_blank"]');
-  if(home){ irpBackOrPortal(ev); return; }
-}, true);
 function renderChrome(){
   const db=Store.db;
   /* 사이드바 */
@@ -8939,7 +8927,7 @@ function renderChrome(){
       +groups.map(g=>'<div class="grp">'+esc(g)+'</div>'+NAV.filter(n=>n.grp===g&&navVisible(n)).map(n=>navBtn(n,true)).join('')).join('')
       +'<div style="padding:10px"><button class="btn acc" data-act="quickReport" style="width:100%">🚨 원터치 위험 신고</button></div>'
       +'<div class="drawer-foot"><span>IRP V'+esc(APP.version)+(devOn()?' · 🛠️ 개발자 모드 ON':'')+'</span><span class="ver-badge" data-act="devTap" role="button" title="버전 배지 두 번 탭 — 개발자 모드 잠금 해제">v'+esc(APP.version)+'</span></div>'
-      +(((typeof STANDALONE!=='undefined'&&STANDALONE)||(typeof location!=='undefined'&&/github\.io$/i.test(location.hostname||'')))?'<div style="padding:0 10px 10px"><a href="../" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;border:1px solid var(--line2);border-radius:10px;color:var(--ink);font-weight:700;font-size:13px;text-decoration:none">🏠 Portal HOME</a></div>':'');
+      +(((typeof STANDALONE!=='undefined'&&STANDALONE)||(typeof location!=='undefined'&&/github\.io$/i.test(location.hostname||'')))?'<div style="padding:0 10px 10px"><a href="../" aria-label="Portal HOME — ECO INTELLIGENCE 업무 포털로 이동" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;border:1px solid var(--line2);border-radius:10px;color:var(--ink);font-weight:700;font-size:13px;text-decoration:none">🏠 Portal HOME</a></div>':'');
   }
   const bn=document.getElementById('bottomnav');
   if(bn){

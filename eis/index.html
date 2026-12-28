@@ -1214,7 +1214,7 @@ html[data-theme="dark"] .eq-mark{background:rgba(250,204,21,.3);color:#fff}
 </nav>
 
 <div id="toast"></div>
-<a id="eisHome" href="../" title="Portal HOME — 홍길동 통합 포털로 이동" hidden>🏠 Portal HOME</a>
+<a id="eisHome" href="../" title="Portal HOME — ECO INTELLIGENCE 업무 포털로 이동" hidden>🏠 Portal HOME</a>
 <div id="staleBanner" hidden style="position:sticky;top:0;z-index:70;padding:10px 14px;background:var(--warn-bg,#fff7e0);color:var(--warn,#92400e);border-bottom:2px solid var(--warn,#f59e0b);font-size:12.5px;line-height:1.55;font-weight:600"></div>
 <div id="sheetWrap" aria-hidden="true"><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-hd">
@@ -5512,23 +5512,12 @@ window.EISQNA = { open: open, state: EQ.state, _eq: EQ, reset: resetAll };
     if (/\.github\.io$/i.test(location.hostname || '') || location.protocol === 'file:') {
       var hm = document.getElementById('eisHome'); if (hm) hm.hidden = false;
     }
-    /* 상단 왼쪽 뒤로가기 통일 — 하위 화면·시트·검색·모달에서는 직전 화면으로(history.back()),
-       루트(브리핑 홈)에서는 history.length>1 && referrer 면 history.back(), 아니면 포털 링크 그대로 */
+    /* 상단 왼쪽 로고(브랜드) 클릭 뒤로가기 통일 — 하위 화면·시트·검색·모달에서는 직전 화면으로(history.back())
+       · 🏠 Portal HOME(#eisHome)은 클릭을 가로채지 않는다 — 항상 href="../" = env 메인 포털(/env/)로 바로 이동(2026-12-29) */
     function eisIsRootSt(){
       var st = history.state;
       return !!(st && st.eis === 1 && st.view === 'home' && !st.sheet && !st.search && !st.modal && !st.copy);
     }
-    function eisStatic(){ try { return /\.github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; } catch (e) { return false; } }
-    function eisBackOrPortal(ev){
-      if (!eisIsRootSt()) { ev.preventDefault(); history.back(); return; }
-      if (history.length > 1 && document.referrer) { ev.preventDefault(); history.back(); return; }
-      if (!eisStatic()) ev.preventDefault();
-    }
-    document.addEventListener('click', function(ev){
-      var t = ev.target; if (!t || !t.closest) return;
-      var hm = t.closest('#eisHome');
-      if (hm) { eisBackOrPortal(ev); return; }
-    }, true);
     document.addEventListener('click', function(ev){
       var t = ev.target; if (!t || !t.closest) return;
       var el = t.closest('.sidebar .brand, .topbar .ttl');

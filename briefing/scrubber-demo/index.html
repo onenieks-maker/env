@@ -54670,12 +54670,13 @@ function init(){
   document.addEventListener('visibilitychange', function(){ lastTs = 0; });
 }
 
-/* ── 상단 왼쪽(envnav) Portal HOME · ← BRIEFING — 하위(세정 단계 전환)에서는 직전 화면으로,
-      루트(세정 전)에서는 history.length>1 && referrer 면 history.back(), 아니면 링크 그대로 ── */
+/* ── 상단 왼쪽(envnav) ← BRIEFING — 하위(세정 단계 전환)에서는 직전 화면으로,
+      루트(세정 전)에서는 history.length>1 && referrer 면 history.back(), 아니면 링크 그대로
+      · 🏠 Portal HOME(.envnav a.home)은 클릭을 가로채지 않는다 — 항상 href="../../" = env 메인 포털(/env/)로 바로 이동(2026-12-29) ── */
 (function(){
   function isStatic(){ try { return /github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; } catch(e){ return false; } }
   document.addEventListener('click', function(ev){
-    var a = ev.target && ev.target.closest ? ev.target.closest('.envnav a.home, .envnav a[href="../scrubber/"]') : null;
+    var a = ev.target && ev.target.closest ? ev.target.closest('.envnav a[href="../scrubber/"]') : null;
     if (!a) return;
     var st = history.state;
     if (st && st.sbd === 1 && !hIsRoot(st)) { ev.preventDefault(); history.back(); return; }

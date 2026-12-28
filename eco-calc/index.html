@@ -545,18 +545,11 @@ body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
       var no = document.getElementById('ecRestoreNo');
       if (no) no.addEventListener('click', function(){ pending=null; this.hidden=true; var g=document.getElementById('ecRestoreGo'); if (g) g.hidden=true; msg(''); });
       if (/github\.io$/.test(location.hostname) || location.protocol === 'file:'){ var hm=document.getElementById('ecHome'); if (hm) hm.hidden=false; }
-      /* 상단 왼쪽 뒤로가기 통일 — 하위(계산기 열림·모달·필터)에서는 직전 화면으로, 루트(목록·기본 필터)에서는 history.back()/포털 링크 */
+      /* 상단 왼쪽 로고(브랜드) 뒤로가기 통일 — 하위(계산기 열림·모달·필터)에서는 직전 화면으로
+         · 🏠 Portal HOME(#ecHome)은 클릭을 가로채지 않는다 — 항상 href="../" = env 메인 포털(/env/)로 바로 이동(2026-12-29) */
       function ecAtRoot(){ var st=history.state; return !!(st && st.ec===1 && !st.tool && !st.open && st.cat==='all' && st.fav==='all' && !st.modal); }
-      function ecStatic(){ return /github\.io$/.test(location.hostname) || location.protocol === 'file:'; }
       document.addEventListener('click', function(ev){
         var t = ev.target; if (!t || !t.closest) return;
-        var hm = t.closest('#ecHome');
-        if (hm){
-          if (!ecAtRoot()) { ev.preventDefault(); history.back(); return; }
-          if (history.length > 1 && document.referrer) { ev.preventDefault(); history.back(); return; }
-          if (!ecStatic()) ev.preventDefault();
-          return;
-        }
         var br = t.closest('header.hdr .order-1, header.hdr .order-2');
         if (br && !t.closest('a, button, input, select, textarea, label')){
           if (!ecAtRoot()) { ev.preventDefault(); ev.stopPropagation(); history.back(); }

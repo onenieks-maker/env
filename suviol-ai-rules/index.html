@@ -3208,22 +3208,14 @@ async function boot() {
   window.SUVIOL_APP = { getState: () => S, getScreen: () => ui.screen, runSearch, searchStore, navigate, parseUploadFile, autoCategory, tokenize, lockIsEnabled, lockIsShown, sha256Hex, version: '1.0' };
 }
 
-/* ── 상단 왼쪽 뒤로가기 통일 — 로고(대시보드)·Portal HOME — 하위 화면/시트/모달에서는 직전 화면으로,
-      루트(대시보드)에서는 history.length>1 && referrer 면 history.back(), 아니면 포털 링크 그대로 ── */
+/* ── 상단 왼쪽 로고 클릭 — 하위 화면/시트/모달에서는 직전 화면으로
+      · 🏠 Portal HOME(#lockHome, #tbHome)은 클릭을 가로채지 않는다 — 항상 href="../" = env 메인 포털(/env/)로 바로 이동(2026-12-29) ── */
 function suvAtRoot(){
   var st = history.state;
   return !!(st && st.suv === 1 && st.scr === 'dash' && !st.sheet && !st.modal);
 }
-function suvStatic(){ try { return /github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; } catch (e) { return false; } }
-function suvBackOrPortal(ev){
-  if (!suvAtRoot()) { ev.preventDefault(); history.back(); return; }
-  if (history.length > 1 && document.referrer) { ev.preventDefault(); history.back(); return; }
-  if (!suvStatic()) ev.preventDefault();
-}
 document.addEventListener('click', function (e) {
   var t = e.target; if (!t || !t.closest) return;
-  var home = t.closest('#lockHome, #tbHome');
-  if (home) { suvBackOrPortal(e); return; }
   var logo = t.closest('[data-logo][data-nav]');
   if (logo && !suvAtRoot()) { e.preventDefault(); e.stopPropagation(); history.back(); }
 }, true);

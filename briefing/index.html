@@ -1055,22 +1055,8 @@ img{display:block;}
     } finally { BHIST.silent = false; }
   });
 
-  /* ── 상단 왼쪽 🏠 Portal HOME / ← 뒤로가기 — 하위(슬라이드·노트·도움말·영상·확대)에서는 직전 화면으로,
-        루트(1장)에서는 history.length>1 && referrer 면 history.back(), 아니면 포털 링크 그대로 ── */
-  (function(){
-    function isStatic(){ try { return /github\.io$/i.test(location.hostname || '') || location.protocol === 'file:'; } catch(e){ return false; } }
-    function inSub(){
-      var st = history.state;
-      return !!(st && st.brf === 1 && !(st.n === 0 && !st.notes && !st.help && !st.vid));
-    }
-    document.addEventListener('click', function(ev){
-      var a = ev.target && ev.target.closest ? ev.target.closest('a.tbtn.home') : null;
-      if (!a) return;
-      if (inSub()) { ev.preventDefault(); history.back(); return; }
-      if (history.length > 1 && document.referrer) { ev.preventDefault(); history.back(); return; }
-      if (!isStatic()) ev.preventDefault();
-    });
-  })();
+  /* ── 상단 왼쪽 🏠 Portal HOME — 하위(슬라이드·노트·도움말·영상·확대) 상태에서도 클릭을 가로채지 않는다.
+        항상 href="../" = env 메인 포털(/env/)로 바로 이동(2026-12-29). (슬라이드 내 뒤로가기는 키보드 ← 로 유지) ── */
 
   fit();
   window.addEventListener('load', fit);

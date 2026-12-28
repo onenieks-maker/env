@@ -12,6 +12,9 @@
 | `eco-calc/` | ECO-CALC PRO — 환경엔지니어 실무 계산기 41종 |
 | `eis/` | EIS — Environmental Intelligence System (법령·Q&A·입찰·뉴스) |
 | `briefing/` | IWAP Zero-Cost 10장 공식 프레젠테이션 (Zero-Cost × EWMA·LLM·IWAP · 웹 슬라이드 + PPTX) |
+| `briefing/e-engine-manual/` | SUVIOL E-ENGINE 사용설명서 3장 매뉴얼 — 개요·접속·권한·17모듈 · 업로드·3D·작업통제 5단계 · 아웃풋·연계 (웹 슬라이드 3장 + PPTX) |
+| `briefing/iwap-manual/` | IWAP 사용설명서 3장 매뉴얼 — 개요·16탭 · 통합 업로드·3D·TOC 예측·IES 10종 · 보고서·주의·연계 (웹 슬라이드 3장 + PPTX) |
+| `briefing/irp-manual/` | IRP 사용설명서 3장 매뉴얼 — 개요·21메뉴 · 평가 15단계·3D 히트맵·15대 안전교육 · 15종 문서·아웃풋 (웹 슬라이드 3장 + PPTX) |
 | `briefing/e-engine-7p/` | SUVIOL E-ENGINE 7장 프레젠테이션 — 도입·활용·편의성·확장 연계 (웹 슬라이드 7장 + PPTX) |
 | `briefing/scrubber/` | 스크러버 PP 폴링 세정 사양·약품 추천 3장 검토 PPT (웹 슬라이드 3장 · 클릭 확대 · PPTX 다운로드) |
 | `briefing/scrubber-demo/` | 3D 스크러버 폴링 세정 약품 선정 시연 (단일 HTML · Three.js 인라인 · 오프라인) |

@@ -337,6 +337,20 @@ def main():
     ok('briefing/master' not in bh and 'briefing/iwap-itp' not in bh and 'briefing/ies-interlock' not in bh and
        'briefing/field-integration' not in bh, 'BRIEFING: 구 브리핑 섹터 링크 제거(단일 덱)')
 
+    # BRIEFING — 사용설명서 3장 매뉴얼 3종 (E-ENGINE · IWAP · IRP, 2026-12-29)
+    for _slug, _pptx in (('e-engine-manual', 'SUVIOL_E-ENGINE_사용설명서_3장.pptx'),
+                         ('iwap-manual', 'IWAP_사용설명서_3장.pptx'),
+                         ('irp-manual', 'IRP_사용설명서_3장.pptx')):
+        _mh = H('briefing/%s/index.html' % _slug)
+        ok(len(re.findall(r'class="slide[ \"]', _mh)) == 3 and 'id="counter">01 / 03<' in _mh,
+           'BRIEFING 매뉴얼: %s 3슬라이드·카운터 01/03' % _slug)
+        ok(('./' + _pptx) in _mh and os.path.exists(os.path.join(ROOT, 'briefing', _slug, _pptx)),
+           'BRIEFING 매뉴얼: %s PPTX 링크·존재' % _slug)
+        ok(all(os.path.exists(os.path.join(ROOT, 'briefing', _slug, 'assets', 'slide-%d.webp' % _i)) for _i in (1, 2, 3)),
+           'BRIEFING 매뉴얼: %s 슬라이드 webp 3장' % _slug)
+    ok(all(('id="%s"' % _cid) in portal for _cid in ('link-ee-manual', 'link-iwap-manual', 'link-irp-manual')),
+       '포털: BRIEFING 사용설명서 3장 카드 3종(E-ENGINE·IWAP·IRP)')
+
     # 결과 출력
     print('PASS %d · FAIL %d · WARN %d' % (len(passes), len(fails), len(warns)))
     for w in warns: print('  WARN', w)

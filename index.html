@@ -267,7 +267,7 @@
   }
   .tm { padding: 11px 16px 12px; border-left: 1px solid var(--line); min-width: 0; }
   .tm:first-child { border-left: 0; }
-  .tm dt { font-family: var(--mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.16em; color: var(--faint); white-space: nowrap; }
+  .tm dt { font-family: var(--mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.16em; color: var(--faint); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .tm dd {
     margin: 3px 0 0;
     font-size: 1.24rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1;
@@ -312,7 +312,8 @@
   }
   .tab-ico svg { width: 24px; height: 24px; }
   .tab-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .tab-kicker { font-family: var(--mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.16em; color: var(--faint); white-space: nowrap; }
+  /* white-space: normal — 721~860px(태블릿)에서도 좁은 탭 안에서 kicker가 넘치지 않게 줄바꿈 허용 (데스크톱은 1줄 유지) */
+  .tab-kicker { font-family: var(--mono); font-size: 0.55rem; font-weight: 600; letter-spacing: 0.16em; color: var(--faint); white-space: normal; overflow-wrap: break-word; }
   .folder-tab strong { display: block; font-size: clamp(1rem, 1.9vw, 1.24rem); font-weight: 800; letter-spacing: 0.01em; line-height: 1.15; color: #eef4fc; }
   .tab-desc { display: block; margin-top: 1px; font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tab-flag {
@@ -574,7 +575,8 @@
     .folder-tab { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 7px; min-height: 108px; padding: 12px 11px 12px; }
     .tab-ico { width: 36px; height: 36px; border-radius: 8px; }
     .tab-ico svg { width: 20px; height: 20px; }
-    .tab-kicker { font-size: 0.46rem; letter-spacing: 0.1em; }
+    /* 모바일: BRIEFING kicker("02 · PRESENTATION · BRIEFING")가 nowrap 으로 탭 밖 37px 넘치던 문제 — 좁은 탭 안에서 줄바꿈 허용 */
+    .tab-kicker { font-size: 0.46rem; letter-spacing: 0.1em; white-space: normal; overflow-wrap: break-word; line-height: 1.4; max-width: 100%; }
     .folder-tab strong { font-size: clamp(0.88rem, 3.6vw, 1.04rem); }
     .tab-desc { font-size: 0.66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
     .tab-flag { display: none; }
@@ -604,11 +606,20 @@
     .footer-sub { font-size: 0.54rem; letter-spacing: 0.32em; text-indent: 0.32em; }
     .footer-copy { font-size: 0.7rem; letter-spacing: 0.09em; text-indent: 0.09em; }
   }
+  /* 2026-12-28 · 모바일 KPI 4칸 → 2×2: CORE MODULES·CALC TOOLS 라벨이 이웃 칸(RISK DB)과 맞닿아 보이던 문제 해결 */
+  @media (max-width: 520px) {
+    .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tm { border-left: 1px solid var(--line); }
+    .tm:nth-child(odd) { border-left: 0; }
+    .tm:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
   @media (max-width: 380px) {
     .wrap { padding: 14px 12px calc(26px + env(safe-area-inset-bottom)); }
     .bgm-toggle { height: 30px; padding: 0 6px 0 4px; font-size: 0.56rem; max-width: 50vw; }
     .folders { gap: 6px; }
     .folder-tab { padding: 11px 9px; min-height: 104px; }
+    /* 320~380px: kicker 자간 축소 + 단어 중간 줄바꿈 허용으로 최소 폭(320px)에서도 가로 넘침 0 */
+    .tab-kicker { letter-spacing: 0.02em; overflow-wrap: anywhere; }
     .tab-desc { font-size: 0.62rem; }
     .tm { padding: 8px 8px 9px; }
     .tm dt { font-size: 0.42rem; letter-spacing: 0.06em; }

@@ -4,15 +4,15 @@
 <script src="../../assets/env-auth-guard.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a1020">
+<meta name="theme-color" content="#262D64">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M11 6h10M12.5 6v5.4L7.4 22a3.6 3.6 0 0 0 3.3 5h10.6a3.6 3.6 0 0 0 3.3-5l-5.1-10.6V6' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>마곡 DP2파트 2027 상반기 반기 LOTO 안전교육 — 9장 공식 프레젠테이션</title>
 <style>
 /* ══════════════════════════════════════════════════════════════
-   마곡 DP2파트 2027 상반기 반기 LOTO(잠금·표지) 안전교육 — 9장 공식 프레젠테이션 (BRIEFING)
-   · 1280×720 논리 캔버스(16:9)를 화면에 맞게 transform:scale
+   마곡 DP2파트 2027 상반기 반기 LOTO 안전교육 9장 (수비올 공식 양식)
+   · 1152×798 논리 캔버스(A4 가로 27.5×19.05cm · 수비올 공식 양식)를 화면에 맞게 transform:scale
    · 키보드 ←/→ · 버튼 · 모바일 스와이프 · 클릭 확대(100% 원본)
-   · ⚠ IRP 위험성평가 열기(../../irp/) · ⬇ PPTX 다운로드(마곡_반기_LOTO_안전교육.pptx)
+   · 수비올 공식 양식(A4 가로) · PPTX 다운로드 · PC/모바일
    ══════════════════════════════════════════════════════════════ */
 :root{
   --bg:#0a1020; --card:#13203c; --card2:#18294b; --line:#2a3d66; --line2:#334a77;
@@ -55,14 +55,14 @@ img{display:block;}
 /* ── 무대 (16:9) ─────────────────────────────────────── */
 #viewport{position:fixed;left:0;right:0;top:var(--topH);bottom:var(--botH);overflow:hidden;
   background:radial-gradient(1200px 600px at 50% -10%,#0e1c3a 0%,#05080f 70%);}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
+#stage{position:absolute;left:50%;top:50%;width:1152px;height:798px;transform-origin:center center;
   transform:translate(-50%,-50%) scale(1);border-radius:10px;overflow:hidden;
   box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(90,120,180,.25);}
-.slide{position:absolute;inset:0;width:1280px;height:720px;display:none;overflow:hidden;cursor:zoom-in;
+.slide{position:absolute;inset:0;width:1152px;height:798px;display:none;overflow:hidden;cursor:zoom-in;
   background:#0b1730;color:var(--text);}
 .slide.active{display:block;animation:slideIn .22s ease both;}
 @keyframes slideIn{from{opacity:.35;transform:translateX(10px);}to{opacity:1;transform:none;}}
-.slide img{width:1280px;height:720px;object-fit:cover;user-select:none;-webkit-user-drag:none;}
+.slide img{width:1152px;height:798px;object-fit:fill;user-select:none;-webkit-user-drag:none;}
 
 /* ── 하단 바 ─────────────────────────────────────────── */
 #bottombar{position:fixed;left:0;right:0;bottom:0;height:var(--botH);z-index:40;display:flex;align-items:center;gap:10px;padding:0 14px;
@@ -95,7 +95,7 @@ img{display:block;}
 #zoom.actual .zm-body{display:block;overflow:auto;padding:16px;cursor:zoom-out;-webkit-overflow-scrolling:touch;}
 #zoom .zm-body img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;
   box-shadow:0 20px 70px rgba(0,0,0,.6);margin:0 auto;}
-#zoom.actual .zm-body img{max-width:none;max-height:none;width:2000px;height:auto;border-radius:0;}
+#zoom.actual .zm-body img{max-width:none;max-height:none;width:1920px;height:auto;border-radius:0;}
 #zoom .zm-foot{flex:none;padding:7px 12px;text-align:center;font-size:10.5px;color:var(--dim);border-top:1px solid var(--line);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
@@ -133,13 +133,13 @@ img{display:block;}
   white-space:nowrap;pointer-events:none;}
 @media (max-width: 900px) and (orientation: portrait){ #rotateHint{display:block;} }
 
-@page{size:13.333in 7.5in;margin:0;}
+@page{size:27.5cm 19.05cm;margin:0;}
 @media print{
   html,body{overflow:visible;background:#fff;height:auto;}
   #topbar,#bottombar,#progress,#help,#zoom,#rotateHint{display:none !important;}
   #viewport{position:static;inset:auto;overflow:visible;background:none;height:auto;}
-  #stage{position:static;transform:none !important;width:1280px;height:auto;border-radius:0;box-shadow:none;overflow:visible;}
-  .slide{display:block !important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page;animation:none !important;
+  #stage{position:static;transform:none !important;width:1152px;height:auto;border-radius:0;box-shadow:none;overflow:visible;}
+  .slide{display:block !important;position:relative;width:1152px;height:798px;page-break-after:always;break-after:page;animation:none !important;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;}
   .slide:last-child{page-break-after:auto;break-after:auto;}
 }
@@ -174,10 +174,10 @@ img{display:block;}
 <body>
 
 <header id="topbar">
-  <a class="tbtn home" href="../../" title="Portal HOME — JuGu 업무 포털로 돌아가기">🏠 <span class="lbl">Portal HOME</span></a>
+  <a class="tbtn home" href="../../" title="Portal HOME — env 업무 포털로 돌아가기">🏠 <span class="lbl">Portal HOME</span></a>
   <div class="brand">
     <div class="mark">LOTO</div>
-    <div class="ttl">마곡 DP2파트 2027 상반기 반기 LOTO 안전교육<small>9장 공식 PPT · LOTO 7단계 · 고위험 70건 · Zero Energy 체크리스트</small></div>
+    <div class="ttl">마곡 DP2파트 2027 상반기 반기 LOTO 안전교육<small>9장 공식 PPT · 수비올 공식 양식 · LOTO 7단계 · 고위험 70건 · Zero Energy</small></div>
   </div>
   <div class="sp"></div>
   <a class="tbtn opt" id="btnBriefing" href="../" title="BRIEFING — IWAP 10장 브리핑으로 돌아가기 (../)">← <span class="lbl">BRIEFING</span></a>
@@ -192,40 +192,40 @@ img{display:block;}
 <main id="viewport">
 <div id="stage">
 
-  <section class="slide active" data-no="1" tabindex="0" role="button" aria-label="1장 마곡 DP2파트 2027 상반기 반기 LOTO 안전교육 — 클릭하면 확대">
-    <img src="./assets/slide-1.webp" alt="1장 — 마곡 DP2파트 2027 상반기 반기 LOTO 안전교육 (COVER)" draggable="false">
+  <section class="slide active" data-no="1" tabindex="0" role="button" aria-label="1장 — 마곡 DP2파트 2027 상반기 반기 LOTO 안전교육. LOTO 7 STEPS 표준 절차 한눈에. 2,663 위험성평가 · 70 고위험 10↑ · 37→74 폐수 설비. “차단·잠금·확인은 타협 불가 — 5분 작업도 7단계.” — 클릭하면 확대">
+    <img src="./assets/slide-1.webp" alt="1장 — 마곡 DP2파트 2027 상반기 반기 LOTO 안전교육. LOTO 7 STEPS 표준 절차 한눈에. 2,663 위험성평가 · 70 고위험 10↑ · 37→74 폐수 설비. “차단·잠금·확인은 타협 불가 — 5분 작업도 7단계.”" draggable="false">
   </section>
 
-  <section class="slide" data-no="2" tabindex="0" role="button" aria-label="2장 LOTO 개요 · 법적 근거 · 적용 설비 — 클릭하면 확대">
-    <img src="./assets/slide-2.webp" alt="2장 — LOTO 개요 · 법적 근거 · 적용 설비 (LEGAL BASIS & SCOPE)" draggable="false">
+  <section class="slide" data-no="2" tabindex="0" role="button" aria-label="2장 — LOTO 개요 · 법적 근거 · 적용 설비: LOTO = LOCKOUT + TAGOUT, 안전보건규칙 §92 · §319, 산업안전보건법 §38 · §36, KOSHA B-M-25-2026, 적용 설비 4종(전기 · 기계 · 압력 · 화학·가스)과 5대 Safety Rules. — 클릭하면 확대">
+    <img src="./assets/slide-2.webp" alt="2장 — LOTO 개요 · 법적 근거 · 적용 설비: LOTO = LOCKOUT + TAGOUT, 안전보건규칙 §92 · §319, 산업안전보건법 §38 · §36, KOSHA B-M-25-2026, 적용 설비 4종(전기 · 기계 · 압력 · 화학·가스)과 5대 Safety Rules." draggable="false">
   </section>
 
-  <section class="slide" data-no="3" tabindex="0" role="button" aria-label="3장 LOTO 7단계 표준 절차 — 클릭하면 확대">
-    <img src="./assets/slide-3.webp" alt="3장 — LOTO 7단계 표준 절차 (7-STEP PROCEDURE)" draggable="false">
+  <section class="slide" data-no="3" tabindex="0" role="button" aria-label="3장 — LOTO 7단계 표준 절차: 준비·파악 → 정지 → 에너지 차단 → 잠금·표지 부착 → 잔류 에너지 제거 → 무부하 기동검증(Zero Energy Check) → 작업 완료·해제. STOP 중단 기준. — 클릭하면 확대">
+    <img src="./assets/slide-3.webp" alt="3장 — LOTO 7단계 표준 절차: 준비·파악 → 정지 → 에너지 차단 → 잠금·표지 부착 → 잔류 에너지 제거 → 무부하 기동검증(Zero Energy Check) → 작업 완료·해제. STOP 중단 기준." draggable="false">
   </section>
 
-  <section class="slide" data-no="4" tabindex="0" role="button" aria-label="4장 Lock Box · 교대 인수인계 · Tag · 절대 금지 — 클릭하면 확대">
-    <img src="./assets/slide-4.webp" alt="4장 — Lock Box · 교대 인수인계 · Tag · 절대 금지 (LOCK BOX · HANDOVER · TAG)" draggable="false">
+  <section class="slide" data-no="4" tabindex="0" role="button" aria-label="4장 — Lock Box(그룹 잠금) · 교대 인수인계 겹치기 잠금(Overlatch) · Tag 6요소 · 절대 금지 수칙 5. — 클릭하면 확대">
+    <img src="./assets/slide-4.webp" alt="4장 — Lock Box(그룹 잠금) · 교대 인수인계 겹치기 잠금(Overlatch) · Tag 6요소 · 절대 금지 수칙 5." draggable="false">
   </section>
 
-  <section class="slide" data-no="5" tabindex="0" role="button" aria-label="5장 마곡 위험성평가 고위험 70건 핵심 분석 — 클릭하면 확대">
-    <img src="./assets/slide-5.webp" alt="5장 — 마곡 위험성평가 고위험 70건 핵심 분석 (HIGH-RISK 70 ANALYSIS)" draggable="false">
+  <section class="slide" data-no="5" tabindex="0" role="button" aria-label="5장 — 마곡 위험성평가 고위험 70건 핵심 분석: 12점 9건 · 10점 61건, 폐수파트 49건, 추락·낙하·전도 44건, 끼임·감김 4건, 12점 최우선 9건, 감소대책 성격, LOTO 관점 해석 3가지. — 클릭하면 확대">
+    <img src="./assets/slide-5.webp" alt="5장 — 마곡 위험성평가 고위험 70건 핵심 분석: 12점 9건 · 10점 61건, 폐수파트 49건, 추락·낙하·전도 44건, 끼임·감김 4건, 12점 최우선 9건, 감소대책 성격, LOTO 관점 해석 3가지." draggable="false">
   </section>
 
-  <section class="slide" data-no="6" tabindex="0" role="button" aria-label="6장 마곡 현장별 LOTO 적용 포인트 — 클릭하면 확대">
-    <img src="./assets/slide-6.webp" alt="6장 — 마곡 현장별 LOTO 적용 포인트 (SITE-SPECIFIC LOTO POINTS)" draggable="false">
+  <section class="slide" data-no="6" tabindex="0" role="button" aria-label="6장 — 마곡 현장별 LOTO 적용 포인트: 01 MECHANICAL(교반기·탈수기·펌프), 02 CHEMICAL/PIPE(황산 5,530 L · 가성소다 14,400 L), 03 GAS(W1동·SLC동 가스 · 단독 용기 62개 감지기 0개)와 공통 3원칙. — 클릭하면 확대">
+    <img src="./assets/slide-6.webp" alt="6장 — 마곡 현장별 LOTO 적용 포인트: 01 MECHANICAL(교반기·탈수기·펌프), 02 CHEMICAL/PIPE(황산 5,530 L · 가성소다 14,400 L), 03 GAS(W1동·SLC동 가스 · 단독 용기 62개 감지기 0개)와 공통 3원칙." draggable="false">
   </section>
 
-  <section class="slide" data-no="7" tabindex="0" role="button" aria-label="7장 LOTO 미실시 · 잔류에너지 중대사고 사례 — 클릭하면 확대">
-    <img src="./assets/slide-7.webp" alt="7장 — LOTO 미실시 · 잔류에너지 중대사고 사례 (REAL ACCIDENT CASES)" draggable="false">
+  <section class="slide" data-no="7" tabindex="0" role="button" aria-label="7장 — LOTO 미실시 · 잔류에너지 중대사고 사례 3건(KOSHA 재해사례 · 중대산업사고 OPL)과 추가 사례, 세 사고의 공통분모. — 클릭하면 확대">
+    <img src="./assets/slide-7.webp" alt="7장 — LOTO 미실시 · 잔류에너지 중대사고 사례 3건(KOSHA 재해사례 · 중대산업사고 OPL)과 추가 사례, 세 사고의 공통분모." draggable="false">
   </section>
 
-  <section class="slide" data-no="8" tabindex="0" role="button" aria-label="8장 현장 Zero Energy 자가점검 체크리스트 — 클릭하면 확대">
-    <img src="./assets/slide-8.webp" alt="8장 — 현장 Zero Energy 자가점검 체크리스트 (ZERO ENERGY CHECKLIST)" draggable="false">
+  <section class="slide" data-no="8" tabindex="0" role="button" aria-label="8장 — 현장 Zero Energy 자가점검 체크리스트 7문항 · 무효 조건 3 · 통과 기준 · 미통과 시 조치. — 클릭하면 확대">
+    <img src="./assets/slide-8.webp" alt="8장 — 현장 Zero Energy 자가점검 체크리스트 7문항 · 무효 조건 3 · 통과 기준 · 미통과 시 조치." draggable="false">
   </section>
 
-  <section class="slide" data-no="9" tabindex="0" role="button" aria-label="9장 감사합니다 — 클릭하면 확대">
-    <img src="./assets/slide-9.webp" alt="9장 — 감사합니다 (CLOSING · 작업통제 5단계)" draggable="false">
+  <section class="slide" data-no="9" tabindex="0" role="button" aria-label="9장 — 감사합니다. 마곡 DP2파트 2027 상반기 반기 LOTO 안전교육을 마칩니다. 작업통제 5단계 — ONE WORK → CAPA. — 클릭하면 확대">
+    <img src="./assets/slide-9.webp" alt="9장 — 감사합니다. 마곡 DP2파트 2027 상반기 반기 LOTO 안전교육을 마칩니다. 작업통제 5단계 — ONE WORK → CAPA." draggable="false">
   </section>
 
 </div>
@@ -235,13 +235,13 @@ img{display:block;}
   <button class="nav" id="btnPrev" type="button">◀ 이전</button>
   <div id="dots"></div>
   <span id="counter">01 / 09</span>
-  <span class="ver-badge" id="env-deck-ver" title="BRIEFING DECK v5.4" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(120,180,255,.35);border-radius:99px;color:#7dd3fc;margin:0 4px">v5.4</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
+  <span class="ver-badge" id="env-deck-ver" title="BRIEFING DECK v6.0 · 수비올 공식 양식" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(120,180,255,.35);border-radius:99px;color:#7dd3fc;margin:0 4px">v6.0</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
   <button class="nav" id="btnNext" type="button">다음 ▶</button>
 </footer>
 
 <div id="zoom" role="dialog" aria-modal="true" aria-label="슬라이드 확대 보기" aria-hidden="true">
   <div class="zm-bar">
-    <span class="zm-ttl"><b id="zmNo">1 / 9</b><span id="zmName">마곡 DP2파트 2027 상반기 반기 LOTO 안전교육</span><small id="zmSize">100% = 1920×1080 원본</small></span>
+    <span class="zm-ttl"><b id="zmNo">1 / 9</b><span id="zmName">마곡 DP2파트 2027 상반기 반기 LOTO 안전교육</span><small id="zmSize">100% = 1920×1330 원본</small></span>
     <span class="zm-sp"></span>
     <button class="zm-btn em" id="zmActual" type="button" title="화면 맞춤 ↔ 100% 원본 크기 (Z)">🔍 100% 원본 크기</button>
     <button class="zm-btn x" id="zmPrev" type="button" aria-label="이전 슬라이드">◀</button>
@@ -258,7 +258,7 @@ img{display:block;}
     <table>
       <tr><td>← → / Space</td><td>이전 · 다음 슬라이드</td></tr>
       <tr><td>Home / End</td><td>첫 · 마지막 슬라이드</td></tr>
-      <tr><td>1 ~ 9</td><td>슬라이드 바로 이동</td></tr>
+      <tr><td>1 ~ 9</td><td>슬라이드 바로 이동 (0 = 10장)</td></tr>
       <tr><td>클릭 / Z</td><td>확대 보기 (화면 맞춤 ↔ 100% 원본 크기)</td></tr>
       <tr><td>F</td><td>전체화면</td></tr>
       <tr><td>P</td><td>인쇄 / PDF 저장</td></tr>
@@ -289,12 +289,12 @@ img{display:block;}
   var zmActual = document.getElementById('zmActual');
   var zoomOpen = false, zoomActual = false;
 
-  var NAMES = ['마곡 DP2파트 2027 상반기 반기 LOTO 안전교육', 'LOTO 개요 · 법적 근거 · 적용 설비', 'LOTO 7단계 표준 절차', 'Lock Box · 교대 인수인계 · Tag · 절대 금지', '마곡 위험성평가 고위험 70건 핵심 분석', '마곡 현장별 LOTO 적용 포인트', 'LOTO 미실시 · 잔류에너지 중대사고 사례', '현장 Zero Energy 자가점검 체크리스트', '감사합니다'];
+  var NAMES = ['마곡 DP2파트 2027 상반기 반기 LOTO 안전교육', 'LOTO 개요 · 법적 근거 · 적용 설비', 'LOTO 7단계 표준 절차', 'Lock Box · 교대 인수인계 · Tag · 절대 금지', '마곡 위험성평가 고위험 70건 핵심 분석', '마곡 현장별 LOTO 적용 포인트', 'LOTO 미실시 · 잔류에너지 중대사고 사례', '현장 Zero Energy 자가점검 체크리스트', '감사합니다 — 반기 LOTO 안전교육'];
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function fit(){
     var vw = viewport.clientWidth, vh = viewport.clientHeight;
-    var s = Math.min((vw - 24) / 1280, (vh - 24) / 720);
+    var s = Math.min((vw - 24) / 1152, (vh - 24) / 798);
     if (!isFinite(s) || s <= 0) s = 1;
     stage.style.transform = 'translate(-50%,-50%) scale(' + s.toFixed(4) + ')';
   }
@@ -448,7 +448,7 @@ img{display:block;}
       else if (k === 'Home') { e.preventDefault(); go(0); }
       else if (k === 'End') { e.preventDefault(); go(total - 1); }
       else if (k === 'z' || k === 'Z' || k === 'Enter') { e.preventDefault(); toggleZoomActual(); }
-      else if (/^[1-9]$/.test(k)) { var zn = parseInt(k, 10); if (zn <= total) go(zn - 1); }
+      else if (/^[0-9]$/.test(k)) { var zn = parseInt(k, 10); if (zn === 0) zn = 10; if (zn <= total) go(zn - 1); }
       return;
     }
     if ((k === 'Enter' || k === ' ') && e.target && e.target.classList && e.target.classList.contains('slide')) { e.preventDefault(); openZoom(); return; }
@@ -461,7 +461,7 @@ img{display:block;}
     else if (k === 'f' || k === 'F') { e.preventDefault(); toggleFs(); }
     else if (k === 'p' || k === 'P') { e.preventDefault(); window.print(); }
     else if (k === '?' || k === '/') { e.preventDefault(); if (helpEl.classList.contains('open')) closeHelp(); else setHelp(true); }
-    else if (/^[1-9]$/.test(k)) { var n = parseInt(k, 10); if (n <= total) go(n - 1); }
+    else if (/^[0-9]$/.test(k)) { var n = parseInt(k, 10); if (n === 0) n = 10; if (n <= total) go(n - 1); }
   });
 
   /* 터치 스와이프 */

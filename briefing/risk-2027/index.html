@@ -4,15 +4,15 @@
 <script src="../../assets/env-auth-guard.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#081426">
+<meta name="theme-color" content="#262D64">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M11 6h10M12.5 6v5.4L7.4 22a3.6 3.6 0 0 0 3.3 5h10.6a3.6 3.6 0 0 0 3.3-5l-5.1-10.6V6' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>2027년 위험성 정기평가 근무자 안전교육 — 10장 공식 프레젠테이션</title>
 <style>
 /* ══════════════════════════════════════════════════════════════
-   2027년 위험성 정기평가 근무자 안전교육 — 10장 공식 프레젠테이션 (BRIEFING · 수비올 주식회사 마곡 DP2파트)
-   · 1280×720 논리 캔버스(16:9)를 화면에 맞게 transform:scale
+   2027년 위험성 정기평가 근무자 안전교육 10장 (수비올 공식 양식)
+   · 1152×798 논리 캔버스(A4 가로 27.5×19.05cm · 수비올 공식 양식)를 화면에 맞게 transform:scale
    · 키보드 ←/→ · 버튼 · 모바일 스와이프 · 클릭 확대(100% 원본)
-   · ⚠ IRP 위험성평가 열기(../../irp/) · ⬇ PPTX 다운로드(2027_위험성_정기평가_근무자_교육.pptx)
+   · 수비올 공식 양식(A4 가로) · PPTX 다운로드 · PC/모바일
    ══════════════════════════════════════════════════════════════ */
 :root{
   --bg:#0a1020; --card:#13203c; --card2:#18294b; --line:#2a3d66; --line2:#334a77;
@@ -55,14 +55,14 @@ img{display:block;}
 /* ── 무대 (16:9) ─────────────────────────────────────── */
 #viewport{position:fixed;left:0;right:0;top:var(--topH);bottom:var(--botH);overflow:hidden;
   background:radial-gradient(1200px 600px at 50% -10%,#0e1c3a 0%,#05080f 70%);}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;
+#stage{position:absolute;left:50%;top:50%;width:1152px;height:798px;transform-origin:center center;
   transform:translate(-50%,-50%) scale(1);border-radius:10px;overflow:hidden;
   box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(90,120,180,.25);}
-.slide{position:absolute;inset:0;width:1280px;height:720px;display:none;overflow:hidden;cursor:zoom-in;
+.slide{position:absolute;inset:0;width:1152px;height:798px;display:none;overflow:hidden;cursor:zoom-in;
   background:#0b1730;color:var(--text);}
 .slide.active{display:block;animation:slideIn .22s ease both;}
 @keyframes slideIn{from{opacity:.35;transform:translateX(10px);}to{opacity:1;transform:none;}}
-.slide img{width:1280px;height:720px;object-fit:cover;user-select:none;-webkit-user-drag:none;}
+.slide img{width:1152px;height:798px;object-fit:fill;user-select:none;-webkit-user-drag:none;}
 
 /* ── 하단 바 ─────────────────────────────────────────── */
 #bottombar{position:fixed;left:0;right:0;bottom:0;height:var(--botH);z-index:40;display:flex;align-items:center;gap:10px;padding:0 14px;
@@ -95,7 +95,7 @@ img{display:block;}
 #zoom.actual .zm-body{display:block;overflow:auto;padding:16px;cursor:zoom-out;-webkit-overflow-scrolling:touch;}
 #zoom .zm-body img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;
   box-shadow:0 20px 70px rgba(0,0,0,.6);margin:0 auto;}
-#zoom.actual .zm-body img{max-width:none;max-height:none;width:2000px;height:auto;border-radius:0;}
+#zoom.actual .zm-body img{max-width:none;max-height:none;width:1920px;height:auto;border-radius:0;}
 #zoom .zm-foot{flex:none;padding:7px 12px;text-align:center;font-size:10.5px;color:var(--dim);border-top:1px solid var(--line);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
@@ -133,13 +133,13 @@ img{display:block;}
   white-space:nowrap;pointer-events:none;}
 @media (max-width: 900px) and (orientation: portrait){ #rotateHint{display:block;} }
 
-@page{size:13.333in 7.5in;margin:0;}
+@page{size:27.5cm 19.05cm;margin:0;}
 @media print{
   html,body{overflow:visible;background:#fff;height:auto;}
   #topbar,#bottombar,#progress,#help,#zoom,#rotateHint{display:none !important;}
   #viewport{position:static;inset:auto;overflow:visible;background:none;height:auto;}
-  #stage{position:static;transform:none !important;width:1280px;height:auto;border-radius:0;box-shadow:none;overflow:visible;}
-  .slide{display:block !important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page;animation:none !important;
+  #stage{position:static;transform:none !important;width:1152px;height:auto;border-radius:0;box-shadow:none;overflow:visible;}
+  .slide{display:block !important;position:relative;width:1152px;height:798px;page-break-after:always;break-after:page;animation:none !important;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;}
   .slide:last-child{page-break-after:auto;break-after:auto;}
 }
@@ -174,13 +174,13 @@ img{display:block;}
 <body>
 
 <header id="topbar">
-  <a class="tbtn home" href="../../" title="Portal HOME — JuGu 업무 포털로 돌아가기">🏠 <span class="lbl">Portal HOME</span></a>
+  <a class="tbtn home" href="../../" title="Portal HOME — env 업무 포털로 돌아가기">🏠 <span class="lbl">Portal HOME</span></a>
   <div class="brand">
     <div class="mark">RA7</div>
-    <div class="ttl">2027년 위험성 정기평가 근무자 안전교육<small>10장 공식 PPT · 13개 구역 2,663건 · 법정 리스크 · 근무자 5원칙 · E-ENGINE·IRP</small></div>
+    <div class="ttl">2027년 위험성 정기평가 근무자 안전교육<small>10장 공식 PPT · 수비올 공식 양식 · 13개 구역 2,663건 · 법정 리스크 · 근무자 5원칙</small></div>
   </div>
   <div class="sp"></div>
-  <a class="tbtn opt" id="btnBriefing" href="../" title="BRIEFING — 브리핑 덱 목록으로 돌아가기 (../)">← <span class="lbl">BRIEFING</span></a>
+  <a class="tbtn opt" id="btnBriefing" href="../" title="BRIEFING — IWAP 10장 브리핑으로 돌아가기 (../)">← <span class="lbl">BRIEFING</span></a>
   <a class="tbtn em" id="btnIrp" href="../../irp/" target="_blank" rel="noopener" title="⚠ IRP 지능형 위험성평가 — 새 탭으로 열기 (../../irp/)">⚠ <span class="lbl">IRP 위험성평가</span><span class="lbl-xs">IRP</span></a>
   <a class="tbtn cy" id="btnPptx" href="./2027_위험성_정기평가_근무자_교육.pptx" download title="10장 공식 PPTX 다운로드 — 2027_위험성_정기평가_근무자_교육.pptx">⬇ <span class="lbl">PPTX 다운로드</span><span class="lbl-xs">PPTX</span></a>
   <button class="tbtn opt" id="btnZoom" type="button" title="현재 슬라이드 확대 보기 (Z)">🔍 <span class="lbl">확대</span></button>
@@ -192,44 +192,44 @@ img{display:block;}
 <main id="viewport">
 <div id="stage">
 
-  <section class="slide active" data-no="1" tabindex="0" role="button" aria-label="1장 2027년 위험성 정기평가 근무자 안전교육 — 클릭하면 확대">
-    <img src="./assets/slide-1.webp" alt="1장 — 2027년 위험성 정기평가 근무자 안전교육 (COVER · RA-2027-W01)" draggable="false">
+  <section class="slide active" data-no="1" tabindex="0" role="button" aria-label="1장 — 2027년 위험성 정기평가 근무자 안전교육. 13개 구역 · 2,663건 위험요인 · 개선대책 9,996건 · 고위험 70건. 2027 · 3가지 약속(참여 · 공유 · 기록). “평가는 기록으로, 현장은 습관으로.” — 클릭하면 확대">
+    <img src="./assets/slide-1.webp" alt="1장 — 2027년 위험성 정기평가 근무자 안전교육. 13개 구역 · 2,663건 위험요인 · 개선대책 9,996건 · 고위험 70건. 2027 · 3가지 약속(참여 · 공유 · 기록). “평가는 기록으로, 현장은 습관으로.”" draggable="false">
   </section>
 
-  <section class="slide" data-no="2" tabindex="0" role="button" aria-label="2장 2027년 위험성평가 — 근무자가 참여하고 공유받는 제도로 — 클릭하면 확대">
-    <img src="./assets/slide-2.webp" alt="2장 — 2027년 위험성평가 — 근무자가 참여하고 공유받는 제도로 (WHAT CHANGED)" draggable="false">
+  <section class="slide" data-no="2" tabindex="0" role="button" aria-label="2장 — 2027년 위험성평가 개정: 개정 산업안전보건법 §36 사업주의 4가지 의무(실시 · 근로자 참여 · 근로자 공유 · 기록·보존), 시행 일정(2026. 6. 1 · 2026. 11. 4 · 2027. 1. 1 · 2028. 1. 1), 평가 3종 + 상시평가. — 클릭하면 확대">
+    <img src="./assets/slide-2.webp" alt="2장 — 2027년 위험성평가 개정: 개정 산업안전보건법 §36 사업주의 4가지 의무(실시 · 근로자 참여 · 근로자 공유 · 기록·보존), 시행 일정(2026. 6. 1 · 2026. 11. 4 · 2027. 1. 1 · 2028. 1. 1), 평가 3종 + 상시평가." draggable="false">
   </section>
 
-  <section class="slide" data-no="3" tabindex="0" role="button" aria-label="3장 2027 법정 리스크 — 과태료 최대 1,000만 원 · 형사책임 — 클릭하면 확대">
-    <img src="./assets/slide-3.webp" alt="3장 — 2027 법정 리스크 — 과태료 최대 1,000만 원 · 형사책임 (LEGAL RISK)" draggable="false">
+  <section class="slide" data-no="3" tabindex="0" role="button" aria-label="3장 — 2027 법정 리스크: 위험성평가 의무 위반 과태료(개정 별표 35 — 미실시 500 / 700 / 1,000만 원 등), 중대재해처벌법 §6 형사책임, 형식적 평가가 형사책임으로 이어지는 경로, 자주 놓치는 5가지. — 클릭하면 확대">
+    <img src="./assets/slide-3.webp" alt="3장 — 2027 법정 리스크: 위험성평가 의무 위반 과태료(개정 별표 35 — 미실시 500 / 700 / 1,000만 원 등), 중대재해처벌법 §6 형사책임, 형식적 평가가 형사책임으로 이어지는 경로, 자주 놓치는 5가지." draggable="false">
   </section>
 
-  <section class="slide" data-no="4" tabindex="0" role="button" aria-label="4장 2026 정기평가 — 13개 구역 · 2,663건 · 개선대책 9,996건 — 클릭하면 확대">
-    <img src="./assets/slide-4.webp" alt="4장 — 2026 정기평가 — 13개 구역 · 2,663건 · 개선대책 9,996건 (OUR DATA)" draggable="false">
+  <section class="slide" data-no="4" tabindex="0" role="button" aria-label="4장 — 2026 정기평가 결과: 2,663 위험요인 · 9,996 개선대책 · 평균 위험도 3.3 · 고위험 70건, 13개 구역 위험지수 순위(폐수 약품탱크 37 · 화학물질 저장소 30 · 스크러버·진공펌프 25), 위험도 분포, 5대 위험 분류. — 클릭하면 확대">
+    <img src="./assets/slide-4.webp" alt="4장 — 2026 정기평가 결과: 2,663 위험요인 · 9,996 개선대책 · 평균 위험도 3.3 · 고위험 70건, 13개 구역 위험지수 순위(폐수 약품탱크 37 · 화학물질 저장소 30 · 스크러버·진공펌프 25), 위험도 분포, 5대 위험 분류." draggable="false">
   </section>
 
-  <section class="slide" data-no="5" tabindex="0" role="button" aria-label="5장 고위험 70건 — 절반은 사람 추락, 12점 9건은 전부 화학·가스 — 클릭하면 확대">
-    <img src="./assets/slide-5.webp" alt="5장 — 고위험 70건 — 절반은 사람 추락, 12점 9건은 전부 화학·가스 (HIGH-RISK 70)" draggable="false">
+  <section class="slide" data-no="5" tabindex="0" role="button" aria-label="5장 — 고위험 70건 분석: 공정별(폐수 49 · 대기 12 · 화학물질 7 · 가스 2), 위험 유형별(사람 추락 28 · 기구 낙하·전도 16 · 중량물 15 · 끼임·감김 4), 개선대책 557건, 현장에서 가장 많은 고위험 4가지와 대책 예시. — 클릭하면 확대">
+    <img src="./assets/slide-5.webp" alt="5장 — 고위험 70건 분석: 공정별(폐수 49 · 대기 12 · 화학물질 7 · 가스 2), 위험 유형별(사람 추락 28 · 기구 낙하·전도 16 · 중량물 15 · 끼임·감김 4), 개선대책 557건, 현장에서 가장 많은 고위험 4가지와 대책 예시." draggable="false">
   </section>
 
-  <section class="slide" data-no="6" tabindex="0" role="button" aria-label="6장 작업 전 현장 실행 5단계 — ONE WORK → CAPA — 클릭하면 확대">
-    <img src="./assets/slide-6.webp" alt="6장 — 작업 전 현장 실행 5단계 — ONE WORK → CAPA (FIELD FLOW)" draggable="false">
+  <section class="slide" data-no="6" tabindex="0" role="button" aria-label="6장 — 작업 전 현장 실행 5단계: ONE WORK → SMART TBM → WORK PERMIT → LOTO 7단계 → CAPA. 각 단계 근무자가 할 일과 STOP 기준. — 클릭하면 확대">
+    <img src="./assets/slide-6.webp" alt="6장 — 작업 전 현장 실행 5단계: ONE WORK → SMART TBM → WORK PERMIT → LOTO 7단계 → CAPA. 각 단계 근무자가 할 일과 STOP 기준." draggable="false">
   </section>
 
-  <section class="slide" data-no="7" tabindex="0" role="button" aria-label="7장 마곡 사업장 근무자 핵심 행동 5원칙 — 클릭하면 확대">
-    <img src="./assets/slide-7.webp" alt="7장 — 마곡 사업장 근무자 핵심 행동 5원칙 (5 RULES)" draggable="false">
+  <section class="slide" data-no="7" tabindex="0" role="button" aria-label="7장 — 마곡 사업장 근무자 핵심 행동 5원칙: 화학물질 · 밀폐공간 · LOTO 에너지 격리 · TBM 참여 · 아차사고·CAPA. — 클릭하면 확대">
+    <img src="./assets/slide-7.webp" alt="7장 — 마곡 사업장 근무자 핵심 행동 5원칙: 화학물질 · 밀폐공간 · LOTO 에너지 격리 · TBM 참여 · 아차사고·CAPA." draggable="false">
   </section>
 
-  <section class="slide" data-no="8" tabindex="0" role="button" aria-label="8장 위험성평가에 근무자로 참여하기 — 참여 · 공유 · 기록 — 클릭하면 확대">
-    <img src="./assets/slide-8.webp" alt="8장 — 위험성평가에 근무자로 참여하기 — 참여 · 공유 · 기록 (YOUR ROLE)" draggable="false">
+  <section class="slide" data-no="8" tabindex="0" role="button" aria-label="8장 — 위험성평가에 근무자로 참여하기: 근로자 참여 4단계, 공유받을 것 & 남는 기록(3년 보존), 공유 누락은 곧 위반입니다, 오늘부터 이렇게 참여합니다. — 클릭하면 확대">
+    <img src="./assets/slide-8.webp" alt="8장 — 위험성평가에 근무자로 참여하기: 근로자 참여 4단계, 공유받을 것 & 남는 기록(3년 보존), 공유 누락은 곧 위반입니다, 오늘부터 이렇게 참여합니다." draggable="false">
   </section>
 
-  <section class="slide" data-no="9" tabindex="0" role="button" aria-label="9장 내 담당 구역 위험요인 — 스마트폰으로 10초 안에 확인 — 클릭하면 확대">
-    <img src="./assets/slide-9.webp" alt="9장 — 내 담당 구역 위험요인 — 스마트폰으로 10초 안에 확인 (DIGITAL LINK · E-ENGINE · IRP)" draggable="false">
+  <section class="slide" data-no="9" tabindex="0" role="button" aria-label="9장 — 디지털 연계: 스마트폰으로 IRP(/env/irp/) · SUVIOL E-ENGINE(/env/e-engine/)에서 내 담당 구역 위험요인 10초 확인, 15대 위험 안전교육 15편. — 클릭하면 확대">
+    <img src="./assets/slide-9.webp" alt="9장 — 디지털 연계: 스마트폰으로 IRP(/env/irp/) · SUVIOL E-ENGINE(/env/e-engine/)에서 내 담당 구역 위험요인 10초 확인, 15대 위험 안전교육 15편." draggable="false">
   </section>
 
-  <section class="slide" data-no="10" tabindex="0" role="button" aria-label="10장 감사합니다 — 클릭하면 확대">
-    <img src="./assets/slide-10.webp" alt="10장 — 감사합니다 (CLOSING)" draggable="false">
+  <section class="slide" data-no="10" tabindex="0" role="button" aria-label="10장 — 감사합니다. 2027년 위험성 정기평가 — 내 구역의 위험요인을 알고, 참여하고, 지키겠습니다. 오늘의 약속. — 클릭하면 확대">
+    <img src="./assets/slide-10.webp" alt="10장 — 감사합니다. 2027년 위험성 정기평가 — 내 구역의 위험요인을 알고, 참여하고, 지키겠습니다. 오늘의 약속." draggable="false">
   </section>
 
 </div>
@@ -239,13 +239,13 @@ img{display:block;}
   <button class="nav" id="btnPrev" type="button">◀ 이전</button>
   <div id="dots"></div>
   <span id="counter">01 / 10</span>
-  <span class="ver-badge" id="env-deck-ver" title="BRIEFING DECK v5.4" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(120,180,255,.35);border-radius:99px;color:#7dd3fc;margin:0 4px">v5.4</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
+  <span class="ver-badge" id="env-deck-ver" title="BRIEFING DECK v6.0 · 수비올 공식 양식" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;line-height:1;padding:2px 6px;border:1px solid rgba(120,180,255,.35);border-radius:99px;color:#7dd3fc;margin:0 4px">v6.0</span><span id="hint"><b>← →</b> 이동 · <b>클릭/Z</b> 확대 · <b>F</b> 전체화면 · 모바일 스와이프</span>
   <button class="nav" id="btnNext" type="button">다음 ▶</button>
 </footer>
 
 <div id="zoom" role="dialog" aria-modal="true" aria-label="슬라이드 확대 보기" aria-hidden="true">
   <div class="zm-bar">
-    <span class="zm-ttl"><b id="zmNo">1 / 10</b><span id="zmName">2027년 위험성 정기평가 근무자 안전교육</span><small id="zmSize">100% = 1920×1080 원본</small></span>
+    <span class="zm-ttl"><b id="zmNo">1 / 10</b><span id="zmName">2027년 위험성 정기평가 근무자 안전교육</span><small id="zmSize">100% = 1920×1330 원본</small></span>
     <span class="zm-sp"></span>
     <button class="zm-btn em" id="zmActual" type="button" title="화면 맞춤 ↔ 100% 원본 크기 (Z)">🔍 100% 원본 크기</button>
     <button class="zm-btn x" id="zmPrev" type="button" aria-label="이전 슬라이드">◀</button>
@@ -293,12 +293,12 @@ img{display:block;}
   var zmActual = document.getElementById('zmActual');
   var zoomOpen = false, zoomActual = false;
 
-  var NAMES = ['2027년 위험성 정기평가 근무자 안전교육', '2027년 위험성평가 — 근무자가 참여하고 공유받는 제도로', '2027 법정 리스크 — 과태료 최대 1,000만 원 · 형사책임', '2026 정기평가 — 13개 구역 · 2,663건 · 개선대책 9,996건', '고위험 70건 — 절반은 사람 추락, 12점 9건은 전부 화학·가스', '작업 전 현장 실행 5단계 — ONE WORK → CAPA', '마곡 사업장 근무자 핵심 행동 5원칙', '위험성평가에 근무자로 참여하기 — 참여 · 공유 · 기록', '내 담당 구역 위험요인 — 스마트폰으로 10초 안에 확인', '감사합니다'];
+  var NAMES = ['2027년 위험성 정기평가 근무자 안전교육', '2027년 위험성평가 — 근무자가 참여하고 공유받는 제도로', '2027 법정 리스크 — 과태료 최대 1,000만 원 · 형사책임', '2026 정기평가 — 13개 구역 · 2,663건 · 개선대책 9,996건', '고위험 70건 — 절반은 사람 추락, 12점 9건은 전부 화학·가스', '작업 전 현장 실행 5단계 — ONE WORK → CAPA', '마곡 사업장 근무자 핵심 행동 5원칙', '위험성평가에 근무자로 참여하기 — 참여 · 공유 · 기록', '내 담당 구역 위험요인 — 스마트폰으로 10초 안에 확인', '감사합니다 — 2027년 위험성 정기평가 근무자 안전교육'];
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function fit(){
     var vw = viewport.clientWidth, vh = viewport.clientHeight;
-    var s = Math.min((vw - 24) / 1280, (vh - 24) / 720);
+    var s = Math.min((vw - 24) / 1152, (vh - 24) / 798);
     if (!isFinite(s) || s <= 0) s = 1;
     stage.style.transform = 'translate(-50%,-50%) scale(' + s.toFixed(4) + ')';
   }

@@ -16,13 +16,13 @@
   --navy:#0b2239; --navy-2:#123c53;
   --bg:#f4f7fa; --bg2:#eaf0f6; --panel:#ffffff; --panel2:#f7fafc; --panel3:#eef4f9;
   --line:#dbe5ee; --line2:#c3d3e1;
-  --ink:#0a1e31; --dim:#5b7286; --dim2:#8298aa;
+  --ink:#0a1e31; --dim:#5b7286; --dim2:#56697c;
   --em:#0f9d76; --em-d:#0b7a5b; --em-bg:rgba(15,157,118,.10); --em-line:rgba(15,157,118,.32);
   --navyink:#0b2239; --navybg:#0b2239; --navyon:#ffffff;
-  --crit:#d63c3c; --crit-bg:rgba(214,60,60,.10);
-  --warn:#c07a08; --warn-bg:rgba(192,122,8,.12);
+  --crit:#b82c2c; --crit-bg:rgba(214,60,60,.10);
+  --warn:#9b5f05; --warn-bg:rgba(192,122,8,.12);
   --watch:#0e7f8c; --watch-bg:rgba(14,127,140,.10);
-  --norm:#6b7f92; --norm-bg:rgba(107,127,146,.10);
+  --norm:#52667a; --norm-bg:rgba(107,127,146,.10);
   --shadow:0 8px 24px rgba(11,34,57,.07);
   --top:rgba(255,255,255,.9);
   --sans:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
@@ -103,7 +103,7 @@ html[data-theme="dark"] .navitem.on{color:var(--em)}
   padding:9px 13px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;
   transition:transform .06s ease, background .15s}
 .btn:active{transform:scale(.985)}
-.btn.primary{background:var(--em);border-color:var(--em);color:#fff}
+.btn.primary{background:var(--em-d);border-color:var(--em-d);color:#fff}
 .btn.primary:hover{background:var(--em-d)}
 .btn.navy{background:var(--navybg);border-color:var(--navybg);color:var(--navyon)}
 .btn.ghost{background:transparent}
@@ -656,6 +656,9 @@ html[data-theme="dark"] .eq-mark{background:rgba(250,204,21,.3);color:#fff}
 .eq-sheet textarea{flex:1;margin:9px 14px;min-height:220px;border:1px solid var(--line2);border-radius:10px;background:var(--panel2);color:var(--ink);padding:10px 11px;font-size:12.6px;line-height:1.6;resize:vertical}
 .eq-sheet-ft{display:flex;gap:8px;padding:0 14px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap}
 
+
+/* v2.2 WCAG AA — 라이트 테마 잔여 텍스트 명도 보정 */
+html:not([data-theme="dark"]) .dline .dd[style*="#d63c3c"]{color:#b02626 !important}
 </style>
 <style id="env-mobile-a11y">
 /* 2026-12-27 · P2-1 모바일 터치 영역 44px · P3 소형 텍스트 가독성 보정 */

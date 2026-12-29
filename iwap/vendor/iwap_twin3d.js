@@ -4209,11 +4209,13 @@ var TW = (function () {
           '<div class="tw-oshud" id="tw-oshud" aria-hidden="true"></div>' +
           '<div class="tw-badge" id="tw-badge"><b>3D</b><span>초기화 중…</span></div>' +
           '<div class="tw-hint">드래그 회전 · 휠/핀치 확대 · 우클릭/Shift+드래그 이동 · 설비 탭 → 상세 팝업</div>' +
+          '<div class="tw-grade" data-testid="iwap-3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L3</b> 사진·자료 기반 개략 배치 모델</div>' +
         '</div>' +
         /* IES HUD는 스테이지 밖(같은 스태킹 컨텍스트)에 두어 설비 상세팝업(tw-hud, z-index:6)보다 위(z-index:8)에 뜨고 버튼이 가려지지 않게 한다 */
         '<div class="tw-ieshud" id="tw-ieshud" aria-live="polite"></div>' +
         '<div class="tw-hud empty" id="tw-hud"></div>' +
       '</div>' +
+      '<div class="tw-grade-note" data-testid="iwap-3d-notice">본 화면은 운영정보 이해를 위한 시각화 모델입니다. 별도 표기된 실측 자료가 없는 형상과 배치는 개략 표현이며, 실제 치수·시공 위치·배관 경로를 보증하지 않습니다.</div>' +
       '<div class="tw-legend"><span><i class="n"></i>정상 (청록)</span><span><i class="c"></i>주의 (황색)</span><span><i class="w"></i>경고·위험 · 임계 도달 임박 (적색 점멸)</span><span><i class="u"></i>계측 없음</span></div>' +
       '</div></section>';
     var _iesPanel = (typeof iesMechPanelHtml === 'function') ? iesMechPanelHtml() : '';

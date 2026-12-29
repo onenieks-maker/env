@@ -719,6 +719,9 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .eq-row .eq-item{flex:1 1 auto;min-width:0}
 .eq-3dbtn{flex:none;min-width:44px;padding:0 8px;border-radius:10px;border:1px solid var(--blue-line);background:rgba(108,171,255,.12);color:#cfe4ff;font-size:11px;font-weight:800;white-space:nowrap}
 .eq-3dbtn:hover{border-color:var(--yellow);color:#fff}
+
+.ee3d-grade-note{margin-top:6px;font-size:11.5px;line-height:1.5;color:var(--dim)}
+#stage3d .hud .chip b{display:inline-flex;align-items:center;padding:1px 5px;border-radius:5px;background:var(--yellow);color:#1b1500;font-family:var(--mono);font-weight:900;margin-right:3px}
 </style>
 </head>
 <body class="locked">
@@ -1691,12 +1694,13 @@ function homeView(){
   h += '<div class="stage3d" id="stage3d">'
     + '<canvas id="ee3dCanvas" tabindex="0" aria-label="SUVIOL E-ENGINE 3D 마곡 토탈 뷰 — 드래그 회전, 휠 확대, 건물·설비 클릭 시 구역 포커스"></canvas>'
     + '<canvas class="fb2d" id="ee3dFb" aria-label="2D 대체 화면"></canvas>'
-    + '<div class="hud"><span class="chip y">SUVIOL 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span><span class="chip">운영 데이터 연계형 3D 공정 모델(도식 배치)</span></div>'
+    + '<div class="hud"><span class="chip y">SUVIOL 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span><span class="chip">운영 데이터 연계형 3D 공정 모델(도식 배치)</span><span class="chip b" data-testid="ee3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L3</b> 사진·자료 기반 개략 배치 모델</span></div>'
     + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset" data-testid="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-suviol-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button></div>'
     + '<div class="hint3d" id="ee3dHint">구역 탭 · <b>W1동</b>·<b>SLC동</b>·<b>폐수</b>·<b>가스·화학</b>·<b>설비</b> 클릭 → 카메라 포커스 + 아래 <b>설비/구역 인스펙터</b>에 실데이터 표시 · 상태 링: <b style="color:#22e58a">정상</b>/<b style="color:#ffd23f">주의</b>/<b style="color:#ff4a5c">위험</b>/<b style="color:#8498bd">미확인</b></div>'
     + '<div class="badge3d" id="ee3dBadge">3D · Three.js</div>'
     + '</div>';
   /* ── 층별 도면(2D CAD) — 3D 마곡 토탈 뷰 바로 아래 (대표님 지시) ── */
+  h += '<div class="ee3d-grade-note" data-testid="ee3d-grade-note">본 화면은 운영정보 이해를 위한 시각화 모델입니다. 별도 표기된 실측 자료가 없는 형상과 배치는 개략 표현이며, 실제 치수·시공 위치·배관 경로를 보증하지 않습니다.</div>';
   h += '<div class="flr-embed" id="flrEmbed" data-testid="flr-embed">' + ((__UI.flrBlockHtml) ? __UI.flrBlockHtml(S.flr || '6F', { embedded: true }) : '') + '</div>';
   /* 설비 단위 상태 매핑 18칩 — ChatGPT 협의: 기본 접힘(누르면 펼침) */
   h += '<div class="u3-panel" id="ee3dUnits" data-testid="ee3d-units">' + (__UI.eeUnitsToggleHtml ? __UI.eeUnitsToggleHtml(S.u3open) : '')
@@ -2846,6 +2850,103 @@ function refreshZoneUI(key){
   }catch(e){}
 }
 
+/* ═══ v2.2 성능 고도화 — 정적 메시 병합(재질 시그니처별) + 외곽선 병합. 드로우콜 절감, 설비 구분·피킹·펄스/흐름/상태링은 유지 ═══ */
+function eeBatchScene(T, scene, meshes, units, pulses, flows){
+  try{
+    scene.updateMatrixWorld(true);
+    var KEEP = new Set();
+    (pulses || []).forEach(function(p){ if(p && p.m) KEEP.add(p.m); });
+    (flows || []).forEach(function(f){ if(f && f.m){ KEEP.add(f.m); if(f.m.userData) f.m.userData._keep = true; } });
+    var lineObjs = [];
+    scene.traverse(function(o){ if(o && (o.isLineSegments || o.isLine) && o.type !== 'GridHelper'){ if(o.parent && o.parent.isMesh) lineObjs.push(o); } });
+    var buckets = new Map(), lineBuckets = new Map(), matCache = {};
+    var kept = [], removed = [];
+    var tmpN = new T.Matrix3(), v = new T.Vector3(), nv = new T.Vector3();
+    function _q(x, n){ return Math.round((x || 0) * n) / n; }
+    function _uniMat(key, mat){
+      if(matCache[key]) return matCache[key];
+      var transparent = !!mat.transparent;
+      var m = new T.MeshStandardMaterial({
+        color: 0xffffff, vertexColors: true,
+        roughness: _q(mat.roughness != null ? mat.roughness : 0.62, 4),
+        metalness: _q(mat.metalness != null ? mat.metalness : 0.25, 4),
+        transparent: transparent, opacity: transparent ? mat.opacity : 1,
+        side: mat.side, depthWrite: mat.depthWrite
+      });
+      m.emissive = new T.Color(0x000000); m.emissiveIntensity = 1;
+      m.onBeforeCompile = function(sh){
+        sh.vertexShader = 'attribute vec3 aEmissive;\nvarying vec3 vEmissive;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vEmissive = aEmissive;');
+        sh.fragmentShader = 'varying vec3 vEmissive;\n' + sh.fragmentShader.replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = vEmissive;');
+      };
+      m.customProgramCacheKey = function(){ return 'eeBatchUnified'; };
+      matCache[key] = m; return m;
+    }
+    meshes.forEach(function(m){
+      if(!m) return;
+      var mat = m.material;
+      if((m.userData && m.userData._keep) || (mat && KEEP.has(mat))){ kept.push(m); return; }
+      if(!m.isMesh || !m.geometry || !m.geometry.attributes || !m.geometry.attributes.position){ kept.push(m); return; }
+      if(!mat || !mat.isMeshStandardMaterial){ kept.push(m); return; }
+      var key = 'S|' + (mat.transparent ? ('t' + (mat.opacity != null ? mat.opacity.toFixed(2) : 1)) : 'op') + '|' + _q(mat.roughness, 4).toFixed(2) + '|' + _q(mat.metalness, 4).toFixed(2) + '|' + (mat.side || 0) + '|' + (mat.depthWrite ? 1 : 0);
+      var b = buckets.get(key);
+      if(!b){ b = { mat: mat, key: key, pos: [], nrm: [], col: [], emi: [], tag: [] }; buckets.set(key, b); }
+      var g = m.geometry; var src = g.index ? g.toNonIndexed() : g;
+      var pa = src.attributes.position, na = src.attributes.normal;
+      var cnt = pa.count;
+      tmpN.getNormalMatrix(m.matrixWorld);
+      var cc = mat.color || { r: 1, g: 1, b: 1 };
+      var em = mat.emissive || { r: 0, g: 0, b: 0 }; var ei = (mat.emissiveIntensity != null ? mat.emissiveIntensity : 1);
+      var er = em.r * ei, eg = em.g * ei, eb = em.b * ei;
+      for(var i = 0; i < cnt; i++){
+        v.fromBufferAttribute(pa, i).applyMatrix4(m.matrixWorld); b.pos.push(v.x, v.y, v.z);
+        if(na){ nv.fromBufferAttribute(na, i).applyMatrix3(tmpN).normalize(); b.nrm.push(nv.x, nv.y, nv.z); } else b.nrm.push(0, 1, 0);
+        b.col.push(cc.r, cc.g, cc.b); b.emi.push(er, eg, eb);
+      }
+      var tag = (m.userData && m.userData.unit) ? ('u:' + m.userData.unit) : ('z:' + ((m.userData && m.userData.zone) || ''));
+      var tris = Math.floor(cnt / 3);
+      for(var k = 0; k < tris; k++) b.tag.push(tag);
+      if(src !== g && src.dispose) src.dispose();
+      removed.push(m);
+    });
+    lineObjs.forEach(function(l){
+      var g = l.geometry; if(!g || !g.attributes || !g.attributes.position) return;
+      var lm = l.material || {};
+      var ch = (lm.color && lm.color.getHexString) ? lm.color.getHexString() : '6fb4ff';
+      var op = (lm.opacity != null ? lm.opacity : 0.35);
+      var key = ch + '|' + op.toFixed(2);
+      var b = lineBuckets.get(key);
+      if(!b){ b = { col: lm.color ? lm.color.getHex() : 0x6fb4ff, op: op, pos: [] }; lineBuckets.set(key, b); }
+      var pa = g.attributes.position;
+      for(var i = 0; i < pa.count; i++){ v.fromBufferAttribute(pa, i).applyMatrix4(l.matrixWorld); b.pos.push(v.x, v.y, v.z); }
+    });
+    removed.forEach(function(m){ if(m.parent) m.parent.remove(m); });
+    lineObjs.forEach(function(l){ if(l.parent) l.parent.remove(l); });
+    var merged = [];
+    buckets.forEach(function(b){
+      if(!b.pos.length) return;
+      var geo = new T.BufferGeometry();
+      geo.setAttribute('position', new T.Float32BufferAttribute(b.pos, 3));
+      geo.setAttribute('normal', new T.Float32BufferAttribute(b.nrm, 3));
+      geo.setAttribute('color', new T.Float32BufferAttribute(b.col, 3));
+      geo.setAttribute('aEmissive', new T.Float32BufferAttribute(b.emi, 3));
+      var mm = new T.Mesh(geo, _uniMat(b.key, b.mat)); mm.name = 'EE_BATCH'; mm.userData = { zone: '', faceTag: b.tag };
+      scene.add(mm); merged.push(mm);
+    });
+    lineBuckets.forEach(function(b){
+      if(!b.pos.length) return;
+      var geo = new T.BufferGeometry();
+      geo.setAttribute('position', new T.Float32BufferAttribute(b.pos, 3));
+      var ls = new T.LineSegments(geo, new T.LineBasicMaterial({ color: b.col, transparent: true, opacity: b.op }));
+      ls.name = 'EE_BATCH_LINE'; scene.add(ls);
+    });
+    meshes.length = 0;
+    kept.forEach(function(m){ meshes.push(m); });
+    merged.forEach(function(m){ meshes.push(m); });
+    var _cnt = { mesh: 0, sprite: 0, line: 0, points: 0 };
+    scene.traverse(function(o){ if(o.isSprite) _cnt.sprite++; else if(o.isPoints) _cnt.points++; else if(o.isLineSegments || o.isLine) _cnt.line++; else if(o.isMesh) _cnt.mesh++; });
+    window.__EE_BATCH = { before: removed.length, after: merged.length, kept: kept.length, buckets: buckets.size, lines: lineBuckets.size, cnt: _cnt };
+  } catch(e){ try{ console.warn('eeBatchScene', e && e.message); }catch(e2){} }
+}
 function buildScene(T, scene){
   var meshes = [], pulses = [], flows = [], detailLabels = [], zoneLabels = [];
   var units = [], geoCache = {};
@@ -3240,12 +3341,14 @@ function buildScene(T, scene){
     var rm = new T.MeshBasicMaterial({ color: 0x8498bd, transparent: true, opacity: 0.9 });
     var ringM = new T.Mesh(new T.TorusGeometry(rr, 0.08, 6, 40), rm);
     ringM.rotation.x = Math.PI / 2; ringM.position.set(u.x, 0.16, u.z);
-    ringM.userData.unit = u.id; ringM.userData.zone = u.zone;
+    ringM.userData.unit = u.id; ringM.userData.zone = u.zone; ringM.userData._keep = true;
     scene.add(ringM); meshes.push(ringM);
     u.ring = ringM; u.ringMat = rm;
   });
 
-  return { meshes: meshes, pulses: pulses, flows: flows, detailLabels: detailLabels, zoneLabels: zoneLabels, units: units };
+  try{ eeBatchScene(T, scene, meshes, units, pulses, flows); }catch(eB){}
+  var __bt = window.__EE_BATCH || null;
+  return { meshes: meshes, pulses: pulses, flows: flows, detailLabels: detailLabels, zoneLabels: zoneLabels, units: units, batch: __bt };
 }
 
 function focusScaled(k, aspect){
@@ -3654,7 +3757,9 @@ function init3D(){
         var r = canvas.getBoundingClientRect(); var nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = -(((e.clientY - r.top) / r.height) * 2 - 1);
         var ray = new T.Raycaster(); ray.setFromCamera({ x: nx, y: ny }, camera);
         var hits = ray.intersectObjects(T3.meshes, false);
-        if(hits && hits.length){ var hitO = hits[0].object; var uid = hitO.userData && hitO.userData.unit; var z = hitO.userData && hitO.userData.zone; if (uid) { focusUnit(uid); } else if (z && ZONE_FOCUS[z]) focusZone(z); }
+        if(hits && hits.length){ var hitO = hits[0].object; var uid = hitO.userData && hitO.userData.unit; var z = hitO.userData && hitO.userData.zone;
+          if (hitO.userData && hitO.userData.faceTag){ var ftag = hitO.userData.faceTag[hits[0].faceIndex]; if (ftag){ if (ftag.indexOf('u:') === 0) uid = ftag.slice(2); else if (ftag.indexOf('z:') === 0) z = ftag.slice(2) || ''; } }
+          if (uid) { focusUnit(uid); } else if (z && ZONE_FOCUS[z]) focusZone(z); }
       }catch(er){}
     }
     function onWheel(e){ if(!T3) return; e.preventDefault(); eeStopTour(); T3.goal = null; T3.dist = Math.max(14, Math.min(120, T3.dist * (1 + (e.deltaY > 0 ? 0.08 : -0.08)))); }
@@ -6320,6 +6425,7 @@ ACTS['lab-new-day'] = ACTS['lab-new'];
 <script src="./assets/supabase.min.js"></script>
 <script src="./modules/ee-cloud.js"></script>
 <script src="./modules/ee-dev.js"></script>
+<script src="./modules/ee-simops.js"></script>
 <script id="env-tiny-font-boost">
 /* P3: 모바일에서 11px 미만 본문 텍스트를 11px 로 보정(초기·동적 렌더·해제 후 재스캔, SVG text 포함) */
 (function () {

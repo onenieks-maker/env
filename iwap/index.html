@@ -33,13 +33,13 @@ try { var t0 = localStorage.getItem('iwap.v2.theme'); document.documentElement.s
 :root{
   --bg:#F2F6FA; --bg2:#E7EEF5; --panel:#FFFFFF; --panel2:#F7FAFC; --panel3:#EEF4F8;
   --line:#D9E4EE; --line2:#BCCEDF; --grid:rgba(14,60,80,.08);
-  --tx:#0F2433; --tx2:#48607A; --tx3:#748AA0; --tx-inv:#FFFFFF;
-  --acc:#0D7377; --acc2:#0891B2; --acc3:#06B6D4; --acc-soft:rgba(8,145,178,.10); --acc-line:rgba(8,145,178,.35);
+  --tx:#0F2433; --tx2:#48607A; --tx3:#55687E; --tx-inv:#FFFFFF;
+  --acc:#0D7377; --acc2:#0E7490; --acc3:#06B6D4; --acc-soft:rgba(8,145,178,.10); --acc-line:rgba(8,145,178,.35);
   --grad:linear-gradient(135deg,#0D7377 0%,#0891B2 100%);
   --grad-soft:linear-gradient(135deg,rgba(13,115,119,.10),rgba(8,145,178,.08));
-  --ok:#059669; --ok-bg:#ECFDF5; --ok-line:#6EE7B7; --ok-tx:#065F46;
-  --cau:#D97706; --cau-bg:#FFF7E6; --cau-line:#FCD34D; --cau-tx:#92400E;
-  --warn:#EA580C; --warn-bg:#FFF1E8; --warn-line:#FDBA74; --warn-tx:#9A3412;
+  --ok:#047857; --ok-bg:#ECFDF5; --ok-line:#6EE7B7; --ok-tx:#065F46;
+  --cau:#B45309; --cau-bg:#FFF7E6; --cau-line:#FCD34D; --cau-tx:#92400E;
+  --warn:#C2410C; --warn-bg:#FFF1E8; --warn-line:#FDBA74; --warn-tx:#9A3412;
   --dan:#DC2626; --dan-bg:#FEF2F2; --dan-line:#FCA5A5; --dan-tx:#991B1B;
   --unk:#64748B; --unk-bg:#F1F5F9; --unk-line:#CBD5E1; --unk-tx:#475569;
   --shadow:0 1px 2px rgba(15,36,51,.05),0 8px 24px -14px rgba(15,36,51,.18);
@@ -1620,6 +1620,11 @@ body.present .gather-card{position:fixed;right:12px;top:66px;width:min(470px,cal
 .hub-sel select{min-height:32px;border:1px solid var(--line2);border-radius:8px;padding:2px 6px;background:var(--panel);color:var(--tx);font-size:11.5px}
 .hub-empty{font-size:12px;color:var(--tx2);text-align:center;padding:8px 4px}
 @media(max-width:1180px){.hub-top-lbl{display:none}}
+
+.tw-grade{position:absolute;right:10px;bottom:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(8,26,40,.82);border:1px solid rgba(125,211,252,.5);color:#e6f6ff;font-size:11px;font-weight:700;line-height:1.2}
+.tw-grade b{display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;background:#f6ad55;color:#2b1600;font-family:var(--mono,monospace);font-size:11px;font-weight:900}
+.tw-grade-note{margin-top:5px;font-size:11px;line-height:1.5;color:var(--tx3)}
+@media(max-width:640px){.tw-grade{right:6px;bottom:44px;font-size:10.5px}}
 </style>
 <style id="iwap-extra-css">
 .ex-card[data-act]{cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .12s}
@@ -5235,7 +5240,7 @@ function phTone(v) {
   if (v == null || isNaN(v)) return null;
   if (v < 6.5) return {label: '산성', color: '#DC2626'};
   if (v < 6.9) return {label: '약산성', color: '#EA580C'};
-  if (v <= 8.0) return {label: '중성', color: '#059669'};
+  if (v <= 8.0) return {label: '중성', color: '#047857'};
   if (v <= 8.6) return {label: '약알칼리', color: '#0891B2'};
   return {label: '알칼리', color: '#6366F1'};
 }

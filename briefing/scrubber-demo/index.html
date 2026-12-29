@@ -592,7 +592,9 @@ footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line)}
         <div class="v-overlay tl"><span class="state-pill dirty" id="statePill">세정 전 · 오염</span></div>
         <div class="v-overlay tr"><span class="b est" id="modeBadge">3D · Three.js</span></div>
         <div class="v-overlay bl">FRP 타워 단면 · PP 폴링 충진층 · 상부 스프레이 헤더 · 하부 순환수조</div>
+        <div class="v-grade" data-testid="scrubber-3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L4</b> 절차 시각화 모델 · 치수 비표기</div>
       </div>
+      <div class="v-grade-note" data-testid="scrubber-3d-notice">본 화면은 운영정보 이해를 위한 시각화 모델입니다. 별도 표기된 실측 자료가 없는 형상과 배치는 개략 표현이며, 실제 치수·시공 위치·배관 경로를 보증하지 않습니다.</div>
       <div class="state-btns" role="group" aria-label="세정 단계 선택" id="stateBtns">
         <button type="button" data-view="dirty" aria-pressed="true">세정 전<span>오염 · 막힘</span></button>
         <button type="button" data-view="cleaning" aria-pressed="false">순환 세정 중<span>약품 순환 · 발포</span></button>
@@ -55351,5 +55353,10 @@ else init();
   } catch (e) {}
 })();
 </script>
+<style id="v-grade-css">
+.v-grade{position:absolute;right:8px;bottom:8px;z-index:4;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:rgba(6,15,32,.85);border:1px solid rgba(255,210,63,.6);color:#f3f7ff;font-size:10.5px;font-weight:700;line-height:1.2}
+.v-grade b{display:inline-flex;align-items:center;padding:1px 5px;border-radius:5px;background:#ffd23f;color:#1b1500;font-family:var(--mono,ui-monospace,monospace);font-size:10.5px;font-weight:900}
+.v-grade-note{margin-top:6px;font-size:11px;line-height:1.5;color:#a9b8cc}
+</style>
 </body>
 </html>

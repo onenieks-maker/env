@@ -685,3 +685,9 @@ p { margin: 0; }
 .fac-inspector .fi-cell span { display: block; font-size: 10px; color: var(--muted, #9fb6d4); }
 .fac-inspector .fi-basis { margin-top: 6px; font-size: 10.5px; color: var(--muted, #9fb6d4); line-height: 1.5; }
 @media (max-width: 640px) { .fac-inspector .fi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fac-presets .tool-btn { min-height: 38px; } }
+
+/* v2.2 — 3D 현실화 등급 배지(L3) · 하단 고지 */
+.fac-grade{position:absolute;right:10px;bottom:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(8,22,44,.86);border:1px solid rgba(124,171,255,.55);color:#e8f2ff;font-size:11px;font-weight:700;line-height:1.2}
+.fac-grade b{display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;background:#ffd23f;color:#1b1500;font-family:var(--mono,monospace);font-size:11px;font-weight:900}
+.fac-grade-note{margin-top:5px;font-size:11px;line-height:1.5;color:#b9c8e4}
+@media(max-width:640px){.fac-grade{right:6px;bottom:44px;font-size:10.5px}}

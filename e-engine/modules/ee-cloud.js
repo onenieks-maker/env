@@ -25,12 +25,12 @@ var OVR_KEY = 'se_ee_override_v1';
 var ROLE_EMAILS = { 'admin@suviol.local': 'ADMIN', 'dp2@suviol.local': 'DP2' };
 var SYNC_KEYS = [
   'se_ee_work_v1', 'se_ee_tbm_v1', 'se_ee_permit_v1', 'se_ee_loto_v1', 'se_ee_capa_v1',
-  'se_ee_waste_v1', 'se_ee_check_v1', 'se_ee_override_v1', 'se_ee_labmaint_v1'
+  'se_ee_waste_v1', 'se_ee_check_v1', 'se_ee_override_v1', 'se_ee_labmaint_v1', 'eengine_simops_v1'
 ];
 var KEY_LABEL = {
   'se_ee_work_v1': 'ONE WORK', 'se_ee_tbm_v1': 'SMART TBM', 'se_ee_permit_v1': 'WORK PERMIT',
   'se_ee_loto_v1': 'LOTO 7단계', 'se_ee_capa_v1': 'CAPA', 'se_ee_waste_v1': '폐수 점검',
-  'se_ee_check_v1': '일일 체크리스트', 'se_ee_override_v1': '마스터 오버라이드', 'se_ee_labmaint_v1': '실험실 공사정비'
+  'se_ee_check_v1': '일일 체크리스트', 'se_ee_override_v1': '마스터 오버라이드', 'se_ee_labmaint_v1': '실험실 공사정비', 'eengine_simops_v1': 'SIMOPS 4D'
 };
 var POLL_MS = 25000;
 

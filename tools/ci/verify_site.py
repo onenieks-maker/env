@@ -261,10 +261,15 @@ def main():
        and 'id="gate-auth"' not in portal and 'function openAuth' not in portal,
        '포털: 대문 카드 안 아이디·비밀번호·SIGN IN 버튼 일체형 로그인 폼(type=submit · Enter 제출 지원 · 계정명 힌트 미노출 · 별도 비밀번호 오버레이 없음)')
     ok('persistSession: true' in portal and "storageKey: 'suviol.env.auth.v1'" in portal
-       and 'DP2_ALLOWED_HREFS' in portal and "DP2_ALLOWED_HREFS = ['./iwap/', './irp/']" in portal
+       and 'DP2_ALLOWED_HREFS' in portal and "DP2_ALLOWED_HREFS = ['./iwap/', './irp/', './e-engine/']" in portal
        and 'Array.prototype.forEach.call(items' in portal and 'li.parentNode.removeChild(li)' in portal
        and "event === 'SIGNED_OUT'" in portal,
-       '포털: Supabase 세션 유지(persistSession · getSession 복구 · onAuthStateChange) + DP2는 IWAP·IRP 2개 카드만 남기고 나머지 DOM 제거')
+       '포털: Supabase 세션 유지(persistSession · getSession 복구 · onAuthStateChange) + DP2는 IWAP·IRP·E-ENGINE 3개 카드만 남기고 나머지 DOM 제거')
+    ok("sw.querySelectorAll('.suite a.suviol[href]')" in portal and "suiteMeta.textContent = 'ENTERPRISE MODULES · 01'" in portal,
+       '포털: DP2 로그인 시 SUVIOL SUITE는 E-ENGINE 카드 1개만 유지(E-SUPERVISION·AI RULES 제거)')
+    _guard = open(os.path.join(ROOT, 'assets/env-auth-guard.js'), encoding='utf-8', errors='replace').read()
+    ok("DP2_ALLOWED = { iwap: 1, irp: 1, 'e-engine': 1 }" in _guard,
+       '인증 가드: DP2 허용 경로 iwap·irp·e-engine 3개(GitHub Pages 직접 접근 시에도 E-ENGINE 허용)')
     gate_js = portal.split('function playGateChime', 1)[1].split('function enterPortal', 1)[0] if 'function playGateChime' in portal else ''
     ok('function playGateChime' in portal and 'AudioContext' in portal and 'playGateChime();' in portal
        and 'setValueAtTime(0.30' in portal and "env:gate-chime" in portal and "'suit-flight'" in gate_js

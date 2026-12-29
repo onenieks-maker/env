@@ -1415,12 +1415,12 @@
      · 세션은 supabase-js(localStorage persistSession)가 유지하며 getSession / onAuthStateChange 로
        새로고침 후에도 로그인 세션을 복구한다.
      · 권한 분기: admin@suviol.local → ADMIN(전체 탭·폴더·카드),
-                  dp2@suviol.local  → DP2(IWAP·IRP 2개 카드만 남기고 나머지 카드·탭·모듈은 DOM에서 제거). */
+                  dp2@suviol.local  → DP2(IWAP·IRP·SUVIOL E-ENGINE 3개 카드만 남기고 나머지 카드·탭·모듈은 DOM에서 제거). */
   var SUPABASE_URL = 'https://wsyeldyjszjinhbbieyl.supabase.co';
   var SUPABASE_ANON_KEY = 'sb_publishable_FlBXNy5Py_G6BbibembMbA_s4k53EHf';
   var EMAIL_DOMAIN = '@suviol.local';
   var ROLE_BY_EMAIL = { 'admin@suviol.local': 'ADMIN', 'dp2@suviol.local': 'DP2' };
-  var DP2_ALLOWED_HREFS = ['./iwap/', './irp/'];
+  var DP2_ALLOWED_HREFS = ['./iwap/', './irp/', './e-engine/'];
   var MSG_INVALID = '아이디 또는 비밀번호가 일치하지 않습니다.';
 
   var gate = document.getElementById('gate');
@@ -1502,7 +1502,7 @@
     fitViewport();
   }
 
-  /* ── 권한 분기: ADMIN 전체 / DP2 는 IWAP·IRP 2개 카드만 (나머지는 DOM에서 제거해 노출·접근 차단) ── */
+  /* ── 권한 분기: ADMIN 전체 / DP2 는 IWAP·IRP·E-ENGINE 3개 카드만 (나머지는 DOM에서 제거해 노출·접근 차단) ── */
   function applyRole(role) {
     currentRole = role;
     document.documentElement.setAttribute('data-role', role);
@@ -1519,15 +1519,23 @@
       var el = document.getElementById(id);
       if (el && el.parentNode) el.parentNode.removeChild(el);
     });
-    /* 폴더 탭(JUGU·BRIEFING) + SUVIOL SUITE(E-ENGINE·E-SUPERVISION·AI RULES) 통째로 제거 */
+    /* 폴더 탭(JUGU·BRIEFING) 제거 — DP2는 탭 전환 없이 JUGU 단일 패널만 사용 */
     var sw = document.querySelector('.switcher');
-    if (sw && sw.parentNode) sw.parentNode.removeChild(sw);
+    var folders = sw ? sw.querySelector('.folders') : null;
+    if (folders && folders.parentNode) folders.parentNode.removeChild(folders);
+    /* SUVIOL SUITE — DP2에는 E-ENGINE 카드 1개만 남기고 E-SUPERVISION·AI RULES는 제거 */
+    if (sw) Array.prototype.forEach.call(sw.querySelectorAll('.suite a.suviol[href]'), function (a) {
+      var href = a.getAttribute('href');
+      if (DP2_ALLOWED_HREFS.indexOf(href) < 0 && a.parentNode) a.parentNode.removeChild(a);
+    });
+    var suiteMeta = sw ? sw.querySelector('.suite-meta') : null;
+    if (suiteMeta) suiteMeta.textContent = 'ENTERPRISE MODULES · 01';
     var tel = document.querySelector('.telemetry');
     if (tel && tel.parentNode) tel.parentNode.removeChild(tel);
     var kicker = document.querySelector('#panel-jugu .panel-kicker');
     if (kicker) kicker.textContent = 'CORE SOLUTIONS · 01 — 02';
     Array.prototype.forEach.call(document.querySelectorAll('.sysbar .sys-item'), function (el) {
-      if (el.textContent.replace(/\s+/g, ' ').trim() === '7 CORE MODULES') el.textContent = '2 MODULES';
+      if (el.textContent.replace(/\s+/g, ' ').trim() === '7 CORE MODULES') el.textContent = '3 MODULES';
     });
     var pj = document.getElementById('panel-jugu');
     if (pj) pj.hidden = false;

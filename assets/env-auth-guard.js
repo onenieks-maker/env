@@ -6,7 +6,7 @@
      Supabase Auth `/auth/v1/user` 에 access_token 으로 실제 사용자 조회(GET)한
      서버 응답의 email 로만 ADMIN / DP2 권한을 판정한다.
        - ADMIN: 전체 경로 허용
-       - DP2  : iwap/ · irp/ 두 경로만 허용 (서버 응답 이메일 기준)
+       - DP2  : iwap/ · irp/ · e-engine/ 세 경로만 허용 (서버 응답 이메일 기준)
    · 세션 없음 · 만료 · 토큰 위조(401/403) · 네트워크 실패 · 권한 밖 경로 →
      즉시 문서를 숨기고 /env/ 대문 로그인으로 되돌린다(fail-closed).
    · Pickle 미니앱(로컬 파일·오프라인)·localhost·127.0.0.1·file: 등
@@ -26,7 +26,7 @@
     var SUPABASE_URL = 'https://wsyeldyjszjinhbbieyl.supabase.co';
     var SUPABASE_ANON_KEY = 'sb_publishable_FlBXNy5Py_G6BbibembMbA_s4k53EHf';
     var ROLE_BY_EMAIL = { 'admin@suviol.local': 'ADMIN', 'dp2@suviol.local': 'DP2' };
-    var DP2_ALLOWED = { iwap: 1, irp: 1 };
+    var DP2_ALLOWED = { iwap: 1, irp: 1, 'e-engine': 1 };
     var VERIFY_TIMEOUT_MS = 9000;
 
     var seg = path.split('/');                       /* ['', 'env', 'iwap', ...] */

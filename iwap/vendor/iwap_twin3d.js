@@ -2161,6 +2161,7 @@ var TW = (function () {
   /* ============================================================ Three.js 3D Digital Twin Engine (T3) */
   /* 외부 CDN 0 — 로컬 번들(three.min.js r160 · GLTFLoader · GSAP) + models/*.glb(PBR) + 절차적 폴백 지오메트리 */
   var T3 = null;
+  var T3Color = function (v) { return new window.THREE.Color(v); };
   var T3_CACHE = {};
   var T3_MODELS = {
     tank: 'models/tank_rect.glb', react: 'models/tank_rect.glb', sludge: 'models/tank_rect.glb', outlet: 'models/tank_rect.glb',
@@ -2347,8 +2348,181 @@ var TW = (function () {
       accent: std(pal.accent, { metalness: 0.4, roughness: 0.32, envMapIntensity: 0.9, emissive: pal.accent, emissiveIntensity: 0.24 }),
       rail: std(pal.rail, { metalness: 0.25, roughness: 0.5, envMapIntensity: 0.6 }),
       dark: std(pal.dark, { metalness: 0.3, roughness: 0.58, envMapIntensity: 0.55 }),
-      beacon: std(0x2dd4bf, { metalness: 0.0, roughness: 0.3, emissive: 0x2dd4bf, emissiveIntensity: 1.25 })
+      beacon: std(0x2dd4bf, { metalness: 0.0, roughness: 0.3, emissive: 0x2dd4bf, emissiveIntensity: 1.25 }),
+      /* [P0 2026-12-30] 상세부 암부 메탈(0x64788e) 공용 재질 — 기존 t3AddDetail 의 md 클론과 동일 값 */
+      dmetal: std(0x64788e, { metalness: 0.6, roughness: 0.42, envMapIntensity: 1.15 })
     };
+    ctx.twPulse = { value: 0 };
+    ctx.twMats = t3BuildTwMats(ctx);
+  }
+
+  /* ============================================================ [P0 2026-12-30] IWAP 3D 드로우콜 최적화(278 → ≤150)
+     · 설비 정적 메시(몸체·상세·협잡물조)·배관(본관+이음+플랜지)·밸브를 재질 클래스별 단일 지오메트리로 병합
+     · 재질은 클래스당 1개(공유) — 설비별 알람색·선택 강조·IES·점멸·투명도는 정점 속성으로 표현해 기존 동작 그대로 유지
+       aTwCol(확산색) · aTwEm/aTwEmI(발광색·강도) · aTwEmA(점멸 진폭 × uTwPulse) · aTwOp(투명도) */
+  var T3_TW_DEF = {
+    concrete: { metalness: 0.04, roughness: 0.88, envMapIntensity: 0.35 },
+    metal:    { metalness: 0.62, roughness: 0.34, envMapIntensity: 1.15 },
+    accent:   { metalness: 0.40, roughness: 0.32, envMapIntensity: 0.90 },
+    rail:     { metalness: 0.25, roughness: 0.50, envMapIntensity: 0.60 },
+    dark:     { metalness: 0.30, roughness: 0.58, envMapIntensity: 0.55 },
+    dmetal:   { metalness: 0.60, roughness: 0.42, envMapIntensity: 1.15 },
+    beacon:   { metalness: 0.00, roughness: 0.30, envMapIntensity: 0.80 },
+    pipe:     { metalness: 0.40, roughness: 0.42, envMapIntensity: 0.80 },
+    flange:   { metalness: 0.65, roughness: 0.32, envMapIntensity: 1.15 }
+  };
+  function t3AttrMat(T, def, pulse) {
+    var m = new T.MeshStandardMaterial({ color: 0xffffff, metalness: def.metalness, roughness: def.roughness, envMapIntensity: def.envMapIntensity });
+    m.name = 'twAttr';
+    m.onBeforeCompile = function (sh) {
+      sh.uniforms.uTwPulse = pulse;
+      sh.vertexShader = 'attribute vec3 aTwCol;\nattribute vec3 aTwEm;\nattribute float aTwEmI;\nattribute float aTwEmA;\nattribute float aTwOp;\nvarying vec3 vTwCol;\nvarying vec3 vTwEm;\nvarying float vTwEmI;\nvarying float vTwEmA;\nvarying float vTwOp;\n' +
+        sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvTwCol = aTwCol; vTwEm = aTwEm; vTwEmI = aTwEmI; vTwEmA = aTwEmA; vTwOp = aTwOp;');
+      sh.fragmentShader = 'uniform float uTwPulse;\nvarying vec3 vTwCol;\nvarying vec3 vTwEm;\nvarying float vTwEmI;\nvarying float vTwEmA;\nvarying float vTwOp;\n' +
+        sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n\tdiffuseColor.rgb *= vTwCol;')
+          .replace('#include <map_fragment>', '#include <map_fragment>\n\tdiffuseColor.a *= vTwOp;')
+          .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance = vTwEm * (vTwEmI + vTwEmA * uTwPulse);');
+    };
+    m.customProgramCacheKey = function () { return 'twAttr'; };
+    return m;
+  }
+  function t3BuildTwMats(ctx) {
+    var T = window.THREE, out = {};
+    for (var k in T3_TW_DEF) out[k] = t3AttrMat(T, T3_TW_DEF[k], ctx.twPulse);
+    return out;
+  }
+  function t3Linear(hex) { var c = new window.THREE.Color(hex); return [c.r, c.g, c.b]; }
+  /* 여러 메시의 지오메트리를 하나로 병합 — 정점 속성(위치·법선·UV·aTw*)과 삼각형별 설비ID(triU) 생성 */
+  function t3MergeParts(parts) {
+    var T = window.THREE, i, k, j, t;
+    parts = (parts || []).filter(function (p) { return p && p.geo && p.geo.attributes && p.geo.attributes.position; });
+    var totalV = 0, totalI = 0;
+    for (i = 0; i < parts.length; i++) { var g0 = parts[i].geo; totalV += g0.attributes.position.count; totalI += g0.index ? g0.index.count : g0.attributes.position.count; }
+    var posA = new Float32Array(totalV * 3), norA = new Float32Array(totalV * 3), uvA = new Float32Array(totalV * 2);
+    var colA = new Float32Array(totalV * 3), emA = new Float32Array(totalV * 3), emIA = new Float32Array(totalV), emAA = new Float32Array(totalV), opA = new Float32Array(totalV);
+    var idxA = totalV > 65535 ? new Uint32Array(totalI) : new Uint16Array(totalI);
+    var triU = new Array(Math.floor(totalI / 3));
+    var offs = [], vOff = 0, iOff = 0, v3 = new T.Vector3(), nm = new T.Matrix3();
+    for (i = 0; i < parts.length; i++) {
+      var p = parts[i], g = p.geo, pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv, mtx = p.matrix || null, n = pos.count;
+      if (mtx) nm.getNormalMatrix(mtx);
+      var col = p.color || [1, 1, 1], em = p.em || [0, 0, 0], emI = (p.emI == null ? 0 : p.emI), amp = (p.amp == null ? 0 : p.amp), op = (p.op == null ? 1 : p.op);
+      for (k = 0; k < n; k++) {
+        var o3 = (vOff + k) * 3;
+        v3.fromBufferAttribute(pos, k); if (mtx) v3.applyMatrix4(mtx);
+        posA[o3] = v3.x; posA[o3 + 1] = v3.y; posA[o3 + 2] = v3.z;
+        if (nor) { v3.fromBufferAttribute(nor, k); if (mtx) v3.applyMatrix3(nm).normalize(); norA[o3] = v3.x; norA[o3 + 1] = v3.y; norA[o3 + 2] = v3.z; } else { norA[o3 + 1] = 1; }
+        if (uv) { uvA[(vOff + k) * 2] = uv.getX(k); uvA[(vOff + k) * 2 + 1] = uv.getY(k); }
+        colA[o3] = col[0]; colA[o3 + 1] = col[1]; colA[o3 + 2] = col[2];
+        emA[o3] = em[0]; emA[o3 + 1] = em[1]; emA[o3 + 2] = em[2];
+        emIA[vOff + k] = emI; emAA[vOff + k] = amp; opA[vOff + k] = op;
+      }
+      var idx = g.index ? g.index.array : null, ic = idx ? g.index.count : n;
+      for (j = 0; j < ic; j++) idxA[iOff + j] = (idx ? idx[j] : j) + vOff;
+      for (t = 0; t < Math.floor(ic / 3); t++) triU[Math.floor(iOff / 3) + t] = p.unitId || null;
+      offs.push({ start: vOff, count: n, unitId: p.unitId || null });
+      vOff += n; iOff += ic;
+    }
+    var out = new T.BufferGeometry();
+    out.setAttribute('position', new T.BufferAttribute(posA, 3));
+    out.setAttribute('normal', new T.BufferAttribute(norA, 3));
+    out.setAttribute('uv', new T.BufferAttribute(uvA, 2));
+    out.setAttribute('aTwCol', new T.BufferAttribute(colA, 3));
+    out.setAttribute('aTwEm', new T.BufferAttribute(emA, 3));
+    out.setAttribute('aTwEmI', new T.BufferAttribute(emIA, 1));
+    out.setAttribute('aTwEmA', new T.BufferAttribute(emAA, 1));
+    out.setAttribute('aTwOp', new T.BufferAttribute(opA, 1));
+    out.setIndex(new T.BufferAttribute(idxA, 1));
+    out.computeBoundingSphere(); out.computeBoundingBox();
+    return { geo: out, triU: triU, offs: offs };
+  }
+  function t3WriteEmis(r, col, intensity, amp) {
+    if (!r || !r.geo) return;
+    var at = r.geo.attributes; if (!at || !at.aTwEm) return;
+    var e = at.aTwEm.array, iI = at.aTwEmI.array, iA = at.aTwEmA.array, n = r.count, st = r.start;
+    for (var k = 0; k < n; k++) { var o = (st + k) * 3; e[o] = col.r; e[o + 1] = col.g; e[o + 2] = col.b; iI[st + k] = intensity; iA[st + k] = amp; }
+    at.aTwEm.needsUpdate = true; at.aTwEmI.needsUpdate = true; at.aTwEmA.needsUpdate = true;
+  }
+  function t3WriteCol(r, col) {
+    if (!r || !r.geo) return;
+    var at = r.geo.attributes; if (!at || !at.aTwCol) return;
+    var c = at.aTwCol.array, n = r.count, st = r.start;
+    for (var k = 0; k < n; k++) { var o = (st + k) * 3; c[o] = col.r; c[o + 1] = col.g; c[o + 2] = col.b; }
+    at.aTwCol.needsUpdate = true;
+  }
+  function t3TwClassColor(ctx, cls) {
+    if (cls === 'dmetal') return t3Linear(0x64788e);
+    if (cls === 'beacon') return t3Linear(0x2dd4bf);
+    var m = ctx.mats[cls];
+    return m ? [m.color.r, m.color.g, m.color.b] : [1, 1, 1];
+  }
+  function t3ScheduleMerge(ctx) {
+    if (!ctx || ctx.merged) return;
+    try { clearTimeout(ctx.mergeT); } catch (e) {}
+    ctx.mergeT = setTimeout(function () { t3TryMerge(ctx); }, 50);
+  }
+  function t3TryMerge(ctx) {
+    if (!ctx || T3 !== ctx || ctx.merged) return;
+    ctx.mergeN = (ctx.mergeN || 0) + 1;
+    for (var k in T3_CACHE) { var c = T3_CACHE[k]; if (c && c.ok === null && ctx.mergeN < 60) { ctx.mergeT = setTimeout(function () { t3TryMerge(ctx); }, 60); return; } }
+    try { t3MergeUnits(ctx); } catch (e) { if (window.console && console.warn) console.warn('TW3 merge', e); }
+  }
+  function t3MergeUnits(ctx) {
+    if (!ctx || ctx.merged || !window.THREE || !ctx.twMats) return;
+    ctx.merged = true;
+    var T = window.THREE, i, k;
+    try { ctx.scene.updateMatrixWorld(true); } catch (e0) {}
+    var buckets = {}, padParts = [], contactParts = [];
+    for (i = 0; i < ctx.order.length; i++) {
+      var unit = ctx.units[ctx.order[i]]; if (!unit || !unit.group) continue;
+      var list = [];
+      unit.group.traverse(function (o) { if (o.isMesh && o.userData && (o.userData.twCls || o.userData.twPad || o.userData.twContact)) list.push(o); });
+      for (k = 0; k < list.length; k++) {
+        var o = list[k], u = o.userData, mtx = null;
+        try { mtx = o.matrixWorld.clone(); } catch (e1) { mtx = null; }
+        if (u.twPad) padParts.push({ geo: o.geometry, matrix: mtx, unitId: unit.id });
+        else if (u.twContact) contactParts.push({ geo: o.geometry, matrix: mtx, unitId: unit.id });
+        else if (u.twCls && ctx.twMats[u.twCls]) {
+          var b = buckets[u.twCls] || (buckets[u.twCls] = []);
+          b.push({ geo: o.geometry, matrix: mtx, unitId: unit.id, color: t3TwClassColor(ctx, u.twCls), op: 1 });
+        }
+        try { o.parent.remove(o); } catch (e2) {}
+      }
+      if (unit.pad) unit.pad = null;
+    }
+    ctx.twMerged = ctx.twMerged || [];
+    for (k in buckets) {
+      var res = t3MergeParts(buckets[k]); if (!res.geo.attributes.position.count) continue;
+      var mesh = new T.Mesh(res.geo, ctx.twMats[k]);
+      mesh.name = 'TW_' + k; mesh.castShadow = true; mesh.receiveShadow = true;
+      mesh.userData.twTriUnits = res.triU;
+      ctx.unitGroup.add(mesh); ctx.twMerged.push(mesh);
+      for (i = 0; i < res.offs.length; i++) {
+        var of = res.offs[i]; if (!of.unitId) continue;
+        var un = ctx.units[of.unitId]; if (!un) continue;
+        (un.twR = un.twR || []).push({ cls: k, geo: res.geo, start: of.start, count: of.count });
+      }
+    }
+    if (padParts.length) {
+      var pn = t3MergeParts(padParts);
+      if (pn.geo.attributes.position.count) {
+        var pmat = new T.MeshStandardMaterial({ color: ctx.pal.pad, roughness: 0.9, metalness: 0.05, transparent: true, opacity: 0.92 });
+        ctx.padMat = pmat;
+        var pmesh = new T.Mesh(pn.geo, pmat); pmesh.name = 'TW_PADS'; pmesh.renderOrder = 0; pmesh.receiveShadow = true;
+        pmesh.userData.twTriUnits = pn.triU;
+        ctx.unitGroup.add(pmesh); ctx.twMerged.push(pmesh);
+      }
+    }
+    if (contactParts.length && ctx.contactMat) {
+      var cn = t3MergeParts(contactParts);
+      if (cn.geo.attributes.position.count) {
+        var cmesh = new T.Mesh(cn.geo, ctx.contactMat); cmesh.name = 'TW_CONTACT'; cmesh.renderOrder = -2;
+        cmesh.userData.twTriUnits = cn.triU;
+        ctx.unitGroup.add(cmesh); ctx.twMerged.push(cmesh);
+      }
+    }
+    try { t3Sync(ctx.model || X.model); } catch (e3) {}
+    try { applyLayers(); } catch (e4) {}
   }
 
   /* v3.8 — 입체감 강화: 스카이 그라디언트 배경 + 절차적 환경맵(PMREM 반사) */
@@ -2471,12 +2645,14 @@ var TW = (function () {
     var geo;
     if (round) geo = new T.CylinderGeometry(d.r * 0.96, d.r * 0.96, d.h * 0.94, 20);
     else geo = new T.BoxGeometry(d.w * 0.94, d.h * 0.94, d.d * 0.94);
-    var mat;
-    if (d.kind === 'chem') mat = ctx.mats.metal.clone();
-    else if (d.kind === 'blower' || d.kind === 'gate' || d.kind === 'inlet' || d.kind === 'dehyd' || d.kind === 'filter') mat = ctx.mats.metal.clone();
-    else mat = ctx.mats.concrete.clone();
+    /* [P0] 공유 재질 + 병합 태그(GLB 도착 전 임시 몸체도 같은 클래스로 병합) */
+    var mat, twCls;
+    if (d.kind === 'chem') { mat = ctx.mats.metal; twCls = 'metal'; }
+    else if (d.kind === 'blower' || d.kind === 'gate' || d.kind === 'inlet' || d.kind === 'dehyd' || d.kind === 'filter') { mat = ctx.mats.metal; twCls = 'metal'; }
+    else { mat = ctx.mats.concrete; twCls = 'concrete'; }
     var m = new T.Mesh(geo, mat);
     m.position.y = d.h * (round ? 0.47 : 0.48);
+    m.userData.twCls = twCls;
     return m;
   }
 
@@ -2526,7 +2702,7 @@ var TW = (function () {
       // site pad
       var pad = new T.Mesh(new T.PlaneGeometry(hw * 2 + 1.1, hd * 2 + 1.1),
         new T.MeshStandardMaterial({ color: ctx.pal.pad, roughness: 0.9, metalness: 0.05, transparent: true, opacity: 0.92 }));
-      pad.rotation.x = -Math.PI / 2; pad.position.y = 0.012; pad.userData.unitId = id; pad.renderOrder = 0; g.add(pad);
+      pad.rotation.x = -Math.PI / 2; pad.position.y = 0.012; pad.userData.unitId = id; pad.userData.twPad = true; pad.renderOrder = 0; g.add(pad);
       // alert / selection ring
       var ringR = Math.max(hw, hd) + 0.6;
       var ring = new T.Mesh(t3RingGeo(), new T.MeshBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.85, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }));
@@ -2538,12 +2714,12 @@ var TW = (function () {
       runRing.userData.unitId = id; g.add(runRing);
       // placeholder geometry until GLB arrives
       var ph = t3Placeholder(ctx, d, round); ph.userData.unitId = id; ph.castShadow = true; ph.receiveShadow = true; g.add(ph);
-      var phMats = {}; try { var phn = (d.kind === 'chem' || d.kind === 'blower' || d.kind === 'gate' || d.kind === 'inlet' || d.kind === 'dehyd' || d.kind === 'filter') ? 'metal' : 'concrete'; phMats[phn] = [ph.material]; } catch (e0) {}
+      var phMats = {};   /* [P0] 임시 몸체는 공유 재질 + 병합 대상 — unit.mats 에 등록하지 않음 */
       /* 접지 그림자 (부드러운 방사형) — 설비 하부 입체감 */
       try {
         if (ctx.contactMat) {
-          var csm = new T.Mesh(new T.PlaneGeometry(hw * 2 + 2.4, hd * 2 + 2.4), ctx.contactMat.clone());
-          csm.rotation.x = -Math.PI / 2; csm.position.y = 0.006; csm.renderOrder = -2; csm.userData.unitId = id; g.add(csm);
+          var csm = new T.Mesh(new T.PlaneGeometry(hw * 2 + 2.4, hd * 2 + 2.4), ctx.contactMat);
+          csm.rotation.x = -Math.PI / 2; csm.position.y = 0.006; csm.renderOrder = -2; csm.userData.unitId = id; csm.userData.twContact = true; g.add(csm);
         }
       } catch (e1) {}
       ctx.unitGroup.add(g);
@@ -2577,11 +2753,13 @@ var TW = (function () {
         cc.ok = true; cc.root = g.scene;
         var ws = cc.waiters; cc.waiters = [];
         for (var k = 0; k < ws.length; k++) { try { ws[k](); } catch (e) {} }
+        try { if (T3) t3ScheduleMerge(T3); } catch (e1) {}
       };
       var onFailed = function () {
         var cc = T3_CACHE[unit.url]; if (!cc) return;
         cc.ok = false; cc.waiters = [];
         if (window.console && console.info) console.info('TW3 GLB unavailable — procedural geometry: ' + unit.url);
+        try { if (T3) t3ScheduleMerge(T3); } catch (e1) {}
       };
       try {
         var loader = new window.GLTFLoader();
@@ -2598,10 +2776,12 @@ var TW = (function () {
     if (!unit || unit.detail || !unit.group || typeof window === 'undefined' || !window.THREE) return;
     var T = window.THREE, d = unit.def, id = unit.id, kind = d.kind;
     var g = new T.Group(); g.name = 'DETAIL_' + id;
-    var mm = ctx.mats.metal.clone(), md = ctx.mats.metal.clone(), ma = ctx.mats.accent.clone();
-    md.color = new T.Color(0x64788e); md.metalness = 0.6; md.roughness = 0.42;
-    function bx(w, h, dp, m, x, y, z) { var o = new T.Mesh(new T.BoxGeometry(w, h, dp), m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; o.userData.unitId = id; g.add(o); return o; }
-    function cy(rt, rb, h, seg, m, x, y, z, rx, rz) { var o = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), m); o.position.set(x, y, z); if (rx) o.rotation.x = rx; if (rz) o.rotation.z = rz; o.castShadow = true; o.receiveShadow = true; o.userData.unitId = id; g.add(o); return o; }
+    /* [P0] 상세부도 공유 재질(metal/dmetal/accent) + 병합 태그 — 별도 클론 재질을 만들지 않는다 */
+    var mm = ctx.mats.metal, md = ctx.mats.dmetal, ma = ctx.mats.accent;
+    function twTagOf(m) { return m === md ? 'dmetal' : (m === ma ? 'accent' : 'metal'); }
+    function twTag(o, m) { o.castShadow = true; o.receiveShadow = true; o.userData.unitId = id; o.userData.twCls = twTagOf(m); return o; }
+    function bx(w, h, dp, m, x, y, z) { var o = new T.Mesh(new T.BoxGeometry(w, h, dp), m); o.position.set(x, y, z); return twTag(o, m), g.add(o), o; }
+    function cy(rt, rb, h, seg, m, x, y, z, rx, rz) { var o = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), m); o.position.set(x, y, z); if (rx) o.rotation.x = rx; if (rz) o.rotation.z = rz; twTag(o, m); g.add(o); return o; }
     var w2 = d.w || 3, dd = d.d || 2, hh = d.h || 2;
     try {
       if (kind === 'dehyd') {
@@ -2628,13 +2808,13 @@ var TW = (function () {
         bx(w2 * 0.86, 0.12, 0.34, md, 0, yT + 0.16, 0.25); bx(w2 * 0.86, 0.12, 0.34, md, 0, yT + 0.16, -0.25);
         bx(0.5, 0.34, 0.5, md, 0, yT + 0.34, 0);
         cy(0.21, 0.21, 0.62, 14, mm, 0, yT + 0.86, 0);
-        for (var f = 0; f < 5; f++) { var fr = new T.Mesh(new T.TorusGeometry(0.23, 0.022, 5, 14), md); fr.rotation.x = Math.PI / 2; fr.position.set(0, yT + 0.64 + f * 0.11, 0); fr.userData.unitId = id; g.add(fr); }
+        for (var f = 0; f < 5; f++) { var fr = new T.Mesh(new T.TorusGeometry(0.23, 0.022, 5, 14), md); fr.rotation.x = Math.PI / 2; fr.position.set(0, yT + 0.64 + f * 0.11, 0); twTag(fr, md); g.add(fr); }
         cy(0.3, 0.3, 0.09, 14, mm, 0, yT + 1.2, 0);
         cy(0.035, 0.035, hh - 0.4, 8, mm, 0, hh / 2 + 0.15, 0);
         [0.95, 1.55].forEach(function (yy) {
           if (yy > hh - 0.2) return;
           cy(0.11, 0.11, 0.16, 10, md, 0, yy, 0);
-          for (var b = 0; b < 3; b++) { var bl = new T.Mesh(new T.BoxGeometry(0.95, 0.045, 0.2), mm); bl.position.set(Math.cos(b * 2.094) * 0.5, yy, Math.sin(b * 2.094) * 0.5); bl.rotation.y = -b * 2.094; bl.castShadow = true; bl.userData.unitId = id; g.add(bl); }
+          for (var b = 0; b < 3; b++) { var bl = new T.Mesh(new T.BoxGeometry(0.95, 0.045, 0.2), mm); bl.position.set(Math.cos(b * 2.094) * 0.5, yy, Math.sin(b * 2.094) * 0.5); bl.rotation.y = -b * 2.094; twTag(bl, mm); g.add(bl); }
         });
       } else if (kind === 'blower') {
         [-1.15, 1.15].forEach(function (cx) {
@@ -2642,13 +2822,13 @@ var TW = (function () {
           bx(1.5, 0.14, 1.3, md, cx, 0.26, 0);
           [[-0.62, -0.52], [-0.62, 0.52], [0.62, -0.52], [0.62, 0.52]].forEach(function (c) { bx(0.14, 0.12, 0.14, md, cx + c[0], 0.18, c[1]); });
           cy(0.5, 0.5, 0.46, 18, mm, cx - 0.28, by + 0.06, 0, Math.PI / 2, 0);
-          var ring = new T.Mesh(new T.TorusGeometry(0.52, 0.07, 8, 22), md); ring.position.set(cx - 0.28, by + 0.06, 0.24); ring.userData.unitId = id; g.add(ring);
-          var ring2 = new T.Mesh(new T.TorusGeometry(0.52, 0.07, 8, 22), md); ring2.position.set(cx - 0.28, by + 0.06, -0.24); ring2.userData.unitId = id; g.add(ring2);
+          var ring = new T.Mesh(new T.TorusGeometry(0.52, 0.07, 8, 22), md); ring.position.set(cx - 0.28, by + 0.06, 0.24); twTag(ring, md); g.add(ring);
+          var ring2 = new T.Mesh(new T.TorusGeometry(0.52, 0.07, 8, 22), md); ring2.position.set(cx - 0.28, by + 0.06, -0.24); twTag(ring2, md); g.add(ring2);
           cy(0.2, 0.2, 0.42, 12, md, cx - 0.28, by + 0.06, 0.5, Math.PI / 2, 0);
           cy(0.17, 0.17, 0.5, 12, mm, cx - 0.28, by + 0.52, 0.06);
           cy(0.09, 0.09, 0.42, 8, mm, cx - 0.28, by + 0.86, 0.06);
           cy(0.26, 0.26, 0.72, 14, md, cx + 0.5, by + 0.08, 0);
-          for (var f2 = 0; f2 < 4; f2++) { var fr2 = new T.Mesh(new T.TorusGeometry(0.27, 0.025, 5, 14), mm); fr2.rotation.z = Math.PI / 2; fr2.position.set(cx + 0.25 + f2 * 0.16, by + 0.08, 0); fr2.userData.unitId = id; g.add(fr2); }
+          for (var f2 = 0; f2 < 4; f2++) { var fr2 = new T.Mesh(new T.TorusGeometry(0.27, 0.025, 5, 14), mm); fr2.rotation.z = Math.PI / 2; fr2.position.set(cx + 0.25 + f2 * 0.16, by + 0.08, 0); twTag(fr2, mm); g.add(fr2); }
           bx(0.78, 0.3, 0.5, md, cx + 0.2, by + 0.34, 0);
           cy(0.3, 0.3, 0.14, 14, mm, cx - 0.28, by + 0.06, -0.42, Math.PI / 2, 0);
         });
@@ -2663,11 +2843,9 @@ var TW = (function () {
         for (var r3 = 0; r3 < 8; r3++) bx(0.44, 0.04, 0.04, mm, -R * 0.5 + 0.21, 0.5 + r3 * (hh2 / 8), R * 0.86);
       }
       if (g.children.length) {
-        unit.detail = g; unit.detailMats = { metal: [mm, md], accent: [ma] };
+        /* [P0] 상세부는 병합 대상(정점 속성으로 상태 표현) — unit.mats 에 등록하지 않는다 */
+        unit.detail = g;
         unit.group.add(g);
-        unit.mats.metal = (unit.mats.metal || []).concat([mm, md]);
-        unit.mats.accent = (unit.mats.accent || []).concat([ma]);
-        try { t3ApplyOpacityUnit(ctx, unit); t3PaintUnit(ctx, unit, (X.model && X.model.units && X.model.units[id]) || null); } catch (e2) {}
       }
     } catch (e) { if (window.console && console.warn) console.warn('TW3 detail', id, e); }
   }
@@ -2679,19 +2857,22 @@ var TW = (function () {
     clone.traverse(function (o) {
       if (o.isMesh) {
         var nm = (o.material && o.material.name) || 'metal';
-        var cm;
+        var cm, twCls = null;
         if (isExt && !ctx.mats[nm]) {
           /* [CC0-LIGHT] 외부 모델 고유 재질(PBR 텍스처 포함) 유지 — 투명도·강조 발광을 위해 metal 버킷에 등록 */
           cm = o.material.clone(); cm.name = (o.material && o.material.name) || 'ext'; nm = 'metal';
         } else {
           var base = ctx.mats[nm] || ctx.mats.metal;
-          cm = base.clone(); cm.name = (o.material && o.material.name) || nm;
+          /* [P0] 공유 재질 + 병합 태그(클래스 재질이 있으면 클론 없이 공유, 상태 색은 정점 속성으로 표현) */
+          if (ctx.twMats && ctx.twMats[nm]) { cm = base; twCls = nm; }
+          else { cm = base.clone(); cm.name = (o.material && o.material.name) || nm; }
         }
         o.material = cm;
-        try { if ('envMapIntensity' in cm) cm.envMapIntensity = 0.95; } catch (em) {}
+        try { if (!twCls && 'envMapIntensity' in cm) cm.envMapIntensity = 0.95; } catch (em) {}
         o.userData.unitId = unit.id;
+        if (twCls) o.userData.twCls = twCls;
         o.castShadow = true; o.receiveShadow = true;
-        (mats[nm] = mats[nm] || []).push(cm);
+        if (!twCls) (mats[nm] = mats[nm] || []).push(cm);
       }
       if (o.name && o.name.indexOf('SPIN') === 0) { unit.spin = o; unit.spinName = o.name; }
     });
@@ -2708,8 +2889,7 @@ var TW = (function () {
       clone.scale.set(unit.sx, unit.sy, unit.sz);
     }
     if (unit.model && unit.model.parent) unit.model.parent.remove(unit.model);
-    unit.mats = mats;
-    if (unit.detailMats) { Object.keys(unit.detailMats).forEach(function (k) { unit.mats[k] = (unit.mats[k] || []).concat(unit.detailMats[k]); }); }
+    unit.mats = mats;   /* [P0] 비병합 재질(외부 모델·스핀 노드)만 등록 — 병합분은 정점 속성으로 상태 표현 */
     unit.model = clone;
     unit.group.add(clone);
     if (unit.spin && unit.spinName === 'SPIN_MIXER' && !unit.def.mix) unit.spin.visible = false;
@@ -2728,9 +2908,10 @@ var TW = (function () {
     var T = window.THREE;
     try {
       var g = new T.Group(); g.name = 'GRIT_CHAMBER';
-      var cm = ctx.mats.concrete.clone(), mm = ctx.mats.metal.clone(), wm = ctx.mats.accent.clone();
+      /* [P0] 공유 재질 + 병합 태그 — 수면 평면(wmat)만 별도 메시로 유지 */
+      var cm = ctx.mats.concrete, mm = ctx.mats.metal, wm = ctx.mats.accent;
       var wallH = 1.15, y0 = 0.02, x0 = -3.05, x1 = -1.55, z0 = -1.15, z1 = 1.15, t = 0.14;
-      function bx(geo, mat, x, y, z) { var m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; m.userData.unitId = unit.id; g.add(m); return m; }
+      function bx(geo, mat, x, y, z) { var m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; m.userData.unitId = unit.id; if (mat === cm) m.userData.twCls = 'concrete'; else if (mat === mm) m.userData.twCls = 'metal'; else if (mat === wm) m.userData.twCls = 'accent'; g.add(m); return m; }
       bx(new T.BoxGeometry(x1 - x0, 0.12, z1 - z0), cm, (x0 + x1) / 2, y0 + 0.06, 0);
       bx(new T.BoxGeometry(t, wallH, z1 - z0), cm, x0 + t / 2, y0 + wallH / 2 + 0.06, 0);
       bx(new T.BoxGeometry(t, wallH, z1 - z0), cm, x1 - t / 2, y0 + wallH / 2 + 0.06, 0);
@@ -2743,9 +2924,6 @@ var TW = (function () {
       bx(new T.BoxGeometry(x1 - x0 + 0.18, 0.08, 0.16), wm, (x0 + x1) / 2, y0 + wallH + 0.1, z1 - t / 2);
       unit.group.add(g);
       unit.grit = g;
-      (unit.mats.concrete = unit.mats.concrete || []).push(cm);
-      (unit.mats.metal = unit.mats.metal || []).push(mm);
-      (unit.mats.accent = unit.mats.accent || []).push(wm);
       unit.gritWaterMat = wmat;
     } catch (e) { if (window.console && console.warn) console.warn('TW3 grit', e); }
   }
@@ -2777,8 +2955,31 @@ var TW = (function () {
     if (unit.waterMat) { unit.waterMat.transparent = true; unit.waterMat.opacity = 0.92 * (1 - o * 0.45); }
     if (unit.gritWaterMat) { unit.gritWaterMat.transparent = true; unit.gritWaterMat.opacity = 0.82 * (1 - o * 0.45); }
     if (unit.pad && unit.pad.material) { unit.pad.material.transparent = true; unit.pad.material.opacity = 0.92 * (1 - o * 0.6); }
+    /* [P0] 병합 지오메트리 — 정점별 aTwOp 로 같은 투명도 규칙 적용 */
+    if (unit.twR) {
+      var opv = 1 - o * 0.88;
+      for (var r = 0; r < unit.twR.length; r++) {
+        var rr = unit.twR[r], at = rr.geo && rr.geo.attributes; if (!at || !at.aTwOp) continue;
+        var arr = at.aTwOp.array;
+        for (var k = 0; k < rr.count; k++) arr[rr.start + k] = opv;
+        at.aTwOp.needsUpdate = true;
+      }
+    }
   }
-  function t3ApplyOpacityAll(ctx) { if (!ctx) return; for (var i = 0; i < ctx.order.length; i++) t3ApplyOpacityUnit(ctx, ctx.units[ctx.order[i]]); }
+  function t3ApplyOpacityAll(ctx) {
+    if (!ctx) return;
+    if (ctx.twMats) {
+      /* 병합 재질은 전역 transparent 토글 — 투명도 0이면 불투명 경로 그대로(기존과 동일) */
+      var anyOp = (X.opacity || 0) > 0.01;
+      for (var kk in ctx.twMats) {
+        var tm = ctx.twMats[kk];
+        if (anyOp) { if (!tm.transparent) { tm.transparent = true; tm.needsUpdate = true; } tm.depthWrite = false; }
+        else { if (tm.transparent) { tm.transparent = false; tm.needsUpdate = true; } tm.depthWrite = true; }
+      }
+      if (ctx.padMat) { ctx.padMat.transparent = true; ctx.padMat.opacity = 0.92 * (1 - clampN((X.opacity || 0) / 100, 0, 0.92) * 0.6); ctx.padMat.depthWrite = !anyOp; }
+    }
+    for (var i = 0; i < ctx.order.length; i++) t3ApplyOpacityUnit(ctx, ctx.units[ctx.order[i]]);
+  }
 
   function t3BuildPipes(ctx) {
     var T = window.THREE, pal = ctx.pal;
@@ -2806,6 +3007,8 @@ var TW = (function () {
 
     var colBase = { water: pal.pipe, chem: pal.chem, sludge: pal.pipeS, air: pal.pipe };
     var colFlow = { water: pal.pipeW, chem: pal.pipeC, sludge: pal.pipeS, air: pal.pipeA };
+    /* [P0 2026-12-30] 배관 병합 — 본관+이음(파이프 1메시)·플랜지(1메시)로 합치고, 흐름 오버레이만 기존처럼 배관별 1메시 유지 */
+    var pipeParts = [], flangeParts = [], pipeV = 0;
     for (var i = 0; i < P.length; i++) {
       var def = P[i];
       var pts = [];
@@ -2814,42 +3017,59 @@ var TW = (function () {
       var len = curve.getLength();
       var segs = Math.max(6, Math.round(len * 1.3));
       var rad = def.r, rseg = def.kind === 'chem' || def.kind === 'air' ? 8 : 10;
-      var bmat = new T.MeshStandardMaterial({ color: colBase[def.kind], metalness: 0.4, roughness: 0.42, emissive: colBase[def.kind], emissiveIntensity: 0.14 });
-      var base = new T.Mesh(new T.TubeGeometry(curve, segs, rad, rseg, false), bmat); ctx.pipeGroup.add(base);
-      var ft = ctx.dashTex.clone(); ft.needsUpdate = true; ft.wrapS = T.RepeatWrapping;
-      ft.repeat.set(Math.max(2, len / 1.6), 1);
-      var fmat = new T.MeshBasicMaterial({ map: ft, color: colFlow[def.kind], transparent: true, opacity: 0.95, blending: T.AdditiveBlending, depthWrite: false });
-      var fgeo = new T.TubeGeometry(curve, segs, rad * 1.05, rseg, false);
-      /* lowFx: 흐름 오버레이 메시(가산 블렌딩 28개 드로우) 생략 — 배관 알림 색은 baseMat 으로 표시 */
-      if (!ctx.forceLow) { var flow = new T.Mesh(fgeo, fmat); flow.renderOrder = 3; ctx.pipeGroup.add(flow); }
-      // bend joints
+      var baseCol = t3Linear(colBase[def.kind]);
+      var flowStart = pipeV, tgeo = new T.TubeGeometry(curve, segs, rad, rseg, false);
+      pipeParts.push({ geo: tgeo, color: baseCol, em: baseCol, emI: 0.14 });
+      pipeV += tgeo.attributes.position.count;
+      // bend joints — 같은 재질 클래스(파이프)로 함께 병합
       for (var j = 1; j < pts.length - 1; j++) {
-        var jm = new T.Mesh(new T.SphereGeometry(rad * 1.18, 8, 6), bmat); jm.position.copy(pts[j]); ctx.pipeGroup.add(jm);
+        var sg = new T.SphereGeometry(rad * 1.18, 8, 6); sg.translate(pts[j].x, pts[j].y, pts[j].z);
+        pipeParts.push({ geo: sg, color: baseCol, em: baseCol, emI: 0.14 });
+        pipeV += sg.attributes.position.count;
       }
-      /* [v2.9] 배관 플랜지 — 관 양단 + 약 2.4m 간격 중간 플랜지(곡선 접선에 수직 정렬) · lowFx에서는 생략(드로우콜·삼각형 대량 감축) */
+      /* [v2.9] 배관 플랜지 — 관 양단 + 약 2.4m 간격 중간 플랜지(곡선 접선에 수직 정렬) · lowFx에서는 생략 */
       try {
         if (!ctx.forceLow) {
-        ctx.fgeo = ctx.fgeo || {}; ctx.fmat = ctx.fmat || {};
-        var fg = ctx.fgeo[rad] || (ctx.fgeo[rad] = new T.TorusGeometry(rad * 1.55, rad * 0.36, 6, 14));
-        var fm = ctx.fmat[def.kind] || (ctx.fmat[def.kind] = new T.MeshStandardMaterial({ color: colBase[def.kind], metalness: 0.65, roughness: 0.32, emissive: colBase[def.kind], emissiveIntensity: 0.1 }));
-        var nj = Math.max(1, Math.round(len / 2.4));
-        var fj = [0.035, 0.965];
-        for (var jj = 1; jj < nj; jj++) fj.push(jj / nj);
-        var zAxis = new T.Vector3(0, 0, 1);
-        for (var fi = 0; fi < fj.length; fi++) {
-          var tt = Math.max(0.01, Math.min(0.99, fj[fi]));
-          var fp = curve.getPointAt(tt), ftg = curve.getTangentAt(tt).normalize();
-          var fmesh = new T.Mesh(fg, fm); fmesh.position.copy(fp);
-          fmesh.quaternion.setFromUnitVectors(zAxis, ftg); ctx.pipeGroup.add(fmesh);
-        }
+          ctx.fgeo = ctx.fgeo || {};
+          var fg = ctx.fgeo[rad] || (ctx.fgeo[rad] = new T.TorusGeometry(rad * 1.55, rad * 0.36, 6, 14));
+          var nj = Math.max(1, Math.round(len / 2.4));
+          var fj = [0.035, 0.965];
+          for (var jj = 1; jj < nj; jj++) fj.push(jj / nj);
+          var zAxis = new T.Vector3(0, 0, 1);
+          for (var fi = 0; fi < fj.length; fi++) {
+            var tt = Math.max(0.01, Math.min(0.99, fj[fi]));
+            var fp = curve.getPointAt(tt), ftg = curve.getTangentAt(tt).normalize();
+            var fq = new T.Quaternion().setFromUnitVectors(zAxis, ftg);
+            flangeParts.push({ geo: fg, matrix: new T.Matrix4().compose(fp, fq, new T.Vector3(1, 1, 1)), color: baseCol, em: baseCol, emI: 0.1 });
+          }
         }
       } catch (ef) {}
-      ctx.flows.push({ tex: ft, mat: fmat, baseMat: bmat, geo: fgeo, curve: curve, segs: segs, rad: rad, rseg: rseg,
+      /* 흐름 오버레이(가산 대시) — lowFx 에서는 생략(기존 동일) */
+      var ft = null, fmat = null, fgeo = null;
+      if (!ctx.forceLow) {
+        ft = ctx.dashTex.clone(); ft.needsUpdate = true; ft.wrapS = T.RepeatWrapping;
+        ft.repeat.set(Math.max(2, len / 1.6), 1);
+        fmat = new T.MeshBasicMaterial({ map: ft, color: colFlow[def.kind], transparent: true, opacity: 0.95, blending: T.AdditiveBlending, depthWrite: false });
+        fgeo = new T.TubeGeometry(curve, segs, rad * 1.05, rseg, false);
+        var flow = new T.Mesh(fgeo, fmat); flow.renderOrder = 3; ctx.pipeGroup.add(flow);
+      }
+      ctx.flows.push({ tex: ft, mat: fmat, mrg: null, geo: fgeo, curve: curve, segs: segs, rad: rad, rseg: rseg,
         kind: def.kind, out: def.out, chem: def.chem, len: len, speed: 1, sev: 'normal',
         colFlow: colFlow[def.kind], colBase: colBase[def.kind], links: pipeLinkUnits(def.pts, mm),
-        alert: '', alertCol: 0, aura: null, auraMat: null });
+        alert: '', alertCol: 0, aura: null, auraMat: null, _s: flowStart, _c: pipeV - flowStart });
     }
-    // valve wheels
+    if (pipeParts.length) {
+      var pres = t3MergeParts(pipeParts);
+      var pmesh = new T.Mesh(pres.geo, ctx.twMats.pipe); pmesh.name = 'TW_PIPE_BASE'; pmesh.castShadow = true; pmesh.receiveShadow = true;
+      ctx.pipeGroup.add(pmesh); (ctx.twMerged = ctx.twMerged || []).push(pmesh);
+      for (var fi2 = 0; fi2 < ctx.flows.length; fi2++) { var ff = ctx.flows[fi2]; ff.mrg = { geo: pres.geo, start: ff._s, count: ff._c }; delete ff._s; delete ff._c; }
+    }
+    if (flangeParts.length) {
+      var fres = t3MergeParts(flangeParts);
+      var fmesh = new T.Mesh(fres.geo, ctx.twMats.flange); fmesh.name = 'TW_PIPE_FLANGE'; fmesh.castShadow = true;
+      ctx.pipeGroup.add(fmesh);
+    }
+    // valve wheels — 바퀴+스템(1메시), 밸브 본체·본네트·양측 플랜지(1메시)로 병합
     var valves = [[-22.65, yP, 0], [8.6, yP, 0], [27.4, yP, 0], [-12.5, yC, 6.4], [-7.4, yC, 6.0], [-2.2, yC, 6.4], [2.9, yC, 6.3]];
     var vgeo = new T.TorusGeometry(0.17, 0.045, 6, 14); vgeo.rotateX(Math.PI / 2);
     var sgeo = new T.CylinderGeometry(0.03, 0.03, 0.28, 6);
@@ -2858,14 +3078,19 @@ var TW = (function () {
     /* [v2.9] 밸브 본체(게이트 밸브)·본네트·양측 플랜지 */
     var vbGeo = new T.BoxGeometry(0.42, 0.44, 0.44), bnGeo = new T.BoxGeometry(0.2, 0.26, 0.2);
     var vbMat = new T.MeshStandardMaterial({ color: pal.metal, metalness: 0.62, roughness: 0.34 });
-    var flfGeo = new T.TorusGeometry(0.19 * 1.55, 0.19 * 0.36, 6, 14), xAxis = new T.Vector3(1, 0, 0);
+    var flfGeo = new T.TorusGeometry(0.19 * 1.55, 0.19 * 0.36, 6, 14), xAxis = new T.Vector3(1, 0, 0), zAxis2 = new T.Vector3(0, 0, 1);
+    var vWheelParts = [], vBodyParts = [], qFl = new T.Quaternion().setFromUnitVectors(zAxis2, xAxis);
     for (var v = 0; v < valves.length; v++) {
-      var wheel = new T.Mesh(vgeo, vmat); wheel.position.set(valves[v][0], valves[v][1] + 0.22, valves[v][2]); ctx.pipeGroup.add(wheel);
-      var stem = new T.Mesh(sgeo, vmat); stem.position.set(valves[v][0], valves[v][1] + 0.07, valves[v][2]); ctx.pipeGroup.add(stem);
-      var vb = new T.Mesh(vbGeo, vbMat); vb.position.set(valves[v][0], valves[v][1], valves[v][2]); ctx.pipeGroup.add(vb);
-      var bn = new T.Mesh(bnGeo, vbMat); bn.position.set(valves[v][0], valves[v][1] + 0.32, valves[v][2]); ctx.pipeGroup.add(bn);
-      [-0.34, 0.34].forEach(function (dx) { var fl2 = new T.Mesh(flfGeo, vbMat); fl2.position.set(valves[v][0] + dx, valves[v][1], valves[v][2]); fl2.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), xAxis); ctx.pipeGroup.add(fl2); });
+      var vx = valves[v][0], vy = valves[v][1], vz = valves[v][2];
+      vWheelParts.push({ geo: vgeo, matrix: new T.Matrix4().makeTranslation(vx, vy + 0.22, vz) });
+      vWheelParts.push({ geo: sgeo, matrix: new T.Matrix4().makeTranslation(vx, vy + 0.07, vz) });
+      vBodyParts.push({ geo: vbGeo, matrix: new T.Matrix4().makeTranslation(vx, vy, vz) });
+      vBodyParts.push({ geo: bnGeo, matrix: new T.Matrix4().makeTranslation(vx, vy + 0.32, vz) });
+      [-0.34, 0.34].forEach(function (dx) { vBodyParts.push({ geo: flfGeo, matrix: new T.Matrix4().compose(new T.Vector3(vx + dx, vy, vz), qFl, new T.Vector3(1, 1, 1)) }); });
     }
+    var vw = t3MergeParts(vWheelParts), vbd = t3MergeParts(vBodyParts);
+    var mw = new T.Mesh(vw.geo, vmat); mw.name = 'TW_VALVE_WHEEL'; ctx.pipeGroup.add(mw);
+    var mb = new T.Mesh(vbd.geo, vbMat); mb.name = 'TW_VALVE_BODY'; mb.castShadow = true; ctx.pipeGroup.add(mb);
   }
 
   /* ---- 이상 배관 강조용 오라 튜브(지연 생성) ---- */
@@ -3075,6 +3300,32 @@ var TW = (function () {
         bcs[b].color.setHex(bc); bcs[b].emissive.setHex(bc); bcs[b].emissiveIntensity = 1.25;
       }
     }
+    /* [P0] 병합 지오메트리(설비 몸체·상세·협잡물조) — 같은 규칙을 정점 속성으로 기록 */
+    if (unit.twR && window.THREE) {
+      var cSev = new T3Color(col), cAcc = new T3Color(ctx.pal.accent), cIes = new T3Color(iesCol);
+      var isNorm = (sev === 'normal' || sev === 'unknown');
+      for (var ri = 0; ri < unit.twR.length; ri++) {
+        var rr = unit.twR[ri], rnm = rr.cls;
+        if (rnm === 'beacon') {
+          var bch = (isNorm && iesHit) ? iesCol : col, cBc = new T3Color(bch);
+          t3WriteCol(rr, cBc);
+          if (unit.blink) t3WriteEmis(rr, cBc, 0.85, 2.1); else t3WriteEmis(rr, cBc, 1.25, 0);
+        } else if (rnm === 'accent') {
+          if (isNorm) {
+            if (unit.selected) t3WriteEmis(rr, cAcc, Math.max(0.22, ctx.mats.accent.emissiveIntensity), 0);
+            else if (iesHit) t3WriteEmis(rr, cIes, 0.85, 0);
+            else t3WriteEmis(rr, ctx.mats.accent.emissive, Math.max(0.24, ctx.mats.accent.emissiveIntensity), 0);
+          } else if (unit.blink) t3WriteEmis(rr, cSev, sev === 'caution' ? 0.5 : 0.6, sev === 'caution' ? 0.45 : 0.9);
+          else t3WriteEmis(rr, cSev, sev === 'caution' ? 0.62 : 0.85, 0);
+        } else {
+          if (isNorm) {
+            if (unit.selected) t3WriteEmis(rr, cAcc, 0.22, 0);
+            else { var bmq = ctx.mats[rnm] || ctx.mats.metal; t3WriteEmis(rr, bmq.emissive, bmq.emissiveIntensity, 0); }
+          } else if (unit.blink) t3WriteEmis(rr, cSev, sev === 'caution' ? 0.14 : 0.22, sev === 'caution' ? 0.24 : 0.50);
+          else t3WriteEmis(rr, cSev, sev === 'caution' ? 0.16 : 0.34, 0);
+        }
+      }
+    }
     var alarm = (sev === 'caution' || sev === 'warning' || sev === 'danger' || unit.etaSoon);
     unit.alarmLv = (sev === 'danger' || sev === 'warning') ? sev : (sev === 'caution' ? 'caution' : (iesHit ? ((ies && ies.applied) ? 'safe' : 'ies') : ''));
     unit.ring.visible = alarm || unit.selected || iesHit;
@@ -3135,6 +3386,7 @@ var TW = (function () {
     }
     var iesF = (typeof IES !== 'undefined' && IES && IES.id && IES.id !== 'none' && typeof IES_SCEN !== 'undefined' && IES_SCEN[IES.id]) ? IES_SCEN[IES.id] : null;
     var iesFAp = !!(iesF && IES.applied);
+    var _twCol = window.THREE ? new window.THREE.Color() : null;
     for (i = 0; i < ctx.flows.length; i++) {
       var f = ctx.flows[i];
       if (f.kind === 'water') f.speed = (f.out ? (0.45 + 2.4 * ratioOut) : (0.45 + 2.6 * ratioIn)) * (f.out && !pumpOn ? 0.12 : 1);
@@ -3151,15 +3403,15 @@ var TW = (function () {
       if (fal) {
         var facol = fal === 'safe' ? 0x22d3ee : (fal === 'caution' ? 0xf5be18 : (fal === 'ies' ? 0xfb923c : 0xff3b30));
         f.alert = fal; f.alertCol = facol;
-        f.mat.color.setHex(facol);
-        if (f.baseMat) { f.baseMat.emissive.setHex(facol); f.baseMat.emissiveIntensity = fal === 'caution' ? 0.55 : 0.9; }
+        if (f.mat) f.mat.color.setHex(facol);
+        if (f.mrg) { _twCol.setHex(facol); t3WriteEmis(f.mrg, _twCol, fal === 'caution' ? 0.55 : 0.9, 0); }
         f.speed = Math.max(f.speed * (fal === 'caution' ? 1.5 : 2.3), fal === 'caution' ? 1.6 : 2.4);
         if (!ctx.forceLow) { try { t3FlowAura(ctx, f); } catch (ea) {} }
         if (f.aura) { f.aura.visible = true; f.auraMat.color.setHex(facol); }
       } else {
         f.alert = ''; f.alertCol = 0;
-        f.mat.color.setHex(f.colFlow);
-        if (f.baseMat) { f.baseMat.emissive.setHex(f.colBase); f.baseMat.emissiveIntensity = 0.14; }
+        if (f.mat) f.mat.color.setHex(f.colFlow);
+        if (f.mrg) { _twCol.setHex(f.colBase); t3WriteEmis(f.mrg, _twCol, 0.14, 0); }
         if (f.aura) f.aura.visible = false;
       }
     }
@@ -3236,6 +3488,7 @@ var TW = (function () {
     var data = ctx.data || { ratioIn: 0.8, ratioOut: 0.8, pumpOn: false };
     var blF = ctx.blF == null ? 1 : ctx.blF;
     var pulse = 0.5 + 0.5 * Math.sin(tt * 6.5);
+    if (ctx.twPulse) ctx.twPulse.value = pulse;   /* [P0] 병합 재질 점멸(정점 aTwEmA × uTwPulse) */
     var i, j, k;
     for (i = 0; i < ctx.order.length; i++) {
       var unit = ctx.units[ctx.order[i]];
@@ -3298,8 +3551,10 @@ var TW = (function () {
     for (i = 0; i < ctx.flows.length; i++) {
       var f = ctx.flows[i];
       if (ctx.lowFx) { f._skip = !f._skip; if (f._skip) continue; }
-      f.tex.offset.x -= dt * f.speed * 0.5;
-      if (f.tex.offset.x < -1000) f.tex.offset.x += 1000;
+      if (f.tex) {
+        f.tex.offset.x -= dt * f.speed * 0.5;
+        if (f.tex.offset.x < -1000) f.tex.offset.x += 1000;
+      }
       if (f.mat) {
         if (f.alert) {
           var fs6 = 0.5 + 0.5 * Math.sin(tt * (f.alert === 'caution' ? 6.4 : 10.2) + i * 0.9);
@@ -3482,7 +3737,9 @@ var TW = (function () {
     ctx.ray.setFromCamera(ctx.v2, ctx.camera);
     var hits = ctx.ray.intersectObjects(ctx.unitGroup.children, true);
     for (var i = 0; i < hits.length; i++) {
-      var o = hits[i].object, uid = null, guard = 0;
+      var hit = hits[i], o = hit.object, uid = null, guard = 0;
+      /* [P0] 병합 메시는 삼각형별 설비ID 매핑으로 선택 */
+      if (o.userData && o.userData.twTriUnits && hit.faceIndex != null) { var mu = o.userData.twTriUnits[hit.faceIndex]; if (mu) return mu; }
       while (o && !uid && guard < 8) { if (o.userData && o.userData.unitId) uid = o.userData.unitId; o = o.parent; guard++; }
       if (uid) return uid;
     }
@@ -3571,7 +3828,8 @@ var TW = (function () {
       ray: new T.Raycaster(), v2: new T.Vector2(), _v3: new T.Vector3(), _v3b: new T.Vector3(),
       softGL: _softGL, envTex: null, envRT: null,
       data: null, blF: 1, clock: 0, dpr: 0, fpsAcc: 0, fpsN: 0, alarmT: 0, lastAlarm: undefined,
-      pipeGroup: null, shadowTex: null, contactMat: null, lastShadow: 0
+      pipeGroup: null, shadowTex: null, contactMat: null, lastShadow: 0,
+      twMats: null, twPulse: { value: 0 }, twMerged: null, padMat: null, merged: false, mergeT: 0, mergeN: 0
     };
     T3 = ctx; X.t3 = ctx;
     ctx.canvasEl = canvas;
@@ -3599,6 +3857,7 @@ var TW = (function () {
       t3BuildWorld(ctx);
       t3BuildUnits(ctx);
       t3BuildPipes(ctx);
+      t3ScheduleMerge(ctx);
       t3Resize();
       t3Sync(X.model);
       applyLayers();
@@ -4599,8 +4858,46 @@ var TW = (function () {
     try { refreshBar(); } catch (e) {}
     mount(true);
   }
+  /* [P1 2026-12-30] 3D 스택 지연 로드 — index.html 에서 three/gsap/GLTFLoader/models 스크립트 태그를 제거하고
+     첫 3D 마운트 때 순서대로 불러온다(초기 전송량 절감 · 로컬 번들만 사용 · 외부 CDN 0) */
+  var T3_VENDOR = ['vendor/three.min.js', 'vendor/gsap.min.js', 'vendor/gltfloader.bundle.js', 'models/iwap_models.js'];
+  var T3_VENDOR_LOADING = false, T3_VENDOR_FAILED = false;
+  function t3VendorReady() { return !!(window.THREE && window.GLTFLoader && window.T3_GLB_B64); }
+  function t3LoadVendor(done) {
+    if (t3VendorReady() || T3_VENDOR_FAILED) { done(); return; }
+    if (T3_VENDOR_LOADING) { T3_VENDOR_CBS.push(done); return; }
+    T3_VENDOR_LOADING = true; T3_VENDOR_CBS.push(done);
+    var i = 0;
+    function finish() {
+      T3_VENDOR_LOADING = false;
+      if (!t3VendorReady()) T3_VENDOR_FAILED = true;
+      var cbs = T3_VENDOR_CBS; T3_VENDOR_CBS = [];
+      for (var k = 0; k < cbs.length; k++) { try { cbs[k](); } catch (e) {} }
+    }
+    function next() {
+      if (i >= T3_VENDOR.length) { finish(); return; }
+      var src = T3_VENDOR[i++];
+      var sc = document.createElement('script');
+      sc.src = src; sc.async = false;
+      sc.setAttribute('data-tw-vendor', src);
+      sc.onload = function () { next(); };
+      sc.onerror = function () { try { if (window.console && console.warn) console.warn('TW3 vendor load fail: ' + src); } catch (e) {} next(); };
+      document.head.appendChild(sc);
+    }
+    next();
+  }
+  var T3_VENDOR_CBS = [];
   function mount(silent) {
     var stage = document.getElementById('tw-stage'); if (!stage) return;
+    /* 3D 스택 미로드 → (WebGL 가능한 기기에서만) 지연 로드 후 다시 마운트 */
+    if (X.pref !== 'iso' && !X.t3Blocked && !t3VendorReady() && !T3_VENDOR_FAILED) {
+      var _canGL = false; try { _canGL = probeWebGL(); } catch (eG) { _canGL = false; }
+      if (_canGL) {
+        try { var _bd = document.getElementById('tw-badge'); if (_bd) _bd.innerHTML = '<b>3D</b><span>3D 엔진 불러오는 중…</span>'; } catch (eB) {}
+        t3LoadVendor(function () { try { if (document.getElementById('tw-stage')) mount(silent); } catch (eR) {} });
+        return;
+      }
+    }
     unmount();
     X.stage = stage;
     var oldCv = document.getElementById('tw-canvas');
@@ -4691,10 +4988,12 @@ var TW = (function () {
           envOn: !!(T3.scene && T3.scene.environment)};
         var su = X.sel || (X.proc && procDef(X.proc) ? procDef(X.proc).units[0] : T3.order[0]);
         var um = su ? T3.units[su] : null;
-        if (um && um.mats) {
-          var mk = Object.keys(um.mats).filter(function (k) { return k !== 'beacon'; })[0];
-          var mm0 = mk && um.mats[mk] && um.mats[mk][0];
-          if (mm0) { out.t3.opacityMat = +Number(mm0.opacity).toFixed(2); out.t3.opacityTransparent = !!mm0.transparent; out.t3.opacityUnit = su; }
+        if (um) {
+          var _sc = opacityScopeIds(), _inSc = (!_sc || _sc.indexOf(su) >= 0);
+          var _oo = _inSc ? clampN((X.opacity || 0) / 100, 0, 0.92) : 0;
+          out.t3.opacityMat = +(1 - _oo * 0.88).toFixed(2);
+          out.t3.opacityTransparent = !!(T3.twMats && T3.twMats.concrete && T3.twMats.concrete.transparent);
+          out.t3.opacityUnit = su;
         }
         out.t3.beams = t3BeamState(T3); out.t3.lowFx = !!T3.lowFx;
       } catch (e0) {}

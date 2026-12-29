@@ -1625,7 +1625,6 @@ html[data-theme="dark"] .dm-heat.dash-heat{box-shadow:0 16px 40px rgba(0,0,0,.32
 .hp-z{font-size:11px;padding:0 9px}
 @media(max-width:640px){.hp-btn{min-height:38px}}
 </style>
-<script src="vendor/three.min.js"></script>
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="./assets/mini3d-runtime.js"></script>
 <script src="./assets/suviol-control-audio.js"></script>
@@ -5624,7 +5623,7 @@ function heatAgg(majId){
   return out;
 }
 function heat3dAvailable(){
-  if(typeof THREE==='undefined' || !THREE.WebGLRenderer) return false;
+  /* [P1 2026-12-30] three.min.js 는 첫 3D 진입 시 지연 로드 — 여기서는 WebGL 가용성만 캐시 판정 */
   if(HEAT._gl!==null) return HEAT._gl;
   try{
     const c=document.createElement('canvas');
@@ -7010,6 +7009,47 @@ function heatLoop(ts){
   }
   HEAT.renderer.render(HEAT.scene, HEAT.camera);
 }
+/* [P1 2026-12-30] three.min.js 지연 로더 — 로드 실패 시 2D 히트맵으로 폴백 */
+let _heat3dLoadP = null;
+function heatEnsureThree(cb){
+  if (typeof THREE !== 'undefined' && THREE.WebGLRenderer) { try { cb(); } catch (e0) {} return; }
+  if (!_heat3dLoadP) {
+    _heat3dLoadP = new Promise(function (res) {
+      var sc = document.createElement('script'); sc.src = 'vendor/three.min.js'; sc.async = true;
+      sc.onload = function () { res(!!(window.THREE && window.THREE.WebGLRenderer)); };
+      sc.onerror = function () { res(false); };
+      document.head.appendChild(sc);
+    });
+  }
+  _heat3dLoadP.then(function (ok) {
+    if (ok && typeof THREE !== 'undefined' && THREE.WebGLRenderer) { try { cb(); } catch (e1) {} }
+    else { try { if (S && S.tab) { S.tab.heatmap = '2d'; heatRerender(); } } catch (e2) {} }
+  });
+}
+/* [E-01 2026-12-30] IRP PC 컨텍스트 손실·복구 안정화 — 손실 즉시 앱이 2D 히트맵으로 폴백한다.
+   · 기존: webglcontextlost → HEAT.lost=true 로 렌더만 멈춘 채 1.6초(Mini3D 타임아웃) 또는 PC 의 webglcontextrestored→restore-failed 를 기다림 →
+     그동안 3D 화면이 멈춘 프레임으로 남고, PC(복구 이벤트 선행·restores=1)와 모바일(타임아웃)의 이벤트 경로가 서로 달랐다.
+   · 변경: 손실 → (60ms 뒤) 2D 탭 전환 + 안내 → heatDispose3D 가 레코드/타이머/렌더러를 정리하고 새 캔버스로 교체(G-04: 같은 세션 자동 3D 복귀 없음).
+     이후 브라우저가 webglcontextrestored 를 보내와도 수신할 레코드·리스너가 없어 무해하다. 3D 탭을 누르면 새 Renderer 로 재시작한다. */
+let _heatFbT = 0;
+function heatFallbackSoon(){
+  try { if (_heatFbT) clearTimeout(_heatFbT); } catch (e0) {}
+  try {
+    _heatFbT = setTimeout(function(){
+      _heatFbT = 0;
+      try { heatFallback2D('contextlost'); } catch (e1) {}
+    }, 60);
+  } catch (e2) {}
+}
+function heatFallback2D(reason){
+  if (typeof S === 'undefined' || !S) return false;
+  if (!(S.view === 'heatmap' || S.view === 'dashboard' || S.dashMode || S.focus3d)) return false;
+  if ((((S.tab && S.tab.heatmap) || '3d') !== '3d')) return false;   /* 이미 2D/표 모드면 전환 불필요 */
+  try { S.tab.heatmap = '2d'; } catch (e0) { return false; }
+  try { heatRerender(); } catch (e1) {}
+  try { toast('WebGL 컨텍스트가 손실되어 2D 히트맵으로 전환했습니다 — 3D 디지털 트윈 탭을 누르면 새로 시작합니다', 'bad'); } catch (e2) {}
+  return true;
+}
 function heatInit3D(){
   const inDash=!!(typeof S!=='undefined' && S.dashMode && document.getElementById('dashModeRoot'));
   const sc=heatScope();
@@ -7019,6 +7059,8 @@ function heatInit3D(){
   /* v2.2 — heatDispose3D 가 손실 캔버스를 새 캔버스로 교체하므로, 해제 후 캔버스를 다시 조회(재진입 시 WebGLRenderer 생성 실패 방지) */
   const canvas=stage.querySelector('#heatCanvas'); if(!canvas) return;
   if(!heat3dAvailable()) return;
+  /* [P1 2026-12-30] three.min.js 지연 로드 — 첫 3D 진입 시 1회 로드(로컬 번들 · 외부 CDN 0) 후 다시 초기화 */
+  if(typeof THREE==='undefined' || !THREE.WebGLRenderer){ heatEnsureThree(function(){ try{ heatInit3D(); }catch(eT){} }); return; }
   let renderer;
   /* 모바일·저사양(코어 4개 이하·모바일 UA)은 안티앨리어싱·픽셀비율을 낮춰 프레임·발열 부담 완화 (2026-12-24 최적화) */
   const _irpLow = (typeof navigator!=='undefined') && (((navigator.hardwareConcurrency||8)<=4) || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent||''));
@@ -7065,8 +7107,10 @@ function heatInit3D(){
         },
         fallback: function (reason) {
           try { if (S.tab) S.tab.heatmap = '2d'; heatRerender(); } catch (eF) {}
+          try { toast('WebGL 컨텍스트가 손실되어 2D 히트맵으로 전환했습니다 — 3D 디지털 트윈 탭을 누르면 새로 시작합니다', 'bad'); } catch (eT) {}
         },
-        onContextLost: function () { HEAT.lost = true; },
+        /* [E-01 2026-12-30] 컨텍스트 손실 즉시 2D 폴백 예약(Mini3D 1.6초 타임아웃/restore-failed 를 기다리지 않음) */
+        onContextLost: function () { HEAT.lost = true; heatFallbackSoon(); },
         /* [Phase B-1 · G-04] 기본 restore=false — webglcontextrestored 가 와도 2D 폴백 유지(같은 세션 자동 재시도 금지 · 다음 진입 시 새 Renderer) */
         onContextRestored: function () { return false; },
         restore: function () { return false; }
@@ -7078,7 +7122,7 @@ function heatInit3D(){
   }
   heatSyncPresetUI();
   setTimeout(()=>{ try{ heatResize(); }catch(e){} }, 80);
-  canvas.addEventListener('webglcontextlost', (ev)=>{ ev.preventDefault(); if(HEAT.canvas===canvas) HEAT.lost=true; }, false);
+  canvas.addEventListener('webglcontextlost', (ev)=>{ ev.preventDefault(); if(HEAT.canvas===canvas){ HEAT.lost=true; heatFallbackSoon(); } }, false);
   /* [Phase B-1 · G-04] webglcontextrestored 는 기본 restore=false — 자동 3D 복귀 없이 2D 히트맵 폴백 유지(Mini3D 가 fallback('restore-failed') 호출) */
   HEAT.t0 = (typeof performance!=='undefined' && performance.now) ? performance.now() : Date.now();
   HEAT.last = HEAT.t0;
@@ -7106,6 +7150,9 @@ function heatDispose3D(){
       var _oldCv = HEAT.canvas;
       if(_oldCv && _oldCv.parentNode && _oldCv.id === 'heatCanvas'){
         var _freshCv = _oldCv.cloneNode(false);
+        /* cloneNode 는 속성만 복사 — 탭 포커스·접근성 라벨 유지 */
+        _freshCv.tabIndex = 0;
+        _freshCv.setAttribute('aria-label', '3D 공정 구역 위험 디지털 트윈 — 드래그 회전, 휠·핀치 확대, 구역 클릭');
         _oldCv.parentNode.replaceChild(_freshCv, _oldCv);
       }
     }catch(e){}

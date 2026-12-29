@@ -137,7 +137,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .modal{width:100%;max-width:680px;max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#11264c,#0a1730);border:1px solid var(--line-2);border-top:3px solid var(--yellow);border-radius:16px;padding:16px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .modal-head h3{font-size:16px}
-.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:950;padding:10px 14px;border-radius:12px;background:#12264c;border:1px solid var(--yellow-line);color:#fff;font-size:12.5px;font-weight:700;box-shadow:var(--shadow);max-width:92vw}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:950;padding:10px 14px;border-radius:12px;background:#12264c;border:1px solid var(--yellow-line);color:#fff;font-size:12.5px;font-weight:700;box-shadow:var(--shadow);max-width:92vw}
 .toast[hidden]{display:none}
 .toast.bad{border-color:var(--red-line);background:#3a1520}
 .prog{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
@@ -457,6 +457,8 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .flr-layers button.chip:not(.on){opacity:.32}
 .flr-layers button.chip.focus{box-shadow:0 0 0 2px rgba(255,255,255,.22),0 0 12px var(--c,#6cf);background:rgba(255,255,255,.07)}
 .flr-lhint{line-height:1.5}
+.flr-embed{margin-top:12px;padding-top:4px;border-top:1px solid rgba(90,140,220,.22)}
+.flr-embed-more{display:flex;flex-wrap:wrap;gap:6px}
 .flr-map-card{overflow:hidden;padding:10px}
 .flr-cad-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .flr-cad-tt{min-width:0;font-size:12.5px;color:var(--dim);line-height:1.45}
@@ -548,6 +550,66 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .to-top{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:85;width:44px;height:44px;border-radius:50%;border:1px solid var(--yellow-line);background:rgba(12,30,60,.94);color:#ffe9a3;font-size:18px;font-weight:800;box-shadow:var(--shadow);display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .to-top.on{display:inline-flex}
 .to-top:active{transform:scale(.94)}
+/* ── 2026-12-29 IA 정리(ChatGPT 협의) — 그룹 내비 · 축약 홈 · 실험실 공사정비 ── */
+.nav-top{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+.nav-top button{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(12,27,56,.7);color:var(--dim);font-size:12.5px;font-weight:750;white-space:nowrap;cursor:pointer}
+.nav-top button:hover{color:#fff;border-color:var(--line-2)}
+.nav-top button.on{background:linear-gradient(180deg,#ffe066,#ffd23f);color:#1b1500;border-color:var(--yellow)}
+.nav-top button .n{font-family:var(--mono);font-size:10px;opacity:.7}
+.nav-top .caret{font-size:10px;opacity:.7}
+.nav-sub{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 2px;margin-top:2px;scrollbar-width:thin}
+.nav-sub button{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:rgba(10,22,46,.62);color:var(--dim);font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.nav-sub button:hover{color:#fff;border-color:var(--line-2)}
+.nav-sub button.on{background:rgba(255,210,63,.16);color:#ffe9a3;border-color:var(--yellow-line)}
+.nav-sub button .n{font-family:var(--mono);font-size:10px;opacity:.7}
+.hero-slim{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(110deg,rgba(18,42,84,.75),rgba(10,23,48,.9))}
+.hero-slim .hs-sym{width:34px;height:34px;border-radius:10px;flex:none;object-fit:contain;background:rgba(255,255,255,.06);padding:3px}
+.hero-slim .hs-main{min-width:0;flex:1 1 200px;display:flex;flex-direction:column;line-height:1.25}
+.hero-slim .hs-main b{font-size:15px;color:#fff;letter-spacing:.02em}
+.hero-slim .hs-main span{font-size:11px;color:var(--dim2)}
+.hero-slim .hs-acts{display:flex;gap:6px;flex-wrap:wrap}
+.prio-list{display:flex;flex-direction:column;gap:6px}
+.prio-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(10,24,50,.72);color:var(--dim);cursor:pointer;min-height:44px}
+.prio-row:hover{border-color:var(--line-2);color:#fff}
+.prio-row .p-ic{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:14px;background:rgba(255,255,255,.05)}
+.prio-row .p-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.prio-row .p-tx b{font-size:13px;color:#eaf2ff;font-weight:800;overflow-wrap:anywhere}
+.prio-row .p-tx span{font-size:11px;color:var(--dim2);overflow-wrap:anywhere}
+.prio-row .p-go{flex:none;color:var(--yellow);font-weight:800;font-size:12px;white-space:nowrap}
+.envop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.envop-card{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 11px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--ac,#6cabff);background:linear-gradient(180deg,rgba(16,36,72,.78),rgba(8,19,40,.94));cursor:pointer;min-height:76px;color:inherit}
+.envop-card:hover{border-color:var(--yellow-line)}
+.envop-card b{font-size:13px;color:#fff}
+.envop-card .ev{font-size:11.5px;color:var(--dim);overflow-wrap:anywhere}
+.envop-card .et{font-size:11px;color:var(--dim2);overflow-wrap:anywhere}
+.lab-card{display:flex;flex-direction:column;gap:8px}
+.lab-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lab-stat{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(10,24,50,.7);cursor:pointer;min-height:54px;color:inherit;text-align:left}
+.lab-stat b{font-family:var(--mono);font-size:18px;color:#fff}
+.lab-stat span{font-size:11px;color:var(--dim2)}
+.lab-stat.on{border-color:var(--yellow)}
+.lab-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(10,24,50,.62);cursor:pointer;color:inherit;min-height:48px}
+.lab-row:hover{border-color:var(--line-2)}
+.lab-row .lr-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.lab-row .lr-main b{font-size:13px;color:#eaf2ff;overflow-wrap:anywhere}
+.lab-row .lr-main span{font-size:11px;color:var(--dim2);overflow-wrap:anywhere}
+.lab-row .lr-st{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.lab-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.lab-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lab-form label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--dim);font-weight:700;min-width:0}
+.lab-form label.wide{grid-column:1 / -1}
+.lab-form input,.lab-form select,.lab-form textarea{width:100%;box-sizing:border-box;padding:8px 9px;border-radius:9px;border:1px solid var(--line-2);background:rgba(6,15,32,.85);color:#eaf2ff;font:inherit;font-size:13px;min-height:40px}
+.lab-form textarea{min-height:78px;resize:vertical}
+.lab-err{color:#ff8a96;font-size:12px;font-weight:700;margin-top:6px}
+.lab-kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 8px;font-size:12.5px;margin-top:6px}
+.lab-kv dt{color:var(--dim2);font-weight:700}
+.lab-kv dd{margin:0;color:#eaf2ff;overflow-wrap:anywhere}
+.lab-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.u3-togglebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.u3-tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:rgba(10,26,52,.9);color:#dbe9ff;font-size:12px;font-weight:800;cursor:pointer}
+.mod-group-h{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--yellow);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.mod-group-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+@media(max-width:640px){ .lab-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .lab-form{grid-template-columns:1fr} .envop-grid{grid-template-columns:1fr 1fr} }
 </style>
 <style id="env-mobile-a11y">
 /* 2026-12-27 · P2-1 모바일 터치 영역 44px · P3 소형 텍스트 가독성 보정 */
@@ -700,9 +762,20 @@ var VIEWS = [
   { id:'chem', label:'약품탱크', en:'TANK', ico:'⚗' },
   { id:'chemical', label:'화학물질', en:'CHEM MGMT', ico:'🧴' },
   { id:'utility', label:'대기·UT', en:'AIR·UT', ico:'🌬' },
-  { id:'bridge', label:'LIGHT BRIDGE', en:'BRIDGE', ico:'🔗' }
+  { id:'bridge', label:'LIGHT BRIDGE', en:'BRIDGE', ico:'🔗' },
+  { id:'labwork', label:'실험실 공사정비', en:'LAB WORK', ico:'🧪' }
 ];
-var STATE = { view:'home', maj:'', q:'', riskMin:0, z3:'all', hubQ:'', eqQ:'', selHz:null, selWorkChip:'', tbmWork:'', permitTypes:{}, permitChecks:{}, permitTitle:'', permitOwner:'', permitTime:'', lotoWork:'', capaStatus:'', stFilter:'', workStatus:'', upItems: [], upMsg: '', flr:'6F', flrLayers:null, flrFocus:'', acat:'', ucat:'', chemFl:'', washFl:'' };
+/* 상단 메뉴 그룹(2026-12-29 ChatGPT 협의 IA 정리) — 홈은 독립, 나머지는 4개 업무 그룹 + 실험실 공사정비.
+   17개 기존 모듈 id·화면·이벤트는 그대로 보존하고 하위 메뉴로 그대로 진입한다. */
+var NAV_GROUPS = [
+  { id:'home', label:'홈', ico:'⌂', views:['home'] },
+  { id:'ctrl', label:'통합 관제', ico:'🎯', views:['brief','floor'] },
+  { id:'env', label:'환경 운영', ico:'💧', views:['ww','gas','chem','chemical','utility'] },
+  { id:'safety', label:'안전·작업', ico:'🛡', views:['risk','work','tbm','permit','loto','capa'] },
+  { id:'data', label:'데이터·시스템', ico:'📊', views:['upload','status','bridge'] },
+  { id:'lab', label:'실험실 공사정비', ico:'🧪', views:['labwork'] }
+];
+var STATE = { view:'home', maj:'', q:'', riskMin:0, z3:'all', hubQ:'', eqQ:'', selHz:null, selWorkChip:'', tbmWork:'', permitTypes:{}, permitChecks:{}, permitTitle:'', permitOwner:'', permitTime:'', lotoWork:'', capaStatus:'', stFilter:'', workStatus:'', upItems: [], upMsg: '', flr:'6F', flrLayers:null, flrFocus:'', acat:'', ucat:'', chemFl:'', washFl:'', navFold:false, navLast:{}, u3open:false, labSt:'', labCat:'', labBldg:'', labDelAsk:'' };
 
 /* ───────── utils ───────── */
 function $(s, r){ return (r||document).querySelector(s); }
@@ -904,9 +977,24 @@ function nextWorkId(list){
 }
 
 /* ───────── 렌더 ───────── */
+function navGroupOf(viewId){ for(var i=0;i<NAV_GROUPS.length;i++){ if(NAV_GROUPS[i].views.indexOf(viewId)>=0) return NAV_GROUPS[i]; } return NAV_GROUPS[0]; }
+function navViewDef(id){ for(var i=0;i<VIEWS.length;i++){ if(VIEWS[i].id===id) return VIEWS[i]; } return null; }
 function renderNav(){
   var el = $('#navBar'); if(!el) return;
-  el.innerHTML = VIEWS.map(function(v){ return '<button type="button" class="'+(STATE.view===v.id?'on':'')+'" data-act="nav" data-arg="'+v.id+'" data-testid="nav-'+v.id+'"><span class="n">'+esc(v.ico)+'</span>'+esc(v.label)+'</button>'; }).join('');
+  var cur = STATE.view;
+  var grp = navGroupOf(cur);
+  var top = NAV_GROUPS.map(function(g){
+    var on = (g.id === grp.id);
+    return '<button type="button" class="navgrp'+(on?' on':'')+'" data-act="nav-grp" data-arg="'+g.id+'" data-testid="navgrp-'+g.id+'" aria-expanded="'+(on && !STATE.navFold ? 'true':'false')+'"><span class="n">'+esc(g.ico)+'</span>'+esc(g.label)+(g.views.length>1?'<span class="caret" aria-hidden="true">▾</span>':'')+'</button>';
+  }).join('');
+  var subs = '';
+  if(grp.views.length > 1 && !STATE.navFold){
+    subs = '<div class="nav-sub" data-testid="nav-sub" role="tablist" aria-label="'+esc(grp.label)+' 모듈">' + grp.views.map(function(vid){
+      var v = navViewDef(vid); if(!v) return '';
+      return '<button type="button" class="'+(cur===v.id?'on':'')+'" data-act="nav" data-arg="'+v.id+'" data-testid="nav-'+v.id+'"><span class="n">'+esc(v.ico)+'</span>'+esc(v.label)+'</button>';
+    }).join('') + '</div>';
+  }
+  el.innerHTML = '<div class="nav-top">' + top + '</div>' + subs;
 }
 function render(){
   renderNav();
@@ -934,7 +1022,13 @@ function eeJumpTo(id){
 }
 window.__EE_JUMP = eeJumpTo;
 var ACTS = {
-  'nav': function(el, arg){ STATE.view = (arg==='home'||arg) ? arg : 'home'; if(arg==='home') STATE.maj=''; render(); },
+  'nav': function(el, arg){ var v = (arg==='home'||arg) ? arg : 'home'; try { var md = document.getElementById('modal'); if (md && !md.hidden) closeModalRaw(); } catch(e){} STATE.view = v; if(v==='home') STATE.maj=''; STATE.navFold = false; try { var gg = navGroupOf(v); STATE.navLast[gg.id] = v; } catch(e){} render(); },
+  'nav-grp': function(el, arg){
+    var g = null; for(var i=0;i<NAV_GROUPS.length;i++){ if(NAV_GROUPS[i].id===arg) g = NAV_GROUPS[i]; } if(!g) return;
+    if(g.views.length === 1){ var v0 = g.views[0]; if(STATE.view === v0){ try{ window.scrollTo(0, 0); }catch(e){} return; } STATE.view = v0; STATE.navFold = false; render(); return; }
+    if(g.views.indexOf(STATE.view) >= 0){ STATE.navFold = !STATE.navFold; renderNav(); return; }
+    var v = STATE.navLast[g.id] || g.views[0]; STATE.view = v; STATE.navFold = false; STATE.navLast[g.id] = v; render();
+  },
   'modal-close': function(){ closeModal(); },
   'jump': function(el, arg){ eeJumpTo(arg); },
   'to-top': function(){ try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){ try{ window.scrollTo(0, 0); }catch(e2){} } }
@@ -1284,6 +1378,59 @@ function hubResultsHtml(q){
 
 __UI.hubSearchIndex = hubSearchIndex;
 __UI.hubResultsHtml = hubResultsHtml;
+function homeAlerts(){
+  var t = data.gasTotals();
+  var es = D.equipStats || {};
+  var capa = data.capaList(); var openCapa = capa.filter(function(c){ return c.status !== '완료'; }).length;
+  var out = [];
+  out.push({ id:'gas', ico:'🧪', title:'가스 단독용기(봄베) ' + t.cylN + '개 · 감지기 ' + t.cylDet + '개', short:'단독용기 감지기 0 — 작업 전 산소·유해가스 측정·강제환기 필요',
+    body:'W1동 4개 층·SLC동 5개 층 전 층에 봄베가 설치되어 있으나 단독용기 감지기는 0개입니다. 작업 전 산소·유해가스 측정, 강제환기, 휴대용 가스측정기 지참이 필요합니다.', go:'gas', goLabel:'가스 현황 →' });
+  out.push({ id:'ww', ico:'📋', title:'폐수 회전설비 점검 공백 ' + (es.gap8 || []).length + '대 · 12개월 이상 미점검 ' + (es.stale || []).length + '대', short:'등록 이력 0건 ' + (es.gap8 || []).join(' · '),
+    body:'등록 이력 0건 ' + (es.gap8 || []).join(' · ') + '. 이력 ' + fmt(es.records) + '건(점검 685 · 교체 86 · 고장 2) 기준.', go:'ww', goLabel:'폐수 설비 →' });
+  out.push({ id:'capa', ico:'📈', title:'열린 CAPA ' + openCapa + '건', short:'가스 감지기 미설치 · 점검 공백 · 미점검 설비 · 자가측정 여유율 추적 중',
+    body:'가스 감지기 미설치, 점검 공백, 미점검 설비, 자가측정 여유율을 추적 중입니다.', go:'capa', goLabel:'CAPA →' });
+  if (window.__EE_LAB && window.__EE_LAB.stats){
+    var ls = window.__EE_LAB.stats();
+    out.push({ id:'lab', ico:'🧪', title:'실험실 공사·정비 — 진행 중 ' + ls.active + ' · 지연 ' + ls.delayed + ' · 예정 ' + ls.upcoming, short:'W1동·SLC동 실험실 공사·정비 현황 — 눌러서 상세·편집',
+      body:'W1동·SLC동 실험실 공사·정비 현황입니다. 진행 중 ' + ls.active + '건 · 예정 ' + ls.upcoming + '건 · 지연 ' + ls.delayed + '건 · 완료 ' + ls.done + '건.', go:'labwork', goLabel:'실험실 공사정비 →' });
+  }
+  return out;
+}
+function envOpCardData(){
+  var t = data.gasTotals(); var es = D.equipStats || {}; var wq = D.wq || {}; var lg = D.log || {};
+  var lastTOC = (wq.last || {}).TOC || {};
+  return {
+    water: { name:'💧 수질 · 폐수', en:'WATER', tone:'#6cabff', val:'폐수처리장 200 m³/day · 설비 ' + (D.equip37 || []).length + '/' + (D.equipExt74 || []).length + '대 · 점검공백 ' + (es.gap8 || []).length + ' · 미점검 ' + (es.stale || []).length,
+      tiny:'자가측정 ' + fmt(wq.rows) + '건(최신 ' + esc(wq.lastDate || '') + ' · TOC ' + esc(lastTOC.v || '—') + '/75) · 운영일지 ' + fmt(lg.records) + '건/' + fmt(lg.days) + '일', go:'ww', goLabel:'💧 폐수 모듈 →' },
+    air: { name:'🌬 대기 · UT', en:'AIR · UT', tone:'#7fd0ff', val:'대기방지시설 5기 정상 · 방-3·4 12h · 방-5~7 24h · UT CDA·PCW·냉동기·진공',
+      tiny:'대기방지 카드 57대 · UT 카드·SPEC · UT 인입 · 이력 638건', go:'utility', goLabel:'🌬 대기·UT 모듈 →' },
+    gas: { name:'🧪 가스 · 질소', en:'GAS & N2', tone:'#ff8a96', val:'봄베 ' + t.cylN + '(감지 ' + t.cylDet + ') · 캐비닛 ' + t.cabN + '(감지 ' + t.cabDet + ') · ' + t.floors + '개 층',
+      tiny:'W1동 ' + t.w1 + '개 층 · SLC동 ' + t.slc + '개 층 · 단독용기 감지기 0 — 질식·누출 관리 포인트', go:'gas', goLabel:'🧪 가스 모듈 →' },
+    chem: { name:'⚗ 수질 약품탱크 4기', en:'TANK', tone:'#ffd76a', val:(D.chem || []).map(function(c){ return (__UI.CHEM_SHORT[c.id] || c.name) + ' ' + c.level_pct + '%'; }).join(' · '),
+      tiny:'IWAP 2026-12-17 22:00 스냅샷 · 수질관리(폐수) · 5대 Safety Rules(케미컬)', go:'chem', goLabel:'⚗ 약품탱크 모듈 →' },
+    chemical: { name:'🧴 화학물질 관리', en:'CHEMICAL', tone:'#ffb14a', val:'화학물질 저장소·실험실 MSDS · EESH Portal(CMS) · GHS Label · eye-shower',
+      tiny:'유해화학물질 저장소 입출고 · 실험실 실사조사 · 세안세척 · 폐기물 운반', go:'chemical', goLabel:'🧴 화학물질 모듈 →' }
+  };
+}
+ACTS['home-alert-open'] = function(el, arg){
+  var list = homeAlerts(); var a = null; for (var i = 0; i < list.length; i++) if (list[i].id === arg) a = list[i];
+  if (!a) return;
+  var body = '<div data-testid="home-alert-body"><div class="banner y"><span>' + a.ico + '</span><div><b>' + esc(a.title) + '</b><br>' + esc(a.body) + '</div></div>'
+    + '<div class="row mt6"><button type="button" class="btn sm pri" data-act="nav" data-arg="' + esc(a.go) + '" data-testid="home-alert-go">' + esc(a.goLabel) + '</button></div></div>';
+  EE.openModal(a.ico + ' ' + a.title, body);
+};
+ACTS['envop-open'] = function(el, arg){
+  var d = envOpCardData()[arg]; if (!d) return;
+  var part = (EE_PARTS || []).filter(function(x){ return x.id === arg; })[0] || null;
+  var area = (window.EE_AREAS6 || []).filter(function(x){ return x.id === arg; })[0] || null;
+  var body = '<div data-testid="envop-body">';
+  if (part) body += '<div class="banner b"><span>' + part.ico + '</span><div><b>' + esc(part.name) + ' — ' + esc(part.en) + '</b><br>' + esc(part.spec) + '</div></div>';
+  if (part && part.items && part.items.length) body += '<div class="sec-h"><h2>주요 업무</h2><span class="line"></span></div><ul class="tiny" style="line-height:1.8;margin:0;padding-left:18px">' + part.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  if (area && area.items && area.items.length) body += '<div class="sec-h"><h2>현장 관리 항목</h2><span class="line"></span></div><div class="row">' + area.items.map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '</div>';
+  body += '<div class="row mt6"><span class="chip">' + esc(d.val) + '</span></div><div class="tiny mt6">' + esc(d.tiny) + '</div>';
+  body += '<div class="row mt6"><button type="button" class="btn sm pri" data-act="nav" data-arg="' + esc(d.go) + '" data-testid="envop-go">' + esc(d.goLabel) + '</button></div></div>';
+  EE.openModal(d.name, body);
+};
 function homeView(){
   var t = data.gasTotals();
   var mc = D.meta || {};
@@ -1293,12 +1440,23 @@ function homeView(){
   var es = D.equipStats || {}, wq = D.wq || {}, lg = D.log || {};
   var last = wq.last || {};
   var grade = mc.gradeCounts || [0,0,0,0];
+  var labStats = (window.__EE_LAB && window.__EE_LAB.stats) ? window.__EE_LAB.stats() : { total:0, active:0, upcoming:0, delayed:0, paused:0, done:0, cancel:0 };
+  var alerts = homeAlerts();
+  var envOp = envOpCardData();
   var h = '';
 
-  /* ── 3D 마곡 토탈 뷰 — 2026-12-29 대표님 요청: 현황판(홈 대시보드) 누르면 최상단에 위치 ── */
-  /* ── 3D 마곡 토탈 뷰 ── */
+  /* ── 0. 축약 사업장 헤더 (ChatGPT 협의: 히어로 → 간결한 현황 헤더) ── */
+  h += '<section class="hero-slim" data-testid="home-hero">'
+    + '<img class="hs-sym" src="./assets/suviol_symbol.png" alt="SUVIOL 심볼">'
+    + '<div class="hs-main"><b>SUVIOL E-ENGINE — 마곡 토탈 엔진</b><span>MAGOK DP2 · 3D 관제 · 환경 운영 · 안전·작업 · 실험실 공사정비</span></div>'
+    + '<div class="hs-chips"><span class="chip y">MAGOK DP2</span><span class="chip">위험성평가 ' + fmt(mc.hazards) + '</span><span class="chip">설비 ' + fmt((D.equip37 || []).length) + ' / ' + fmt(mc.ext74 || (D.equipExt74 || []).length) + '</span><span class="chip r">감지기 ' + fmt(t.cylDet) + ' · 봄베 ' + fmt(t.cylN) + '</span><span class="chip g">Advisory Only</span></div>'
+    + '<div class="hs-acts"><button class="btn sm pri" type="button" data-act="nav" data-arg="brief" data-testid="hero-brief">🎯 현황 브리핑</button>'
+    + '<button class="btn sm gh" type="button" data-act="nav" data-arg="upload" data-testid="hero-upload">📤 통합 업로드</button></div>'
+    + '</section>';
+
+  /* ── 04 공간 통합 관제 — 3D 마곡 토탈 뷰(최상단 유지) + 바로 아래 층별 도면 ── */
   var zk = S.z3 || 'all';
-  h += '<div class="sec-h" id="sec3d"><h2>3D 마곡 토탈 뷰</h2><span class="line"></span><span class="hint">구역 탭 또는 건물·설비 클릭 → 카메라 부드럽게 이동 · 드래그 회전 · 휠/핀치 확대 · 더블클릭 초기화</span></div>';
+  h += '<div class="sec-h" id="sec3d"><h2>🧊 3D 마곡 토탈 뷰</h2><span class="line"></span><span class="hint">구역 탭 또는 건물·설비 클릭 → 카메라 부드럽게 이동 · 드래그 회전 · 휠/핀치 확대 · 더블클릭 초기화</span></div>';
   h += '<div class="z3-tabs" role="tablist" aria-label="3D 구역 포커스">' + __UI.ZONE_TABS.map(function(z){
       return '<button type="button" role="tab" class="z3-tab'+(zk===z.id?' on':'')+'" data-act="ee3d-focus" data-arg="'+z.id+'" aria-selected="'+(zk===z.id?'true':'false')+'" aria-pressed="'+(zk===z.id?'true':'false')+'" data-testid="z3-tab-'+z.id+'">'+esc(z.label)+'</button>';
     }).join('') + '</div>';
@@ -1306,115 +1464,112 @@ function homeView(){
     + '<canvas id="ee3dCanvas" tabindex="0" aria-label="SUVIOL E-ENGINE 3D 마곡 토탈 뷰 — 드래그 회전, 휠 확대, 건물·설비 클릭 시 구역 포커스"></canvas>'
     + '<canvas class="fb2d" id="ee3dFb" aria-label="2D 대체 화면"></canvas>'
     + '<div class="hud"><span class="chip y">SUVIOL 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span><span class="chip">운영 데이터 연계형 3D 공정 모델(도식 배치)</span></div>'
-    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-suviol-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button></div>'
+    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset" data-testid="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-suviol-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button></div>'
     + '<div class="hint3d" id="ee3dHint">구역 탭 · <b>W1동</b>·<b>SLC동</b>·<b>폐수</b>·<b>가스·화학</b>·<b>설비</b> 클릭 → 카메라 포커스 + 아래 <b>설비/구역 인스펙터</b>에 실데이터 표시 · 상태 링: <b style="color:#22e58a">정상</b>/<b style="color:#ffd23f">주의</b>/<b style="color:#ff4a5c">위험</b>/<b style="color:#8498bd">미확인</b></div>'
     + '<div class="badge3d" id="ee3dBadge">3D · Three.js</div>'
     + '</div>';
-  h += '<div class="z3-dsplit" id="ee3dDataSplit" data-testid="ee3d-datasplit">' + (__UI.eeDataSplitHtml ? __UI.eeDataSplitHtml() : '') + '</div>';
-  h += '<div class="u3-panel" id="ee3dUnits" data-testid="ee3d-units">' + (__UI.eeUnitsStripHtml ? __UI.eeUnitsStripHtml() : '') + '</div>';
+  /* ── 층별 도면(2D CAD) — 3D 마곡 토탈 뷰 바로 아래 (대표님 지시) ── */
+  h += '<div class="flr-embed" id="flrEmbed" data-testid="flr-embed">' + ((__UI.flrBlockHtml) ? __UI.flrBlockHtml(S.flr || '6F', { embedded: true }) : '') + '</div>';
+  /* 설비 단위 상태 매핑 18칩 — ChatGPT 협의: 기본 접힘(누르면 펼침) */
+  h += '<div class="u3-panel" id="ee3dUnits" data-testid="ee3d-units">' + (__UI.eeUnitsToggleHtml ? __UI.eeUnitsToggleHtml(S.u3open) : '')
+    + '<div id="ee3dUnitsBody"' + (S.u3open ? '' : ' hidden') + '>' + (__UI.eeUnitsStripHtml ? __UI.eeUnitsStripHtml() : '') + '</div></div>';
   h += '<div class="z3-insp" id="ee3dInspector" data-testid="z3-inspector" aria-live="polite">' + ((S.u3sel && __UI.eeUnitInspectorHtml) ? __UI.eeUnitInspectorHtml(S.u3sel) : __UI.zoneInspectorHtml(zk)) + '</div>';
 
-  h += '<section class="hero">'
-    + '<span class="sym"><img src="./assets/suviol_symbol.png" alt="SUVIOL 심볼"></span>'
-    + '<div style="min-width:0;flex:1 1 320px"><h1>SUVIOL <b>E-ENGINE</b> — 마곡 토탈 엔진</h1>'
-    + '<p>위험성평가 2,663건·실작업 27건·15대 안전교육·3D를 안고, <b>수질관리(폐수 200 m³/day·설비 37/74대·운영일지·자가측정) + 대기 + UT + 가스 및 질소 + 화학물질 관리 + 폐기물 + 작업 통합 관리(ONE WORK · SMART TBM · WORK PERMIT · LOTO 7단계 · CAPA)</b>를 하나로 연결한 마곡 통합 관리 체계입니다.</p>'
-    + '<div class="pills"><span class="chip y">MAGOK DP2</span><span class="chip b">IRP BASE 2,663</span><span class="chip">설비 37 / 74</span><span class="chip">W1 6F~B2F · KP 26</span><span class="chip r">감지기 0 봄베 '+t.cylN+'</span><span class="chip g">Advisory Only</span></div></div>'
-    + '<div class="hero-side"><button class="btn pri" type="button" data-act="nav" data-arg="brief" data-testid="hero-brief">🎯 현황 브리핑</button><button class="btn gh" type="button" data-act="nav" data-arg="upload" data-testid="hero-upload">📤 통합 업로드</button><button class="btn gh" type="button" data-act="nav" data-arg="work">🧩 ONE WORK 시작</button><button class="btn gh" type="button" data-act="hub-3d">🧊 3D 토탈 뷰</button></div>'
-    + '</section>';
-
-  /* ── 설비 통합 검색(바로찾기) ── */
-  if (window.EE_EQ_SEARCH_HTML) h += window.EE_EQ_SEARCH_HTML();
-
-  h += eeArea6Html('home');
-
-  h += '<div class="kpis mt">'
-    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="risk" data-testid="kpi-risk-hazards"><b class="y">'+fmt(mc.hazards)+'</b><span>위험성평가 항목</span><em>측정 '+fmt(mc.measured)+' · 평균 '+esc(mc.avg)+'점</em></button>'
-    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="risk" data-testid="kpi-risk-measures"><b>'+fmt(mc.measures)+'</b><span>감소대책</span><em>고위험(10↑) '+fmt(grade[3]+grade[2])+'건</em></button>'
-    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="risk" data-testid="kpi-risk-works"><b>'+fmt(mc.works)+'</b><span>실작업</span><em>4개 분야 · 교육영상 '+fmt(mc.eduCourses)+'대</em></button>'
-    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="ww" data-testid="kpi-ww-equip"><b>'+fmt((D.equip37||[]).length)+' <small style="font-size:13px;color:var(--dim)">/ '+fmt(mc.ext74||(D.equipExt74||[]).length)+'</small></b><span>폐수 설비(회전 / 운영)</span><em>이력 '+fmt((D.equipStats||{}).records)+'건</em></button>'
-    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="gas" data-testid="kpi-gas-cyl"><b class="r">'+fmt(t.cylN)+' <small style="font-size:13px;color:var(--dim)">/ '+fmt(t.cylDet)+'</small></b><span>가스 봄베 / 감지기</span><em>'+t.floors+'개 층 · W1 '+t.w1+' · SLC '+t.slc+'</em></button>'
-    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="gas" data-testid="kpi-gas-cab"><b class="y">'+fmt(t.cabN)+' <small style="font-size:13px;color:var(--dim)">/ '+fmt(t.cabDet)+'</small></b><span>가스캐비닛 / 감지기</span><em>W1동·SLC동 백자료</em></button>'
-    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="ww" data-testid="kpi-ww-wq"><b>'+fmt((D.wq||{}).rows)+'</b><span>자가측정 기록</span><em>최신 '+esc((D.wq||{}).lastDate)+' · TOC '+esc(((D.wq.last||{}).TOC||{}).v)+'</em></button>'
-    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="capa" data-testid="kpi-capa-open"><b class="'+(openCapa?'r':'g')+'">'+fmt(openCapa)+'</b><span>열린 CAPA 개선조치</span><em>내 작업 '+fmt(myWorks.length)+'건</em></button>'
+  /* ── 01 통합 현황 브리핑 — 핵심 KPI 6 + 주요 경보 ── */
+  h += '<div class="sec-h jt" id="secKpi"><h2>📊 통합 현황 브리핑</h2><span class="line"></span><span class="hint">핵심 KPI 6 — 누르면 해당 모듈 · 경보는 상세 모달</span></div>';
+  h += '<div class="kpis">'
+    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="risk" data-testid="kpi-risk-hazards"><b class="y">' + fmt(grade[2] + grade[3]) + '</b><span>고위험(10↑) 항목</span><em>전체 ' + fmt(mc.hazards) + ' · 평균 ' + esc(mc.avg) + '점</em></button>'
+    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="ww" data-testid="kpi-ww-equip"><b>' + fmt((D.equip37 || []).length) + ' <small style="font-size:13px;color:var(--dim)">/ ' + fmt(mc.ext74 || (D.equipExt74 || []).length) + '</small></b><span>폐수 설비(회전 / 운영)</span><em>점검공백 ' + (es.gap8 || []).length + ' · 미점검 ' + (es.stale || []).length + ' · 이력 ' + fmt(es.records) + '</em></button>'
+    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="gas" data-testid="kpi-gas-cyl"><b class="r">' + fmt(t.cylN) + ' <small style="font-size:13px;color:var(--dim)">/ ' + fmt(t.cylDet) + '</small></b><span>가스 봄베 / 감지기</span><em>' + t.floors + '개 층 · 캐비닛 ' + t.cabN + '(감지 ' + t.cabDet + ')</em></button>'
+    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="capa" data-testid="kpi-capa-open"><b class="' + (openCapa ? 'r' : 'g') + '">' + fmt(openCapa) + '</b><span>열린 CAPA 개선조치</span><em>내 작업 ' + fmt(myWorks.length) + '건 · 전체 ' + fmt(capa.length) + '건</em></button>'
+    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="labwork" data-testid="kpi-lab-active"><b class="' + (labStats.delayed ? 'r' : (labStats.active ? 'y' : '')) + '">' + fmt(labStats.active + labStats.delayed) + '</b><span>실험실 공사·정비 진행+지연</span><em>진행 ' + labStats.active + ' · 지연 ' + labStats.delayed + ' · 예정 ' + labStats.upcoming + ' · 완료 ' + labStats.done + '</em></button>'
+    + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="ww" data-testid="kpi-ww-wq"><b>' + fmt(wq.rows) + '</b><span>자가측정 기록</span><em>최신 ' + esc(wq.lastDate) + ' · TOC ' + esc(last.TOC ? last.TOC.v : '—') + '/75</em></button>'
     + '</div>';
-
-  /* ── 마곡 DP2 파트별 현황 (실설비 스펙) ── */
-  h += '<div class="sec-h"><h2>마곡 DP2 파트별 현황</h2><span class="line"></span><span class="hint">수질관리 · 대기관리 · UT(CDA·PCW) · 가스 및 질소 · 화학물질 관리 · 폐기물</span></div>';
-  h += '<div class="hub-grid" data-testid="parts-grid">' + EE_PARTS.map(function(P){
-      var isWpart = (P.id === 'waste');
-      return '<button type="button" class="hub-card" data-act="' + (isWpart ? 'waste-open' : 'nav') + '" data-arg="' + (isWpart ? '' : (P.go || 'status')) + '" data-testid="part-' + P.id + '"><em>' + P.ico + ' ' + esc(P.en) + '</em><b>' + esc(P.name) + '</b><span class="val">' + esc(P.spec) + '</span><span class="tiny">' + esc(P.items.slice(0, 3).join(' · ')) + '</span></button>';
+  h += '<div class="prio-list mt6" data-testid="home-alerts">' + alerts.map(function(a){
+      return '<button type="button" class="prio-row" data-act="home-alert-open" data-arg="' + a.id + '" data-testid="home-alert-' + a.id + '"><span class="p-ic">' + a.ico + '</span><span class="p-tx"><b>' + esc(a.title) + '</b><span>' + esc(a.short) + '</span></span><span class="p-go">상세 →</span></button>';
     }).join('') + '</div>';
 
-  /* ── 통합 허브 ── */
-  h += '<div class="sec-h"><h2>통합 허브</h2><span class="line"></span><span class="hint">현황·진단 → 3D → 작업통제 → 현장 설비·물질 → 브릿지 · '+(EE.VIEWS||[]).length+'개 모듈</span></div>';
-  h += '<div class="hub-grid">'
-    + hubCard('brief','🎯','현황 브리핑','운영 현황을 한 화면으로 보고하는 브리핑 모드','정상/주의/위험 3단계 · 인쇄·요약 복사')
-    + hubCard('risk','⚠','위험성평가','2,663건 · 5대 분류 · 27 실작업','고위험 '+fmt(grade[2]+grade[3])+'건 · 15대 안전교육')
-    + '<button type="button" class="hub-card" data-act="hub-3d" data-testid="hub-3d"><em>🧊 3D TWIN</em><b>3D 마곡 토탈 뷰</b><span>마곡 사업장 3D 디지털 트윈</span><span class="tiny">W1동·SLC동 · WWT · 가스·화학 구역 포커스</span></button>'
-    + hubCard('work','🧭','작업통제 5단계','ONE WORK → TBM → PERMIT → LOTO → CAPA','등록 '+fmt(myWorks.length)+'건 · 열린 CAPA '+fmt(openCapa)+'건')
-    + hubCard('ww','💧','폐수처리장 WWT','설비 37/74 · 운영일지 · 자가측정 · 점검','점검공백 '+(es.gap8||[]).length+'대 · 미점검 '+(es.stale||[]).length+'대')
-    + hubCard('gas','🧪','가스 W1·SLC','봄베 '+t.cylN+'(감지 '+t.cylDet+') · 캐비닛 '+t.cabN+'(감지 '+t.cabDet+')','9개 층 · 단독용기 감지기 미설치 경고')
-    + hubCard('chem','⚗','수질 약품탱크','폐수 약품탱크 4기 — 수질관리 파트','황산·가성소다·FeCl₃·CaCl₂ (+수산화칼륨) · 재고·누수·배관·주입')
-    + hubCard('chemical','🧴','화학물질 관리','화학물질 저장소·실험실 MSDS·EESH Portal(CMS)','GHS Label · eye-shower · 실사조사 · 폐기물 운반')
-    + hubCard('utility','🌬','대기 · UT','대기방지시설 5기 · 대기방지 카드 57대 · UT 카드·SPEC · UT 인입','5기 정상 가동 · 방-3·4 12h · 방-5~7 24h · 이력 638건')
-    + hubCard('floor','🏢','층별 도면 6F~B2F','W1동 6F~B2F 덕트·일반배기·폐수·화학·세안세척 2D 도면 & 3D','활성 319건 · 키포인트 26 · 레이어 토글 13종')
-    + hubCard('upload','📤','통합 업로드','엑셀·CSV·JSON → 자동 판별·자동 매핑·적용','별도 오버라이드 키 · 원본 100% 보존')
-    + hubCard('status','✅','현황·점검·백업','설비 상태표 · 운전·점검 체크 · 오프라인 스냅샷','JSON 백업·복원 · 현황 HTML 내보내기')
-    + hubCard('bridge','🔗','경량 브릿지','IRP · IWAP · EIS · AI RULES 1클릭 연결','데이터 복제 없이 원본 시스템으로')
+  /* ── 02 우선 조치 및 일정 ── */
+  var lotoDone = 0; myWorks.forEach(function(w){ var c = lotoSt[w.id]; if (c && c.done && EE.LOTO_STEPS.every(function(_, i){ return c.done[i]; })) lotoDone++; });
+  h += '<div class="sec-h jt" id="secPrio"><h2>⚠ 우선 조치 및 일정</h2><span class="line"></span><span class="hint">고위험 · 점검 누락 · CAPA · 공사정비 — 누르면 해당 모듈/상세</span></div>';
+  h += '<div class="prio-list" data-testid="home-prio">'
+    + '<button type="button" class="prio-row" data-act="nav" data-arg="risk" data-testid="prio-risk"><span class="p-ic">⚠</span><span class="p-tx"><b>고위험(10↑) 위험성평가 ' + fmt(grade[2] + grade[3]) + '건 정비 대상</b><span>위험성평가 ' + fmt(mc.hazards) + '건 · 감소대책 ' + fmt(mc.measures) + '건 · 실작업 ' + fmt(mc.works) + '건</span></span><span class="p-go">위험성평가 →</span></button>'
+    + '<button type="button" class="prio-row" data-act="nav" data-arg="ww" data-testid="prio-ww"><span class="p-ic">📋</span><span class="p-tx"><b>폐수 회전설비 점검 공백 ' + (es.gap8 || []).length + '대 · 12개월↑ 미점검 ' + (es.stale || []).length + '대</b><span>등록 이력 0건 ' + esc((es.gap8 || []).join(' · ')) + '</span></span><span class="p-go">폐수 →</span></button>'
+    + '<button type="button" class="prio-row" data-act="nav" data-arg="capa" data-testid="prio-capa"><span class="p-ic">📈</span><span class="p-tx"><b>열린 CAPA 개선조치 ' + fmt(openCapa) + '건</b><span>기한·담당·상태를 추적 — 전체 ' + fmt(capa.length) + '건</span></span><span class="p-go">CAPA →</span></button>'
+    + '<button type="button" class="prio-row" data-act="nav" data-arg="labwork" data-testid="prio-lab"><span class="p-ic">🧪</span><span class="p-tx"><b>실험실 공사·정비 — 지연 ' + labStats.delayed + '건 · 진행 중 ' + labStats.active + '건</b><span>W1동·SLC동 실험실 공사·정비 일정과 상태를 눌러서 확인·편집</span></span><span class="p-go">공사정비 →</span></button>'
+    + '<button type="button" class="prio-row" data-act="nav" data-arg="work" data-testid="prio-work"><span class="p-ic">🧩</span><span class="p-tx"><b>작업통제 5단계 — 내 작업 ' + fmt(myWorks.length) + '건 · TBM ' + fmt(tbmRecs.length) + ' · PERMIT ' + fmt(permits.length) + ' · LOTO 완료 ' + fmt(lotoDone) + '</b><span>ONE WORK → SMART TBM → WORK PERMIT → LOTO 7단계 → CAPA</span></span><span class="p-go">ONE WORK →</span></button>'
     + '</div>';
 
-  /* ── 통합 빠른 검색 ── */
-  h += '<div class="sec-h"><h2>통합 빠른 검색</h2><span class="line"></span><span class="hint">작업·교육·설비·탱크·가스층·위험분류를 한 곳에서 검색</span></div>';
-  h += '<div class="card"><div class="hub-search"><input id="hubQ" class="field" type="search" placeholder="예: 탈수기 · 가스캐비닛 · 황산 · 추락 · G-1101" aria-label="통합 빠른 검색" value="'+esc(S.hubQ||'')+'"><button class="btn gh" type="button" data-act="hub-q-clear">초기화</button></div><div class="hub-res" id="hubRes" data-testid="hub-res">'+hubResultsHtml(S.hubQ||'')+'</div></div>';
+  /* ── 03 실험실 공사·정비 현황 (신규) ── */
+  h += '<div class="sec-h jt" id="secLab"><h2>🧪 실험실 공사 · 정비 현황</h2><span class="line"></span><span class="hint">W1동·SLC동 실험실 공사/정비 — 요약 카드 · 누르면 상세·편집 · 신규 등록</span></div>';
+  h += (window.__EE_LAB && window.__EE_LAB.homeSummaryHtml) ? window.__EE_LAB.homeSummaryHtml() : '';
 
-  /* ── 작업통제 5단계 위저드 ── */
+  /* ── 05 환경 운영 현황 (6대 담당 영역 + 파트별 현황 통합) ── */
+  h += '<div class="sec-h jt" id="secEnv"><h2>💧 환경 운영 현황</h2><span class="line"></span><span class="hint">수질·폐수 · 대기·UT · 가스·질소 · 약품탱크 · 화학물질 · 폐기물 — 카드를 누르면 상세 모달</span></div>';
+  h += '<div class="envop-grid" data-testid="home-envop">'
+    + ['water', 'air', 'gas', 'chem', 'chemical'].map(function(k){ var d = envOp[k];
+        return '<button type="button" class="envop-card" style="--ac:' + d.tone + '" data-act="envop-open" data-arg="' + k + '" data-testid="envop-' + k + '"><b>' + esc(d.name) + '</b><span class="ev">' + esc(d.val) + '</span><span class="et">' + esc(d.tiny) + '</span></button>';
+      }).join('')
+    + '<button type="button" class="envop-card" style="--ac:#7ff0bd" data-act="waste-open" data-testid="envop-waste"><b>♻ 폐기물</b><span class="ev">지정·사업장폐기물 출입고 · 성상별 분리·보관 · 위탁 반출 · 올바로(Allbaro)</span><span class="et">일일 점검 체크리스트 4개 영역 16항목 — 눌러서 점검·기록</span></button>'
+    + '</div>';
+
+  /* ── 06 설비 · 물질 통합 검색 ── */
+  h += '<div class="sec-h jt" id="secSearch"><h2>🔎 설비 · 물질 통합 검색</h2><span class="line"></span><span class="hint">설비 바로찾기(장비 TAG·호실) + 통합 빠른 검색(작업·교육·약품·가스·위험분류)</span></div>';
+  if (window.EE_EQ_SEARCH_HTML) h += window.EE_EQ_SEARCH_HTML();
+  h += '<div class="card mt6" data-testid="hub-quick-search"><div class="hub-search"><input id="hubQ" class="field" type="search" placeholder="예: 탈수기 · 가스캐비닛 · 황산 · 추락 · G-1101" aria-label="통합 빠른 검색" value="' + esc(S.hubQ || '') + '"><button class="btn gh" type="button" data-act="hub-q-clear">초기화</button></div><div class="hub-res" id="hubRes" data-testid="hub-res">' + hubResultsHtml(S.hubQ || '') + '</div></div>';
+
+  /* ── 07 AI 분석 · 운영 브리핑 (데이터 구분 3카드) ── */
+  h += '<div class="sec-h jt" id="secAi"><h2>🤖 AI 분석 · 운영 브리핑</h2><span class="line"></span><span class="hint">현재값 스냅샷 · 누적 기간 합계 · AI 분석 근거를 구분 — 브리핑 모드에서 보고용 요약</span></div>';
+  h += '<div class="z3-dsplit" id="ee3dDataSplit" data-testid="ee3d-datasplit">' + (__UI.eeDataSplitHtml ? __UI.eeDataSplitHtml() : '') + '</div>';
+  h += '<div class="row mt6"><button type="button" class="btn sm gh" data-act="nav" data-arg="brief" data-testid="ai-go-brief">🎯 현황 브리핑 열기 →</button><button type="button" class="btn sm gh" data-act="nav" data-arg="ww" data-testid="ai-go-ww">💧 폐수 상세 →</button></div>';
+
+  /* ── 08 작업 안전 통제 (5단계 위저드 이동) ── */
   var wsCount = function(st){ return myWorks.filter(function(w){ return w.status === st; }).length; };
-  var lotoDone = 0; myWorks.forEach(function(w){ var c = lotoSt[w.id]; if(c && c.done && EE.LOTO_STEPS.every(function(_, i){ return c.done[i]; })) lotoDone++; });
-  h += '<div class="sec-h"><h2>작업통제 5단계 위저드</h2><span class="line"></span><span class="hint">ONE WORK 하나로 TBM → PERMIT → LOTO → CAPA까지 이어서 진행</span></div>';
+  h += '<div class="sec-h jt" id="secSafety"><h2>🛡 작업 안전 통제</h2><span class="line"></span><span class="hint">ONE WORK 하나로 TBM → PERMIT → LOTO → CAPA까지 이어서 진행</span></div>';
   h += '<div class="wiz">'
-    + wizStep(1, 'work', '🧩 ONE WORK', fmt(myWorks.length)+'건', '작업 등록 · 상태 흐름 ('+EE.WORK_STATUS[0]+'→'+EE.WORK_STATUS[EE.WORK_STATUS.length-1]+') · 진행 '+fmt(myWorks.length - wsCount('완료'))+'건')
-    + wizStep(2, 'tbm', '📋 SMART TBM', fmt(tbmRecs.length)+'건', '작업별 위험요인·체크리스트 기록 · 10분 안전점검')
-    + wizStep(3, 'permit', '📝 WORK PERMIT', fmt(permits.length)+'건', '5대 Safety Rules 게이트 · 승인 '+fmt(permits.filter(function(p){ return p.status === '승인'; }).length)+'건')
-    + wizStep(4, 'loto', '🔒 LOTO 7단계', fmt(lotoDone)+'건 완료', '에너지 차단 · 잠금·표지 · 잔류에너지 해제 · 무전압 확인')
-    + wizStep(5, 'capa', '📈 CAPA', fmt(openCapa)+'건 열림', '개선조치 추적 · 담당·기한 관리 · 전체 '+fmt(capa.length)+'건')
+    + wizStep(1, 'work', '🧩 ONE WORK', fmt(myWorks.length) + '건', '작업 등록 · 상태 흐름 (' + EE.WORK_STATUS[0] + '→' + EE.WORK_STATUS[EE.WORK_STATUS.length - 1] + ') · 진행 ' + fmt(myWorks.length - wsCount('완료')) + '건')
+    + wizStep(2, 'tbm', '📋 SMART TBM', fmt(tbmRecs.length) + '건', '작업별 위험요인·체크리스트 기록 · 10분 안전점검')
+    + wizStep(3, 'permit', '📝 WORK PERMIT', fmt(permits.length) + '건', '5대 Safety Rules 게이트 · 승인 ' + fmt(permits.filter(function(p){ return p.status === '승인'; }).length) + '건')
+    + wizStep(4, 'loto', '🔒 LOTO 7단계', fmt(lotoDone) + '건 완료', '에너지 차단 · 잠금·표지 · 잔류에너지 해제 · 무전압 확인')
+    + wizStep(5, 'capa', '📈 CAPA', fmt(openCapa) + '건 열림', '개선조치 추적 · 담당·기한 관리 · 전체 ' + fmt(capa.length) + '건')
     + '</div>';
 
-  /* ── 현장 설비·물질 3종 ── */
-  h += '<div class="sec-h"><h2>현장 설비 · 물질</h2><span class="line"></span><span class="hint">폐수(수질) · 가스 및 질소 · 수질 약품탱크 — 실데이터 스냅샷</span></div>';
-  h += '<div class="hub-grid three">'
-    + '<button type="button" class="hub-card" data-act="nav" data-arg="ww" data-testid="field-ww"><em>💧 WWT</em><b>폐수처리장 (WWT)</b><span class="val">설비 '+(D.equip37||[]).length+' / '+(D.equipExt74||[]).length+'대 · 이력 '+fmt(es.records)+'건</span><span>자가측정 '+fmt(wq.rows)+'건 (최신 '+esc(wq.lastDate||'')+' · TOC '+esc(last.TOC?last.TOC.v:'—')+'/75) · 운영일지 '+fmt(lg.records)+'건/'+fmt(lg.days)+'일</span><span class="tiny">점검공백 '+(es.gap8||[]).length+'대 · 12개월↑ 미점검 '+(es.stale||[]).length+'대</span></button>'
-    + '<button type="button" class="hub-card" data-act="nav" data-arg="gas" data-testid="field-gas"><em>🧪 GAS</em><b>가스 W1동 · SLC동</b><span class="val">봄베 '+t.cylN+'개 · 감지기 '+t.cylDet+' · 캐비닛 '+t.cabN+'개 · 감지기 '+t.cabDet+'</span><span>W1동 '+t.w1+'층 · SLC동 '+t.slc+'층 · '+t.floors+'개 층 설치 현황 (백자료)</span><span class="tiny">단독용기 감지기 0개 — 질식·누출 관리 포인트</span></button>'
-    + '<button type="button" class="hub-card" data-act="nav" data-arg="chem" data-testid="field-chem"><em>⚗ TANK</em><b>수질 약품탱크 4기 (폐수 약품)</b><span class="val">'+(D.chem||[]).map(function(c){ return (__UI.CHEM_SHORT[c.id]||c.name)+' '+c.level_pct+'%'; }).join(' · ')+'</span><span>IWAP 2026-12-17 22:00 스냅샷 · 수질관리(폐수) 약품탱크</span><span class="tiny">5대 Safety Rules(케미컬) · WORK PERMIT 게이트</span></button>'
-    + '</div>';
-
-  /* ── 모듈 바로가기(기존 카드 그리드 유지 — 한눈에 전체 모듈) ── */
-  h += '<div class="sec-h"><h2>전체 모듈</h2><span class="line"></span><span class="hint">'+EE.VIEWS.length+'개 모듈</span></div>';
-  var mods = [
-    ['brief','🎯','BRIEF','현황 브리핑','정상/주의/위험 3단계 · 인쇄·복사'],
-    ['upload','📤','UPLOAD','통합 업로드','엑셀·CSV·JSON 자동 판별·매핑'],
-    ['status','✅','STATUS','현황·점검·백업','설비 상태표·체크리스트·백업'],
-    ['risk','⚠','RISK','위험성평가','2,663건 · 5대 분류 · 27 실작업'],
-    ['work','🧩','ONE WORK','작업 통합 관리','WORK ID · 상태 흐름'],
-    ['tbm','📋','SMART TBM','작업 전 10분 안전점검','작업별 위험요인·체크리스트'],
-    ['permit','📝','WORK PERMIT','안전작업허가','5대 Safety Rules 게이트'],
-    ['loto','🔒','LOTO 7단계','에너지 차단·잠금·표지','단계별 진행 기록'],
-    ['capa','📈','CAPA','개선조치 추적','상태·담당·기한 관리'],
-    ['ww','💧','WWT','폐수처리장','설비 37/74 · 운영일지 · 자가측정'],
-    ['gas','🧪','GAS','W1동·SLC동 가스','층별 봄베·캐비닛·감지기'],
-    ['chem','⚗','TANK','수질 약품탱크','황산·가성소다·FeCl₃·CaCl₂ (+KOH)'],
-    ['chemical','🧴','CHEM MGMT','화학물질 관리','화학물질 저장소·실험실·EESH Portal'],
-    ['utility','🌬','AIR·UT','대기·UT','대기방지시설 5기 · 카드 57대 · UT·SPEC · 인입'],
-    ['floor','🏢','FLOOR MAP','층별 도면 6F~B2F','W1 7개 층 덕트·배기·폐수·화학·KP 26'],
-    ['bridge','🔗','BRIDGE','LIGHT BRIDGE','EIS · IWAP · AI RULES 1클릭 연결']
+  /* ── 09 통합 업무 바로가기 (전체 모듈 — 그룹별) + LIGHT BRIDGE ── */
+  h += '<div class="sec-h jt" id="secModules"><h2>🧭 통합 업무 바로가기</h2><span class="line"></span><span class="hint">' + EE.VIEWS.length + '개 모듈 — 그룹별 · 누르면 이동</span></div>';
+  var modGroups = [
+    ['통합 관제', [
+      ['brief', '🎯', 'BRIEF', '현황 브리핑', '정상/주의/위험 3단계 · 인쇄·복사'],
+      ['floor', '🏢', 'FLOOR MAP', '층별 도면 6F~B2F', 'W1 7개 층 덕트·배기·폐수·화학·KP 26']
+    ]],
+    ['환경 운영', [
+      ['ww', '💧', 'WWT', '폐수처리장', '설비 37/74 · 운영일지 · 자가측정'],
+      ['gas', '🧪', 'GAS', 'W1동·SLC동 가스', '층별 봄베·캐비닛·감지기'],
+      ['chem', '⚗', 'TANK', '수질 약품탱크', '황산·가성소다·FeCl₃·CaCl₂ (+KOH)'],
+      ['chemical', '🧴', 'CHEM MGMT', '화학물질 관리', '화학물질 저장소·실험실·EESH Portal'],
+      ['utility', '🌬', 'AIR·UT', '대기·UT', '대기방지시설 5기 · 카드 57대 · UT·SPEC · 인입']
+    ]],
+    ['안전·작업', [
+      ['risk', '⚠', 'RISK', '위험성평가', '2,663건 · 5대 분류 · 27 실작업'],
+      ['work', '🧩', 'ONE WORK', '작업 통합 관리', 'WORK ID · 상태 흐름'],
+      ['tbm', '📋', 'SMART TBM', '작업 전 10분 안전점검', '작업별 위험요인·체크리스트'],
+      ['permit', '📝', 'WORK PERMIT', '안전작업허가', '5대 Safety Rules 게이트'],
+      ['loto', '🔒', 'LOTO 7단계', '에너지 차단·잠금·표지', '단계별 진행 기록'],
+      ['capa', '📈', 'CAPA', '개선조치 추적', '상태·담당·기한 관리'],
+      ['labwork', '🧪', 'LAB WORK', '실험실 공사정비', 'W1동·SLC동 공사·정비 현황 — 작성·수정·상태·삭제']
+    ]],
+    ['데이터·시스템', [
+      ['upload', '📤', 'UPLOAD', '통합 업로드', '엑셀·CSV·JSON 자동 판별·매핑'],
+      ['status', '✅', 'STATUS', '현황·점검·백업', '설비 상태표·체크리스트·백업'],
+      ['bridge', '🔗', 'BRIDGE', 'LIGHT BRIDGE', 'EIS · IWAP · AI RULES 1클릭 연결']
+    ]]
   ];
-  h += '<div class="mod-grid">' + mods.map(function(m){ return '<button type="button" class="mod-card" data-act="nav" data-arg="'+m[0]+'"><em>'+esc(m[2])+'</em><b>'+esc(m[3])+'</b><span>'+esc(m[4])+'</span></button>'; }).join('') + '</div>';
+  modGroups.forEach(function(g){
+    h += '<div class="mod-group-h">' + esc(g[0]) + '</div><div class="mod-grid">' + g[1].map(function(m){
+      return '<button type="button" class="mod-card" data-act="nav" data-arg="' + m[0] + '" data-testid="mod-' + m[0] + '"><em>' + esc(m[2]) + '</em><b>' + esc(m[3]) + '</b><span>' + esc(m[4]) + '</span></button>';
+    }).join('') + '</div>';
+  });
 
-  h += '<div class="sec-h"><h2>오늘의 안전 브리핑</h2><span class="line"></span><span class="hint">2026-12-25 · 실데이터 스냅샷</span></div>';
-  h += '<div class="banner r"><span>🧪</span><div><b>가스 단독용기(봄베) '+t.cylN+'개 · 감지기 '+t.cylDet+'개</b> — W1동 4개 층·SLC동 5개 층 전 층에 봄베가 설치되어 있으나 단독용기 감지기는 0개입니다. 작업 전 산소·유해가스 측정, 강제환기, 휴대용 가스측정기 지참이 필요합니다. <button class="btn xs gh" data-act="nav" data-arg="gas">가스 현황 →</button></div></div>';
-  h += '<div class="banner y mt6"><span>📋</span><div><b>폐수 회전설비 점검 공백 8대 · 12개월 이상 미점검 19대</b> — 등록 이력 0건 '+(D.equipStats.gap8||[]).join(' · ')+'. 이력 773건(점검 685 · 교체 86 · 고장 2) 기준. <button class="btn xs gh" data-act="nav" data-arg="ww">폐수 설비 →</button></div></div>';
-  h += '<div class="banner b mt6"><span>📈</span><div><b>열린 CAPA '+openCapa+'건</b> — 가스 감지기 미설치, 점검 공백, 미점검 설비, 자가측정 여유율을 추적 중입니다. <button class="btn xs gh" data-act="nav" data-arg="capa">CAPA →</button></div></div>';
-
-  h += '<div class="sec-h"><h2>LIGHT BRIDGE</h2><span class="line"></span><span class="hint">합치지 않고 1클릭 딥링크로만 연결</span></div>';
+  h += '<div class="sec-h jt" id="secBridge"><h2>🔗 LIGHT BRIDGE</h2><span class="line"></span><span class="hint">합치지 않고 1클릭 딥링크로만 연결</span></div>';
   h += bridgeStrip();
   return h;
 }
@@ -2015,6 +2170,17 @@ function wwView(){
   h += '<details class="card mt6" id="wwExtDetails"><summary style="cursor:pointer;font-weight:750;font-size:13px">74대 전체 목록 펼치기</summary><div class="tw mt6"><table><thead><tr><th>#</th><th>코드/명칭</th><th>구분</th><th>용도</th><th>표준명</th></tr></thead><tbody>'
     + (D.equipExt74||[]).map(function(e, i){ return '<tr id="wwx-'+i+'"><td class="tiny">'+pad(i+1)+'</td><td><b>'+esc(e.n||e.k)+'</b></td><td>'+esc(e.c||'')+'</td><td class="tiny">'+esc(e.u||'—')+'</td><td class="tiny">'+esc(e.std||'—')+'</td></tr>'; }).join('')
     + '</tbody></table></div></details>';
+  /* ── IWAP 연동 슬롯 — 폐수 모듈 경계/어댑터(2026-12-29) ── */
+  var iw = (window.EE_WW && window.EE_WW.getConnectionStatus) ? window.EE_WW.getConnectionStatus() : null;
+  if (iw){
+    h += '<div class="sec-h jt" id="wwIwapSec"><h2>🔌 IWAP 연동 슬롯 — 데이터 어댑터</h2><span class="line"></span><span class="hint">IWAP 단독 앱(.bat Chrome)은 그대로 두고, 이 폐수 모듈은 어댑터 경계로만 연결합니다</span></div>';
+    h += '<div class="card" data-testid="ww-iwap-bridge"><div class="row" style="justify-content:space-between;align-items:center">'
+      + '<div style="min-width:0;flex:1 1 260px"><b>provider <span class="chip b">' + esc(iw.provider) + '</span> · 계약 v' + esc(iw.contractVersion) + ' · 연결 ' + (iw.connected ? '됨' : '안 됨(로컬 스냅샷)') + '</b>'
+      + '<div class="tiny mt6">저장 키 <code>' + esc(iw.storage.config) + '</code> · <code>' + esc(iw.storage.cache) + '</code> · <code>' + esc(iw.storage.sync) + '</code> — 교환 순서: JSON 파일 → localhost 브리지 → API</div></div>'
+      + '<div class="row"><button type="button" class="btn sm gh" data-act="ww-iwap-status" data-testid="ww-iwap-status">🔌 연동 상태</button>'
+      + '<button type="button" class="btn sm gh" data-act="ww-iwap-export" data-testid="ww-iwap-export">⬇ 폐수 계약 JSON</button>'
+      + '<button type="button" class="btn sm gh" data-act="ww-iwap-import" data-testid="ww-iwap-import">⬆ IWAP JSON 가져오기</button></div></div></div>';
+  }
   h += '<div class="banner b mt"><span>💧</span><div>실시간 공정 상태·3D 트윈·AI 이상예지(10종)·TOC 예측은 <a href="../iwap/">IWAP</a>에서 확인하세요 — 데이터는 합치지 않고 1클릭 딥링크로만 연결합니다.</div></div>';
   return h;
 }
@@ -2383,7 +2549,7 @@ function refreshZoneUI(key){
       if(S.u3sel && typeof eeUnitInspectorHtml === 'function') ins.innerHTML = eeUnitInspectorHtml(S.u3sel);
       else { var site = ee3dSite(); ins.innerHTML = (site && site.inspector ? site.inspector(k) : zoneInspectorHtml(k)); }
     }
-    var up = document.getElementById('ee3dUnits'); if(up && typeof eeUnitsStripHtml === 'function') up.innerHTML = eeUnitsStripHtml();
+    var up = document.getElementById('ee3dUnitsBody'); if(up && typeof eeUnitsStripHtml === 'function') up.innerHTML = eeUnitsStripHtml();
   }catch(e){}
 }
 
@@ -2986,6 +3152,20 @@ function drawFallbackSafe(){ try { if (window.Mini3D) Mini3D.activateScene('ee3d
 __UI.eeDataSplitHtml = eeDataSplitHtml;
 __UI.eeUnitsStripHtml = eeUnitsStripHtml;
 __UI.eeUnitInspectorHtml = eeUnitInspectorHtml;
+/* 설비 단위 상태 매핑 18칩 — 기본 접힘 토글(2026-12-29 ChatGPT 협의) */
+function eeUnitsToggleHtml(open){
+  var map = eeUnitStatus(); var cnt = { ok:0, warn:0, danger:0, unknown:0 };
+  EE_UNITS_DEF.forEach(function(u){ var st = map[u.id] ? map[u.id].status : 'unknown'; cnt[st] = (cnt[st] || 0) + 1; });
+  return '<div class="u3-togglebar"><button type="button" class="u3-tbtn" data-act="ee3d-units-toggle" data-testid="ee3d-units-toggle" aria-expanded="' + (open ? 'true' : 'false') + '">🧭 설비 단위 상태 매핑 ' + EE_UNITS_DEF.length + '개 ' + (open ? '▴ 접기' : '▾ 펼치기') + '</button>'
+    + '<span class="tiny">정상 <b style="color:#22e58a">' + cnt.ok + '</b> · 주의 <b style="color:#ffd23f">' + cnt.warn + '</b> · 위험 <b style="color:#ff4a5c">' + cnt.danger + '</b> · 미확인 <b style="color:#8498bd">' + cnt.unknown + '</b> — 누르면 3D 카메라 포커스 + 설비 인스펙터</span></div>';
+}
+__UI.eeUnitsToggleHtml = eeUnitsToggleHtml;
+ACTS['ee3d-units-toggle'] = function(){
+  S.u3open = !S.u3open;
+  var b = document.getElementById('ee3dUnitsBody'); if (b) b.hidden = !S.u3open;
+  var t = document.querySelector('[data-testid="ee3d-units-toggle"]');
+  if (t){ t.setAttribute('aria-expanded', S.u3open ? 'true' : 'false'); t.textContent = '🧭 설비 단위 상태 매핑 ' + EE_UNITS_DEF.length + '개 ' + (S.u3open ? '▴ 접기' : '▾ 펼치기'); }
+};
 
 /* 마곡 DP2 사업장 3D 모듈 등록 — 향후 타 사업장 추가 시 아래 한 줄 등록으로 확장 */
 EE3D.sites['magok-dp2'] = {
@@ -3232,7 +3412,7 @@ function init3D(){
     inspector: function(){ return SITE.inspector(zkey()); }
   };
 }
-window.__EE_AFTER.home = function(){ try{ init3D(); }catch(e){ console.warn('3D init', e); try{ var st = document.getElementById('stage3d'); if(st) st.classList.add('fallback'); var b = document.getElementById('ee3dBadge'); if(b) b.textContent = '2D 대체 화면'; }catch(e2){} } };
+window.__EE_AFTER.home = function(){ try{ init3D(); }catch(e){ console.warn('3D init', e); try{ var st = document.getElementById('stage3d'); if(st) st.classList.add('fallback'); var b = document.getElementById('ee3dBadge'); if(b) b.textContent = '2D 대체 화면'; }catch(e2){} } try{ dp2InitCad(); }catch(e3){ console.warn('flr cad', e3); } };
 ACTS['ee3d-view'] = function(){ if(window.__EE_3D){ window.__EE_3D.toggle(); if(window.__EE_3D.is2d && window.__EE_3D.is2d()) refreshZoneUI(S.z3 || 'all'); } };
 ACTS['ee3d-reset'] = function(){ var s = ee3dSite(); if(T3 && s){ T3.goal = s.focus((S.z3 && s.zones[S.z3]) ? S.z3 : 'all', T3.camera.aspect); } };
 ACTS['ee3d-spin'] = function(el){ if(T3){ T3.spin = !T3.spin; el.setAttribute('aria-pressed', T3.spin ? 'true' : 'false'); el.textContent = T3.spin ? '■ 정지' : '↻ 회전'; } };
@@ -4822,8 +5002,10 @@ function dp2InitCad(){
   var svg = document.getElementById('flrSvg'); if(!svg) return;
   var fl = S.flr || '6F';
   var win = dp2Win(); if(!win) return;
-  if(FLRUN.fl !== fl){
-    FLRUN.fl = fl; dp2Fit(false);
+  /* mode: 'floor' = 전체 층별 도면 뷰, 'home' = 3D 아래 임베드 — 뷰가 바뀌면 배율을 새 컨테이너에 맞춰 초기화 */
+  var mode = (S.view === 'floor') ? 'floor' : 'home';
+  if(FLRUN.fl !== fl || FLRUN.mode !== mode){
+    FLRUN.fl = fl; FLRUN.mode = mode; dp2Fit(false);
     if(window.innerWidth <= 640){
       var k = win.fitK * 2.6;
       FLRUN.k = k; FLRUN.tx = win.cx - 640 * k; FLRUN.ty = win.cy - 390 * k;
@@ -4835,7 +5017,7 @@ function dp2InitCad(){
   if(!FLRUN.hooked){
     FLRUN.hooked = true;
     window.addEventListener('resize', function(){
-      if(S.view !== 'floor') return; var w2 = dp2Win(); if(!w2) return;
+      if(S.view !== 'floor' && S.view !== 'home') return; var w2 = dp2Win(); if(!w2) return;
       dp2Clamp(w2); dp2ApplyView(w2);
     });
   }
@@ -4919,15 +5101,63 @@ function dp2RoomHtml(fl, room){
   return h;
 }
 
+/* ───────── 층별 도면 블록 빌더 — 전체 층별 도면 뷰(floorView)와 홈(3D 아래 임베드)이 같은 코드로 공유 ───────── */
+function flrTabsHtml(fl){
+  var P = dp2Data(); if(!P) return '';
+  var fkeys = (P.floors || []).concat(['W5B1F']);
+  return '<div class="z3-tabs flr-tabs" role="tablist" aria-label="층 선택">' + fkeys.map(function(f){
+    return '<button type="button" role="tab" class="z3-tab' + (fl === f ? ' on' : '') + '" data-act="flr-floor" data-arg="' + esc(f) + '" data-testid="flr-tab-' + esc(f) + '" aria-selected="' + (fl === f ? 'true' : 'false') + '">' + esc(DP2_FLOOR_LABEL[f] || f) + '</button>';
+  }).join('') + '</div>';
+}
+function flrLayersHtml(){
+  var fFocus = S.flrFocus || '';
+  var layDefs = dp2LayerDefs();
+  return '<div class="flr-layers" data-testid="flr-layers">' + layDefs.map(function(l){
+    var on = (!fFocus || fFocus === l[0]);
+    return '<button type="button" class="chip flr-lchip' + (on ? ' on' : '') + (fFocus === l[0] ? ' focus' : '') + '" data-act="flr-layer" data-arg="' + l[0] + '" data-testid="flr-layer-' + l[0] + '" aria-pressed="' + (fFocus === l[0] ? 'true' : 'false') + '" style="color:' + l[2] + ';border-color:' + l[2] + ';--c:' + l[2] + '">' + esc(l[1]) + '</button>';
+  }).join('') + '<button type="button" class="chip" data-act="flr-reset" data-testid="flr-reset">↺ 전체 레이어</button></div>';
+}
+function flrBlockHtml(fl, opt){
+  opt = opt || {};
+  var P = dp2Data(); if(!P) return '';
+  fl = fl || S.flr || '6F'; if(!P.floorRooms || !P.floorRooms[fl]) fl = '6F';
+  var kps = (P.keypoints || []).filter(function(k){ return k.fl === fl; });
+  var h = '';
+  h += '<div class="sec-h jt" id="floorMapSec"><h2>' + (opt.embedded ? '📐 층별 도면 — W1동 ' : '🗺 ') + esc(DP2_FLOOR_LABEL[fl] || fl) + (opt.embedded ? '' : ' 도면') + '</h2><span class="line"></span><span class="hint">' + (opt.embedded ? '2D CAD 도면 · ' : '') + '층 선택 → 레이어 강조 → 실 클릭 상세</span></div>';
+  h += flrTabsHtml(fl);
+  h += flrLayersHtml();
+  h += '<div class="tiny flr-lhint mt6">레이어 버튼을 누르면 해당 계통만 선명하게 강조되고 나머지는 흐려집니다(다시 누르거나 「전체 레이어」로 해제). 도면은 드래그로 이동, 두 손가락(모바일)·+/−(PC)·Ctrl+휠로 확대·축소, 「전체 맞춤」으로 초기화.</div>';
+  h += dp2CadCardHtml(fl);
+  h += '<div class="tiny mt6">※ 방 사각형 배치·연결선은 방 코드 기준 도식 재구성입니다. 실제 덕트·배관 경로는 원본 도면(대기 2026-07-08 · 일반배기/폐수 2026-01-04)과 현장 확인이 필요합니다. "확인 필요" 표시는 원문 특이사항 기준입니다.</div>';
+  if(opt.embedded){
+    h += '<div class="row mt6 flr-embed-more" data-testid="flr-embed-more">'
+      + '<button class="btn sm gh" type="button" data-act="nav" data-arg="floor" data-testid="flr-open-full">🏢 층별 도면 전체 보기 — 이 층 키포인트 ' + kps.length + '개 · 층별 통계 매트릭스 →</button>'
+      + '</div>';
+  }
+  return h;
+}
+__UI.flrBlockHtml = flrBlockHtml;
+/* 홈 임베드 블록은 부분 갱신(3D 재초기화 없음), 전체 층별 도면 뷰는 기존 전체 렌더 */
+function flrRefresh(){
+  if(S.view === 'home'){
+    var host = document.getElementById('flrEmbed');
+    if(host){
+      host.innerHTML = flrBlockHtml(S.flr || '6F', { embedded: true });
+      try { dp2InitCad(); } catch(e){ console.warn('flr cad', e); }
+      setTimeout(function(){ window.__EE_JUMP && window.__EE_JUMP('floorMapSec'); }, 40);
+      return;
+    }
+  }
+  EE.render();
+  setTimeout(function(){ window.__EE_JUMP && window.__EE_JUMP('floorMapSec'); }, 40);
+}
+window.__EE_FLR_REFRESH = flrRefresh;
+
 function floorView(){
   var P = dp2Data();
   if(!P) return '<div class="card">DP2 데이터가 로드되지 않았습니다.</div>';
   var fl = S.flr || '6F'; if(!P.floorRooms || !P.floorRooms[fl]) fl = '6F';
-  var st = dp2RoomStats(fl);
   var kps = (P.keypoints || []).filter(function(k){ return k.fl === fl; });
-  var fkeys = (P.floors || []).concat(['W5B1F']);
-  var layDefs = dp2LayerDefs();
-  var ut = P.utOutlets && P.utOutlets.byFloor ? P.utOutlets.byFloor[fl] : 0;
   var h = '';
   h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · W1동 FLOOR MAP (6F~B2F · DP2)</div><h1>🏢 W1동 6F~B2F 층별 도면 &amp; 키포인트</h1>'
     + '<div class="sub">W1동 6F·5F·4F·3F·2F·B1F·B2F <b>7개 층</b>의 <b>대기(방-3·4·5) · 방-6·7 집진 · 일반배기 · 폐수 배관(산·일반·유기) · 납땜후드 · 세안세척 · 유해화학물질</b>을 층별로 확인합니다. 활성 고유 항목 <b>319건</b> · 키포인트 <b>26개</b>. 도면은 실 코드 기준으로 재구성한 도식(원본 PPT 벡터 좌표 아님)이며, 실을 누르면 상세가 열립니다.</div></div>'
@@ -4938,18 +5168,7 @@ function floorView(){
     + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="flrMatrixSec" data-testid="flr-kpi-ww"><b>79</b><span>폐수 배관</span><em>산 15 · 일반 58 · 유기 6 — 층별 통계표</em></button>'
     + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="flrMatrixSec" data-testid="flr-kpi-chem"><b>55</b><span>유해화학물질</span><em>48종 · 6F 44 · 5F 10 · B1F 1</em></button>'
     + '</div>';
-  h += '<div class="sec-h jt" id="floorMapSec"><h2>🗺 ' + esc(DP2_FLOOR_LABEL[fl] || fl) + ' 도면</h2><span class="line"></span><span class="hint">층 선택 → 레이어 강조 → 실 클릭 상세</span></div>';
-  h += '<div class="z3-tabs flr-tabs" role="tablist" aria-label="층 선택">' + fkeys.map(function(f){
-    return '<button type="button" role="tab" class="z3-tab' + (fl === f ? ' on' : '') + '" data-act="flr-floor" data-arg="' + esc(f) + '" data-testid="flr-tab-' + esc(f) + '" aria-selected="' + (fl === f ? 'true' : 'false') + '">' + esc(DP2_FLOOR_LABEL[f] || f) + '</button>';
-  }).join('') + '</div>';
-  var fFocus = S.flrFocus || '';
-  h += '<div class="flr-layers" data-testid="flr-layers">' + layDefs.map(function(l){
-    var on = (!fFocus || fFocus === l[0]);
-    return '<button type="button" class="chip flr-lchip' + (on ? ' on' : '') + (fFocus === l[0] ? ' focus' : '') + '" data-act="flr-layer" data-arg="' + l[0] + '" data-testid="flr-layer-' + l[0] + '" aria-pressed="' + (fFocus === l[0] ? 'true' : 'false') + '" style="color:' + l[2] + ';border-color:' + l[2] + ';--c:' + l[2] + '">' + esc(l[1]) + '</button>';
-  }).join('') + '<button type="button" class="chip" data-act="flr-reset" data-testid="flr-reset">↺ 전체 레이어</button></div>';
-  h += '<div class="tiny flr-lhint mt6">레이어 버튼을 누르면 해당 계통만 선명하게 강조되고 나머지는 흐려집니다(다시 누르거나 「전체 레이어」로 해제). 도면은 드래그로 이동, 두 손가락(모바일)·+/−(PC)·Ctrl+휠로 확대·축소, 「전체 맞춤」으로 초기화.</div>';
-  h += dp2CadCardHtml(fl);
-  h += '<div class="tiny mt6">※ 방 사각형 배치·연결선은 방 코드 기준 도식 재구성입니다. 실제 덕트·배관 경로는 원본 도면(대기 2026-07-08 · 일반배기/폐수 2026-01-04)과 현장 확인이 필요합니다. "확인 필요" 표시는 원문 특이사항 기준입니다.</div>';
+  h += flrBlockHtml(fl, { embedded: false });
 
   h += '<div class="sec-h jt" id="flrKpSec"><h2>◆ ' + esc(DP2_FLOOR_LABEL[fl] || fl) + ' 키포인트</h2><span class="line"></span><span class="hint">' + kps.length + '개 · 눌러서 실 상세</span></div>';
   h += kps.length ? '<div class="hz-list" data-testid="flr-kp-list">' + kps.map(function(k){
@@ -4964,14 +5183,12 @@ function floorView(){
 window.__EE_VIEWS.floor = floorView;
 
 ACTS['flr-floor'] = function(el, arg){
-  S.flr = arg || '6F'; S.flrFocus = ''; EE.render();
-  setTimeout(function(){ window.__EE_JUMP && window.__EE_JUMP('floorMapSec'); }, 40);
+  S.flr = arg || '6F'; S.flrFocus = ''; flrRefresh();
 };
 ACTS['flr-layer'] = function(el, arg){
-  S.flrFocus = (S.flrFocus === arg) ? '' : arg; S.flrLayers = null; EE.render();
-  setTimeout(function(){ window.__EE_JUMP && window.__EE_JUMP('floorMapSec'); }, 40);
+  S.flrFocus = (S.flrFocus === arg) ? '' : arg; S.flrLayers = null; flrRefresh();
 };
-ACTS['flr-reset'] = function(){ S.flrFocus = ''; S.flrLayers = null; EE.render(); setTimeout(function(){ window.__EE_JUMP && window.__EE_JUMP('floorMapSec'); }, 40); };
+ACTS['flr-reset'] = function(){ S.flrFocus = ''; S.flrLayers = null; flrRefresh(); };
 ACTS['flr-zoom'] = function(el, arg){ dp2ZoomAct(arg); };
 ACTS['flr-room'] = function(el, arg){
   var p = String(arg || '').split('|'); var fl = p[0], room = p.slice(1).join('|');
@@ -5513,6 +5730,287 @@ window.__EE_UP = { detect: upDetectType, autoMap: upAutoMap, build: buildOverrid
 })();
 </script>
 <!-- SUVIOL E-ENGINE 시스템 센터 — 7대 독립 모듈 (2026-12-26). 기존 17뷰·저장값과 분리된 별도 파일 -->
+<!-- SUVIOL E-ENGINE — 실험실 공사·정비 현황 (2026-12-29 신규, ChatGPT 협의 IA v2.1 ④)
+     독립 localStorage 키(se_ee_labmaint_v1) · 기존 데이터 무변경 · 작성·수정·상태변경·삭제(2단계 확인)·되돌리기 -->
+<script>
+(function(){
+'use strict';
+var EE = window.__EE, S = EE.STATE, esc = EE.esc, toast = EE.toast, ACTS = window.__EE_ACTS;
+if (!EE) return;
+var KEY = 'se_ee_labmaint_v1';
+var STATUSES = ['예정','진행 중','일시중지','완료','취소'];
+var CATS = ['공사','정비'];
+var BUILDINGS = ['W1동','SLC동'];
+var FLOORS = ['6F','5F','4F','3F','2F','B1F','B2F','W5동 B1F'];
+var UNDO = null;
+
+function today(){ try { return (EE.todayStr && EE.todayStr()) || new Date().toISOString().slice(0, 10); } catch(e){ return new Date().toISOString().slice(0, 10); } }
+function nowIso(){ try { return new Date().toISOString(); } catch(e){ return ''; } }
+
+function load(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return { schemaVersion:1, revision:0, updatedAt:'', items:[], _ok:true };
+    var o = JSON.parse(raw);
+    if (!o || typeof o !== 'object' || !Array.isArray(o.items)) return { schemaVersion:1, revision:0, updatedAt:'', items:[], _ok:false };
+    o._ok = true; return o;
+  } catch(e){ return { schemaVersion:1, revision:0, updatedAt:'', items:[], _ok:false }; }
+}
+function save(store){
+  if (!store || !store._ok){ toast('저장된 공사·정비 데이터를 읽을 수 없어 덮어쓰지 않았습니다.', 'bad'); return false; }
+  var out = { schemaVersion:1, revision:(store.revision || 0) + 1, updatedAt:nowIso(), items: store.items || [] };
+  try { localStorage.setItem(KEY, JSON.stringify(out)); store.revision = out.revision; store.updatedAt = out.updatedAt; return true; }
+  catch(e){ toast('저장 실패 — 브라우저 저장 공간을 확인하세요.', 'bad'); return false; }
+}
+function isDelayed(it){ return !!(it && it.endDate && it.status !== '완료' && it.status !== '취소' && it.endDate < today()); }
+function counts(items){
+  var c = { total:(items || []).length, active:0, upcoming:0, paused:0, done:0, cancel:0, delayed:0 };
+  (items || []).forEach(function(it){
+    if (it.status === '진행 중') c.active++;
+    else if (it.status === '예정') c.upcoming++;
+    else if (it.status === '일시중지') c.paused++;
+    else if (it.status === '완료') c.done++;
+    else if (it.status === '취소') c.cancel++;
+    if (isDelayed(it)) c.delayed++;
+  });
+  return c;
+}
+function stats(){ var st = load(); var c = counts(st.items); c.ok = st._ok; return c; }
+function stCls(it){ if (isDelayed(it)) return 'r'; if (it.status === '완료') return 'g'; if (it.status === '진행 중') return 'b'; if (it.status === '취소') return 'r'; return 'y'; }
+function loc(it){ return [it.building, it.floor, it.room].filter(Boolean).join(' · '); }
+function nextId(items){ var max = 0; (items || []).forEach(function(x){ var m = String(x.id || '').match(/(\d+)$/); if (m) max = Math.max(max, Number(m[1])); }); return 'LM-' + ('000000' + (max + 1)).slice(-6); }
+function findItem(id){ var st = load(); for (var i = 0; i < st.items.length; i++) if (st.items[i].id === id) return st.items[i]; return null; }
+
+function passFilter(it){
+  var f = S.labSt || '';
+  if (f === '지연') { if (!isDelayed(it)) return false; }
+  else if (f && it.status !== f) return false;
+  if (S.labCat && it.category !== S.labCat) return false;
+  if (S.labBldg && it.building !== S.labBldg) return false;
+  return true;
+}
+function sortItems(items){
+  function rank(it){ if (isDelayed(it)) return 0; if (it.status === '진행 중') return 1; if (it.status === '예정') return 2; if (it.status === '일시중지') return 3; if (it.status === '완료') return 4; return 5; }
+  return items.slice().sort(function(a, b){
+    var ra = rank(a), rb = rank(b); if (ra !== rb) return ra - rb;
+    var sa = a.startDate || '9999-99-99', sb = b.startDate || '9999-99-99'; if (sa !== sb) return sa < sb ? -1 : 1;
+    return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+  });
+}
+function rowHtml(it, prefix){
+  var d = isDelayed(it);
+  var dates = esc(it.startDate || '—') + ((it.endDate && it.endDate !== it.startDate) ? ' ~ ' + esc(it.endDate) : '');
+  return '<button type="button" class="lab-row" data-act="lab-open" data-arg="' + esc(it.id) + '" data-testid="' + (prefix || 'lab-row-') + esc(it.id) + '">'
+    + '<span class="lr-main"><b>' + esc(it.title) + '</b><span>' + esc(loc(it)) + ' · ' + esc(it.category) + ' · ' + esc(it.manager || '—') + ' · ' + dates + '</span></span>'
+    + '<span class="lr-st"><span class="chip ' + stCls(it) + '">' + esc(it.status) + '</span>' + (d ? '<span class="chip r">지연</span>' : '') + '</span></button>';
+}
+function undoHtml(){
+  if (!UNDO) return '';
+  var it = UNDO.item;
+  return '<div class="card mt6" data-testid="lab-undo-bar" style="border-color:var(--yellow-line)"><div class="row" style="justify-content:space-between;align-items:center"><span class="tiny">방금 삭제: <b>' + esc(it.title) + '</b> (' + esc(loc(it)) + ')</span><button type="button" class="btn sm gh" data-act="lab-undo" data-testid="lab-undo">↩ 되돌리기</button></div></div>';
+}
+function statTile(label, n, arg, on){
+  return '<button type="button" class="lab-stat' + (on ? ' on' : '') + '" data-act="lab-jump" data-arg="' + esc(arg) + '" data-testid="lab-stat-' + esc(arg.replace('|', '-')) + '"><b>' + n + '</b><span>' + esc(label) + '</span></button>';
+}
+
+function homeSummaryHtml(){
+  var st = load(); var c = counts(st.items); var list = sortItems(st.items).slice(0, 4);
+  var h = '<div class="card lab-card" data-testid="lab-home-card">';
+  h += '<div class="lab-stats" data-testid="lab-home-stats">'
+    + statTile('진행 중', c.active, 'st|진행 중', S.labSt === '진행 중')
+    + statTile('예정', c.upcoming, 'st|예정', S.labSt === '예정')
+    + statTile('지연', c.delayed, 'st|지연', S.labSt === '지연')
+    + statTile('완료', c.done, 'st|완료', S.labSt === '완료')
+    + '</div>';
+  h += undoHtml();
+  if (!st._ok){ h += '<div class="banner y"><span>⚠</span><div>저장된 공사·정비 데이터를 읽을 수 없어 표시하지 않았습니다. 기존 저장값은 덮어쓰지 않았습니다.</div></div>'; }
+  else if (!list.length){ h += '<div class="empty" data-testid="lab-home-empty">등록된 공사·정비가 없습니다. 「＋ 신규 공사·정비 등록」으로 첫 일정을 등록하세요.</div>'; }
+  else { h += '<div class="prio-list" data-testid="lab-home-list">' + list.map(function(it){ return rowHtml(it, 'lab-home-row-'); }).join('') + '</div>'; }
+  h += '<div class="row mt6"><button type="button" class="btn sm pri" data-act="lab-new" data-testid="lab-new-home">＋ 신규 공사·정비 등록</button>'
+    + '<button type="button" class="btn sm gh" data-act="nav" data-arg="labwork" data-testid="lab-go-view">🧪 실험실 공사정비 전체 보기 (' + c.total + ') →</button></div>';
+  h += '</div>';
+  return h;
+}
+
+function labView(){
+  var st = load(); var c = counts(st.items); var list = sortItems(st.items).filter(passFilter);
+  var h = '';
+  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · LAB CONSTRUCTION &amp; MAINTENANCE</div><h1>🧪 실험실 공사 · 정비 현황</h1>'
+    + '<div class="sub">W1동·SLC동 실험실 공사·정비 일정과 진행상태를 현장에서 직접 <b>등록·수정·상태변경·삭제</b>합니다. 별도 저장 키 <code>' + KEY + '</code>에 보관하며 기존 데이터는 변경하지 않습니다. 지연은 종료일이 지났고 완료·취소가 아닌 항목을 자동 표시합니다.</div></div>'
+    + '<button class="btn pri" type="button" data-act="lab-new" data-testid="lab-new-top">＋ 신규 공사·정비 등록</button></div>';
+  h += '<div class="kpis">'
+    + '<button type="button" class="kpi kpi-btn' + (!S.labSt ? ' on' : '') + '" data-act="lab-filter" data-arg="st|" data-testid="lab-kpi-all"><b>' + c.total + '</b><span>전체</span><em>등록된 공사·정비</em></button>'
+    + '<button type="button" class="kpi kpi-btn' + (S.labSt === '진행 중' ? ' on' : '') + '" data-act="lab-filter" data-arg="st|진행 중" data-testid="lab-kpi-active"><b class="y">' + c.active + '</b><span>진행 중</span><em>실제 작업 중</em></button>'
+    + '<button type="button" class="kpi kpi-btn' + (S.labSt === '예정' ? ' on' : '') + '" data-act="lab-filter" data-arg="st|예정" data-testid="lab-kpi-upcoming"><b>' + c.upcoming + '</b><span>예정</span><em>일정 확정 · 시작 전</em></button>'
+    + '<button type="button" class="kpi kpi-btn' + (S.labSt === '지연' ? ' on' : '') + '" data-act="lab-filter" data-arg="st|지연" data-testid="lab-kpi-delayed"><b class="' + (c.delayed ? 'r' : '') + '">' + c.delayed + '</b><span>지연</span><em>종료일 경과 · 자동 판정</em></button>'
+    + '<button type="button" class="kpi kpi-btn' + (S.labSt === '완료' ? ' on' : '') + '" data-act="lab-filter" data-arg="st|완료" data-testid="lab-kpi-done"><b class="g">' + c.done + '</b><span>완료</span><em>작업 종료</em></button>'
+    + '</div>';
+  h += '<div class="card mt6" data-testid="lab-filters"><div class="lab-chips">'
+    + '<span class="tiny">상태</span>' + ['','예정','진행 중','일시중지','완료','취소'].map(function(v){ var on = (S.labSt || '') === v; return '<button type="button" class="chip' + (on ? ' y' : '') + '" data-act="lab-filter" data-arg="st|' + esc(v) + '" data-testid="lab-f-st-' + (v || 'all') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(v || '전체') + '</button>'; }).join('')
+    + '<span class="tiny" style="margin-left:6px">구분</span>' + ['','공사','정비'].map(function(v){ var on = (S.labCat || '') === v; return '<button type="button" class="chip' + (on ? ' y' : '') + '" data-act="lab-filter" data-arg="cat|' + esc(v) + '" data-testid="lab-f-cat-' + (v || 'all') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(v || '전체') + '</button>'; }).join('')
+    + '<span class="tiny" style="margin-left:6px">동</span>' + ['','W1동','SLC동'].map(function(v){ var on = (S.labBldg || '') === v; return '<button type="button" class="chip' + (on ? ' y' : '') + '" data-act="lab-filter" data-arg="bldg|' + esc(v) + '" data-testid="lab-f-bldg-' + (v || 'all') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(v || '전체') + '</button>'; }).join('')
+    + '</div></div>';
+  h += undoHtml();
+  h += '<div class="sec-h jt" id="labListSec"><h2>📋 공사·정비 목록</h2><span class="line"></span><span class="hint">' + list.length + '건 — 누르면 상세·편집</span></div>';
+  if (!st._ok) h += '<div class="banner y"><span>⚠</span><div>저장된 공사·정비 데이터를 읽을 수 없어 표시하지 않았습니다. 기존 저장값은 덮어쓰지 않았습니다.</div></div>';
+  else if (!list.length) h += '<div class="empty" data-testid="lab-empty">' + (st.items.length ? '조건에 맞는 공사·정비가 없습니다. 필터를 바꾸거나 「전체」를 누르세요.' : '등록된 공사·정비가 없습니다. 「＋ 신규 공사·정비 등록」으로 첫 일정을 등록하세요.') + '</div>';
+  else h += '<div class="prio-list" data-testid="lab-list">' + list.map(function(it){ return rowHtml(it, 'lab-row-'); }).join('') + '</div>';
+  h += '<div class="banner b mt"><span>ℹ</span><div>저장 위치: 이 기기 브라우저 localStorage <code>' + KEY + '</code> — 백업·복원은 <b>현황·백업</b> 모듈의 JSON 백업에 자동 포함되지 않는 별도 키입니다. 데이터는 기존 운영 데이터와 섞이지 않습니다.</div></div>';
+  return h;
+}
+
+function detailHtml(it){
+  var d = isDelayed(it);
+  var h = '<div data-testid="lab-detail">';
+  h += '<div class="lab-chips"><span class="chip ' + stCls(it) + '" data-testid="lab-detail-status">' + esc(it.status) + '</span>'
+    + (d ? '<span class="chip r" data-testid="lab-detail-delayed">지연 — 종료일 경과</span>' : '')
+    + '<span class="chip">' + esc(it.category) + '</span><span class="chip">' + esc(loc(it)) + '</span><span class="chip">' + esc(it.id) + '</span></div>';
+  h += '<h2 style="margin:8px 0 2px;font-size:17px;overflow-wrap:anywhere" data-testid="lab-detail-title">' + esc(it.title) + '</h2>';
+  h += '<dl class="lab-kv">'
+    + '<dt>위치</dt><dd>' + esc(it.building) + ' · ' + esc(it.floor) + ' · ' + esc(it.room) + '</dd>'
+    + '<dt>구분</dt><dd>' + esc(it.category) + '</dd>'
+    + '<dt>담당자</dt><dd>' + esc(it.manager || '—') + '</dd>'
+    + '<dt>일정</dt><dd>' + esc(it.startDate || '—') + ' ~ ' + esc(it.endDate || '—') + '</dd>'
+    + '<dt>진행상태</dt><dd>' + esc(it.status) + (d ? ' <span class="chip r">지연</span>' : '') + '</dd>'
+    + '<dt>세부 내용</dt><dd>' + (it.description ? esc(it.description).replace(/\n/g, '<br>') : '—') + '</dd>'
+    + '<dt>등록·수정</dt><dd class="tiny">' + esc(it.createdAt || '—') + ' · ' + esc(it.updatedAt || '—') + '</dd>'
+    + '</dl>';
+  h += '<div class="sec-h"><h2>상태 변경</h2><span class="line"></span><span class="hint">누르면 즉시 저장</span></div>';
+  h += '<div class="lab-chips" data-testid="lab-status-set">' + STATUSES.map(function(stt){
+    var on = (stt === it.status);
+    return '<button type="button" class="chip' + (on ? ' y' : '') + '" data-act="lab-status-set" data-arg="' + esc(it.id + '|' + stt) + '" data-testid="lab-set-' + esc(stt) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(stt) + '</button>';
+  }).join('') + '</div>';
+  if (S.labDelAsk === it.id){
+    h += '<div class="banner r mt6" data-testid="lab-del-confirm"><span>🗑</span><div><b>정말 삭제할까요?</b> — 「' + esc(it.title) + '」 (' + esc(loc(it)) + ')<br>삭제 직후 화면의 「↩ 되돌리기」로 복구할 수 있습니다.'
+      + '<div class="row mt6"><button type="button" class="btn sm red" data-act="lab-del-do" data-arg="' + esc(it.id) + '" data-testid="lab-del-do">삭제 확인</button>'
+      + '<button type="button" class="btn sm gh" data-act="lab-del-cancel" data-arg="' + esc(it.id) + '" data-testid="lab-del-cancel">취소</button></div></div></div>';
+  }
+  h += '<div class="lab-acts">'
+    + '<button type="button" class="btn sm pri" data-act="lab-edit" data-arg="' + esc(it.id) + '" data-testid="lab-edit-btn">✏ 수정</button>'
+    + '<button type="button" class="btn sm gh" data-act="lab-del-ask" data-arg="' + esc(it.id) + '" data-testid="lab-del-ask">🗑 삭제</button>'
+    + '<button type="button" class="btn sm gh" data-act="modal-close" data-testid="lab-close-btn">닫기</button>'
+    + '</div></div>';
+  return h;
+}
+function opts(list, cur){
+  var out = list.map(function(v){ return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('');
+  if (cur && list.indexOf(cur) < 0) out += '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>';
+  return out;
+}
+function formHtml(it){
+  var isNew = !(it && it.id);
+  it = Object.assign({ id:'', title:'', building:'W1동', floor:'6F', room:'', category:'공사', manager:'', startDate:today(), endDate:today(), status:'예정', description:'' }, it || {});
+  var h = '<form data-testid="lab-form" id="labForm" autocomplete="off"><div class="lab-form">';
+  h += '<label class="wide">건명 *<input id="labFTitle" data-testid="lab-f-title" type="text" maxlength="120" value="' + esc(it.title) + '" placeholder="예: A604 실험실 배기덕트 보수"></label>';
+  h += '<label>동 *<select id="labFBuilding" data-testid="lab-f-building">' + opts(BUILDINGS, it.building) + '</select></label>';
+  h += '<label>층 *<select id="labFFloor" data-testid="lab-f-floor">' + opts(FLOORS, it.floor) + '</select></label>';
+  h += '<label>호실 *<input id="labFRoom" data-testid="lab-f-room" type="text" maxlength="40" value="' + esc(it.room) + '" placeholder="예: A604"></label>';
+  h += '<label>구분 *<select id="labFCategory" data-testid="lab-f-category">' + opts(CATS, it.category) + '</select></label>';
+  h += '<label>담당자 *<input id="labFManager" data-testid="lab-f-manager" type="text" maxlength="60" value="' + esc(it.manager) + '" placeholder="예: 환경관리자 · 홍길동"></label>';
+  h += '<label>시작일 *<input id="labFStart" data-testid="lab-f-start" type="date" value="' + esc(it.startDate) + '"></label>';
+  h += '<label>종료일 *<input id="labFEnd" data-testid="lab-f-end" type="date" value="' + esc(it.endDate) + '"></label>';
+  h += '<label>진행상태 *<select id="labFStatus" data-testid="lab-f-status">' + opts(STATUSES, it.status) + '</select></label>';
+  h += '<label class="wide">세부 내용<textarea id="labFDesc" data-testid="lab-f-desc" maxlength="2000" placeholder="작업 범위·자재·연락처·출입 제한 등">' + esc(it.description) + '</textarea></label>';
+  h += '</div>';
+  h += '<div class="lab-err" id="labFormErr" data-testid="lab-form-err" hidden></div>';
+  h += '<div class="lab-acts"><button type="button" class="btn sm pri" data-act="lab-save" data-arg="' + esc(isNew ? '__new__' : it.id) + '" data-testid="lab-save-btn">💾 저장</button>'
+    + '<button type="button" class="btn sm gh" data-act="lab-form-cancel" data-arg="' + esc(isNew ? '__new__' : it.id) + '" data-testid="lab-cancel-btn">취소</button></div></form>';
+  return h;
+}
+function showFormErr(msg){ var e = document.getElementById('labFormErr'); if (e){ e.textContent = msg; e.hidden = false; } try { toast(msg, 'bad'); } catch(er){} }
+function openDetail(id){
+  var it = findItem(id); if (!it){ toast('항목을 찾을 수 없습니다.', 'bad'); return; }
+  EE.openModal('🧪 ' + it.title, detailHtml(it));
+}
+function openForm(it){
+  S.labDelAsk = '';
+  EE.openModal(it && it.id ? ('✏ 공사·정비 수정 — ' + it.title) : '＋ 신규 공사·정비 등록', formHtml(it));
+}
+function rerender(){ try { EE.render(); } catch(e){} }
+
+ACTS['lab-open'] = function(el, arg){ S.labDelAsk = ''; openDetail(arg); };
+ACTS['lab-new'] = function(){ openForm(null); };
+ACTS['lab-edit'] = function(el, arg){ var it = findItem(arg); if (it) openForm(it); };
+ACTS['lab-form-cancel'] = function(el, arg){ S.labDelAsk = ''; if (arg && arg !== '__new__' && findItem(arg)) openDetail(arg); else EE.closeModal(); };
+ACTS['lab-save'] = function(el, arg){
+  function g(id){ var e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; }
+  var v = { title:g('labFTitle'), building:g('labFBuilding'), floor:g('labFFloor'), room:g('labFRoom'), category:g('labFCategory'), manager:g('labFManager'), startDate:g('labFStart'), endDate:g('labFEnd'), status:g('labFStatus'), description:g('labFDesc') };
+  var miss = [];
+  if (!v.title) miss.push('건명');
+  if (!v.building) miss.push('동');
+  if (!v.floor) miss.push('층');
+  if (!v.room) miss.push('호실');
+  if (!v.category) miss.push('구분');
+  if (!v.manager) miss.push('담당자');
+  if (!v.startDate) miss.push('시작일');
+  if (!v.endDate) miss.push('종료일');
+  if (STATUSES.indexOf(v.status) < 0) miss.push('진행상태');
+  if (miss.length){ showFormErr('필수 항목을 입력하세요: ' + miss.join(', ')); return; }
+  if (v.endDate < v.startDate){ showFormErr('종료일이 시작일보다 빠릅니다. 일정을 확인하세요.'); return; }
+  if (CATS.indexOf(v.category) < 0){ showFormErr('구분은 공사 또는 정비만 선택할 수 있습니다.'); return; }
+  var st = load();
+  if (!st._ok){ showFormErr('저장된 데이터를 읽을 수 없어 저장하지 않았습니다. 기존 저장값은 보존됩니다.'); return; }
+  var now = nowIso();
+  if (arg && arg !== '__new__'){
+    var idx = -1; for (var i = 0; i < st.items.length; i++) if (st.items[i].id === arg) idx = i;
+    if (idx < 0){ showFormErr('수정 대상 항목을 찾을 수 없습니다.'); return; }
+    var old = st.items[idx];
+    var upd = { id: old.id, title: v.title, building: v.building, floor: v.floor, room: v.room, category: v.category, manager: v.manager, startDate: v.startDate, endDate: v.endDate, status: v.status, description: v.description, createdAt: old.createdAt || now, updatedAt: now };
+    st.items[idx] = upd;
+    if (save(st)){ toast('수정 저장 완료 — ' + upd.id, 'ok'); openDetail(upd.id); rerender(); }
+  } else {
+    var id = nextId(st.items);
+    var rec = { id: id, title: v.title, building: v.building, floor: v.floor, room: v.room, category: v.category, manager: v.manager, startDate: v.startDate, endDate: v.endDate, status: v.status, description: v.description, createdAt: now, updatedAt: now };
+    st.items.push(rec);
+    if (save(st)){ toast('공사·정비 등록 완료 — ' + id, 'ok'); openDetail(id); rerender(); }
+  }
+};
+ACTS['lab-status-set'] = function(el, arg){
+  var p = String(arg || '').split('|'); var id = p[0], stt = p.slice(1).join('|');
+  if (STATUSES.indexOf(stt) < 0) return;
+  var st = load(); if (!st._ok) return;
+  var it = null; for (var i = 0; i < st.items.length; i++) if (st.items[i].id === id) it = st.items[i];
+  if (!it) return;
+  it.status = stt; it.updatedAt = nowIso();
+  if (save(st)){ toast('상태 변경 — ' + it.title + ' → ' + stt, 'ok'); openDetail(id); rerender(); }
+};
+ACTS['lab-del-ask'] = function(el, arg){ S.labDelAsk = arg; openDetail(arg); };
+ACTS['lab-del-cancel'] = function(el, arg){ S.labDelAsk = ''; openDetail(arg); };
+ACTS['lab-del-do'] = function(el, arg){
+  var st = load(); if (!st._ok) return;
+  var idx = -1; for (var i = 0; i < st.items.length; i++) if (st.items[i].id === arg) idx = i;
+  if (idx < 0) return;
+  var it = st.items[idx];
+  st.items.splice(idx, 1);
+  if (save(st)){ UNDO = { item: it, idx: idx, at: Date.now() }; S.labDelAsk = ''; EE.closeModalRaw(); toast('삭제됨 — 화면의 「↩ 되돌리기」로 복구 가능', 'ok'); rerender(); }
+};
+ACTS['lab-undo'] = function(){
+  if (!UNDO) return;
+  var st = load(); if (!st._ok) return;
+  var id = UNDO.item.id;
+  for (var i = 0; i < st.items.length; i++) if (st.items[i].id === id) { UNDO = null; return; }
+  st.items.splice(Math.min(UNDO.idx, st.items.length), 0, UNDO.item);
+  if (save(st)){ toast('복구 완료 — ' + UNDO.item.title, 'ok'); UNDO = null; rerender(); }
+};
+ACTS['lab-filter'] = function(el, arg){
+  var p = String(arg || '').split('|'); var kind = p.shift(), val = p.join('|');
+  if (kind === 'st') S.labSt = (S.labSt === val) ? '' : val;
+  else if (kind === 'cat') S.labCat = (S.labCat === val) ? '' : val;
+  else if (kind === 'bldg') S.labBldg = (S.labBldg === val) ? '' : val;
+  rerender();
+};
+ACTS['lab-jump'] = function(el, arg){
+  var p = String(arg || '').split('|'); var kind = p.shift(), val = p.join('|');
+  if (kind === 'st') S.labSt = val; else if (kind === 'cat') S.labCat = val; else if (kind === 'bldg') S.labBldg = val;
+  S.view = 'labwork'; EE.render();
+};
+
+window.__EE_VIEWS.labwork = labView;
+window.__EE_LAB = { KEY: KEY, STATUSES: STATUSES, CATS: CATS, BUILDINGS: BUILDINGS, FLOORS: FLOORS, load: load, stats: stats, counts: counts, homeSummaryHtml: homeSummaryHtml, isDelayed: isDelayed };
+})();
+</script>
+
+<script src="./modules/ee-iwap-bridge.js"></script>
 <script src="./modules/ee-sys-core.js"></script>
 <script src="./modules/ee-rbac.js"></script>
 <script src="./modules/ee-audit.js"></script>

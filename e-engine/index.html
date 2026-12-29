@@ -1643,6 +1643,8 @@ function monthlyHtml(){
   h += '</div></div>';
   return h;
 }
+/* 현황 브리핑(briefView, 별도 스크립트 블록)에서도 같은 달력 빌더를 호출할 수 있게 공개 */
+window.__EE_MONTH_HTML = monthlyHtml;
 ACTS['month-nav'] = function(el, arg){ mShiftMonth(Number(arg) || 1); EE.render(); };
 ACTS['month-today'] = function(){ S.monthY = 0; S.monthM = 0; EE.render(); };
 ACTS['month-day'] = function(el, arg){
@@ -2683,6 +2685,10 @@ function briefView(){
       return '<button type="button" class="bdc st-'+s.st+'" data-act="nav" data-arg="'+s.go+'" data-testid="brief-dom-'+s.id+'"><span class="hd"><b>'+esc(s.name)+'</b><span class="bchip '+s.st+'">'+BST_LABEL[s.st]+'</span></span><span class="val">'+esc(s.val)+'</span><span class="desc">'+esc(s.desc)+'</span></button>';
     }).join('') + '</div>';
 
+  /* ⓪-2 📅 월별 일정 현황 — 홈과 동일한 달력 빌더(monthlyHtml)를 현황 브리핑에도 표시 */
+  h += '<div class="sec-h" id="secBriefMonth" data-testid="brief-month-sec"><h2>📅 월별 일정 현황</h2><span class="line"></span><span class="hint">실험실 공사·정비 · CAPA 기한 · ONE WORK — 날짜·일정을 누르면 상세</span></div>';
+  h += '<div data-testid="brief-month">' + (window.__EE_MONTH_HTML ? window.__EE_MONTH_HTML() : '') + '</div>';
+
   /* ① 폐수 */
   h += '<div class="bsec" id="bsec-ww" data-testid="bsec-ww"><h2>💧 폐수 (WWT) <small>법적기준 자가측정 · 설비 점검 · 운영일지</small></h2>'
     + '<div class="lead">자가측정 최신 <b>'+esc(wq.lastDate || '')+'</b> ('+fmt(wq.rows)+'건'+(wqElapsedDays() ? ' · 스냅샷 '+esc(mc.built || '')+' 기준 <b>D+'+wqElapsedDays()+'</b>'+(wqElapsedDays() > 30 ? ' — 월 1회 측정 주기 확인 필요' : '') : '')+') 기준 판정 · 설비 '+(D.equip37 || []).length+'/'+(D.equipExt74 || []).length+'대 · 이력 '+fmt(es.records)+'건(점검 '+((es.types || {})['점검'] || 0)+' · 교체 '+((es.types || {})['교체'] || 0)+' · 고장 '+((es.types || {})['고장'] || 0)+').</div>'
@@ -2742,7 +2748,7 @@ function briefView(){
   return h;
 }
 window.__EE_VIEWS.brief = briefView;
-window.__EE_AFTER.brief = function(){ try{ window.scrollTo(0, 0); }catch(e){} };
+window.__EE_AFTER.brief = function(){ try{ /* 같은 화면 재렌더(월 이동·달력 갱신)에서는 보던 위치 유지 — 화면을 새로 열 때만 맨 위로 */ if (window.__EE_RENDERED_VIEW !== 'brief') window.scrollTo(0, 0); }catch(e){} };
 window.__EE_BRIEF = { summary: briefSummaryText, status: briefStatusList, wqRows: briefWqRows };
 ACTS['brief-print'] = function(){ try{ window.print(); }catch(e){} };
 ACTS['brief-copy'] = function(){
@@ -6031,7 +6037,7 @@ var KEY = 'se_ee_labmaint_v1';
 var STATUSES = ['예정','진행 중','일시중지','완료','취소'];
 var CATS = ['공사','정비'];
 var BUILDINGS = ['W1동','W2동','W3동','W4동','W5동','W6동','W7동','W8동','W9동','W10동','SLC동'];
-var FLOORS = ['6F','5F','4F','3F','2F','B1F','B2F','W5동 B1F'];
+var FLOORS = ['RF','6F','5F','4F','3F','2F','B1F','B2F','W5동 B1F'];
 var UNDO = null;
 
 function today(){ try { return (EE.todayStr && EE.todayStr()) || new Date().toISOString().slice(0, 10); } catch(e){ return new Date().toISOString().slice(0, 10); } }

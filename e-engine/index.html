@@ -1294,6 +1294,26 @@ function homeView(){
   var last = wq.last || {};
   var grade = mc.gradeCounts || [0,0,0,0];
   var h = '';
+
+  /* ── 3D 마곡 토탈 뷰 — 2026-12-29 대표님 요청: 현황판(홈 대시보드) 누르면 최상단에 위치 ── */
+  /* ── 3D 마곡 토탈 뷰 ── */
+  var zk = S.z3 || 'all';
+  h += '<div class="sec-h" id="sec3d"><h2>3D 마곡 토탈 뷰</h2><span class="line"></span><span class="hint">구역 탭 또는 건물·설비 클릭 → 카메라 부드럽게 이동 · 드래그 회전 · 휠/핀치 확대 · 더블클릭 초기화</span></div>';
+  h += '<div class="z3-tabs" role="tablist" aria-label="3D 구역 포커스">' + __UI.ZONE_TABS.map(function(z){
+      return '<button type="button" role="tab" class="z3-tab'+(zk===z.id?' on':'')+'" data-act="ee3d-focus" data-arg="'+z.id+'" aria-selected="'+(zk===z.id?'true':'false')+'" aria-pressed="'+(zk===z.id?'true':'false')+'" data-testid="z3-tab-'+z.id+'">'+esc(z.label)+'</button>';
+    }).join('') + '</div>';
+  h += '<div class="stage3d" id="stage3d">'
+    + '<canvas id="ee3dCanvas" tabindex="0" aria-label="SUVIOL E-ENGINE 3D 마곡 토탈 뷰 — 드래그 회전, 휠 확대, 건물·설비 클릭 시 구역 포커스"></canvas>'
+    + '<canvas class="fb2d" id="ee3dFb" aria-label="2D 대체 화면"></canvas>'
+    + '<div class="hud"><span class="chip y">SUVIOL 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span><span class="chip">운영 데이터 연계형 3D 공정 모델(도식 배치)</span></div>'
+    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-suviol-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button></div>'
+    + '<div class="hint3d" id="ee3dHint">구역 탭 · <b>W1동</b>·<b>SLC동</b>·<b>폐수</b>·<b>가스·화학</b>·<b>설비</b> 클릭 → 카메라 포커스 + 아래 <b>설비/구역 인스펙터</b>에 실데이터 표시 · 상태 링: <b style="color:#22e58a">정상</b>/<b style="color:#ffd23f">주의</b>/<b style="color:#ff4a5c">위험</b>/<b style="color:#8498bd">미확인</b></div>'
+    + '<div class="badge3d" id="ee3dBadge">3D · Three.js</div>'
+    + '</div>';
+  h += '<div class="z3-dsplit" id="ee3dDataSplit" data-testid="ee3d-datasplit">' + (__UI.eeDataSplitHtml ? __UI.eeDataSplitHtml() : '') + '</div>';
+  h += '<div class="u3-panel" id="ee3dUnits" data-testid="ee3d-units">' + (__UI.eeUnitsStripHtml ? __UI.eeUnitsStripHtml() : '') + '</div>';
+  h += '<div class="z3-insp" id="ee3dInspector" data-testid="z3-inspector" aria-live="polite">' + ((S.u3sel && __UI.eeUnitInspectorHtml) ? __UI.eeUnitInspectorHtml(S.u3sel) : __UI.zoneInspectorHtml(zk)) + '</div>';
+
   h += '<section class="hero">'
     + '<span class="sym"><img src="./assets/suviol_symbol.png" alt="SUVIOL 심볼"></span>'
     + '<div style="min-width:0;flex:1 1 320px"><h1>SUVIOL <b>E-ENGINE</b> — 마곡 토탈 엔진</h1>'
@@ -1358,24 +1378,6 @@ function homeView(){
     + wizStep(4, 'loto', '🔒 LOTO 7단계', fmt(lotoDone)+'건 완료', '에너지 차단 · 잠금·표지 · 잔류에너지 해제 · 무전압 확인')
     + wizStep(5, 'capa', '📈 CAPA', fmt(openCapa)+'건 열림', '개선조치 추적 · 담당·기한 관리 · 전체 '+fmt(capa.length)+'건')
     + '</div>';
-
-  /* ── 3D 마곡 토탈 뷰 ── */
-  var zk = S.z3 || 'all';
-  h += '<div class="sec-h" id="sec3d"><h2>3D 마곡 토탈 뷰</h2><span class="line"></span><span class="hint">구역 탭 또는 건물·설비 클릭 → 카메라 부드럽게 이동 · 드래그 회전 · 휠/핀치 확대 · 더블클릭 초기화</span></div>';
-  h += '<div class="z3-tabs" role="tablist" aria-label="3D 구역 포커스">' + __UI.ZONE_TABS.map(function(z){
-      return '<button type="button" role="tab" class="z3-tab'+(zk===z.id?' on':'')+'" data-act="ee3d-focus" data-arg="'+z.id+'" aria-selected="'+(zk===z.id?'true':'false')+'" aria-pressed="'+(zk===z.id?'true':'false')+'" data-testid="z3-tab-'+z.id+'">'+esc(z.label)+'</button>';
-    }).join('') + '</div>';
-  h += '<div class="stage3d" id="stage3d">'
-    + '<canvas id="ee3dCanvas" tabindex="0" aria-label="SUVIOL E-ENGINE 3D 마곡 토탈 뷰 — 드래그 회전, 휠 확대, 건물·설비 클릭 시 구역 포커스"></canvas>'
-    + '<canvas class="fb2d" id="ee3dFb" aria-label="2D 대체 화면"></canvas>'
-    + '<div class="hud"><span class="chip y">SUVIOL 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span><span class="chip">운영 데이터 연계형 3D 공정 모델(도식 배치)</span></div>'
-    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-suviol-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button></div>'
-    + '<div class="hint3d" id="ee3dHint">구역 탭 · <b>W1동</b>·<b>SLC동</b>·<b>폐수</b>·<b>가스·화학</b>·<b>설비</b> 클릭 → 카메라 포커스 + 아래 <b>설비/구역 인스펙터</b>에 실데이터 표시 · 상태 링: <b style="color:#22e58a">정상</b>/<b style="color:#ffd23f">주의</b>/<b style="color:#ff4a5c">위험</b>/<b style="color:#8498bd">미확인</b></div>'
-    + '<div class="badge3d" id="ee3dBadge">3D · Three.js</div>'
-    + '</div>';
-  h += '<div class="z3-dsplit" id="ee3dDataSplit" data-testid="ee3d-datasplit">' + (__UI.eeDataSplitHtml ? __UI.eeDataSplitHtml() : '') + '</div>';
-  h += '<div class="u3-panel" id="ee3dUnits" data-testid="ee3d-units">' + (__UI.eeUnitsStripHtml ? __UI.eeUnitsStripHtml() : '') + '</div>';
-  h += '<div class="z3-insp" id="ee3dInspector" data-testid="z3-inspector" aria-live="polite">' + ((S.u3sel && __UI.eeUnitInspectorHtml) ? __UI.eeUnitInspectorHtml(S.u3sel) : __UI.zoneInspectorHtml(zk)) + '</div>';
 
   /* ── 현장 설비·물질 3종 ── */
   h += '<div class="sec-h"><h2>현장 설비 · 물질</h2><span class="line"></span><span class="hint">폐수(수질) · 가스 및 질소 · 수질 약품탱크 — 실데이터 스냅샷</span></div>';

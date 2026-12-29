@@ -166,7 +166,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .tb-home{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line-2);background:rgba(16,38,66,.7);color:var(--dim);font-size:12px;font-weight:700;white-space:nowrap}
 .tb-home:hover{color:#fff;border-color:var(--yellow-line)}
 .nav-wrap{max-width:1280px;margin:0 auto;padding:0 10px 8px;min-width:0}
-.nav{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+.nav{display:flex;flex-direction:column;gap:4px;overflow:visible;padding:2px 2px 4px;scrollbar-width:thin;min-width:0}
 .nav button{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(12,27,56,.7);color:var(--dim);font-size:12.5px;font-weight:750;white-space:nowrap}
 .nav button:hover{color:#fff;border-color:var(--line-2)}
 .nav button.on{background:linear-gradient(180deg,#ffe066,#ffd23f);color:#1b1500;border-color:var(--yellow)}
@@ -425,7 +425,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .stage3d.fallback canvas.fb2d{display:block}
 .stage3d.fallback canvas#ee3dCanvas{display:none}
 /* 스크롤 이동 시 섹션 제목이 상단바에 가리지 않도록 여백 확보 */
-.sec-h,.bsec,#sec3d,.jt{scroll-margin-top:120px}
+.sec-h,.bsec,#sec3d,.jt{scroll-margin-top:176px}
 /* 모바일: 상단바가 길어 sticky일 때 hero·섹션을 가리므로 일반 흐름으로 배치(가림 0) */
 @media(max-width:719px){
   .topbar{position:static}
@@ -551,13 +551,13 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .to-top.on{display:inline-flex}
 .to-top:active{transform:scale(.94)}
 /* ── 2026-12-29 IA 정리(ChatGPT 협의) — 그룹 내비 · 축약 홈 · 실험실 공사정비 ── */
-.nav-top{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+.nav-top{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin;min-width:0;width:100%}
 .nav-top button{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(12,27,56,.7);color:var(--dim);font-size:12.5px;font-weight:750;white-space:nowrap;cursor:pointer}
 .nav-top button:hover{color:#fff;border-color:var(--line-2)}
 .nav-top button.on{background:linear-gradient(180deg,#ffe066,#ffd23f);color:#1b1500;border-color:var(--yellow)}
 .nav-top button .n{font-family:var(--mono);font-size:10px;opacity:.7}
 .nav-top .caret{font-size:10px;opacity:.7}
-.nav-sub{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 2px;margin-top:2px;scrollbar-width:thin}
+.nav-sub{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 2px;margin-top:0;scrollbar-width:thin;min-width:0;width:100%;border-top:1px solid var(--line)}
 .nav-sub button{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:rgba(10,22,46,.62);color:var(--dim);font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
 .nav-sub button:hover{color:#fff;border-color:var(--line-2)}
 .nav-sub button.on{background:rgba(255,210,63,.16);color:#ffe9a3;border-color:var(--yellow-line)}
@@ -609,6 +609,57 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .u3-tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:rgba(10,26,52,.9);color:#dbe9ff;font-size:12px;font-weight:800;cursor:pointer}
 .mod-group-h{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--yellow);margin:8px 0 4px;display:flex;align-items:center;gap:6px}
 .mod-group-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+/* ── 📅 월별 일정 현황 (2026-12-29) ── */
+.mcal{display:flex;flex-direction:column;gap:10px}
+.mcal-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+.mcal-nav{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:nowrap}
+.mcal-title{font-size:15.5px;font-weight:850;color:#fff;font-family:var(--mono);letter-spacing:-.01em;white-space:nowrap;min-width:96px;text-align:center}
+.mcal-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 11px;border-radius:10px;border:1px solid var(--line-2);background:rgba(10,26,52,.9);color:#dbe9ff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.mcal-btn:hover{border-color:var(--yellow);color:#fff}
+.mcal-btn.pri{border-color:var(--yellow-line);background:var(--yellow-bg);color:#ffe9a3}
+.mcal-sum{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.mcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mcal-wd{text-align:center;font-size:10.5px;font-weight:800;color:var(--dim2);padding:2px 0}
+.mcal-wd.sun{color:#ff8a96}.mcal-wd.sat{color:#9fc5ff}
+.mday{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;min-height:54px;padding:4px 4px 3px;border-radius:9px;border:1px solid var(--line);background:rgba(10,24,50,.62);color:var(--dim);cursor:pointer;text-align:left;overflow:hidden}
+.mday:hover{border-color:var(--line-2)}
+.mday.empty{border-color:transparent;background:transparent;cursor:default;pointer-events:none}
+.mday.today{border-color:var(--yellow);background:rgba(255,210,63,.10)}
+.mday .md-n{font-family:var(--mono);font-size:11.5px;font-weight:800;color:#dbe9ff;line-height:1.2}
+.mday.today .md-n{color:var(--yellow)}
+.mday.sun .md-n{color:#ff8a96}
+.mday.sat .md-n{color:#9fc5ff}
+.mday .md-dots{display:flex;flex-wrap:wrap;gap:2px;align-items:center;min-height:8px}
+.mday .md-dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--yellow)}
+.mday .md-dot.lab{background:var(--yellow)} .mday .md-dot.lab.del{background:var(--red)}
+.mday .md-dot.capa{background:var(--green)} .mday .md-dot.work{background:var(--blue)}
+.mday .md-more{font-size:9.5px;font-family:var(--mono);color:var(--dim2);line-height:1}
+.mday .md-ev{display:none;width:100%;font-size:10px;line-height:1.25;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mday .md-ev.lab{color:#ffe9a3}.mday .md-ev.capa{color:#8ff2c1}.mday .md-ev.work{color:#a9d0ff}
+@media(min-width:760px){
+  .mday{min-height:78px;padding:5px 6px}
+  .mday .md-ev{display:block}
+  .mday .md-dots{display:none}
+}
+@media(max-width:640px){
+  .mcal-grid{gap:3px}
+  .mday{min-height:50px;padding:3px 3px 2px}
+  .mcal-title{font-size:14px;min-width:88px}
+  .mcal-btn{padding:0 9px}
+}
+.mcal-list{display:flex;flex-direction:column;gap:6px}
+.mcal-date{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--yellow);margin-top:4px}
+.mcal-date::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--yellow-line),transparent)}
+.mcal-date small{font-weight:700;color:var(--dim2);font-size:10.5px}
+.mcal-ev{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(10,24,50,.62);color:inherit;cursor:pointer;min-height:48px}
+.mcal-ev:hover{border-color:var(--line-2)}
+.mcal-ev .me-ic{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;background:rgba(255,255,255,.05)}
+.mcal-ev .me-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.mcal-ev .me-main b{font-size:12.5px;color:#eaf2ff;overflow-wrap:anywhere}
+.mcal-ev .me-main span{font-size:11px;color:var(--dim2);overflow-wrap:anywhere}
+.mcal-ev .me-st{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.mcal-legend{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:10.5px;color:var(--dim2)}
+.mcal-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
 @media(max-width:640px){ .lab-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .lab-form{grid-template-columns:1fr} .envop-grid{grid-template-columns:1fr 1fr} }
 </style>
 <style id="env-mobile-a11y">
@@ -775,7 +826,7 @@ var NAV_GROUPS = [
   { id:'data', label:'데이터·시스템', ico:'📊', views:['upload','status','bridge'] },
   { id:'lab', label:'실험실 공사정비', ico:'🧪', views:['labwork'] }
 ];
-var STATE = { view:'home', maj:'', q:'', riskMin:0, z3:'all', hubQ:'', eqQ:'', selHz:null, selWorkChip:'', tbmWork:'', permitTypes:{}, permitChecks:{}, permitTitle:'', permitOwner:'', permitTime:'', lotoWork:'', capaStatus:'', stFilter:'', workStatus:'', upItems: [], upMsg: '', flr:'6F', flrLayers:null, flrFocus:'', acat:'', ucat:'', chemFl:'', washFl:'', navFold:false, navLast:{}, u3open:false, labSt:'', labCat:'', labBldg:'', labDelAsk:'' };
+var STATE = { view:'home', maj:'', q:'', riskMin:0, z3:'all', hubQ:'', eqQ:'', selHz:null, selWorkChip:'', tbmWork:'', permitTypes:{}, permitChecks:{}, permitTitle:'', permitOwner:'', permitTime:'', lotoWork:'', capaStatus:'', stFilter:'', workStatus:'', upItems: [], upMsg: '', flr:'6F', flrLayers:null, flrFocus:'', acat:'', ucat:'', chemFl:'', washFl:'', navFold:false, navLast:{}, u3open:false, labSt:'', labCat:'', labBldg:'', labDelAsk:'', monthY:0, monthM:0 };
 
 /* ───────── utils ───────── */
 function $(s, r){ return (r||document).querySelector(s); }
@@ -995,6 +1046,16 @@ function renderNav(){
     }).join('') + '</div>';
   }
   el.innerHTML = '<div class="nav-top">' + top + '</div>' + subs;
+  /* 활성 그룹·하위 모듈이 가로 스크롤 밖에 잘려 있으면 보이도록 살짝 맞춤 (모바일 390px) */
+  try {
+    ['nav-top', 'nav-sub'].forEach(function(cls){
+      var box = el.querySelector('.' + cls); if (!box) return;
+      var onBtn = box.querySelector('button.on'); if (!onBtn) return;
+      var r = onBtn.getBoundingClientRect(), br = box.getBoundingClientRect();
+      if (r.right > br.right - 8) box.scrollLeft += (r.right - br.right) + 16;
+      else if (r.left < br.left + 8) box.scrollLeft -= (br.left - r.left) + 16;
+    });
+  } catch (e) {}
 }
 function render(){
   renderNav();
@@ -1391,8 +1452,8 @@ function homeAlerts(){
     body:'가스 감지기 미설치, 점검 공백, 미점검 설비, 자가측정 여유율을 추적 중입니다.', go:'capa', goLabel:'CAPA →' });
   if (window.__EE_LAB && window.__EE_LAB.stats){
     var ls = window.__EE_LAB.stats();
-    out.push({ id:'lab', ico:'🧪', title:'실험실 공사·정비 — 진행 중 ' + ls.active + ' · 지연 ' + ls.delayed + ' · 예정 ' + ls.upcoming, short:'W1동·SLC동 실험실 공사·정비 현황 — 눌러서 상세·편집',
-      body:'W1동·SLC동 실험실 공사·정비 현황입니다. 진행 중 ' + ls.active + '건 · 예정 ' + ls.upcoming + '건 · 지연 ' + ls.delayed + '건 · 완료 ' + ls.done + '건.', go:'labwork', goLabel:'실험실 공사정비 →' });
+    out.push({ id:'lab', ico:'🧪', title:'실험실 공사·정비 — 진행 중 ' + ls.active + ' · 지연 ' + ls.delayed + ' · 예정 ' + ls.upcoming, short:'W1~W10동·SLC동 실험실 공사·정비 현황 — 눌러서 상세·편집',
+      body:'W1~W10동·SLC동 실험실 공사·정비 현황입니다. 진행 중 ' + ls.active + '건 · 예정 ' + ls.upcoming + '건 · 지연 ' + ls.delayed + '건 · 완료 ' + ls.done + '건.', go:'labwork', goLabel:'실험실 공사정비 →' });
   }
   return out;
 }
@@ -1431,6 +1492,171 @@ ACTS['envop-open'] = function(el, arg){
   body += '<div class="row mt6"><button type="button" class="btn sm pri" data-act="nav" data-arg="' + esc(d.go) + '" data-testid="envop-go">' + esc(d.goLabel) + '</button></div></div>';
   EE.openModal(d.name, body);
 };
+/* ═══════════════════ 📅 월별 일정 현황 (실험실 공사·정비 + CAPA 기한 + ONE WORK) ═══════════════════ */
+function mPad2(n){ return (n < 10 ? '0' : '') + n; }
+function mCur(){
+  var y = Number(S.monthY || 0), m = Number(S.monthM || 0);
+  if (!y || !m || m < 1 || m > 12){ var d = new Date(); y = d.getFullYear(); m = d.getMonth() + 1; }
+  return { y:y, m:m };
+}
+function mDateKey(y, m, d){ return y + '-' + mPad2(m) + '-' + mPad2(d); }
+function mParseKey(k){ return { y:+k.slice(0,4), m:+k.slice(5,7), d:+k.slice(8,10) }; }
+function mWeekday(k){ var p = mParseKey(k); return new Date(p.y, p.m - 1, p.d).getDay(); }
+function mDateLabel(k){ var p = mParseKey(k); return p.m + '월 ' + p.d + '일 (' + ['일','월','화','수','목','금','토'][new Date(p.y, p.m - 1, p.d).getDay()] + ')'; }
+function mShiftMonth(delta){
+  var c = mCur(); var t = c.y * 12 + (c.m - 1) + delta;
+  S.monthY = Math.floor(t / 12); S.monthM = ((t % 12) + 12) % 12 + 1;
+}
+function mEvents(y, m){
+  var out = [];
+  var lastDay = new Date(y, m, 0).getDate();
+  var mStart = mDateKey(y, m, 1), mEnd = mDateKey(y, m, lastDay);
+  var lab = window.__EE_LAB;
+  if (lab && lab.load){
+    var st = lab.load();
+    ((st && st.items) || []).forEach(function(it){
+      var s = String(it.startDate || '').slice(0, 10), e = String(it.endDate || '').slice(0, 10) || s;
+      if (!s) return; if (e < s) e = s;
+      if (s > mEnd || e < mStart) return;
+      var a = s < mStart ? mStart : s, b = e > mEnd ? mEnd : e;
+      out.push({ kind:'lab', id:it.id, title:it.title, spanStart:a, spanEnd:b, startDate:s, endDate:e,
+        building:it.building || '', floor:it.floor || '', room:it.room || '', category:it.category || '',
+        manager:it.manager || '', status:it.status || '', delayed:!!(lab.isDelayed && lab.isDelayed(it)),
+        act:'lab-open', testid:'month-ev-lab-' + it.id });
+    });
+  }
+  (data.capaList() || []).forEach(function(c){
+    var d = String(c.due || '').slice(0, 10); if (!d) return;
+    if (d < mStart || d > mEnd) return;
+    out.push({ kind:'capa', id:c.id, title:c.title, spanStart:d, spanEnd:d, due:d, status:c.status || '', src:c.src || '', meta:c.owner || '',
+      act:'capa-open', testid:'month-ev-capa-' + c.id });
+  });
+  (data.myWorks() || []).forEach(function(w){
+    var d = String(w.date || '').slice(0, 10); if (!d) return;
+    if (d < mStart || d > mEnd) return;
+    out.push({ kind:'work', id:w.id, title:w.title, spanStart:d, spanEnd:d, date:d, status:w.status || '', meta:(w.equip || w.proc || ''),
+      act:'work-open', testid:'month-ev-work-' + w.id });
+  });
+  function kr(ev){ return ev.kind === 'lab' ? 0 : (ev.kind === 'capa' ? 1 : 2); }
+  out.sort(function(a, b){
+    if (a.spanStart !== b.spanStart) return a.spanStart < b.spanStart ? -1 : 1;
+    if (kr(a) !== kr(b)) return kr(a) - kr(b);
+    return String(a.title || '').localeCompare(String(b.title || ''));
+  });
+  return out;
+}
+function mChipCls(ev){
+  if (ev.kind === 'lab'){
+    if (ev.delayed) return 'r';
+    if (ev.status === '완료') return 'g';
+    if (ev.status === '진행 중') return 'b';
+    if (ev.status === '취소') return 'r';
+    return 'y';
+  }
+  if (ev.kind === 'capa'){ var si = EE.CAPA_STATUS.indexOf(ev.status); return si === 3 ? 'g' : (si === 0 ? 'r' : 'y'); }
+  var wi = EE.WORK_STATUS.indexOf(ev.status); return wi >= EE.WORK_STATUS.length - 1 ? 'g' : (wi <= 0 ? '' : 'y');
+}
+function mEvRow(ev){
+  var ic = ev.kind === 'lab' ? '🧪' : (ev.kind === 'capa' ? '📈' : '🧩');
+  var kindTx = ev.kind === 'lab' ? ('실험실 ' + (ev.category || '공사·정비')) : (ev.kind === 'capa' ? 'CAPA 기한' : 'ONE WORK');
+  var meta;
+  if (ev.kind === 'lab'){
+    meta = [ev.building, ev.floor, ev.room].filter(Boolean).join(' · ') + ' · ' + (ev.manager || '—') + ' · ' + (ev.startDate === ev.endDate ? ev.startDate : (ev.startDate + ' ~ ' + ev.endDate));
+  } else if (ev.kind === 'capa'){
+    meta = (ev.src || '—') + ' · 담당 ' + (ev.meta || '—') + ' · 기한 ' + ev.due;
+  } else {
+    meta = (ev.meta || '—') + ' · ' + ev.date;
+  }
+  return '<button type="button" class="mcal-ev" data-act="' + ev.act + '" data-arg="' + esc(ev.id) + '" data-testid="' + esc(ev.testid) + '">'
+    + '<span class="me-ic" aria-hidden="true">' + ic + '</span>'
+    + '<span class="me-main"><b>' + esc(ev.title) + '</b><span>' + esc(kindTx) + ' · ' + esc(meta) + '</span></span>'
+    + '<span class="me-st"><span class="chip ' + mChipCls(ev) + '">' + esc(ev.status || '—') + '</span>' + (ev.delayed ? '<span class="chip r">지연</span>' : '') + '</span></button>';
+}
+function mDayCell(y, m, day, byDay, todayKey){
+  var key = mDateKey(y, m, day);
+  var evs = byDay[day] || [];
+  var wd = new Date(y, m - 1, day).getDay();
+  var dots = '', titles = '';
+  evs.slice(0, 4).forEach(function(ev){
+    var c = ev.kind === 'lab' ? ('lab' + (ev.delayed ? ' del' : '')) : ev.kind;
+    dots += '<i class="md-dot ' + c + '"></i>';
+  });
+  evs.slice(0, 2).forEach(function(ev){ titles += '<span class="md-ev ' + ev.kind + '">' + esc(ev.title) + '</span>'; });
+  var cls = 'mday' + (key === todayKey ? ' today' : '') + (wd === 0 ? ' sun' : '') + (wd === 6 ? ' sat' : '') + (evs.length ? ' has-ev' : '');
+  return '<button type="button" class="' + cls + '" data-act="month-day" data-arg="' + key + '" data-testid="month-day-' + mPad2(day) + '" aria-label="' + m + '월 ' + day + '일 — 일정 ' + evs.length + '건">'
+    + '<span class="md-n">' + day + '</span>'
+    + '<span class="md-dots">' + dots + (evs.length > 4 ? '<span class="md-more">+' + (evs.length - 4) + '</span>' : '') + '</span>'
+    + titles + '</button>';
+}
+function monthlyHtml(){
+  var c = mCur(), y = c.y, m = c.m;
+  var evs = mEvents(y, m);
+  var nLab = 0, nCapa = 0, nWork = 0, nDel = 0;
+  evs.forEach(function(ev){ if (ev.kind === 'lab'){ nLab++; if (ev.delayed) nDel++; } else if (ev.kind === 'capa') nCapa++; else nWork++; });
+  var byDay = {};
+  evs.forEach(function(ev){
+    var a = +ev.spanStart.slice(8, 10), b = +ev.spanEnd.slice(8, 10);
+    for (var d = a; d <= b; d++){ if (!byDay[d]) byDay[d] = []; byDay[d].push(ev); }
+  });
+  var daysIn = new Date(y, m, 0).getDate();
+  var lead = new Date(y, m - 1, 1).getDay();
+  var todayKey = EE.todayStr();
+  var now = new Date(); var isThisMonth = (y === now.getFullYear() && m === now.getMonth() + 1);
+  var h = '<div class="card mcal" data-testid="month-card">';
+  h += '<div class="mcal-bar"><div class="mcal-nav">'
+    + '<button type="button" class="mcal-btn" data-act="month-nav" data-arg="-1" data-testid="month-prev" aria-label="이전 달">◀</button>'
+    + '<span class="mcal-title" data-testid="month-label" aria-live="polite">' + y + '년 ' + m + '월</span>'
+    + '<button type="button" class="mcal-btn" data-act="month-nav" data-arg="1" data-testid="month-next" aria-label="다음 달">▶</button>'
+    + '<button type="button" class="mcal-btn' + (isThisMonth ? ' pri' : '') + '" data-act="month-today" data-testid="month-today">이번 달</button>'
+    + '</div>'
+    + '<button type="button" class="mcal-btn pri" data-act="lab-new" data-arg="" data-testid="month-lab-new">＋ 공사·정비 등록</button>'
+    + '</div>';
+  h += '<div class="mcal-sum" data-testid="month-summary">'
+    + '<span class="chip y">📅 일정 ' + evs.length + '건</span>'
+    + '<span class="chip y">🧪 실험실 공사·정비 ' + nLab + '</span>'
+    + '<span class="chip g">📈 CAPA 기한 ' + nCapa + '</span>'
+    + '<span class="chip b">🧩 ONE WORK ' + nWork + '</span>'
+    + (nDel ? '<span class="chip r">지연 ' + nDel + '</span>' : '')
+    + '</div>';
+  h += '<div class="mcal-grid" data-testid="month-grid" role="grid" aria-label="' + y + '년 ' + m + '월 달력">';
+  ['일','월','화','수','목','금','토'].forEach(function(w, i){ h += '<div class="mcal-wd' + (i === 0 ? ' sun' : (i === 6 ? ' sat' : '')) + '" role="columnheader">' + w + '</div>'; });
+  for (var b = 0; b < lead; b++) h += '<span class="mday empty" aria-hidden="true"></span>';
+  for (var d = 1; d <= daysIn; d++) h += mDayCell(y, m, d, byDay, todayKey);
+  var trail = (7 - ((lead + daysIn) % 7)) % 7;
+  for (var t = 0; t < trail; t++) h += '<span class="mday empty" aria-hidden="true"></span>';
+  h += '</div>';
+  h += '<div class="mcal-legend"><span><i style="background:var(--yellow)"></i>실험실 공사·정비</span><span><i style="background:var(--green)"></i>CAPA 기한</span><span><i style="background:var(--blue)"></i>ONE WORK</span><span><i style="background:var(--red)"></i>지연</span></div>';
+  h += '<div class="mcal-list" data-testid="month-list">';
+  if (!evs.length){
+    h += '<div class="empty" data-testid="month-empty">' + y + '년 ' + m + '월에 등록된 일정이 없습니다. 「＋ 공사·정비 등록」으로 새 일정을 추가하세요.</div>';
+  } else {
+    var lastKey = '';
+    evs.forEach(function(ev){
+      if (ev.spanStart !== lastKey){
+        var cnt = 0; evs.forEach(function(x){ if (x.spanStart === ev.spanStart) cnt++; });
+        h += '<div class="mcal-date" data-testid="month-date-' + ev.spanStart + '"><span>' + mDateLabel(ev.spanStart) + '</span><small>' + cnt + '건</small></div>';
+        lastKey = ev.spanStart;
+      }
+      h += mEvRow(ev);
+    });
+  }
+  h += '</div></div>';
+  return h;
+}
+ACTS['month-nav'] = function(el, arg){ mShiftMonth(Number(arg) || 1); EE.render(); };
+ACTS['month-today'] = function(){ S.monthY = 0; S.monthM = 0; EE.render(); };
+ACTS['month-day'] = function(el, arg){
+  var k = String(arg || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+  var p = mParseKey(k);
+  var evs = mEvents(p.y, p.m).filter(function(ev){ return ev.spanStart <= k && k <= ev.spanEnd; });
+  var wd = ['일','월','화','수','목','금','토'][mWeekday(k)];
+  var h = '<div data-testid="month-day-modal"><div class="mcal-sum" style="margin-bottom:8px"><span class="chip y">📅 ' + k + ' (' + wd + ') · 일정 ' + evs.length + '건</span></div>';
+  if (!evs.length) h += '<div class="empty" data-testid="month-day-empty">이 날 등록된 일정이 없습니다.</div>';
+  else h += '<div class="mcal-list">' + evs.map(mEvRow).join('') + '</div>';
+  h += '<div class="lab-acts"><button type="button" class="btn sm pri" data-act="lab-new" data-arg="' + k + '" data-testid="month-day-new">＋ 이 날 실험실 공사·정비 등록</button><button type="button" class="btn sm gh" data-act="modal-close">닫기</button></div></div>';
+  EE.openModal('📅 ' + p.y + '년 ' + p.m + '월 ' + p.d + '일 (' + wd + ') 일정', h);
+};
+
 function homeView(){
   var t = data.gasTotals();
   var mc = D.meta || {};
@@ -1496,13 +1722,17 @@ function homeView(){
     + '<button type="button" class="prio-row" data-act="nav" data-arg="risk" data-testid="prio-risk"><span class="p-ic">⚠</span><span class="p-tx"><b>고위험(10↑) 위험성평가 ' + fmt(grade[2] + grade[3]) + '건 정비 대상</b><span>위험성평가 ' + fmt(mc.hazards) + '건 · 감소대책 ' + fmt(mc.measures) + '건 · 실작업 ' + fmt(mc.works) + '건</span></span><span class="p-go">위험성평가 →</span></button>'
     + '<button type="button" class="prio-row" data-act="nav" data-arg="ww" data-testid="prio-ww"><span class="p-ic">📋</span><span class="p-tx"><b>폐수 회전설비 점검 공백 ' + (es.gap8 || []).length + '대 · 12개월↑ 미점검 ' + (es.stale || []).length + '대</b><span>등록 이력 0건 ' + esc((es.gap8 || []).join(' · ')) + '</span></span><span class="p-go">폐수 →</span></button>'
     + '<button type="button" class="prio-row" data-act="nav" data-arg="capa" data-testid="prio-capa"><span class="p-ic">📈</span><span class="p-tx"><b>열린 CAPA 개선조치 ' + fmt(openCapa) + '건</b><span>기한·담당·상태를 추적 — 전체 ' + fmt(capa.length) + '건</span></span><span class="p-go">CAPA →</span></button>'
-    + '<button type="button" class="prio-row" data-act="nav" data-arg="labwork" data-testid="prio-lab"><span class="p-ic">🧪</span><span class="p-tx"><b>실험실 공사·정비 — 지연 ' + labStats.delayed + '건 · 진행 중 ' + labStats.active + '건</b><span>W1동·SLC동 실험실 공사·정비 일정과 상태를 눌러서 확인·편집</span></span><span class="p-go">공사정비 →</span></button>'
+    + '<button type="button" class="prio-row" data-act="nav" data-arg="labwork" data-testid="prio-lab"><span class="p-ic">🧪</span><span class="p-tx"><b>실험실 공사·정비 — 지연 ' + labStats.delayed + '건 · 진행 중 ' + labStats.active + '건</b><span>W1~W10동·SLC동 실험실 공사·정비 일정과 상태를 눌러서 확인·편집</span></span><span class="p-go">공사정비 →</span></button>'
     + '<button type="button" class="prio-row" data-act="nav" data-arg="work" data-testid="prio-work"><span class="p-ic">🧩</span><span class="p-tx"><b>작업통제 5단계 — 내 작업 ' + fmt(myWorks.length) + '건 · TBM ' + fmt(tbmRecs.length) + ' · PERMIT ' + fmt(permits.length) + ' · LOTO 완료 ' + fmt(lotoDone) + '</b><span>ONE WORK → SMART TBM → WORK PERMIT → LOTO 7단계 → CAPA</span></span><span class="p-go">ONE WORK →</span></button>'
     + '</div>';
 
   /* ── 03 실험실 공사·정비 현황 (신규) ── */
-  h += '<div class="sec-h jt" id="secLab"><h2>🧪 실험실 공사 · 정비 현황</h2><span class="line"></span><span class="hint">W1동·SLC동 실험실 공사/정비 — 요약 카드 · 누르면 상세·편집 · 신규 등록</span></div>';
+  h += '<div class="sec-h jt" id="secLab"><h2>🧪 실험실 공사 · 정비 현황</h2><span class="line"></span><span class="hint">W1~W10동·SLC동 실험실 공사/정비 — 요약 카드 · 누르면 상세·편집 · 신규 등록</span></div>';
   h += (window.__EE_LAB && window.__EE_LAB.homeSummaryHtml) ? window.__EE_LAB.homeSummaryHtml() : '';
+
+  /* ── 03-B 📅 월별 일정 현황 — 실험실 공사·정비 + CAPA 기한 + ONE WORK ── */
+  h += '<div class="sec-h jt" id="secMonth"><h2>📅 월별 일정 현황</h2><span class="line"></span><span class="hint">실험실 공사·정비 · CAPA 기한 · ONE WORK — 날짜·일정을 누르면 상세</span></div>';
+  h += monthlyHtml();
 
   /* ── 05 환경 운영 현황 (6대 담당 영역 + 파트별 현황 통합) ── */
   h += '<div class="sec-h jt" id="secEnv"><h2>💧 환경 운영 현황</h2><span class="line"></span><span class="hint">수질·폐수 · 대기·UT · 가스·질소 · 약품탱크 · 화학물질 · 폐기물 — 카드를 누르면 상세 모달</span></div>';
@@ -1555,7 +1785,7 @@ function homeView(){
       ['permit', '📝', 'WORK PERMIT', '안전작업허가', '5대 Safety Rules 게이트'],
       ['loto', '🔒', 'LOTO 7단계', '에너지 차단·잠금·표지', '단계별 진행 기록'],
       ['capa', '📈', 'CAPA', '개선조치 추적', '상태·담당·기한 관리'],
-      ['labwork', '🧪', 'LAB WORK', '실험실 공사정비', 'W1동·SLC동 공사·정비 현황 — 작성·수정·상태·삭제']
+      ['labwork', '🧪', 'LAB WORK', '실험실 공사정비', 'W1~W10동·SLC동 공사·정비 현황 — 작성·수정·상태·삭제']
     ]],
     ['데이터·시스템', [
       ['upload', '📤', 'UPLOAD', '통합 업로드', '엑셀·CSV·JSON 자동 판별·매핑'],
@@ -1806,6 +2036,37 @@ ACTS['work-tbm'] = function(el, arg){ S.tbmWork = arg||''; S.view='tbm'; EE.rend
 ACTS['work-permit'] = function(el, arg){ S.permitPref = arg||''; S.view='permit'; EE.render(); };
 ACTS['work-loto'] = function(el, arg){ S.lotoWork = arg||''; S.view='loto'; EE.render(); };
 ACTS['work-capa'] = function(el, arg){ var w = data.myWorks().filter(function(x){ return x.id===arg; })[0]; openCapaForm(w ? w.title : '', 'ONE WORK'); };
+
+/* ONE WORK 상세 모달 — 홈 월별 일정 현황 등에서 작업을 눌렀을 때 */
+function workDetailBody(w){
+  var types = (w.types||[]).map(function(t){ var r = EE.SAFETY_RULES[t]; return '<span class="chip" style="color:' + (r?r.color:'#ffd23f') + ';border-color:' + (r?r.color:'#ffd23f') + '66">' + esc(t) + '</span>'; }).join('');
+  var si = EE.WORK_STATUS.indexOf(w.status);
+  var chip = si >= EE.WORK_STATUS.length - 1 ? 'g' : (si <= 0 ? '' : 'y');
+  var h = '<div data-testid="work-detail">';
+  h += '<div class="lab-chips"><span class="no" style="font-family:var(--mono);font-weight:800">' + esc(w.id) + '</span><span class="chip ' + chip + '" data-testid="work-detail-status">' + esc(w.status) + '</span>' + types + '</div>';
+  h += '<h2 style="margin:8px 0 2px;font-size:17px;overflow-wrap:anywhere" data-testid="work-detail-title">' + esc(w.title) + '</h2>';
+  h += '<dl class="lab-kv"><dt>공정</dt><dd>' + esc(w.proc || '—') + '</dd><dt>설비</dt><dd>' + esc(w.equip || '—') + '</dd><dt>작업일</dt><dd>' + esc(w.date || '—') + '</dd><dt>담당</dt><dd>' + esc(w.owner || '—') + '</dd><dt>상태</dt><dd>' + esc(w.status || '—') + '</dd><dt>메모</dt><dd>' + (w.memo ? esc(w.memo).replace(/\n/g, '<br>') : '—') + '</dd></dl>';
+  h += '<div class="lab-acts">'
+    + (si < EE.WORK_STATUS.length - 1 ? '<button class="btn sm pri" type="button" data-act="work-open-advance" data-arg="' + esc(w.id) + '" data-testid="work-detail-advance">다음 단계 → ' + esc(EE.WORK_STATUS[si+1]) + '</button>' : '')
+    + '<button class="btn sm gh" type="button" data-act="work-open-tbm" data-arg="' + esc(w.id) + '" data-testid="work-detail-tbm">📋 SMART TBM</button>'
+    + '<button class="btn sm gh" type="button" data-act="work-open-permit" data-arg="' + esc(w.id) + '" data-testid="work-detail-permit">📝 WORK PERMIT</button>'
+    + '<button class="btn sm gh" type="button" data-act="work-open-loto" data-arg="' + esc(w.id) + '" data-testid="work-detail-loto">🔒 LOTO</button>'
+    + '<button class="btn sm gh" type="button" data-act="nav" data-arg="work" data-testid="work-detail-go">🧩 ONE WORK 화면으로</button>'
+    + '<button class="btn sm gh" type="button" data-act="modal-close" data-testid="work-detail-close">닫기</button>'
+    + '</div></div>';
+  return h;
+}
+function openWorkDetail(id){
+  var ws = data.myWorks(); var w = null; for (var i = 0; i < ws.length; i++) if (ws[i].id === id) w = ws[i];
+  if (!w){ toast('작업을 찾을 수 없습니다.', 'bad'); return; }
+  EE.openModal('🧩 ' + w.id + ' — ONE WORK', workDetailBody(w));
+}
+function workCloseModal(){ try{ var md = document.getElementById('modal'); if (md && !md.hidden) EE.closeModalRaw(); }catch(e){} }
+ACTS['work-open'] = function(el, arg){ openWorkDetail(arg); };
+ACTS['work-open-advance'] = function(el, arg){ ACTS['work-advance'](el, arg); openWorkDetail(arg); };
+ACTS['work-open-tbm'] = function(el, arg){ workCloseModal(); S.tbmWork = arg||''; S.view='tbm'; EE.render(); };
+ACTS['work-open-permit'] = function(el, arg){ workCloseModal(); S.permitPref = arg||''; S.view='permit'; EE.render(); };
+ACTS['work-open-loto'] = function(el, arg){ workCloseModal(); S.lotoWork = arg||''; S.view='loto'; EE.render(); };
 
 /* input delegation for risk search */
 document.addEventListener('input', function(e){ if(e.target && e.target.id === 'riskQ'){ ACTS['risk-q'](); } });
@@ -2096,6 +2357,32 @@ ACTS['capa-next'] = function(el, arg){ var list = data.capaList(); var c = list.
 ACTS['capa-done'] = function(el, arg){ var list = data.capaList(); var c = list.filter(function(x){ return x.id===arg; })[0]; if(!c) return; c.status='완료'; EE.lset(EE.LS.capa, list); toast(c.id+' 완료', 'ok'); EE.render(); };
 ACTS['capa-reopen'] = function(el, arg){ var list = data.capaList(); var c = list.filter(function(x){ return x.id===arg; })[0]; if(!c) return; c.status='개선 진행 중'; EE.lset(EE.LS.capa, list); EE.render(); };
 ACTS['capa-del'] = function(el, arg){ var list = data.capaList().filter(function(x){ return x.id!==arg; }); EE.lset(EE.LS.capa, list); toast('CAPA 삭제','ok'); EE.render(); };
+
+/* CAPA 상세 모달 — 홈 월별 일정 현황 등에서 CAPA 항목을 눌렀을 때 */
+function capaDetailBody(c){
+  var si = EE.CAPA_STATUS.indexOf(c.status);
+  var chip = si === 3 ? 'g' : (si === 0 ? 'r' : 'y');
+  var h = '<div data-testid="capa-detail">';
+  h += '<div class="lab-chips"><span class="no" style="font-family:var(--mono);font-weight:800">' + esc(c.id) + '</span><span class="chip ' + chip + '" data-testid="capa-detail-status">' + esc(c.status) + '</span><span class="chip">' + esc(c.src || '—') + '</span></div>';
+  h += '<h2 style="margin:8px 0 2px;font-size:17px;overflow-wrap:anywhere" data-testid="capa-detail-title">' + esc(c.title) + '</h2>';
+  h += '<dl class="lab-kv"><dt>출처</dt><dd>' + esc(c.src || '—') + '</dd><dt>담당</dt><dd>' + esc(c.owner || '—') + '</dd><dt>기한</dt><dd>' + esc(c.due || '—') + '</dd><dt>상태</dt><dd>' + esc(c.status || '—') + '</dd><dt>메모</dt><dd>' + (c.memo ? esc(c.memo).replace(/\n/g, '<br>') : '—') + '</dd>' + (c.created ? '<dt>등록</dt><dd class="tiny">' + esc(c.created) + '</dd>' : '') + '</dl>';
+  h += '<div class="lab-acts">'
+    + (si < 3 && si >= 0 ? '<button class="btn sm pri" type="button" data-act="capa-detail-next" data-arg="' + esc(c.id) + '" data-testid="capa-detail-next">다음 단계 → ' + esc(EE.CAPA_STATUS[si+1]) + '</button>' : '')
+    + (si < 3 && si >= 0 ? '<button class="btn sm gh" type="button" data-act="capa-detail-done" data-arg="' + esc(c.id) + '" data-testid="capa-detail-done">완료 처리</button>' : (si === 3 ? '<button class="btn sm gh" type="button" data-act="capa-detail-reopen" data-arg="' + esc(c.id) + '" data-testid="capa-detail-reopen">재개</button>' : ''))
+    + '<button class="btn sm gh" type="button" data-act="nav" data-arg="capa" data-testid="capa-detail-go">📈 CAPA 화면으로</button>'
+    + '<button class="btn sm gh" type="button" data-act="modal-close" data-testid="capa-detail-close">닫기</button>'
+    + '</div></div>';
+  return h;
+}
+function openCapaDetail(id){
+  var list = data.capaList(); var c = null; for (var i = 0; i < list.length; i++) if (list[i].id === id) c = list[i];
+  if (!c){ toast('CAPA 항목을 찾을 수 없습니다.', 'bad'); return; }
+  EE.openModal('📈 ' + c.id + ' — CAPA 개선조치', capaDetailBody(c));
+}
+ACTS['capa-open'] = function(el, arg){ openCapaDetail(arg); };
+ACTS['capa-detail-next'] = function(el, arg){ ACTS['capa-next'](el, arg); openCapaDetail(arg); };
+ACTS['capa-detail-done'] = function(el, arg){ ACTS['capa-done'](el, arg); openCapaDetail(arg); };
+ACTS['capa-detail-reopen'] = function(el, arg){ ACTS['capa-reopen'](el, arg); openCapaDetail(arg); };
 
 window.__EE_OPEN_CAPA = openCapaForm;
 document.addEventListener('input', function(e){
@@ -5740,7 +6027,7 @@ if (!EE) return;
 var KEY = 'se_ee_labmaint_v1';
 var STATUSES = ['예정','진행 중','일시중지','완료','취소'];
 var CATS = ['공사','정비'];
-var BUILDINGS = ['W1동','SLC동'];
+var BUILDINGS = ['W1동','W2동','W3동','W4동','W5동','W6동','W7동','W8동','W9동','W10동','SLC동'];
 var FLOORS = ['6F','5F','4F','3F','2F','B1F','B2F','W5동 B1F'];
 var UNDO = null;
 
@@ -5836,7 +6123,7 @@ function labView(){
   var st = load(); var c = counts(st.items); var list = sortItems(st.items).filter(passFilter);
   var h = '';
   h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · LAB CONSTRUCTION &amp; MAINTENANCE</div><h1>🧪 실험실 공사 · 정비 현황</h1>'
-    + '<div class="sub">W1동·SLC동 실험실 공사·정비 일정과 진행상태를 현장에서 직접 <b>등록·수정·상태변경·삭제</b>합니다. 별도 저장 키 <code>' + KEY + '</code>에 보관하며 기존 데이터는 변경하지 않습니다. 지연은 종료일이 지났고 완료·취소가 아닌 항목을 자동 표시합니다.</div></div>'
+    + '<div class="sub">W1~W10동·SLC동 실험실 공사·정비 일정과 진행상태를 현장에서 직접 <b>등록·수정·상태변경·삭제</b>합니다. 별도 저장 키 <code>' + KEY + '</code>에 보관하며 기존 데이터는 변경하지 않습니다. 지연은 종료일이 지났고 완료·취소가 아닌 항목을 자동 표시합니다.</div></div>'
     + '<button class="btn pri" type="button" data-act="lab-new" data-testid="lab-new-top">＋ 신규 공사·정비 등록</button></div>';
   h += '<div class="kpis">'
     + '<button type="button" class="kpi kpi-btn' + (!S.labSt ? ' on' : '') + '" data-act="lab-filter" data-arg="st|" data-testid="lab-kpi-all"><b>' + c.total + '</b><span>전체</span><em>등록된 공사·정비</em></button>'
@@ -5848,7 +6135,7 @@ function labView(){
   h += '<div class="card mt6" data-testid="lab-filters"><div class="lab-chips">'
     + '<span class="tiny">상태</span>' + ['','예정','진행 중','일시중지','완료','취소'].map(function(v){ var on = (S.labSt || '') === v; return '<button type="button" class="chip' + (on ? ' y' : '') + '" data-act="lab-filter" data-arg="st|' + esc(v) + '" data-testid="lab-f-st-' + (v || 'all') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(v || '전체') + '</button>'; }).join('')
     + '<span class="tiny" style="margin-left:6px">구분</span>' + ['','공사','정비'].map(function(v){ var on = (S.labCat || '') === v; return '<button type="button" class="chip' + (on ? ' y' : '') + '" data-act="lab-filter" data-arg="cat|' + esc(v) + '" data-testid="lab-f-cat-' + (v || 'all') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(v || '전체') + '</button>'; }).join('')
-    + '<span class="tiny" style="margin-left:6px">동</span>' + ['','W1동','SLC동'].map(function(v){ var on = (S.labBldg || '') === v; return '<button type="button" class="chip' + (on ? ' y' : '') + '" data-act="lab-filter" data-arg="bldg|' + esc(v) + '" data-testid="lab-f-bldg-' + (v || 'all') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(v || '전체') + '</button>'; }).join('')
+    + '<span class="tiny" style="margin-left:6px">동</span>' + [''].concat(BUILDINGS).map(function(v){ var on = (S.labBldg || '') === v; return '<button type="button" class="chip' + (on ? ' y' : '') + '" data-act="lab-filter" data-arg="bldg|' + esc(v) + '" data-testid="lab-f-bldg-' + (v || 'all') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(v || '전체') + '</button>'; }).join('')
     + '</div></div>';
   h += undoHtml();
   h += '<div class="sec-h jt" id="labListSec"><h2>📋 공사·정비 목록</h2><span class="line"></span><span class="hint">' + list.length + '건 — 누르면 상세·편집</span></div>';
@@ -5929,7 +6216,7 @@ function openForm(it){
 function rerender(){ try { EE.render(); } catch(e){} }
 
 ACTS['lab-open'] = function(el, arg){ S.labDelAsk = ''; openDetail(arg); };
-ACTS['lab-new'] = function(){ openForm(null); };
+ACTS['lab-new'] = function(el, arg){ openForm((arg && /^\d{4}-\d{2}-\d{2}$/.test(String(arg))) ? { startDate:String(arg), endDate:String(arg) } : null); };
 ACTS['lab-edit'] = function(el, arg){ var it = findItem(arg); if (it) openForm(it); };
 ACTS['lab-form-cancel'] = function(el, arg){ S.labDelAsk = ''; if (arg && arg !== '__new__' && findItem(arg)) openDetail(arg); else EE.closeModal(); };
 ACTS['lab-save'] = function(el, arg){
@@ -6006,7 +6293,9 @@ ACTS['lab-jump'] = function(el, arg){
 };
 
 window.__EE_VIEWS.labwork = labView;
-window.__EE_LAB = { KEY: KEY, STATUSES: STATUSES, CATS: CATS, BUILDINGS: BUILDINGS, FLOORS: FLOORS, load: load, stats: stats, counts: counts, homeSummaryHtml: homeSummaryHtml, isDelayed: isDelayed };
+window.__EE_LAB = { KEY: KEY, STATUSES: STATUSES, CATS: CATS, BUILDINGS: BUILDINGS, FLOORS: FLOORS, load: load, stats: stats, counts: counts, homeSummaryHtml: homeSummaryHtml, isDelayed: isDelayed, stCls: stCls, loc: loc };
+/* 월별 일정 현황에서도 호출할 수 있게 */
+ACTS['lab-new-day'] = ACTS['lab-new'];
 })();
 </script>
 

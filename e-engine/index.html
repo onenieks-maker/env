@@ -744,7 +744,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
       <div class="brand">
         <span class="brand-sym"><img src="./assets/suviol_symbol.png" alt="SUVIOL 심볼"></span>
         <div class="brand-tt">
-          <div class="crumb">SUVIOL E-ENGINE · MAGOK TOTAL ENGINE <span class="ver-badge" id="env-eengine-ver" title="SUVIOL E-ENGINE v2.0">v2.0</span></div>
+          <div class="crumb">SUVIOL E-ENGINE · MAGOK TOTAL ENGINE <button type="button" class="ver-badge" id="env-eengine-ver" title="SUVIOL E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드 (DEV MODE)">v2.0</button></div>
           <strong>SUVIOL <i>E-ENGINE</i></strong>
           <span class="en">MAGOK TOTAL · RISK · WWT · GAS · CHEM · ONE WORK</span>
         </div>
@@ -767,7 +767,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
   <footer class="foot">
     SUVIOL E-ENGINE — 마곡 토탈 엔진 · Advisory Only · Human-in-the-Loop (자동 제어 없음)<br>
     위험성평가 2,663건·실작업 27건·15대 안전교육(IRP) + 폐수 설비 37/74대·이력 773건·자가측정 282건·운영일지 7,744건(IWAP) + W1동·SLC동 가스 백자료 실데이터 스냅샷 2026-12-25<br>
-    © SUVIOL E-ENGINE 1.0.0 · <a href="../">Portal HOME</a> · <a href="../suviol-ai-rules/">SUVIOL AI RULES</a> · <a href="../eis/">EIS</a> · <a href="../iwap/">IWAP</a>
+    © SUVIOL E-ENGINE 1.0.0 · <button type="button" class="ver-badge" id="env-eengine-ver-foot" title="SUVIOL E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드 (DEV MODE)" style="cursor:pointer;background:transparent;margin-left:4px">v2.0</button> · <a href="../">Portal HOME</a> · <a href="../suviol-ai-rules/">SUVIOL AI RULES</a> · <a href="../eis/">EIS</a> · <a href="../iwap/">IWAP</a>
   </footer>
 </div>
 
@@ -1072,7 +1072,7 @@ function render(){
   window.__EE_STATE = STATE;
   eePush();
 }
-window.__EE = { D:D, STATE:STATE, LS:LS, VIEWS:VIEWS, $:$, $$:$$, esc:esc, fmt:fmt, num:num, pad:pad, lget:lget, lset:lset, toast:toast, openModal:openModal, closeModal:closeModal, closeModalRaw:closeModalRaw, render:render, data:data, WORK_STATUS:WORK_STATUS, CAPA_STATUS:CAPA_STATUS, SAFETY_RULES:SAFETY_RULES, LOTO_STEPS:LOTO_STEPS, todayStr:todayStr, nextId:nextId, nextWorkId:nextWorkId, BASE_JSON:BASE_JSON, sha256:sha256HexSync, LOCK_HASH:LOCK_HASH, LOCK_SESSION_KEY:LOCK_SESSION_KEY };
+window.__EE = { D:D, STATE:STATE, LS:LS, VIEWS:VIEWS, NAV_GROUPS:NAV_GROUPS, $:$, $$:$$, esc:esc, fmt:fmt, num:num, pad:pad, lget:lget, lset:lset, toast:toast, openModal:openModal, closeModal:closeModal, closeModalRaw:closeModalRaw, render:render, data:data, WORK_STATUS:WORK_STATUS, CAPA_STATUS:CAPA_STATUS, SAFETY_RULES:SAFETY_RULES, LOTO_STEPS:LOTO_STEPS, todayStr:todayStr, nextId:nextId, nextWorkId:nextWorkId, BASE_JSON:BASE_JSON, sha256:sha256HexSync, LOCK_HASH:LOCK_HASH, LOCK_SESSION_KEY:LOCK_SESSION_KEY };
 
 /* ───────── 액션 ───────── */
 function eeJumpTo(id){
@@ -3890,11 +3890,14 @@ function applyOverrides(){
       ['records','types','refDate','gap8','stale'].forEach(function (k) { if (ds.equip[k] != null) D.equipStats[k] = ds.equip[k]; });
     }
     if (ds.wq && D.wq){
-      ['rows','last','lastDate'].forEach(function (k) { if (ds.wq[k] != null) D.wq[k] = ds.wq[k]; });
+      ['rows','last','lastDate','limits'].forEach(function (k) { if (ds.wq[k] != null) D.wq[k] = ds.wq[k]; });
     }
     if (ds.air && Array.isArray(ds.air) && ds.air.length) OVR_EXTRA.air = ds.air;
     if (ds.ut && Array.isArray(ds.ut) && ds.ut.length) OVR_EXTRA.ut = ds.ut;
     if (ds.gas){ D.gas = ds.gas; }
+    /* DEV MODE 직접 편집 — 설비 목록 오버라이드 */
+    if (ds.equipList && Array.isArray(ds.equipList)) D.equip37 = ds.equipList;
+    if (ds.equipExt && Array.isArray(ds.equipExt)) D.equipExt74 = ds.equipExt;
     if (ds.chem && Array.isArray(ds.chem)){
       var chemBase = (D.chem || []).map(function (c) { var o = {}; Object.keys(c).forEach(function (k) { o[k] = c[k]; }); return o; });
       ds.chem.forEach(function (u) {
@@ -6308,6 +6311,9 @@ ACTS['lab-new-day'] = ACTS['lab-new'];
 <script src="./modules/ee-backup.js"></script>
 <script src="./modules/ee-perf.js"></script>
 <script src="./modules/ee-diag.js"></script>
+<script src="./assets/supabase.min.js"></script>
+<script src="./modules/ee-cloud.js"></script>
+<script src="./modules/ee-dev.js"></script>
 <script id="env-tiny-font-boost">
 /* P3: 모바일에서 11px 미만 본문 텍스트를 11px 로 보정(초기·동적 렌더·해제 후 재스캔, SVG text 포함) */
 (function () {

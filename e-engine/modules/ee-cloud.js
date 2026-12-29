@@ -221,6 +221,7 @@ function doPull(initial){
     });
     saveMeta(meta);
     C.lastPullAt = Date.now(); C.lastErr = ''; C.retryN = 0;
+    if (!C.lastSyncAt) C.lastSyncAt = Date.now();   /* 최초 연결 pull 도 '마지막 동기화' 시각으로 표시 */
     if (!pendingKeys().length) setStatus('synced');
     if (changed) refreshUI(false);
     return changed;

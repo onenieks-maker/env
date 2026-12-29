@@ -767,7 +767,9 @@
             },
             fallback: function (reason) { try { setMode('2d'); } catch (eF) {} },
             onContextLost: function () { try { if (global.SuviolAudio) SuviolAudio.alarm(1); } catch (eA) {} },
-            restore: function () { return true; }
+            /* [Phase B-1 · G-04] 기본 restore=false — webglcontextrestored 가 와도 2D 폴백 유지(같은 세션 자동 재시도 금지) */
+            onContextRestored: function () { return false; },
+            restore: function () { return false; }
           });
           Mini3D.registerScene('fac-3d', { type: '3d', rendererType: 'three', priority: 1, fallbackType: '2d' });
           Mini3D.registerScene('fac-2d', { type: '2d', fallback: true });

@@ -3631,7 +3631,8 @@ var TW = (function () {
             try { X.pref = 'iso'; X.t3Blocked = true; mount(true); if (typeof toast === 'function') toast('3D 엔진을 사용할 수 없어 2.5D 등각 엔진으로 전환했습니다', 'err'); } catch (eF) {}
           },
           onContextLost: function () {},
-          restore: function () { return true; }
+          /* [Phase B-1 · G-04] 기본 restore=false — webglcontextrestored 가 와도 2.5D 등각 폴백 유지(같은 세션 자동 재시도 금지) */
+          restore: function () { return false; }
         });
         Mini3D.registerScene('iwap-twin3d', { type: '3d', rendererType: 'three', priority: 1, fallbackType: '2.5d' });
         Mini3D.registerScene('iwap-iso25d', { type: '2d', fallback: true });

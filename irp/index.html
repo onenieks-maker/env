@@ -6871,7 +6871,9 @@ function heatInit3D(){
           try { if (S.tab) S.tab.heatmap = '2d'; heatRerender(); } catch (eF) {}
         },
         onContextLost: function () { HEAT.lost = true; },
-        restore: function () { HEAT.lost = false; return true; }
+        /* [Phase B-1 · G-04] 기본 restore=false — webglcontextrestored 가 와도 2D 폴백 유지(같은 세션 자동 재시도 금지 · 다음 진입 시 새 Renderer) */
+        onContextRestored: function () { return false; },
+        restore: function () { return false; }
       });
       Mini3D.registerScene('irp-heat3d', { type: '3d', rendererType: 'three', priority: 1, fallbackType: '2d' });
       Mini3D.registerScene('irp-heat2d', { type: '2d', fallback: true });
@@ -6881,7 +6883,7 @@ function heatInit3D(){
   heatSyncPresetUI();
   setTimeout(()=>{ try{ heatResize(); }catch(e){} }, 80);
   canvas.addEventListener('webglcontextlost', (ev)=>{ ev.preventDefault(); if(HEAT.canvas===canvas) HEAT.lost=true; }, false);
-  canvas.addEventListener('webglcontextrestored', ()=>{ if(HEAT.canvas===canvas){ HEAT.lost=false; if(S.focus3d) renderFocus3d(); else if(S.dashMode) renderDashMode(); else if(S.view==='heatmap'||S.view==='dashboard') render(); } }, false);
+  /* [Phase B-1 · G-04] webglcontextrestored 는 기본 restore=false — 자동 3D 복귀 없이 2D 히트맵 폴백 유지(Mini3D 가 fallback('restore-failed') 호출) */
   HEAT.t0 = (typeof performance!=='undefined' && performance.now) ? performance.now() : Date.now();
   HEAT.last = HEAT.t0;
   heatResize();

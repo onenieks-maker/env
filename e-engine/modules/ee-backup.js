@@ -40,7 +40,7 @@ function collectAll(){
 function fullBackup(){
   var c = collectAll();
   return {
-    app: 'SUVIOL E-ENGINE', kind: 'full-backup', v: 2, exportedAt: SYS.nowStr(), stamp: SYS.stamp(),
+    app: 'E-ENGINE', kind: 'full-backup', v: 2, exportedAt: SYS.nowStr(), stamp: SYS.stamp(),
     site: (EE.D && EE.D.meta && EE.D.meta.site) || '마곡 DP2', role: SYS.role(),
     summary: { keyCount: c.meta.length, totalBytes: c.meta.reduce(function(a, x){ return a + x.bytes; }, 0), keys: c.meta },
     checksums: c.checks, keys: c.keys

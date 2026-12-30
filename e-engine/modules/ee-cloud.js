@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   SUVIOL E-ENGINE — ☁ Supabase 클라우드 동기화 (2026-12-29 신규)
+   E-ENGINE — ☁ Supabase 클라우드 동기화 (2026-12-29 신규)
    · 포털(/env/)에서 ADMIN 또는 DP2 로 로그인한 세션(suviol.env.auth.v1)이 있으면
-     Supabase 프로젝트(suviol-env · public.env_app_state, app='e-engine')에
+     Supabase 프로젝트(public.env_app_state, app='e-engine')에
      운영 데이터(ONE WORK·TBM·WORK PERMIT·LOTO·CAPA·폐수점검·체크·마스터 오버라이드·실험실 공사정비)를
      키 단위로 영구 저장·동기화한다.
    · 로그인 세션이 없거나(미니앱·오프라인) 네트워크 단절 시에는 기존 localStorage에만

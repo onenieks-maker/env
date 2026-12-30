@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1730">
-<meta name="description" content="SUVIOL E-ENGINE — 마곡 토탈 엔진. 위험성평가 2,663건 · 실작업 27건 · 15대 안전교육 · 3D · 폐수 설비 37/74대 · 운영일지 · 자가측정 · W1동·SLC동 가스 · 화학물질 관리 · ONE WORK · SMART TBM · WORK PERMIT · LOTO 7단계 · CAPA.">
-<title>SUVIOL E-ENGINE — 마곡 토탈 엔진</title>
+<meta name="description" content="E-ENGINE — 마곡 토탈 엔진. 위험성평가 2,663건 · 실작업 27건 · 15대 안전교육 · 3D · 폐수 설비 37/74대 · 운영일지 · 자가측정 · W1동·SLC동 가스 · 화학물질 관리 · ONE WORK · SMART TBM · WORK PERMIT · LOTO 7단계 · CAPA.">
+<title>E-ENGINE — 마곡 토탈 엔진</title>
 <link rel="stylesheet" href="./modules/ee-sys.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a1730'/%3E%3Ccircle cx='50' cy='50' r='24' fill='none' stroke='%23ffd23f' stroke-width='8'/%3E%3Cpath d='M30 50h40M50 30v40' stroke='%23ff4a5c' stroke-width='5'/%3E%3C/svg%3E">
 <style>
@@ -46,7 +46,8 @@ ul{margin:0;padding:0;list-style:none}
 .lock-screen[hidden]{display:none !important}
 .lock-card{width:100%;max-width:420px;background:linear-gradient(180deg,rgba(18,38,76,.97),rgba(8,20,42,.99));border:1px solid var(--line-2);border-top:3px solid var(--red);border-radius:20px;padding:26px 22px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;text-align:center}
 .lock-logo{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 8px 22px rgba(0,0,0,.4);line-height:0}
-.lock-logo img{height:34px;width:auto;display:block}
+.lock-logo .lock-sym{display:inline-flex;align-items:center;justify-content:center;color:#282d65}
+.lock-logo .lock-sym svg{display:block}
 .lock-logo span{font-family:var(--mono);font-weight:800;font-size:13px;letter-spacing:.14em;color:#282d65;line-height:1}
 .lock-title{margin-top:16px;font-size:22px;letter-spacing:.02em;color:#fff}
 .lock-title b{color:var(--yellow)}
@@ -149,7 +150,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .tb-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 14px;max-width:1280px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-sym{flex:none;width:42px;height:42px;border-radius:11px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.brand-sym img{width:30px;height:30px;display:block}
+.brand-sym svg{width:28px;height:28px;display:block}
 .brand-tt{min-width:0;line-height:1.1}
 .brand-tt .crumb{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.14em;color:var(--yellow);white-space:nowrap}
 .brand-tt strong{display:block;font-size:18px;font-weight:850;letter-spacing:.03em;color:#fff;white-space:nowrap}
@@ -182,7 +183,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
   .brand-tt span.en{display:none}
   .brand-tt .crumb{font-size:8px;letter-spacing:.06em;white-space:normal}
   .brand-tt strong{font-size:16px}
-  .brand-sym{width:36px;height:36px}.brand-sym img{width:25px;height:25px}
+  .brand-sym{width:36px;height:36px}.brand-sym svg{width:24px;height:24px}
   .tb-in{padding:8px 10px;gap:7px}
   .tb-right{margin-left:0;width:100%;justify-content:flex-end;gap:5px}
   #btnBriefTop{display:none}   /* 모바일: 상단바 높이 절감 — 현황 브리핑은 하단 내비게이션에 있음 */
@@ -499,7 +500,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
   .flr-zoom-pct{min-width:44px}
   .flr-map-card{padding:8px}
 }
-/* ── 수비올(주) 마곡 사업장 6대 담당 영역 패널 ── */
+/* ── 마곡 사업장 6대 담당 영역 패널 ── */
 .area6{margin-top:10px;padding:12px;border-radius:16px;border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(18,38,76,.72),rgba(8,20,42,.86))}
 .area6-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--yellow);font-weight:700}
 .area6-head h2{margin:2px 0 0;font-size:17px;font-weight:800;color:#eef5ff}
@@ -563,7 +564,8 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .nav-sub button.on{background:rgba(255,210,63,.16);color:#ffe9a3;border-color:var(--yellow-line)}
 .nav-sub button .n{font-family:var(--mono);font-size:10px;opacity:.7}
 .hero-slim{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(110deg,rgba(18,42,84,.75),rgba(10,23,48,.9))}
-.hero-slim .hs-sym{width:34px;height:34px;border-radius:10px;flex:none;object-fit:contain;background:rgba(255,255,255,.06);padding:3px}
+.hero-slim .hs-sym{width:34px;height:34px;border-radius:10px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);padding:3px}
+.hero-slim .hs-sym svg{width:22px;height:22px;display:block}
 .hero-slim .hs-main{min-width:0;flex:1 1 200px;display:flex;flex-direction:column;line-height:1.25}
 .hero-slim .hs-main b{font-size:15px;color:#fff;letter-spacing:.02em}
 .hero-slim .hs-main span{font-size:11px;color:var(--dim2)}
@@ -727,8 +729,8 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 <body class="locked">
 <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen">
   <div class="lock-card" id="lockCard">
-    <span class="lock-logo"><img src="./assets/suviol_symbol.png" alt="SUVIOL"><span>SUVIOL</span></span>
-    <h1 class="lock-title" id="lockTitle">SUVIOL <b>E-ENGINE</b></h1>
+    <span class="lock-logo"><span class="lock-sym" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" focusable="false"><path d="M12 2.6 20.4 7.3v9.4L12 21.4 3.6 16.7V7.3L12 2.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.2v9.6M8.2 9.4l7.6 5.2M15.8 9.4l-7.6 5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg></span><span>E-ENGINE</span></span>
+    <h1 class="lock-title" id="lockTitle"><b>E-ENGINE</b></h1>
     <p class="lock-sub">마곡 토탈 엔진 — 접근 비밀번호를 입력하세요</p>
     <p class="lock-sub2">위험성평가 · 폐수 · 가스 · 화학물질 · ONE WORK · SMART TBM · WORK PERMIT · LOTO 7단계 · CAPA</p>
     <form class="lock-form" id="lockForm" autocomplete="off" novalidate>
@@ -737,7 +739,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
     </form>
     <div class="lock-err" id="lockErr" role="alert" hidden data-testid="lock-error">비밀번호가 일치하지 않습니다.</div>
     <a class="lock-home" id="lockHome" href="../" data-testid="lock-home">← Portal HOME</a>
-    <div class="lock-foot">이 화면은 비밀번호로 보호됩니다. · SUVIOL E-ENGINE 1.0.0</div>
+    <div class="lock-foot">이 화면은 비밀번호로 보호됩니다. · E-ENGINE 1.0.0</div>
   </div>
 </div>
 
@@ -745,10 +747,10 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
   <header class="topbar">
     <div class="tb-in">
       <div class="brand">
-        <span class="brand-sym"><img src="./assets/suviol_symbol.png" alt="SUVIOL 심볼"></span>
+        <span class="brand-sym" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" focusable="false"><path d="M12 2.6 20.4 7.3v9.4L12 21.4 3.6 16.7V7.3L12 2.6Z" stroke="#282d65" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.2v9.6M8.2 9.4l7.6 5.2M15.8 9.4l-7.6 5.2" stroke="#282d65" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="#282d65"/></svg></span>
         <div class="brand-tt">
-          <div class="crumb">SUVIOL E-ENGINE · MAGOK TOTAL ENGINE <button type="button" class="ver-badge" id="env-eengine-ver" title="SUVIOL E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드 (DEV MODE)">v2.0</button></div>
-          <strong>SUVIOL <i>E-ENGINE</i></strong>
+          <div class="crumb">E-ENGINE · MAGOK TOTAL ENGINE <button type="button" class="ver-badge" id="env-eengine-ver" title="E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드 (DEV MODE)">v2.0</button></div>
+          <strong><i>E-ENGINE</i></strong>
           <span class="en">MAGOK TOTAL · RISK · WWT · GAS · CHEM · ONE WORK</span>
         </div>
       </div>
@@ -763,14 +765,14 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
         <a class="tb-home" href="../" data-testid="home-link">🏠 Portal HOME</a>
       </div>
     </div>
-    <div class="nav-wrap"><nav class="nav" id="navBar" aria-label="SUVIOL E-ENGINE 모듈"></nav></div>
+    <div class="nav-wrap"><nav class="nav" id="navBar" aria-label="E-ENGINE 모듈"></nav></div>
   </header>
   <main class="view-wrap" id="viewRoot" aria-live="polite"></main>
   <button type="button" class="to-top" id="toTopBtn" data-act="to-top" aria-label="맨 위로 이동" title="맨 위로" data-testid="to-top">↑</button>
   <footer class="foot">
-    SUVIOL E-ENGINE — 마곡 토탈 엔진 · Advisory Only · Human-in-the-Loop (자동 제어 없음)<br>
+    E-ENGINE — 마곡 토탈 엔진 · Advisory Only · Human-in-the-Loop (자동 제어 없음)<br>
     위험성평가 2,663건·실작업 27건·15대 안전교육(IRP) + 폐수 설비 37/74대·이력 773건·자가측정 282건·운영일지 7,744건(IWAP) + W1동·SLC동 가스 백자료 실데이터 스냅샷 2026-12-25<br>
-    © SUVIOL E-ENGINE 1.0.0 · <button type="button" class="ver-badge" id="env-eengine-ver-foot" title="SUVIOL E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드 (DEV MODE)" style="cursor:pointer;background:transparent;margin-left:4px">v2.0</button> · <a href="../">Portal HOME</a> · <a href="../suviol-ai-rules/">SUVIOL AI RULES</a> · <a href="../eis/">EIS</a> · <a href="../iwap/">IWAP</a>
+    © E-ENGINE 1.0.0 · <button type="button" class="ver-badge" id="env-eengine-ver-foot" title="E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드 (DEV MODE)" style="cursor:pointer;background:transparent;margin-left:4px">v2.0</button> · <a href="../">Portal HOME</a> · <a href="../suviol-ai-rules/">AI RULES</a> · <a href="../eis/">EIS</a> · <a href="../iwap/">IWAP</a>
   </footer>
 </div>
 
@@ -787,7 +789,7 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 <script src="./assets/data.js"></script>
 <script src="./assets/dp2_data.js"></script>
 <script src="./assets/mini3d-runtime.js"></script>
-<script src="./assets/suviol-control-audio.js"></script>
+<script src="./assets/ee-control-audio.js"></script>
 <script src="./vendor/three.min.js"></script>
 <script>
 (function(){
@@ -1198,10 +1200,10 @@ var EE_PARTS = [
 window.EE_PARTS = EE_PARTS;
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   수비올(주) 마곡 사업장 6대 담당 영역 (대기 · 폐수 · UT · 가스 · 화학물질 · 폐기물)
+   마곡 사업장 6대 담당 영역 (대기 · 폐수 · UT · 가스 · 화학물질 · 폐기물)
    — 운영 현황 브리핑 최상단 · 홈 요약 패널 · 폐기물 관리(출입고·보관장·위탁 반출·올바로)
    ═══════════════════════════════════════════════════════════════════════════ */
-var EE_OWNER_LINE = '수비올(주) — 사이언스파크 LG전자 마곡 사업장 환경·유틸리티 위탁운영';
+var EE_OWNER_LINE = '사이언스파크 마곡 사업장 — 환경·유틸리티 위탁운영';
 var EE_AREAS6 = [
   { id:'air', ico:'🌬', name:'대기', go:'utility', tone:'#7fd0ff',
     hl:'방지시설 5기 — W1 옥상 3기 · W5 B1F 2기',
@@ -1224,8 +1226,8 @@ var EE_AREAS6 = [
 ];
 function eeArea6Html(ctx){
   var h = '<div class="area6" data-testid="' + ctx + '-areas6">';
-  h += '<div class="area6-head"><div class="area6-kicker">SUVIOL · MAGOK 6 SCOPE</div><h2>🏢 수비올(주) 마곡 사업장 6대 담당 영역</h2>'
-    + '<div class="area6-sub"><b>수비올(주)</b> — 사이언스파크 LG전자 마곡 사업장 환경·유틸리티 위탁운영</div></div>';
+  h += '<div class="area6-head"><div class="area6-kicker">E-ENGINE · MAGOK 6 SCOPE</div><h2>🏢 마곡 사업장 6대 담당 영역</h2>'
+    + '<div class="area6-sub"><b>마곡 사업장</b> — 사이언스파크 환경·유틸리티 위탁운영</div></div>';
   h += '<div class="area6-grid">' + EE_AREAS6.map(function(a){
     var isW = a.id === 'waste';
     var act = isW ? 'waste-open' : 'nav'; var arg = isW ? '' : a.go;
@@ -1679,8 +1681,8 @@ function homeView(){
 
   /* ── 0. 축약 사업장 헤더 (ChatGPT 협의: 히어로 → 간결한 현황 헤더) ── */
   h += '<section class="hero-slim" data-testid="home-hero">'
-    + '<img class="hs-sym" src="./assets/suviol_symbol.png" alt="SUVIOL 심볼">'
-    + '<div class="hs-main"><b>SUVIOL E-ENGINE — 마곡 토탈 엔진</b><span>MAGOK DP2 · 3D 관제 · 환경 운영 · 안전·작업 · 실험실 공사정비</span></div>'
+    + '<span class="hs-sym" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" focusable="false"><path d="M12 2.6 20.4 7.3v9.4L12 21.4 3.6 16.7V7.3L12 2.6Z" stroke="#7fd0ff" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.2v9.6M8.2 9.4l7.6 5.2M15.8 9.4l-7.6 5.2" stroke="#7fd0ff" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="#7fd0ff"/></svg></span>'
+    + '<div class="hs-main"><b>E-ENGINE — 마곡 토탈 엔진</b><span>MAGOK DP2 · 3D 관제 · 환경 운영 · 안전·작업 · 실험실 공사정비</span></div>'
     + '<div class="hs-chips"><span class="chip y">MAGOK DP2</span><span class="chip">위험성평가 ' + fmt(mc.hazards) + '</span><span class="chip">설비 ' + fmt((D.equip37 || []).length) + ' / ' + fmt(mc.ext74 || (D.equipExt74 || []).length) + '</span><span class="chip r">감지기 ' + fmt(t.cylDet) + ' · 봄베 ' + fmt(t.cylN) + '</span><span class="chip g">Advisory Only</span></div>'
     + '<div class="hs-acts"><button class="btn sm pri" type="button" data-act="nav" data-arg="brief" data-testid="hero-brief">🎯 현황 브리핑</button>'
     + '<button class="btn sm gh" type="button" data-act="nav" data-arg="upload" data-testid="hero-upload">📤 통합 업로드</button></div>'
@@ -1693,10 +1695,10 @@ function homeView(){
       return '<button type="button" role="tab" class="z3-tab'+(zk===z.id?' on':'')+'" data-act="ee3d-focus" data-arg="'+z.id+'" aria-selected="'+(zk===z.id?'true':'false')+'" aria-pressed="'+(zk===z.id?'true':'false')+'" data-testid="z3-tab-'+z.id+'">'+esc(z.label)+'</button>';
     }).join('') + '</div>';
   h += '<div class="stage3d" id="stage3d">'
-    + '<canvas id="ee3dCanvas" tabindex="0" aria-label="SUVIOL E-ENGINE 3D 마곡 토탈 뷰 — 드래그 회전, 휠 확대, 건물·설비 클릭 시 구역 포커스"></canvas>'
+    + '<canvas id="ee3dCanvas" tabindex="0" aria-label="E-ENGINE 3D 마곡 토탈 뷰 — 드래그 회전, 휠 확대, 건물·설비 클릭 시 구역 포커스"></canvas>'
     + '<canvas class="fb2d" id="ee3dFb" aria-label="2D 대체 화면"></canvas>'
-    + '<div class="hud"><span class="chip y">SUVIOL 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span><span class="chip">운영 데이터 연계형 3D 공정 모델(도식 배치)</span><span class="chip b" data-testid="ee3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L3</b> 사진·자료 기반 개략 배치 모델</span></div>'
-    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset" data-testid="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-suviol-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button></div>'
+    + '<div class="hud"><span class="chip y">E-ENGINE 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span><span class="chip">운영 데이터 연계형 3D 공정 모델(도식 배치)</span><span class="chip b" data-testid="ee3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L3</b> 사진·자료 기반 개략 배치 모델</span></div>'
+    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset" data-testid="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-ee-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button></div>'
     + '<div class="hint3d" id="ee3dHint">구역 탭 · <b>W1동</b>·<b>SLC동</b>·<b>폐수</b>·<b>가스·화학</b>·<b>설비</b> 클릭 → 카메라 포커스 + 아래 <b>설비/구역 인스펙터</b>에 실데이터 표시 · 상태 링: <b style="color:#22e58a">정상</b>/<b style="color:#ffd23f">주의</b>/<b style="color:#ff4a5c">위험</b>/<b style="color:#8498bd">미확인</b></div>'
     + '<div class="badge3d" id="ee3dBadge">3D · Three.js</div>'
     + '</div>';
@@ -1814,9 +1816,9 @@ function bridgeStrip(){
   var items = [
     ['../eis/','🌍','EIS 환경 인텔리전스','E-LAW Q&A 3,124건 · 5대 섹터'],
     ['../iwap/','💧','IWAP 폐수처리장 AI','TOC 예측 · 3D 트윈 · 이상예지 10종'],
-    ['../suviol-ai-rules/','📘','SUVIOL AI RULES','경영방침 · 5대 Safety Rules · 규정 검색'],
+    ['../suviol-ai-rules/','📘','AI RULES','경영방침 · 5대 Safety Rules · 규정 검색'],
     ['../irp/','🛡️','IRP 지능형 위험성평가','2,663건 · 3D 위험 히트맵 · 15대 교육영상'],
-    ['../suviol-e-engine/','🏭','SUVIOL E-SUPERVISION','전국 통합 관제 · Digital Twin'],
+    ['../suviol-e-engine/','🏭','E-SUPERVISION','전국 통합 관제 · Digital Twin'],
     ['../','🏠','Portal HOME','ECO INTELLIGENCE 업무 포털']
   ];
   return '<div class="bridge-grid">' + items.map(function(i){ return '<a class="bridge" href="'+i[0]+'" data-testid="bridge-link"><span class="ic">'+i[1]+'</span><span style="min-width:0"><b>'+esc(i[2])+'</b><span>'+esc(i[3])+'</span></span><span class="ar">→</span></a>'; }).join('') + '</div>';
@@ -1858,7 +1860,7 @@ function riskView(){
   var gcol = ['#22c59a','#f5a524','#ef8a2b','#e2504a'];
   var gname = ['낮음','보통','높음','매우 높음'];
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · RISK ASSESSMENT (IRP BASE)</div><h1>⚠ 위험성평가</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · RISK ASSESSMENT (IRP BASE)</div><h1>⚠ 위험성평가</h1>'
     + '<div class="sub">IRP 지능형 위험성평가 <b>2,663건</b>을 베이스로 5대 위험 분류와 27개 실작업, 15대 안전교육을 연결합니다. 상위 위험 항목을 연관도순으로 보여 주며, 전체 데이터·3D 히트맵은 LIGHT BRIDGE로 IRP에 연결합니다.</div></div>'
     + '<a class="btn gh" href="../irp/" style="text-decoration:none">🛡️ IRP에서 전체 2,663건 보기 →</a></div>';
   h += '<div class="kpis">'
@@ -1981,8 +1983,8 @@ function workCardHtml(w){
 function workView(){
   var ws = data.myWorks();
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · ONE WORK</div><h1>🧩 ONE WORK — 작업 통합 관리</h1>'
-    + '<div class="sub">모든 작업을 하나의 <b>WORK ID</b>로 등록하고, <b>SMART TBM → WORK PERMIT → LOTO 7단계 → CAPA</b>를 한 흐름으로 연결합니다. 작업 유형은 수비올 <b>5대 Safety Rules(밀폐·정비·케미컬·고소·장비)</b> 기준입니다.</div></div>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · ONE WORK</div><h1>🧩 ONE WORK — 작업 통합 관리</h1>'
+    + '<div class="sub">모든 작업을 하나의 <b>WORK ID</b>로 등록하고, <b>SMART TBM → WORK PERMIT → LOTO 7단계 → CAPA</b>를 한 흐름으로 연결합니다. 작업 유형은 <b>5대 Safety Rules(밀폐·정비·케미컬·고소·장비)</b> 기준입니다.</div></div>'
     + '<button class="btn pri" type="button" data-act="work-new" data-testid="work-new-btn">＋ 새 작업 등록</button></div>';
   var wFlt = S.workStatus || '';
   var wsView = wFlt ? ws.filter(function(w){ return w.status === wFlt; }) : ws;
@@ -1992,7 +1994,7 @@ function workView(){
     + '</div>';
   h += '<div class="sec-h jt" id="workListSec"><h2>작업 목록'+(wFlt ? ' <small style="color:var(--yellow);font-size:12px">· '+esc(wFlt)+'</small>' : '')+'</h2><span class="line"></span><span class="hint">'+wsView.length+'건'+(wFlt ? ' / 전체 '+ws.length+'건' : '')+' · 최신 순</span></div>';
   h += '<div>' + (wsView.length ? wsView.slice().reverse().map(workCardHtml).join('') : '<div class="empty">'+(ws.length ? '「'+esc(wFlt)+'」 상태의 작업이 없습니다.' : '등록된 작업이 없습니다. New 작업 등록으로 시작하세요.')+'</div>') + '</div>';
-  h += '<div class="banner y mt"><span>💡</span><div><b>5대 Safety Rules 게이트</b> — 작업 유형(밀폐·정비·케미컬·고소·장비)을 선택하면 WORK PERMIT에서 해당 유형의 필수 안전조치를 모두 확인해야 허가 요청이 가능합니다. <a href="../suviol-ai-rules/">SUVIOL AI RULES</a>의 「안전보건 경영방침 · 5대 Safety Rules」에서 근거를 확인하세요.</div></div>';
+  h += '<div class="banner y mt"><span>💡</span><div><b>5대 Safety Rules 게이트</b> — 작업 유형(밀폐·정비·케미컬·고소·장비)을 선택하면 WORK PERMIT에서 해당 유형의 필수 안전조치를 모두 확인해야 허가 요청이 가능합니다. <a href="../suviol-ai-rules/">AI RULES</a>의 「안전보건 경영방침 · 5대 Safety Rules」에서 근거를 확인하세요.</div></div>';
   return h;
 }
 window.__EE_VIEWS.work = workView;
@@ -2133,8 +2135,8 @@ function tbmView(){
   var sub = tbmSubject();
   var recs = data.tbmList().slice().reverse();
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · SMART TBM</div><h1>📋 SMART TBM — 작업 전 10분 안전점검</h1>'
-    + '<div class="sub">작업을 선택하면 <b>15대 안전교육의 핵심 예방조치</b>와 <b>5대 Safety Rules</b>를 자동으로 불러옵니다. 수비올 안전보건 경영방침의 “작업 시작 전 10분 안전점검 교육 및 수시 위험성평가” 실천 도구입니다.</div></div></div>';
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · SMART TBM</div><h1>📋 SMART TBM — 작업 전 10분 안전점검</h1>'
+    + '<div class="sub">작업을 선택하면 <b>15대 안전교육의 핵심 예방조치</b>와 <b>5대 Safety Rules</b>를 자동으로 불러옵니다. 안전보건 경영방침의 “작업 시작 전 10분 안전점검 교육 및 수시 위험성평가” 실천 도구입니다.</div></div></div>';
   h += '<div class="card"><div class="form-grid"><label class="wide">TBM 대상 작업'
     + '<select class="field" id="tbmSel" aria-label="TBM 대상 작업 선택">'
     + '<option value="">— 내 작업(ONE WORK) 선택 —</option>'
@@ -2194,8 +2196,8 @@ function permitView(){
   if(!S.permitTypes) S.permitTypes = {};
   if(pw && !S._permitInit){ S._permitInit = pw.id; (pw.types||[]).forEach(function(t){ S.permitTypes[t] = true; }); S.permitTitle = pw.title; S.permitOwner = pw.owner || '환경관리자'; types = permitSelectedTypes(); }
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · WORK PERMIT</div><h1>📝 WORK PERMIT — 안전작업허가</h1>'
-    + '<div class="sub">수비올 안전보건 경영방침의 <b>안전작업허가 제도</b>(작업 전 안전조치 사전점검 후 승인)를 디지털화했습니다. <b>5대 Safety Rules(밀폐·정비·케미컬·고소·장비)</b> 유형을 선택하면 해당 유형의 필수 안전조치를 <b>모두</b> 확인해야 허가를 요청할 수 있습니다.</div></div></div>';
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · WORK PERMIT</div><h1>📝 WORK PERMIT — 안전작업허가</h1>'
+    + '<div class="sub">안전보건 경영방침의 <b>안전작업허가 제도</b>(작업 전 안전조치 사전점검 후 승인)를 디지털화했습니다. <b>5대 Safety Rules(밀폐·정비·케미컬·고소·장비)</b> 유형을 선택하면 해당 유형의 필수 안전조치를 <b>모두</b> 확인해야 허가를 요청할 수 있습니다.</div></div></div>';
   h += '<div class="card"><div class="card-title">🛠 작업 정보</div><div class="form-grid mt6">'
     + '<label class="wide">작업명<input class="field" id="pmTitle" type="text" placeholder="예: 탈수기 DH-1501 필터프레스 정비" value="'+esc(S.permitTitle|| (pw?pw.title:''))+'"></label>'
     + '<label>작업자<input class="field" id="pmOwner" type="text" value="'+esc(S.permitOwner||'환경관리자')+'"></label>'
@@ -2298,7 +2300,7 @@ function lotoView(){
   var cur = st[wid] || { done:{} };
   var w = ws.filter(function(x){ return x.id===wid; })[0];
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · LOTO 7 STEP</div><h1>🔒 LOTO 7단계 — 에너지 차단·잠금·표지</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · LOTO 7 STEP</div><h1>🔒 LOTO 7단계 — 에너지 차단·잠금·표지</h1>'
     + '<div class="sub">설비 정비·점검 전 <b>에너지 차단 → 잠금·표지(LOTO) → 잔류에너지 해제 → 무전압 확인 → 복구·인계</b>를 7단계로 진행합니다. IRP의 2D 안전작업·LOTO 절차(작업 전·에너지 차단·잠금·표지·무전압 확인·작업·복구·확인)를 7단계로 세분화한 체크입니다. 하단에 <b>LOTO 함 현황 ' + lotoBoxCounts().total + '개소</b>(가스 ' + lotoBoxCounts().gas + ' · 폐수 ' + lotoBoxCounts().ww + ' · 대기 ' + lotoBoxCounts().air + ')를 함께 표시합니다.</div></div></div>';
   h += '<div class="card"><div class="form-grid"><label class="wide">LOTO 대상 작업<select class="field" id="lotoSel" aria-label="LOTO 대상 작업 선택">'
     + (ws.length ? ws.slice().reverse().map(function(x){ return '<option value="'+esc(x.id)+'"'+(x.id===wid?' selected':'')+'>'+esc(x.id+' · '+x.title)+'</option>'; }).join('') : '<option value="">등록된 작업 없음</option>')
@@ -2347,7 +2349,7 @@ function capaView(){
   var list = data.capaList();
   var cnt = {}; EE.CAPA_STATUS.forEach(function(s){ cnt[s]=0; }); list.forEach(function(c){ cnt[c.status] = (cnt[c.status]||0)+1; });
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · CAPA</div><h1>📈 CAPA — 개선조치 추적</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · CAPA</div><h1>📈 CAPA — 개선조치 추적</h1>'
     + '<div class="sub">위험성평가·가스·폐수 설비·자가측정에서 나온 개선 필요 사항을 <b>개선 필요 → 개선계획 수립 → 개선 진행 중 → 완료</b> 흐름으로 추적합니다.</div></div>'
     + '<button class="btn pri" type="button" data-act="capa-new" data-testid="capa-new-btn">＋ CAPA 등록</button></div>';
   var cFlt = S.capaStatus || '';
@@ -2438,7 +2440,7 @@ function wwView(){
   var es = D.equipStats || {}, wq = D.wq || {}, lg = D.log || {};
   var last = wq.last || {}, limits = wq.limits || {};
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · WWT (IWAP DATA)</div><h1>💧 폐수 — 마곡 DP2 폐수처리장</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · WWT (IWAP DATA)</div><h1>💧 폐수 — 마곡 DP2 폐수처리장</h1>'
     + '<div class="sub">IWAP 폐수처리장 데이터를 통합 뷰로 연결했습니다 — <b>설비이력 37대 회전설비 + 운영설비 74대</b>, <b>운영일지 7,744건(352일)</b>, <b>자가측정 282건</b>. 실시간 AI 이상예지는 IWAP에서 확인하세요.</div></div>'
     + '<a class="btn gh" href="../iwap/" style="text-decoration:none">💧 IWAP 3D 트윈 →</a></div>';
   h += '<div class="kpis">'
@@ -2494,7 +2496,7 @@ function wwView(){
     h += '<div class="sec-h jt" id="wwIwapSec"><h2>🔌 IWAP 연동 슬롯 — 데이터 어댑터</h2><span class="line"></span><span class="hint">IWAP 단독 앱(.bat Chrome)은 그대로 두고, 이 폐수 모듈은 어댑터 경계로만 연결합니다</span></div>';
     h += '<div class="card" data-testid="ww-iwap-bridge"><div class="row" style="justify-content:space-between;align-items:center">'
       + '<div style="min-width:0;flex:1 1 260px"><b>provider <span class="chip b">' + esc(iw.provider) + '</span> · 계약 v' + esc(iw.contractVersion) + ' · 연결 ' + (iw.connected ? '됨' : '안 됨(로컬 스냅샷)') + '</b>'
-      + '<div class="tiny mt6">저장 키 <code>' + esc(iw.storage.config) + '</code> · <code>' + esc(iw.storage.cache) + '</code> · <code>' + esc(iw.storage.sync) + '</code> — 교환 순서: JSON 파일 → localhost 브리지 → API</div></div>'
+      + '<div class="tiny mt6">저장 키 <code>iwap_config</code> · <code>iwap_cache</code> · <code>iwap_sync</code> (기존 저장값 호환) — 교환 순서: JSON 파일 → localhost 브리지 → API</div></div>'
       + '<div class="row"><button type="button" class="btn sm gh" data-act="ww-iwap-status" data-testid="ww-iwap-status">🔌 연동 상태</button>'
       + '<button type="button" class="btn sm gh" data-act="ww-iwap-export" data-testid="ww-iwap-export">⬇ 폐수 계약 JSON</button>'
       + '<button type="button" class="btn sm gh" data-act="ww-iwap-import" data-testid="ww-iwap-import">⬆ IWAP JSON 가져오기</button></div></div></div>';
@@ -2525,7 +2527,7 @@ function gasBldgHtml(bldg, id){
 function gasView(){
   var t = data.gasTotals();
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · GAS (W1 · SLC)</div><h1>🧪 가스 — W1동 · SLC동 연구실 가스 현황</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · GAS (W1 · SLC)</div><h1>🧪 가스 — W1동 · SLC동 연구실 가스 현황</h1>'
     + '<div class="sub">W1동(3~6F) · SLC동(B2F~4F) <b>'+t.floors+'개 층</b>의 가스 봄베·가스캐비닛·감지기 설치 현황(백자료)입니다. 단독용기 감지기 <b>0개</b>가 최우선 관리 포인트입니다.</div></div></div>';
   h += '<div class="kpis">'
     + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="gasWarnSec" data-testid="gas-kpi-cyl"><b class="r">'+t.cylN+'</b><span>단독용기(봄베)</span><em>감지기 '+t.cylDet+'개 (0/'+t.cylN+') — 눌러서 경고 표</em></button>'
@@ -2550,7 +2552,7 @@ window.__EE_VIEWS.gas = gasView;
 function chemView(){
   var list = D.chem || [];
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · WATER · 폐수 약품탱크</div><h1>⚗ 수질 약품탱크 — 폐수 약품탱크 (수질관리 파트)</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · WATER · 폐수 약품탱크</div><h1>⚗ 수질 약품탱크 — 폐수 약품탱크 (수질관리 파트)</h1>'
     + '<div class="sub">폐수처리장 <b>200 m³/day</b>(물리화학적 처리)에 투입하는 <b>폐수 약품탱크</b> 4종(황산·가성소다·염화제이철·염화칼슘)의 현재 레벨(IWAP 2026-12-17 22:00 스냅샷)과 물질별 위험성·보호구·응급조치·5대 Safety Rules(케미컬)입니다. 화학물질 저장소·실험실 MSDS·EESH Portal은 마곡 사업장 통합 관리 항목(<b>화학물질 관리</b>)으로 함께 관리합니다.</div></div></div>';
   h += '<div class="banner y mt6"><span>💧</span><div><b>수질관리 약품</b> — 가성소다·황산·염화철·염화칼슘·수산화칼륨(KOH) 재고 · 누수 · 배관 · 주입 입회 · 유입수/방류수 키트(HF, T-N) 관리 · 폐수중계조 Tank 8 ton/EA · 위탁폐액 Tank 5.4 ton/EA</div></div>';
   h += '<div class="grid" style="grid-template-columns:repeat(1,minmax(0,1fr));gap:10px">';
@@ -2564,9 +2566,9 @@ function chemView(){
       + '</div>';
   });
   h += '</div>';
-  h += '<div class="sec-h"><h2>5대 Safety Rules · 케미컬</h2><span class="line"></span><span class="hint">수비올 안전보건 경영방침</span></div>';
+  h += '<div class="sec-h"><h2>5대 Safety Rules · 케미컬</h2><span class="line"></span><span class="hint">안전보건 경영방침</span></div>';
   h += '<div class="chk-list">' + EE.SAFETY_RULES['케미컬'].items.map(function(it){ return '<div class="chk on"><span class="mk">✓</span><span>'+esc(it)+'</span></div>'; }).join('') + '</div>';
-  h += '<div class="row mt"><a class="btn sm gh" href="../suviol-ai-rules/" style="text-decoration:none">📘 SUVIOL AI RULES — 안전보건 경영방침·5대 Safety Rules</a><a class="btn sm gh" href="../eis/" style="text-decoration:none">🌍 EIS — 화학물질 법규·MSDS</a></div>';
+  h += '<div class="row mt"><a class="btn sm gh" href="../suviol-ai-rules/" style="text-decoration:none">📘 AI RULES — 안전보건 경영방침·5대 Safety Rules</a><a class="btn sm gh" href="../eis/" style="text-decoration:none">🌍 EIS — 화학물질 법규·MSDS</a></div>';
   return h;
 }
 window.__EE_VIEWS.chem = chemView;
@@ -2575,7 +2577,7 @@ window.__EE_VIEWS.chem = chemView;
 function chemicalView(){
   var C = EE_PARTS[4];
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · CHEMICAL MANAGEMENT</div><h1>🧴 화학물질 관리 — 화학물질 저장소 · 실험실</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · CHEMICAL MANAGEMENT</div><h1>🧴 화학물질 관리 — 화학물질 저장소 · 실험실</h1>'
     + '<div class="sub">마곡 사업장 통합 관리 항목인 <b>화학물질 관리</b>입니다. 화학물질 저장소(위험물 저장소) 입출고·저장량, 실험실 화학물질 실사조사·MSDS·eye-shower 시상수 교체, EESH Portal(CMS) 입고검수·Inventory 최신화, Sample 화학물질 GHS Label 출력/배부, 화학물질 폐기물 운반, 실험실 안전점검(연납 사용 유무 등)을 담당합니다.</div></div></div>';
   h += '<div class="kpis">'
     + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="chemScopeCard" data-testid="chemical-kpi-storage"><b class="y">저장소</b><span>화학물질 저장소(위험물)</span><em>입출고 · 저장량 관리 — 업무 범위 보기</em></button>'
@@ -2589,7 +2591,7 @@ function chemicalView(){
   h += '<div class="banner b"><span>💧</span><div><b>폐수 약품탱크는 수질관리 영역에서 함께 관리</b>합니다 — 가성소다·황산·염화철·염화칼슘·수산화칼륨 재고/누수/배관/주입 입회, 유입수·방류수 키트(HF, T-N) 관리. <button class="btn xs gh" type="button" data-act="nav" data-arg="chem" data-testid="goto-tank">⚗ 수질 약품탱크 모듈 →</button> <button class="btn xs gh" type="button" data-act="nav" data-arg="ww">💧 폐수 모듈 →</button></div></div>';
   h += chemDp2Html();
   h += washDp2Html();
-  h += '<div class="row mt"><a class="btn sm gh" href="../suviol-ai-rules/" style="text-decoration:none">📘 SUVIOL AI RULES — 5대 Safety Rules</a><a class="btn sm gh" href="../eis/" style="text-decoration:none">🌍 EIS — 화학물질 법규·MSDS</a></div>';
+  h += '<div class="row mt"><a class="btn sm gh" href="../suviol-ai-rules/" style="text-decoration:none">📘 AI RULES — 5대 Safety Rules</a><a class="btn sm gh" href="../eis/" style="text-decoration:none">🌍 EIS — 화학물질 법규·MSDS</a></div>';
   return h;
 }
 window.__EE_VIEWS.chemical = chemicalView;
@@ -2599,18 +2601,18 @@ function bridgeView(){
   var items = [
     ['../eis/','🌍','EIS 환경 인텔리전스','E-LAW Q&A 3,124건 · 5대 섹터 · 법규·공공데이터 — 규제·법령 근거 확인'],
     ['../iwap/','💧','IWAP 폐수처리장 AI 이상예지','TOC 예측 · 3D 디지털 트윈 · 이상예지 10종 · 관제 음성 — 실시간 공정 관제'],
-    ['../suviol-ai-rules/','📘','SUVIOL AI RULES','안전보건·환경·품질 경영방침 · 5대 Safety Rules · 윤리/인권 · 규정 검색'],
+    ['../suviol-ai-rules/','📘','AI RULES','안전보건·환경·품질 경영방침 · 5대 Safety Rules · 윤리/인권 · 규정 검색'],
     ['../irp/','🛡️','IRP 지능형 위험성평가','2,663건 · 3D 위험 히트맵 · 15대 안전교육 영상'],
-    ['../suviol-e-engine/','🏭','SUVIOL E-SUPERVISION','SUVIOL E-ENGINE > 전국 통합 관제 · WWT·AIR·UTILITY · Digital Twin'],
-    ['../','🏠','Portal HOME — ECO INTELLIGENCE','업무 포털 (IWAP · IRP · ECO-CALC PRO · EIS · SUVIOL SUITE)']
+    ['../suviol-e-engine/','🏭','E-SUPERVISION','E-ENGINE > 전국 통합 관제 · WWT·AIR·UTILITY · Digital Twin'],
+    ['../','🏠','Portal HOME — ECO INTELLIGENCE','업무 포털 (IWAP · IRP · ECO-CALC PRO · EIS · E-SUPERVISION · AI RULES)']
   ];
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · LIGHT BRIDGE</div><h1>🔗 LIGHT BRIDGE — 1클릭 딥링크</h1>'
-    + '<div class="sub"><b>합치지 않습니다.</b> EIS · IWAP · SUVIOL AI RULES는 각자 전문 시스템으로 두고, SUVIOL E-ENGINE에서 <b>1클릭 딥링크</b>로만 연결합니다. 데이터 중복 없이 각 시스템의 단일 원본을 유지합니다.</div></div></div>';
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · LIGHT BRIDGE</div><h1>🔗 LIGHT BRIDGE — 1클릭 딥링크</h1>'
+    + '<div class="sub"><b>합치지 않습니다.</b> EIS · IWAP · AI RULES는 각자 전문 시스템으로 두고, E-ENGINE에서 <b>1클릭 딥링크</b>로만 연결합니다. 데이터 중복 없이 각 시스템의 단일 원본을 유지합니다.</div></div></div>';
   h += '<div class="grid" style="grid-template-columns:repeat(1,minmax(0,1fr))">' + items.map(function(i){
     return '<a class="bridge" href="'+i[0]+'" data-testid="bridge-link"><span class="ic">'+i[1]+'</span><span style="min-width:0"><b>'+esc(i[2])+'</b><span>'+esc(i[3])+'</span></span><span class="ar">→</span></a>';
   }).join('') + '</div>';
-  h += '<div class="banner b mt"><span>ℹ</span><div><b>연결 원칙</b> — SUVIOL E-ENGINE은 <b>통합 관문(마곡 토탈 엔진)</b>입니다. 위험성평가(IRP)·폐수(IWAP)·법규(EIS)·규정(AI RULES)의 데이터를 복제하지 않고 각 모듈에서 1클릭으로 이동합니다. 각 링크는 정적 GitHub Pages의 상대 경로(<code>../</code>)로 동작합니다.</div></div>';
+  h += '<div class="banner b mt"><span>ℹ</span><div><b>연결 원칙</b> — E-ENGINE은 <b>통합 관문(마곡 토탈 엔진)</b>입니다. 위험성평가(IRP)·폐수(IWAP)·법규(EIS)·규정(AI RULES)의 데이터를 복제하지 않고 각 모듈에서 1클릭으로 이동합니다. 각 링크는 정적 GitHub Pages의 상대 경로(<code>../</code>)로 동작합니다.</div></div>';
   return h;
 }
 window.__EE_VIEWS.bridge = bridgeView;
@@ -2668,8 +2670,8 @@ function briefSummaryText(){
   var capa = data.capaList(); var openCapa = capa.filter(function(c){ return c.status !== '완료'; });
   var works = data.myWorks();
   var L = [];
-  L.push('[SUVIOL E-ENGINE · 마곡 DP2 운영 현황 보고]');
-  L.push('0) 수비올(주) 마곡 사업장 6대 담당 영역 — 대기(방지시설 5기 — W1 옥상 3기 · W5 B1F 2기 · 방-3·4·5 대기 · 방-6·7 집진 · 일반배기 · 설비이력·일일 운영기록부 관리) · 폐수(HF 폐수처리장 · 약품탱크 4기 · 회전설비·운영설비·설비이력 관리 · 운영일지·자가측정·폐액 반출 관리) · UT(CDA·PCW·냉동기·Process Vacuum · 유틸리티 설비이력·W1 인입 관리 · 일일점검 및 계통 모니터링) · 가스(단독용기·가스캐비닛·감지기·VMB·LN2 · 1차 스크러버·가스사용장비 점검 · 독성·가연성 가스 누출 및 용기 관리) · 화학물질(유해화학물질 저장소·실험실 관리 · MSDS·CMS·GHS Label 점검 · 세안세척설비 정기 점검 및 관리) · 폐기물(지정·사업장폐기물 출입고·위탁 반출·올바로(Allbaro) · 출입고 관리·성상별 분리·보관 · 보관장 점검·올바로 전자인계서/실적 관리)');
+  L.push('[E-ENGINE · 마곡 DP2 운영 현황 보고]');
+  L.push('0) 마곡 사업장 6대 담당 영역 — 대기(방지시설 5기 — W1 옥상 3기 · W5 B1F 2기 · 방-3·4·5 대기 · 방-6·7 집진 · 일반배기 · 설비이력·일일 운영기록부 관리) · 폐수(HF 폐수처리장 · 약품탱크 4기 · 회전설비·운영설비·설비이력 관리 · 운영일지·자가측정·폐액 반출 관리) · UT(CDA·PCW·냉동기·Process Vacuum · 유틸리티 설비이력·W1 인입 관리 · 일일점검 및 계통 모니터링) · 가스(단독용기·가스캐비닛·감지기·VMB·LN2 · 1차 스크러버·가스사용장비 점검 · 독성·가연성 가스 누출 및 용기 관리) · 화학물질(유해화학물질 저장소·실험실 관리 · MSDS·CMS·GHS Label 점검 · 세안세척설비 정기 점검 및 관리) · 폐기물(지정·사업장폐기물 출입고·위탁 반출·올바로(Allbaro) · 출입고 관리·성상별 분리·보관 · 보관장 점검·올바로 전자인계서/실적 관리)');
   L.push('기준: 실데이터 스냅샷 '+(mc.built || '')+' · 자가측정 '+(wq.lastDate || '')+' · 설비이력 '+(es.refDate || ''));
   L.push('1) 위험성평가: '+fmt(mc.hazards)+'건(측정 '+fmt(mc.measured)+', 평균 '+mc.avg+') · 고위험(10↑) '+fmt(grade[2] + grade[3])+'건 · 5대 분류 공정 '+(maj.PROCESS || 0)+' / 설비 '+(maj.EQUIPMENT || 0)+' / 화학 '+(maj.CHEMICAL || 0)+' / 환경 '+(maj.ENVIRONMENT || 0)+' / 작업 '+(maj.WORK || 0)+' · 27 실작업 · 15대 안전교육');
   L.push('2) 폐수: 설비 '+(D.equip37 || []).length+'/'+(D.equipExt74 || []).length+'대 · 이력 '+fmt(es.records)+'건(점검 '+((es.types || {})['점검'] || 0)+'·교체 '+((es.types || {})['교체'] || 0)+'·고장 '+((es.types || {})['고장'] || 0)+') · 점검공백 '+(es.gap8 || []).length+'대('+(es.gap8 || []).join(', ')+') · 12개월↑ 미점검 '+(es.stale || []).length+'대');
@@ -2694,7 +2696,7 @@ function briefView(){
   var last = wq.last || {};
   var h = '';
   h += '<div class="brief-top" id="briefTop" data-testid="brief-header"><div style="min-width:0">'
-    + '<div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--yellow);font-weight:700">SUVIOL E-ENGINE · OPERATION STATUS BRIEFING</div>'
+    + '<div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--yellow);font-weight:700">E-ENGINE · OPERATION STATUS BRIEFING</div>'
     + '<h1>🎯 운영 현황 브리핑 <small>마곡 DP2 · 스냅샷 '+esc(mc.built || '')+'</small></h1>'
     + '<div class="sub"><b>10초 안에 현황 → 이슈 → 조치 → 증빙</b>으로 운영 현황을 보고하는 한 화면 브리핑입니다. 정상·주의·위험 3단계로 통일했고, 모든 수치는 상세·모듈 버튼으로 원본까지 이어집니다.</div></div>'
     + '<div class="brief-acts"><button class="btn gh sm" type="button" data-act="nav" data-arg="upload" data-testid="brief-upload">📤 통합 업로드</button><button class="btn pri sm" type="button" data-act="brief-print" data-testid="brief-print">🖨 인쇄 / PDF</button><button class="btn gh sm" type="button" data-act="brief-copy" data-testid="brief-copy">📋 요약 복사</button></div></div>';
@@ -2773,7 +2775,7 @@ function briefView(){
 
   /* ⑥ 증빙·이력 */
   h += '<div class="bsec" id="bsec-ev" data-testid="bsec-ev"><h2>📁 증빙 · 이력 <small>기준일 · 원본 데이터 스냅샷</small></h2>'
-    + '<div class="lead">실데이터 스냅샷 <b>'+esc(mc.built || '')+'</b> (SUVIOL E-ENGINE 1.0.0) · 운영일지 '+fmt(lg.records)+'건/'+fmt(lg.days)+'일 (센서 '+fmt(lg.sensors)+'종, '+esc(lg.first || '')+' ~ '+esc(lg.snapshot || '')+') · 자가측정 '+fmt(wq.rows)+'건 (최신 '+esc(wq.lastDate || '')+') · 설비이력 '+fmt(es.records)+'건 (기준일 '+esc(es.refDate || '')+') · 위험성평가 '+fmt(mc.hazards)+'건 · 감소대책 '+fmt(mc.measures)+'건 · 27 실작업 · 15대 안전교육 · W1동·SLC동 가스 9개 층.</div>'
+    + '<div class="lead">실데이터 스냅샷 <b>'+esc(mc.built || '')+'</b> (E-ENGINE 1.0.0) · 운영일지 '+fmt(lg.records)+'건/'+fmt(lg.days)+'일 (센서 '+fmt(lg.sensors)+'종, '+esc(lg.first || '')+' ~ '+esc(lg.snapshot || '')+') · 자가측정 '+fmt(wq.rows)+'건 (최신 '+esc(wq.lastDate || '')+') · 설비이력 '+fmt(es.records)+'건 (기준일 '+esc(es.refDate || '')+') · 위험성평가 '+fmt(mc.hazards)+'건 · 감소대책 '+fmt(mc.measures)+'건 · 27 실작업 · 15대 안전교육 · W1동·SLC동 가스 9개 층.</div>'
     + '<div class="bissue b"><b>Advisory Only</b> — 본 브리핑은 현장 데이터·백자료를 정리한 참고용입니다. 최종 판단·승인은 담당자 현장 확인으로 확정합니다(자동 제어·자동 인터락 없음).</div>'
     + '<div class="foot"><button class="btn sm gh" type="button" data-act="nav" data-arg="bridge">🔗 LIGHT BRIDGE</button><button class="btn sm gh" type="button" data-act="nav" data-arg="home">🏠 홈 허브</button></div></div>';
   return h;
@@ -2810,7 +2812,7 @@ document.addEventListener('input', function(e){
   if(e.target && e.target.id === 'hubQ'){ S.hubQ = e.target.value; var r = document.getElementById('hubRes'); if(r) r.innerHTML = __UI.hubResultsHtml(S.hubQ); }
 });
 
-/* ═══════════════════ SUVIOL 3D CORE — 마곡 토탈 뷰 (v2.0 Digital Twin) ═══════════════════ */
+/* ═══════════════════ E-ENGINE 3D CORE — 마곡 토탈 뷰 (v2.0 Digital Twin) ═══════════════════ */
 var T3 = null, FB2D = false, __EE_GL_OK_CACHE = null;
 var __UI = window.__EE_UI || {};
 var CHEM_SHORT = __UI.CHEM_SHORT || {};
@@ -3537,7 +3539,7 @@ function eeToggleTour(on){
   if (want) {
     T3.tour = 1; T3.tourIdx = EE_TOUR_ZONES.indexOf(S.z3 || 'all'); T3.tourNext = 0; T3.spin = false; eeSyncSpinBtn(false);
     if (tb) { tb.setAttribute('aria-pressed', 'true'); tb.textContent = '■ 투어 정지'; }
-    try { if (window.SuviolAudio) SuviolAudio.play('transition'); } catch (e) {}
+    try { if (window.EEAudio) EEAudio.play('transition'); } catch (e) {}
   } else eeStopTour();
   return !!T3.tour;
 }
@@ -3560,7 +3562,7 @@ function focusUnit(id){
   refreshZoneUI(S.z3);
   if (T3) { T3.goal = eeUnitGoal(u, T3.camera.aspect); T3.spin = false; eeSyncSpinBtn(false); }
   if (FB2D) { try { drawFallbackSafe(); } catch (e) {} }
-  try { if (window.SuviolAudio) SuviolAudio.play('confirm'); } catch (e2) {}
+  try { if (window.EEAudio) EEAudio.play('confirm'); } catch (e2) {}
   try { var st = document.getElementById('stage3d'); if (st && st.scrollIntoView) st.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (e3) {}
   return true;
 }
@@ -3691,7 +3693,7 @@ function init3D(){
   function start3D(fresh){
     if(typeof window.THREE === 'undefined'){ drawFallback(); return; }
     var canvas = cv;
-    if(fresh && canvas && canvas.parentNode){ var nc = document.createElement('canvas'); nc.id = 'ee3dCanvas'; nc.tabIndex = 0; nc.setAttribute('aria-label', 'SUVIOL E-ENGINE 3D 마곡 토탈 뷰'); canvas.parentNode.replaceChild(nc, canvas); cv = nc; canvas = nc; }
+    if(fresh && canvas && canvas.parentNode){ var nc = document.createElement('canvas'); nc.id = 'ee3dCanvas'; nc.tabIndex = 0; nc.setAttribute('aria-label', 'E-ENGINE 3D 마곡 토탈 뷰'); canvas.parentNode.replaceChild(nc, canvas); cv = nc; canvas = nc; }
     FB2D = false; stage.classList.remove('fallback'); if(tog) tog.textContent = '2D 보기';
     var T = window.THREE, renderer;
     /* 모바일(≤720px)은 안티알리어싱·픽셀비율을 낮춰 GPU 부하를 줄인다(면적 25~45% 절감) */
@@ -3735,7 +3737,7 @@ function init3D(){
             if (!T3) return;
             try { stop3D(); } catch (eF) {}
             drawFallback();
-            try { if (window.SuviolAudio && reason && reason.indexOf('fps') === 0) SuviolAudio.alarm(1); } catch (eA) {}
+            try { if (window.EEAudio && reason && reason.indexOf('fps') === 0) EEAudio.alarm(1); } catch (eA) {}
             eeUpdateQualityBtn();
           },
           onContextLost: function () { if (T3) T3.lost = true; },
@@ -3748,7 +3750,7 @@ function init3D(){
       } catch (eM) { try { console.warn('Mini3D attach', eM); } catch (e0) {} }
       try { eeUpdateQualityBtn(); } catch (e1) {}
     }
-    if (window.SuviolAudio) { try { if (typeof eeSyncAudioBtn === 'function') eeSyncAudioBtn(); } catch (eA) {} }
+    if (window.EEAudio) { try { if (typeof eeSyncAudioBtn === 'function') eeSyncAudioBtn(); } catch (eA) {} }
     function cam(){ var cp = Math.cos(T3.pitch), sp = Math.sin(T3.pitch); camera.position.set(T3.tx + T3.dist * Math.sin(T3.yaw) * cp, T3.ty + T3.dist * sp, T3.tz + T3.dist * Math.cos(T3.yaw) * cp); camera.lookAt(T3.tx, T3.ty, T3.tz); }
     function lerpGoal(dt){
       if(!T3.goal) return;
@@ -3762,7 +3764,7 @@ function init3D(){
       T3.raf = requestAnimationFrame(loop);
       if(T3.lost || document.hidden) return;
       var dt = T3.lastTs ? (ts - T3.lastTs) : 16; T3.lastTs = ts;
-      if(T3.tour && !T3.dragging && ts > T3.tourNext){ T3.tourIdx = (T3.tourIdx + 1) % EE_TOUR_ZONES.length; focusZone(EE_TOUR_ZONES[T3.tourIdx], true); T3.tourNext = ts + 3000; try { if (window.SuviolAudio) SuviolAudio.play('transition'); } catch(eT){} }
+      if(T3.tour && !T3.dragging && ts > T3.tourNext){ T3.tourIdx = (T3.tourIdx + 1) % EE_TOUR_ZONES.length; focusZone(EE_TOUR_ZONES[T3.tourIdx], true); T3.tourNext = ts + 3000; try { if (window.EEAudio) EEAudio.play('transition'); } catch(eT){} }
       if(T3.spin && !T3.dragging) T3.yaw += 0.0026;
       lerpGoal(dt);
       var tt = ts / 1000;
@@ -3806,7 +3808,7 @@ function init3D(){
     refreshZoneUI(k); applyLabelMode(k);
     if(T3){ T3.goal = SITE.focus(k, T3.camera.aspect); T3.spin = false; eeSyncSpinBtn(false); }
     if(FB2D){ drawFallback(); }
-    if (!fromTour) { try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch (eS) {} }
+    if (!fromTour) { try { if (window.EEAudio) EEAudio.play('select'); } catch (eS) {} }
     return k;
   }
 
@@ -3848,9 +3850,9 @@ ACTS['ee3d-focus'] = function(el, arg){
 };
 ACTS['ee3d-tour'] = function(el){ try { eeToggleTour(); } catch(e){} };
 ACTS['ee3d-quality'] = function(el){ if (!window.Mini3D) return; Mini3D.cycleQuality(); eeUpdateQualityBtn(); };
-function eeSyncAudioBtn(){ try { var b = document.getElementById('ee3dAudioBtn'); if (!b || !window.SuviolAudio) return; var mu = SuviolAudio.isMuted(); b.setAttribute('aria-pressed', mu ? 'true' : 'false'); b.textContent = mu ? '🔇 관제음 소리 켜기' : '🔊 관제음 소리 끄기'; } catch (e) {} }
-ACTS['ee3d-audio'] = function(el){ if (window.SuviolAudio) { var mu = SuviolAudio.toggleMute(); if (!mu) SuviolAudio.play('confirm'); eeSyncAudioBtn(); } };
-ACTS['ee3d-unit'] = function(el, arg){ if (arg) { focusUnit(arg); try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch(e){} } };
+function eeSyncAudioBtn(){ try { var b = document.getElementById('ee3dAudioBtn'); if (!b || !window.EEAudio) return; var mu = EEAudio.isMuted(); b.setAttribute('aria-pressed', mu ? 'true' : 'false'); b.textContent = mu ? '🔇 관제음 소리 켜기' : '🔊 관제음 소리 끄기'; } catch (e) {} }
+ACTS['ee3d-audio'] = function(el){ if (window.EEAudio) { var mu = EEAudio.toggleMute(); if (!mu) EEAudio.play('confirm'); eeSyncAudioBtn(); } };
+ACTS['ee3d-unit'] = function(el, arg){ if (arg) { focusUnit(arg); try { if (window.EEAudio) EEAudio.play('select'); } catch(e){} } };
 ACTS['ee3d-unit-back'] = function(){ S.u3sel = null; refreshZoneUI(S.z3 || 'all'); };
 ACTS['ee3d-unit-zone'] = function(el, arg){ S.u3sel = null; if (window.__EE_3D && window.__EE_3D.focus) window.__EE_3D.focus(arg || 'all'); };
 ACTS['ee3d-unit-3d'] = function(el, arg){ if (arg) focusUnit(arg); };
@@ -4381,7 +4383,7 @@ function uploadView(){
   var applied = Object.keys(ds).filter(function (k) { return ds[k] != null; });
   var items = STATE.upItems || [];
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · INTEGRATED UPLOAD</div><h1>📤 통합 업로드 — 자동 판별 · 자동 매핑</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · INTEGRATED UPLOAD</div><h1>📤 통합 업로드 — 자동 판별 · 자동 매핑</h1>'
     + '<div class="sub"><b>엑셀(.xlsx/.xls)·CSV·TSV·JSON</b>을 올리면 시트명·헤더를 분석해 데이터 종류를 <b>자동 판별</b>하고 컬럼을 E-ENGINE 필드에 <b>자동 매핑</b>합니다. 「매핑 적용하기」 시 별도 오버라이드 키(<code>se_ee_override_v1</code>)에 저장되어 <b>홈 KPI · 현황 브리핑 · 3D 인스펙터 · 각 모듈 표</b>에 즉시 반영됩니다. 기존 저장값(<code>se_ee_*</code>)은 그대로 보존합니다.</div></div></div>';
 
   h += '<div class="up-drop" id="upDrop" data-testid="up-drop" tabindex="0" role="button" aria-label="파일 업로드 — 클릭하거나 파일을 끌어다 놓으세요">'
@@ -4485,7 +4487,7 @@ function eeDownload(name, text, mime){
 }
 
 function eeBackupData(){
-  var out = { app: 'SUVIOL E-ENGINE', site: '마곡 DP2', version: '1.0.0', exportedAt: upNow(), keys: {} };
+  var out = { app: 'E-ENGINE', site: '마곡 DP2', version: '1.0.0', exportedAt: upNow(), keys: {} };
   ['se_ee_work_v1','se_ee_tbm_v1','se_ee_permit_v1','se_ee_loto_v1','se_ee_capa_v1','se_ee_bgm_v1', OVR_KEY, CHK_KEY].forEach(function (k) {
     try { var v = localStorage.getItem(k); if (v != null) out.keys[k] = v; } catch (e) {}
   });
@@ -4546,7 +4548,7 @@ function statusView(){
   var fltLbl = { ok: '정상', stale: '12개월↑ 미점검', gap: '점검 이력 없음' };
   var rows = flt ? m.rows.filter(function (r) { return r.status === flt; }) : m.rows;
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · STATUS · CHECK · BACKUP</div><h1>✅ 현황·점검·백업</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · STATUS · CHECK · BACKUP</div><h1>✅ 현황·점검·백업</h1>'
     + '<div class="sub">설비 상태표 · 법정·정기 관리(자가측정·설비점검) · 오늘의 운전·점검 체크리스트 · 오프라인 스냅샷/백업을 한 화면에서 관리합니다. (통합현황시스템 IOS의 실무 기능을 E-ENGINE에 이식)</div></div></div>';
 
   h += '<div class="kpis">'
@@ -4586,7 +4588,7 @@ function statusView(){
   });
   h += '<div class="row mt6"><span class="tiny">' + (Object.keys(chk).filter(function (k) { return chk[k]; }).length) + ' / ' + m.chkItems.length + ' 완료</span><span class="spacer"></span><button class="btn xs gh" type="button" data-act="chk-reset">체크 초기화</button></div></div>';
 
-  h += '<div class="sec-h jt" id="stWasteSec"><h2>♻ 폐기물 관리 <small>수비올(주) 도급 범위</small></h2><span class="line"></span><span class="hint">출입고 관리 · 보관장 점검 · 위탁 반출 · 올바로(Allbaro) 전자인계서/실적 관리</span></div>';
+  h += '<div class="sec-h jt" id="stWasteSec"><h2>♻ 폐기물 관리 <small>도급 범위</small></h2><span class="line"></span><span class="hint">출입고 관리 · 보관장 점검 · 위탁 반출 · 올바로(Allbaro) 전자인계서/실적 관리</span></div>';
   h += '<div class="card" data-testid="status-waste-card"><div class="row" style="justify-content:space-between;align-items:center"><div style="min-width:0;flex:1 1 240px"><b>지정·사업장폐기물 출입고 관리 · 성상별 분리·보관 · 위탁 반출 · 올바로(Allbaro)</b><div class="tiny mt6">일일 점검 체크리스트 — 4개 영역 16항목 (오늘 점검 현황을 열어 확인·기록)</div></div><button class="btn pri sm" type="button" data-act="waste-open" data-testid="status-waste-open">♻ 폐기물 관리 열기</button></div></div>';
 
   h += '<div class="sec-h"><h2>💾 백업 · 오프라인 스냅샷</h2><span class="line"></span><span class="hint">기존 저장값(se_ee_*) + 업로드 오버라이드 포함</span></div>';
@@ -4658,8 +4660,8 @@ function eeSnapshotHtml(){
     + '.y{color:#ffd23f}.r{color:#ff7a86}.g{color:#5be8a8}.chip{display:inline-block;padding:2px 8px;border-radius:99px;border:1px solid rgba(146,176,226,.4);font-size:11px;margin:2px}'
     + '@media print{body{background:#fff;color:#111}.kpi{background:#f5f7fb;border-color:#ccd}.muted,th{color:#555}}';
   var h = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-    + '<title>SUVIOL E-ENGINE 현황 스냅샷 — 마곡 DP2</title><style>' + css + '</style></head><body>'
-    + '<h1>SUVIOL E-ENGINE — 마곡 DP2 현황 스냅샷</h1>'
+    + '<title>E-ENGINE 현황 스냅샷 — 마곡 DP2</title><style>' + css + '</style></head><body>'
+    + '<h1>E-ENGINE — 마곡 DP2 현황 스냅샷</h1>'
     + '<div class="muted">내보낸 시각 ' + esc(upNow()) + ' · 원본 스냅샷 ' + esc(mc.built || '') + ' · Advisory Only · Human-in-the-Loop</div>'
     + '<div class="kpis">'
     + '<div class="kpi"><b class="y">' + fmt(mc.hazards) + '</b><span>위험성평가 항목</span></div>'
@@ -4682,7 +4684,7 @@ function eeSnapshotHtml(){
     + st.chkItems.map(function (it) { return '<li>' + esc(it.t) + ' — ' + esc(it.d) + '</li>'; }).join('')
     + '</ul>'
     + '<h2>운영일지 · 설비이력</h2><div>운영일지 ' + fmt(lg.records) + '건 / ' + fmt(lg.days) + '일 (' + esc(lg.first || '') + ' ~ ' + esc(lg.snapshot || '') + ') · 설비이력 ' + fmt(es.records) + '건 · 수질 약품탱크 ' + (D.chem || []).length + '기</div>'
-    + '<p class="muted" style="margin-top:24px">본 보고자료는 SUVIOL E-ENGINE 오프라인 스냅샷으로 생성되었습니다. Advisory Only — 자동 제어 없음.</p>'
+    + '<p class="muted" style="margin-top:24px">본 보고자료는 E-ENGINE 오프라인 스냅샷으로 생성되었습니다. Advisory Only — 자동 제어 없음.</p>'
     + '</body></html>';
   return h;
 }
@@ -4828,7 +4830,7 @@ function utilityView(){
   var running = units.length - stops.length;
   var hrs = airHrSummary(units.filter(function (u) { return !/정지/.test(String(u.status || '')); }));
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · AIR · UT (CDA / PCW)</div><h1>🌬 대기 · UT — 대기방지시설 5기 · CDA·PCW·냉동기 System·Process Vacuum</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · AIR · UT (CDA / PCW)</div><h1>🌬 대기 · UT — 대기방지시설 5기 · CDA·PCW·냉동기 System·Process Vacuum</h1>'
     + '<div class="sub">W1 옥상(방-3·4·5) · W5 지하 1층(방-6·7) <b>대기방지시설 5기</b>와 <b>UT 일일 점검 기준</b>(CDA · PCW · 냉동기 System · Process Vacuum)입니다. 운영기록부 기준 정상 가동(' + esc(hrs || '전 기 정상 가동') + ')입니다. 업로드된 운영기록부에 정지 기록이 있는 경우에만 해당 호기가 정지 상태로 표시됩니다.</div></div></div>';
   h += '<div class="kpis">'
     + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="airUnitsSec" data-testid="air-kpi-units"><b class="y">' + units.length + '기</b><span>대기방지시설</span><em>W1 옥상 3 · W5 지하 1층 2</em></button>'
@@ -5588,7 +5590,7 @@ function floorView(){
   var fl = S.flr || '6F'; if(!P.floorRooms || !P.floorRooms[fl]) fl = '6F';
   var kps = (P.keypoints || []).filter(function(k){ return k.fl === fl; });
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · W1동 FLOOR MAP (6F~B2F · DP2)</div><h1>🏢 W1동 6F~B2F 층별 도면 &amp; 키포인트</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · W1동 FLOOR MAP (6F~B2F · DP2)</div><h1>🏢 W1동 6F~B2F 층별 도면 &amp; 키포인트</h1>'
     + '<div class="sub">W1동 6F·5F·4F·3F·2F·B1F·B2F <b>7개 층</b>의 <b>대기(방-3·4·5) · 방-6·7 집진 · 일반배기 · 폐수 배관(산·일반·유기) · 납땜후드 · 세안세척 · 유해화학물질</b>을 층별로 확인합니다. 활성 고유 항목 <b>319건</b> · 키포인트 <b>26개</b>. 도면은 실 코드 기준으로 재구성한 도식(원본 PPT 벡터 좌표 아님)이며, 실을 누르면 상세가 열립니다.</div></div>'
     + '<button class="btn gh" type="button" data-act="flr-3d" data-testid="flr-3d-top">🧊 3D W1동에서 보기</button></div>';
   h += '<div class="kpis">'
@@ -5849,11 +5851,11 @@ function washDp2Html(){
   return h;
 }
 
-/* ── SIF · 훈련 (수비올25) ── */
+/* ── SIF · 훈련 (2025) ── */
 function sifDp2Html(){
   var P = dp2Data(); var s = P && P.sif; if(!s) return '';
   var h = '';
-  h += '<div class="sec-h jt" id="sifSec"><h2>🛡 SIF 해당작업 · 비상대응훈련 · 도급인 안전보건</h2><span class="line"></span><span class="hint">수비올25 (' + esc(s.asof) + ' 기준) — 비식별 반영</span></div>';
+  h += '<div class="sec-h jt" id="sifSec"><h2>🛡 SIF 해당작업 · 비상대응훈련 · 도급인 안전보건</h2><span class="line"></span><span class="hint">2025 (' + esc(s.asof) + ' 기준) — 비식별 반영</span></div>';
   h += '<div class="card" data-testid="sif-card"><div class="card-title">⚡ SIF 해당작업 ' + s.sif.length + '종 <small>중대재해 가능 고위험 작업</small></div><div class="work-chips mt6">' + s.sif.map(function(x, i){ return '<span class="chip r" data-testid="sif-item" style="margin:2px 4px 2px 0">' + (i + 1) + '. ' + esc(x) + '</span>'; }).join('') + '</div>';
   h += '<div class="tw mt6"><table data-testid="sif-table"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>'
     + '<tr><td>위험성평가</td><td>' + esc(s.asof) + ' 기준 ' + fmt(s.hazards) + '개 위험요소(' + esc(s.hazRange) + ') → 현재 E-ENGINE <b>' + fmt(s.hazNow) + '건</b></td></tr>'
@@ -6210,8 +6212,8 @@ window.__EE_UP = { detect: upDetectType, autoMap: upAutoMap, build: buildOverrid
 
 })();
 </script>
-<!-- SUVIOL E-ENGINE 시스템 센터 — 7대 독립 모듈 (2026-12-26). 기존 17뷰·저장값과 분리된 별도 파일 -->
-<!-- SUVIOL E-ENGINE — 실험실 공사·정비 현황 (2026-12-29 신규, ChatGPT 협의 IA v2.1 ④)
+<!-- E-ENGINE 시스템 센터 — 7대 독립 모듈 (2026-12-26). 기존 17뷰·저장값과 분리된 별도 파일 -->
+<!-- E-ENGINE — 실험실 공사·정비 현황 (2026-12-29 신규, ChatGPT 협의 IA v2.1 ④)
      독립 localStorage 키(se_ee_labmaint_v1) · 기존 데이터 무변경 · 작성·수정·상태변경·삭제(2단계 확인)·되돌리기 -->
 <script>
 (function(){
@@ -6316,7 +6318,7 @@ function homeSummaryHtml(){
 function labView(){
   var st = load(); var c = counts(st.items); var list = sortItems(st.items).filter(passFilter);
   var h = '';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · LAB CONSTRUCTION &amp; MAINTENANCE</div><h1>🧪 실험실 공사 · 정비 현황</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · LAB CONSTRUCTION &amp; MAINTENANCE</div><h1>🧪 실험실 공사 · 정비 현황</h1>'
     + '<div class="sub">W1~W10동·SLC동 실험실 공사·정비 일정과 진행상태를 현장에서 직접 <b>등록·수정·상태변경·삭제</b>합니다. 별도 저장 키 <code>' + KEY + '</code>에 보관하며 기존 데이터는 변경하지 않습니다. 지연은 종료일이 지났고 완료·취소가 아닌 항목을 자동 표시합니다.</div></div>'
     + '<button class="btn pri" type="button" data-act="lab-new" data-testid="lab-new-top">＋ 신규 공사·정비 등록</button></div>';
   h += '<div class="kpis">'

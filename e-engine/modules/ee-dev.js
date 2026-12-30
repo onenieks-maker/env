@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   SUVIOL E-ENGINE — 🔐 개발자 모드 (DEV MODE) · 히든키 (2026-12-29 신규)
+   E-ENGINE — 🔐 개발자 모드 (DEV MODE) · 히든키 (2026-12-29 신규)
    · IWAP · IRP 와 같은 방식: 버전 배지(v2.0 · 상단/하단)를 연속 2회 탭 →
      비밀번호(기본 0001 = 기존 잠금 비밀번호와 동일) 입력 모달 → DEV MODE 활성화.
    · 활성화 시: 상단 [DEV MODE] 배지 + [🔒 잠금] 버튼 표시, '데이터·시스템' 그룹에
@@ -386,7 +386,7 @@ function toolsSection(){
 function devView(){
   if (!DEV.on) return '<div class="banner y">개발자 모드가 잠겨 있습니다. 버전 배지(v2.0)를 두 번 탭하세요.</div>';
   var h = '<div id="devView" data-testid="ee-dev-view">';
-  h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · DEVELOPER MODE · ENGINEER ONLY</div><h1>🛠 개발자 편집 — DEV MODE</h1>'
+  h += '<div class="page-h"><div><div class="kicker">E-ENGINE · DEVELOPER MODE · ENGINEER ONLY</div><h1>🛠 개발자 편집 — DEV MODE</h1>'
     + '<div class="sub">마스터 데이터(위험성평가 · 설비 목록 · 가스 · 폐수/자가측정 주요 수치 · 마스터 오버라이드)를 화면에서 <b>직접 수정·추가·삭제</b>합니다. 저장 즉시 로컬(<code>se_ee_override_v1</code>)과 클라우드에 반영되며, <b>🔒 잠금</b>을 누르면 이 화면은 숨겨집니다.</div></div>'
     + '<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">'
     + '<button class="btn pri" type="button" data-act="cloud-save-now" data-testid="ee-dev-cloud-save" title="지금 바로 Supabase 클라우드에 전체 저장 (env_app_state · app=e-engine)">💾 클라우드 저장</button>'
@@ -659,7 +659,7 @@ function bootDev(){
       if (foot){
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'ver-badge'; b.id = 'env-eengine-ver-foot';
-        b.setAttribute('title', 'SUVIOL E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드');
+        b.setAttribute('title', 'E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드');
         b.style.cssText = 'cursor:pointer;margin-left:6px;background:transparent';
         b.textContent = 'v2.0';
         foot.appendChild(b);

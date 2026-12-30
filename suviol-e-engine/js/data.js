@@ -63,11 +63,18 @@
     { key: 'all', label: '전체 기간', months: 0 }
   ];
 
-  /* ---------- 4개 가상 사업장 ---------- */
+  /* ---------- 사업장 목록 (A 마곡 DP2 · E 마곡사업소 DP2파트 실측 매핑 / B~D 전국 통합 관제 데모) ---------- */
   SE.SITES = [
     {
       id: 'A', name: '마곡 DP2', type: '실측 매핑', region: '서울 마곡 LG사이언스파크', designFlow: 200, seed: 101, real: true,
       desc: '실데이터 매핑 · IWAP 폐수처리장 실측(7,744값·352일) · 자가측정 282건 · IRP 위험성평가 2,663건 · E-ENGINE DP2(대기 5기·UT·가스·화학) 요약',
+      limits: { codOut: 130, tocOut: 75, ssOut: 120, tnOut: 60, tpOut: 8, phMin: 5.8, phMax: 8.6, odor: 250 },
+      prices: { pac: 380, naoh: 520, polymer: 2800, power: 165, sludge: 120 },
+      base: { inflow: 96, codIn: 30, codOut: 24.8, tocIn: 12, tocOut: 9.9, ssIn: 5, ssOut: 1.0, tnIn: 2.5, tnOut: 1.9, tpIn: 0.03, tpOut: 0.024, phIn: 7.25, phOut: 6.84, do: 2.1, mlss: 3200, temp: 18.5, pac: 42, naoh: 12, polymer: 4.2, sludge: 780, sludgeMoisture: 78.5, power: 5400, odor: 170, deodorChem: 8 }
+    },
+    {
+      id: 'E', name: '마곡사업소 DP2파트', type: '실측 매핑', region: '서울 마곡 LG사이언스파크 W1동·SLC동', designFlow: 200, seed: 101, real: true, eng: true,
+      desc: 'E-ENGINE DP2 통합 현장 — 대기·폐수·UT·가스·화학물질·폐기물 6대 분야 · 안전밸브 18개소 · LOTO 함 6개소 · 설비/점검/도면 현황',
       limits: { codOut: 130, tocOut: 75, ssOut: 120, tnOut: 60, tpOut: 8, phMin: 5.8, phMax: 8.6, odor: 250 },
       prices: { pac: 380, naoh: 520, polymer: 2800, power: 165, sludge: 120 },
       base: { inflow: 96, codIn: 30, codOut: 24.8, tocIn: 12, tocOut: 9.9, ssIn: 5, ssOut: 1.0, tnIn: 2.5, tnOut: 1.9, tpIn: 0.03, tpOut: 0.024, phIn: 7.25, phOut: 6.84, do: 2.1, mlss: 3200, temp: 18.5, pac: 42, naoh: 12, polymer: 4.2, sludge: 780, sludgeMoisture: 78.5, power: 5400, odor: 170, deodorChem: 8 }

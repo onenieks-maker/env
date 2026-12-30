@@ -117,7 +117,7 @@
         source: { type: 'upload', name: item.fileName + ' · ' + item.sheetName, uploadId: item.id }
       };
     }
-    if (siteId === 'A' && SE.DP2 && SE.DP2.isRealSite(siteId)) {
+    if (SE.DP2 && SE.DP2.isRealSite(siteId)) {
       return { records: SE.DP2.records(), issues: null, source: { type: 'real', name: SE.DP2.meta.sourceShort } };
     }
     return { records: SE.genVirtualRecords(siteId), issues: null, source: { type: 'virtual', name: '가상 시연 데이터' } };
@@ -314,7 +314,7 @@
         return '<button type="button" class="nav-item' + (S.module === m.id ? ' is-active' : '') + '" data-module="' + m.id + '" title="' + e(m.label) + '">' +
           m.icon + '<span class="nav-txt"><b>' + e(m.short) + '</b><small>MODULE ' + m.no + ' · ' + e(m.sub) + '</small></span></button>';
       }).join('') +
-        '<div class="nav-note"><b>실데이터 매핑 · 마곡 DP2</b><br>1번 사업장 마곡 DP2는 IWAP·IRP·E-ENGINE DP2 실측 요약(7,744값·자가측정 282건·위험성평가 2,663건·대기 5기·UT·가스·화학)입니다. B~D 사업장은 <b>전국 통합 관제 데모(가상)</b>입니다. 엑셀을 업로드하면 현장별로 적용해 분석할 수 있습니다.</div>';
+        '<div class="nav-note"><b>실데이터 매핑 · 마곡 DP2 · 마곡사업소 DP2파트</b><br>마곡 DP2는 IWAP·IRP·E-ENGINE DP2 실측 요약(7,744값·자가측정 282건·위험성평가 2,663건·대기 5기·UT·가스·화학)입니다. <b>마곡사업소 DP2파트</b>는 E-ENGINE DP2 6대 분야(대기·폐수·UT·가스·화학물질·폐기물)·안전밸브 18개소·LOTO 함 6개소·설비/점검/도면 현황을 연계한 현장입니다. B~D 사업장은 <b>전국 통합 관제 데모(가상)</b>입니다. 엑셀을 업로드하면 현장별로 적용해 분석할 수 있습니다.</div>';
     }
     var bottom = document.getElementById('bottomnav');
     if (bottom) {
@@ -485,16 +485,17 @@
     var cls = st.status === 'danger' ? 'is-danger' : st.status === 'caution' ? 'is-caution' : 'is-normal';
     if (A.site.real && SE.DP2) {
       var wD = SE.DP2.water, lD = SE.DP2.iwap.latest;
+      var isMagokE = A.site.id === 'E';
       hud.innerHTML =
         '<span class="hud-chip is-status ' + cls + '">● ' + SE.STATUS[st.status].label + '</span>' +
-        '<span class="hud-chip"><b>마곡 DP2</b> 실측 매핑</span>' +
+        '<span class="hud-chip"><b>' + e(A.site.name) + '</b> 실측 매핑</span>' +
         '<span class="hud-chip">기준일 <b>' + e(SE.DP2.meta.iwapSnapshot.slice(0, 10)) + '</b></span>' +
         '<span class="hud-chip">유입 <b>' + f(lD['FT-1101'], 1) + '</b> m³/h</span>' +
         '<span class="hud-chip">방류 pH <b>' + f(lD['AT-1402'], 2) + '</b></span>' +
         '<span class="hud-chip">방류 TOC <b>' + f(wD.items[2].v, 1) + '</b> mg/L 자가측정</span>' +
         '<span class="hud-chip" data-testid="fac-datasplit"><b>값 구분</b> 현재값=스냅샷 · 누적=기간 분석</span>';
       var subD = document.getElementById('facSiteSub');
-      if (subD) subD.textContent = '마곡 DP2 · 실측 매핑 · IWAP 7,744값 · ' + SE.DP2.meta.iwapSnapshot + ' 기준';
+      if (subD) subD.textContent = isMagokE ? ('마곡사업소 DP2파트 · E-ENGINE DP2 연계 · 6대 분야 · 안전밸브 18 · LOTO 6 · ' + SE.DP2.meta.iwapSnapshot + ' 기준') : ('마곡 DP2 · 실측 매핑 · IWAP 7,744값 · ' + SE.DP2.meta.iwapSnapshot + ' 기준');
       return;
     }
     hud.innerHTML =
@@ -582,10 +583,40 @@
       '<div class="viz-note">게이지: 자가측정 최신 TOC ' + f(toc, 1) + ' mg/L ÷ 허용 ' + limit + '의 여유율 · 막대: 월별 자가측정 방류 TOC(mg/L) · 방류 COD ' + f(w.codFromToc, 1) + ' mg/L(TOC×' + w.codRatio + ' 환산 · 허용 130)</div>';
   }
 
+  /* 마곡사업소 DP2파트(E-ENGINE DP2 연계 현장) 전용 대시보드 — 6대 분야·안전밸브 18·LOTO 6·설비·도면 12 KPI */
+  function renderMagokDashboard(A) {
+    var badges = document.getElementById('dashBadges');
+    if (badges) {
+      badges.innerHTML =
+        '<span class="badge badge-cyan badge-dot" data-testid="source-badge">E-ENGINE DP2 통합 현장 · 실데이터 매핑</span>' +
+        '<span class="badge badge-navy">마곡사업소 DP2파트 · 실측 매핑</span>' +
+        '<span class="badge badge-navy" data-testid="period-badge">6대 분야 · 안전밸브 18 · LOTO 6 · ' + e(SE.MAGOK.data.meta.built || '') + ' 스냅샷</span>';
+    }
+    var kpis = document.getElementById('dashKpis');
+    if (kpis) {
+      kpis.innerHTML = SE.MAGOK.kpiCards().map(function (c) {
+        var raw = String(SE.round(c.value, 4));
+        return '<div class="kpi ' + (c.tone || '') + '" data-kpi="' + c.id + '" data-raw="' + raw + '">' +
+          '<div class="kpi-label"><span>' + e(c.label) + '</span><i>' + e(c.tag) + '</i></div>' +
+          '<div class="kpi-value"><span data-count="' + raw + '" data-dec="' + c.dec + '" data-raw="' + raw + '">0</span><small>' + e(c.unit) + '</small></div>' +
+          '<div class="kpi-foot"><span>' + e(c.extra) + '</span></div></div>';
+      }).join('');
+      runCountUps(kpis);
+    }
+    renderStatusPanel();
+    renderDp2VizPanel();
+    renderDomain();
+    renderCompare();
+    updateFacilityView();
+  }
+
   function renderDashboard() {
     var A = S.analysis, st = S.status, dom = A.domain;
     if (!A) return;
-    if (A.site.real && SE.DP2) { renderDp2Dashboard(A); return; }
+    if (A.site.real && SE.DP2) {
+      if (A.site.id === 'E' && SE.MAGOK) { renderMagokDashboard(A); return; }
+      renderDp2Dashboard(A); return;
+    }
     // 배지
     var badges = document.getElementById('dashBadges');
     if (badges) {
@@ -813,9 +844,21 @@
     var tabs = document.getElementById('domainTabs');
     var body = document.getElementById('domainBody');
     var sub = document.getElementById('domainSub');
+    var titleEl = document.getElementById('domainTitle');
     if (!tabs || !body || !S.analysis) return;
     var A = S.analysis;
     var cur = S.settings.domainTab;
+    if (A.site.id === 'E' && SE.MAGOK) {
+      if (titleEl) titleEl.textContent = '마곡사업소 DP2파트 — 6대 분야 · 안전밸브 · LOTO · 설비·도면';
+      if (!SE.MAGOK.hasTab(cur)) cur = 'air';
+      tabs.innerHTML = SE.MAGOK.tabs.map(function (g) {
+        return '<button type="button" role="tab" aria-selected="' + (g.id === cur) + '" class="dtab' + (g.id === cur ? ' is-active' : '') + '" data-group="' + g.id + '">' + e(g.label) + '</button>';
+      }).join('');
+      if (sub) sub.textContent = A.site.name + ' · E-ENGINE DP2 6대 분야 · 안전밸브 18개소 · LOTO 함 6개소 · 설비·도면 · ' + A.range.label + ' · ' + A.n + '일';
+      body.innerHTML = SE.MAGOK.renderTab(cur);
+      return;
+    }
+    if (titleEl) titleEl.textContent = '7대 분야 운영 현황';
     if (!SE.GROUPS.some(function (g) { return g.id === cur; })) cur = 'wastewater';
     tabs.innerHTML = SE.GROUPS.map(function (g) {
       return '<button type="button" role="tab" aria-selected="' + (g.id === cur) + '" class="dtab' + (g.id === cur ? ' is-active' : '') + '" data-group="' + g.id + '">' + e(g.label) + '</button>';
@@ -851,7 +894,7 @@
       return '<div class="cb-row' + (c.site.id === curId ? ' is-cur' : '') + '"><span class="cb-l">' + e(c.site.id) + '</span><div class="cb-track"><div class="cb-fill" style="width:' + w.toFixed(1) + '%"></div></div><span class="cb-v">' + f(v, 1) + '%</span></div>';
     }).join('');
     el.innerHTML =
-      '<div class="panel-head"><div class="ph-title"><h2>현장 간 비교 분석</h2><span class="ph-sub">마곡 DP2(실측 매핑) + 전국 통합 관제 데모 B~D(가상) · 동일 기간(' + e(rangeLabel) + ') · 표에서 현재 현장 강조</span></div>' +
+      '<div class="panel-head"><div class="ph-title"><h2>현장 간 비교 분석</h2><span class="ph-sub">마곡 DP2 · 마곡사업소 DP2파트(실측 매핑) + 전국 통합 관제 데모 B~D(가상) · 동일 기간(' + e(rangeLabel) + ') · 표에서 현재 현장 강조</span></div>' +
       '<button type="button" class="btn btn-sm btn-cyan" data-act="compare-report" data-testid="go-compare-report">현장 비교 리포트 만들기</button></div>' +
       '<div class="compare-grid"><div class="table-wrap"><table class="data-table"><thead><tr><th>사업장</th><th>데이터</th><th class="num">유입유량<br>(m³/d)</th><th class="num">COD 효율<br>(%)</th><th class="num">방류 COD<br>(mg/L)</th><th class="num">TOC 효율<br>(%)</th><th class="num">약품 원단위<br>(kg/m³)</th><th class="num">전력 원단위<br>(kWh/m³)</th><th class="num">기준초과<br>(일)</th><th class="num">이상<br>에피소드</th><th>상태</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div><div class="bars3d-title"><span>COD 처리효율 비교 (%)</span><span>80~100% 구간</span></div><div class="compare-bars" role="img" aria-label="사업장별 COD 처리효율 비교">' + bars + '</div></div></div>';
@@ -927,7 +970,7 @@
       var applied = ov && S.uploads[ov.uploadId];
       return '<div class="vcard"><div class="vcard-top"><b>' + e(site.name) + ' · ' + e(site.type) + '</b><span class="vtype">' + (site.real ? '실측 매핑' : '전국 통합 관제 데모') + '</span></div>' +
         '<p>' + e(site.desc) + '<br>설계용량 ' + fi(site.designFlow) + ' m³/d · ' + e(site.region) + '</p>' +
-        '<div class="mod-badges">' + (applied ? '<span class="badge badge-cyan">업로드 데이터 적용중</span>' : (site.real ? '<span class="badge badge-cyan badge-dot">실데이터 매핑 · 마곡 DP2</span>' : '<span class="badge badge-amber badge-dot">전국 통합 관제 데모 · 가상 데이터</span>')) +
+        '<div class="mod-badges">' + (applied ? '<span class="badge badge-cyan">업로드 데이터 적용중</span>' : (site.real ? '<span class="badge badge-cyan badge-dot">실데이터 매핑 · ' + e(site.id === 'E' ? '마곡사업소 DP2파트 (E-ENGINE DP2)' : '마곡 DP2') + '</span>' : '<span class="badge badge-amber badge-dot">전국 통합 관제 데모 · 가상 데이터</span>')) +
         '<button type="button" class="btn btn-sm" data-goto-site="' + site.id + '">대시보드에서 보기</button></div></div>';
     }).join('');
     var entries = S.uploadIndex.slice().sort(function (a, b) { return (b.uploadedTs || 0) - (a.uploadedTs || 0); });
@@ -940,7 +983,7 @@
         '<div class="dz-sub">.xlsx · .xls · .csv 다중 파일 업로드 · 여러 시트 자동 인식 · 한글 시트명/열 이름 · 브라우저 내장 파서(오프라인)</div>' +
         '<input type="file" id="uploadFileInput" accept=".xlsx,.xls,.csv" multiple hidden>' +
       '</div>' +
-      '<div class="section-title">기본 탑재 데이터 <small>마곡 DP2 = IWAP·IRP·E-ENGINE 실데이터 매핑 · B~D = 전국 통합 관제 데모(가상) · 실제 회사 데이터 아님</small></div>' +
+      '<div class="section-title">기본 탑재 데이터 <small>마곡 DP2 · 마곡사업소 DP2파트 = IWAP·IRP·E-ENGINE 실데이터 매핑 · B~D = 전국 통합 관제 데모(가상) · 실제 회사 데이터 아님</small></div>' +
       '<div class="virtual-grid">' + virtualCards + '</div>' +
       '<div class="section-title">업로드 이력 <small>' + entries.length + '개 시트 · IndexedDB/localStorage 저장 · 새로고침 후에도 유지</small></div>' + listHtml;
   }
@@ -1494,7 +1537,9 @@
       title: 'SUVIOL E-SUPERVISION v1.0.1',
       body: '<p><b>SUVIOL E-ENGINE</b> › <b>SUVIOL E-SUPERVISION</b> — 전국 통합 관제</p><p style="margin-top:4px">WWT · AIR · UTILITY Monitoring · AI Prediction · Digital Twin · Integrated Control</p><p style="margin-top:6px">“From Excel Data to Environmental Intelligence”</p>' +
         '<ul class="ai-list" style="margin-top:8px">' +
-        '<li>1번 사업장 <b>마곡 DP2</b>는 IWAP(실측 7,744값·자가측정 282건)·IRP(위험성평가 2,663건)·E-ENGINE DP2(대기 5기·UT·가스·화학)의 <b>실데이터 요약을 매핑</b>한 것입니다. B·C·D 사업장은 <b>전국 통합 관제 데모(가상 데이터)</b>이며 실제 회사·현장 데이터가 아닙니다.</li>' +
+        '<li>1번 사업장 <b>마곡 DP2</b>는 IWAP(실측 7,744값·자가측정 282건)·IRP(위험성평가 2,663건)·E-ENGINE DP2(대기 5기·UT·가스·화학)의 <b>실데이터 요약을 매핑</b>한 것입니다.</li>' +
+        '<li><b>마곡사업소 DP2파트</b>는 E-ENGINE DP2 통합 데이터(6대 분야 — 대기·폐수·UT·가스·화학물질·폐기물, 안전밸브 18개소, LOTO 함 6개소, 설비/점검/도면 키포인트 26개)를 <b>현장으로 연계</b>한 사업장입니다.</li>' +
+        '<li>B·C·D 사업장은 <b>전국 통합 관제 데모(가상 데이터)</b>이며 실제 회사·현장 데이터가 아닙니다.</li>' +
         '<li>모든 분석은 브라우저(IndexedDB·localStorage)에서 실행되며 외부 서버로 업로드되지 않습니다.</li>' +
         '<li>엑셀 파싱·3D 렌더링(Three.js r160)은 로컬 번들로 오프라인에서 동작합니다.</li>' +
         '<li>Gemini 심층 분석은 API 키를 입력한 경우에만 동작하며, 키는 세션 메모리에만 보관됩니다.</li>' +

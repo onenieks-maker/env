@@ -60,9 +60,10 @@ html.se-locked #app { visibility: hidden; }
 <script>
 (function () {
   try {
-    var def = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
+    var def = 'a8d0b6f0939cfd883251f62b265f971ef8a5ab97eee32b91460f08b965601d93';
+    var legacy = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
     var h = localStorage.getItem('suviol_e_engine_lock_hash_v1') || def;
-    if (!/^[0-9a-f]{64}$/.test(h)) h = def;
+    if (!/^[0-9a-f]{64}$/.test(h) || h === legacy) h = def;
     var on = localStorage.getItem('suviol_e_engine_lock_on_v1');
     /* P1-3: 단순 해시 문자열 주입은 통과하지 못한다(서명된 v2 토큰 구조·만료만 선검사, 본문에서 서명 재검증) */
     var unlocked = false;
@@ -199,7 +200,7 @@ html.se-locked #app { visibility: hidden; }
 
         <div class="panel domain-panel">
           <div class="panel-head">
-            <div class="ph-title"><h2>7대 분야 운영 현황</h2><span class="ph-sub" id="domainSub"></span></div>
+            <div class="ph-title"><h2 id="domainTitle">7대 분야 운영 현황</h2><span class="ph-sub" id="domainSub"></span></div>
           </div>
           <div class="tabs" id="domainTabs" role="tablist" aria-label="7대 분야"></div>
           <div id="domainBody" class="domain-body"></div>
@@ -288,6 +289,7 @@ html.se-locked #app { visibility: hidden; }
 <script src="./js/util.js"></script>
 <script src="./js/data.js"></script>
 <script src="./js/dp2.js"></script>
+<script src="./js/magok.js"></script>
 <script src="./js/xlsx.js"></script>
 <script src="./js/mapping.js"></script>
 <script src="./js/analytics.js"></script>
@@ -305,7 +307,8 @@ html.se-locked #app { visibility: hidden; }
   var LOCK_HASH_KEY = 'suviol_e_engine_lock_hash_v1';
   var LOCK_ON_KEY = 'suviol_e_engine_lock_on_v1';
   var LOCK_SESSION_KEY = 'suviol_e_engine_unlocked_v1';
-  var LOCK_DEFAULT_HASH = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
+  var LOCK_DEFAULT_HASH = 'a8d0b6f0939cfd883251f62b265f971ef8a5ab97eee32b91460f08b965601d93';
+  var LOCK_LEGACY_DEFAULT_HASH = '888b19a43b151683c87895f6211d9f8640f97bdc8ef32f03dbe057c8f5e56d32';
   function $(s) { return document.querySelector(s); }
   function sha256Hex(str) {
     str = String(str == null ? '' : str);
@@ -358,7 +361,8 @@ html.se-locked #app { visibility: hidden; }
   function lockHash() {
     var h = '';
     try { h = localStorage.getItem(LOCK_HASH_KEY) || ''; } catch (e) {}
-    return /^[0-9a-f]{64}$/.test(h) ? h : LOCK_DEFAULT_HASH;
+    if (!/^[0-9a-f]{64}$/.test(h) || h === LOCK_LEGACY_DEFAULT_HASH) return LOCK_DEFAULT_HASH;
+    return h;
   }
   /* P1-3: PIN 잠금 서강 — 서명된 v2 세션 토큰 + 실패 5회/30초 쿨다운 */
   var LOCK_TOKEN_SALT = 'se-sup-lock-token-v2', LOCK_FAIL_KEY = 'suviol_e_engine_lock_fail_v1', LOCK_MAX_FAILS = 5, LOCK_COOLDOWN_MS = 30000, LOCK_TTL_MS = 8 * 3600 * 1000;

@@ -253,7 +253,7 @@ var MOD = {
     },
     'audit-export-json': function(){
       var list = load();
-      SYS.download('E-ENGINE_감사로그_' + SYS.stamp() + '.json', JSON.stringify({ app: 'SUVIOL E-ENGINE', kind: 'audit-log', exportedAt: SYS.nowStr(), count: list.length, entries: list }, null, 2), 'application/json;charset=utf-8');
+      SYS.download('E-ENGINE_감사로그_' + SYS.stamp() + '.json', JSON.stringify({ app: 'E-ENGINE', kind: 'audit-log', exportedAt: SYS.nowStr(), count: list.length, entries: list }, null, 2), 'application/json;charset=utf-8');
       SYS.log('REPORT', { target: '감사 로그 JSON 내보내기', memo: list.length + '건', skipDiff: true });
       SYS.toast('감사 로그 JSON을 내려받았습니다 (' + list.length + '건)', 'ok');
     },

@@ -691,3 +691,13 @@ p { margin: 0; }
 .fac-grade b{display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;background:#ffd23f;color:#1b1500;font-family:var(--mono,monospace);font-size:11px;font-weight:900}
 .fac-grade-note{margin-top:5px;font-size:11px;line-height:1.5;color:#b9c8e4}
 @media(max-width:640px){.fac-grade{right:6px;bottom:44px;font-size:10.5px}}
+
+/* ── 마곡사업소 DP2파트 현장 — 6대 분야·설비 그룹 카드 (2026-12-30) ── */
+.mk-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.mk-group { border: 1px solid var(--line); border-radius: 12px; background: rgba(7, 20, 38, .45); padding: 12px 14px; min-width: 0; }
+.mk-group h3 { margin: 0 0 8px; font-size: 13px; color: #eaf6ff; letter-spacing: .02em; }
+.mk-group h3 small { font-weight: 600; color: var(--dim2); font-size: 11px; margin-left: 4px; }
+.mk-group ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 5px; }
+.mk-group li { font-size: 12px; line-height: 1.5; color: var(--dim); overflow-wrap: anywhere; }
+.mk-group li b { color: #cfe4ff; }
+@media (max-width: 640px) { .mk-groups { grid-template-columns: 1fr; } }

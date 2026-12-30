@@ -12,7 +12,7 @@
 
 의존성: Python 3 표준 라이브러리 + Node.js(node --check). Playwright 불필요.
 """
-import base64, gzip, json, os, re, subprocess, sys, tempfile, urllib.parse
+import base64, gzip, hashlib, json, os, re, subprocess, sys, tempfile, urllib.parse
 from collections import defaultdict
 from html.parser import HTMLParser
 
@@ -450,6 +450,66 @@ def main():
            'IWAP: H2SO4 릴리프밸브 수량 1 · NaOH 약품 순환형 수량 0 + localStorage 수량 교정(점검이력 보존)')
     except Exception as _e:
         ok(False, 'IWAP: 릴리프밸브 내장 데이터 확인 실패 %s' % _e)
+
+    # E-ENGINE 고객사 시연용 — SUVIOL/수비올 이름·로고 전면 제거 (2026-12-30)
+    #   기술 식별자(저장 키·포털 인증 키·다른 앱 폴더 경로·로그인 이메일 도메인)만 예외로 남긴다.
+    _ee_allow = ('suviol.env.auth.v1', 'suviol_e_engine_ee_unlocked_v1', 'suviol_e_engine_ee_lock_fail_v1',
+                 'suviol_iwap_config_v1', 'suviol_iwap_cache_v1', 'suviol_iwap_sync_v1',
+                 'suviol.audio.mute.v1', 'suviol.audio.volume.v1',
+                 'suviol-ai-rules', 'suviol-e-engine', 'suviol.local')
+    _ee_leak = []
+    for _root, _dirs, _files in os.walk(os.path.join(ROOT, 'e-engine')):
+        for _fn in _files:
+            if _fn.lower().endswith(('.png', '.jpg', '.jpeg', '.gif', '.webp', '.mp3', '.woff2')):
+                continue
+            _fp = os.path.join(_root, _fn)
+            _txt = open(_fp, encoding='utf-8', errors='replace').read()
+            _masked = _txt
+            for _tok in _ee_allow:
+                _masked = re.sub(re.escape(_tok), '', _masked, flags=re.I)
+            if re.search(r'suviol|수비올', _masked, re.I):
+                _ee_leak.append(os.path.relpath(_fp, ROOT).replace(os.sep, '/'))
+    ok(not _ee_leak, 'E-ENGINE: SUVIOL/수비올 이름·로고 미노출 — 표시 문구·타이틀·로고·모듈 전체(기술 저장키·경로만 예외) %s' % _ee_leak[:4])
+    ok(not os.path.exists(os.path.join(ROOT, 'e-engine/assets/suviol_symbol.png'))
+       and 'suviol_symbol' not in _ee and 'suviol-control-audio' not in _ee
+       and './assets/ee-control-audio.js' in _ee and 'window.EEAudio' in _ee,
+       'E-ENGINE: 수비올 로고 이미지(suviol_symbol.png) 삭제 · 오디오 모듈 중립 명칭(ee-control-audio.js · EEAudio) · 로고 자리 중립 SVG')
+    ok('SUVIOL E-ENGINE' not in portal and '<strong>E-ENGINE</strong>' in portal
+       and 'SUVIOL E-SUPERVISION' in portal and 'SUVIOL AI RULES' in portal,
+       '포털: E-ENGINE 카드 SUVIOL 표기 제거(E-ENGINE) · SUVIOL E-SUPERVISION·SUVIOL AI RULES 표기 유지')
+
+    # SUVIOL E-SUPERVISION — 「마곡사업소 DP2파트」 현장 추가 + 잠금 비밀번호 0011 (2026-12-30)
+    _sup = H('suviol-e-engine/index.html')
+    _h0011 = hashlib.sha256(b'0011').hexdigest()
+    _h0001 = hashlib.sha256(b'0001').hexdigest()
+    ok(("LOCK_DEFAULT_HASH = '%s'" % _h0011) in _sup and ("var def = '%s'" % _h0011) in _sup
+       and ("LOCK_DEFAULT_HASH = '%s'" % _h0001) not in _sup
+       and ("LOCK_LEGACY_DEFAULT_HASH = '%s'" % _h0001) in _sup,
+       'E-SUPERVISION: 잠금 비밀번호 0011(sha256) 기본값 적용 · 기존 0001 해시는 레거시 마이그레이션으로만 유지')
+    _supdata = H('suviol-e-engine/js/data.js'); _supapp = H('suviol-e-engine/js/app.js'); _supdp2 = H('suviol-e-engine/js/dp2.js')
+    ok("id: 'E', name: '마곡사업소 DP2파트'" in _supdata
+       and "isRealSite = function (siteId) { return siteId === 'A' || siteId === 'E'; }" in _supdp2
+       and "id: 'A', name: '마곡 DP2'" in _supdata and "id: 'B', name: 'B사업장'" in _supdata,
+       'E-SUPERVISION: 현장 「마곡사업소 DP2파트」(E) 추가 — 기존 A~D 사업장·세이브 유지')
+    ok('./js/magok.js' in _sup and os.path.exists(os.path.join(ROOT, 'suviol-e-engine/js/magok.js'))
+       and 'SE.MAGOK' in _supapp and 'renderMagokDashboard' in _supapp and 'SE.MAGOK.renderTab' in _supapp,
+       'E-SUPERVISION: 마곡사업소 DP2파트 전용 데이터(magok.js) · 6대 분야·안전밸브·LOTO·설비·도면 탭 연결')
+    try:
+        _mk = H('suviol-e-engine/js/magok.js')
+        _ms = _mk.index('var D = ') + len('var D = ')
+        _me = _mk.index(';\n  var e = SE.esc', _ms)
+        _md = json.loads(_mk[_ms:_me])
+        _mp = _md.get('psv', {}); _ml = _md.get('loto', {})
+        _psum = sum(int(r.get('qty', 1)) for r in _mp.get('rows', []))
+        _lsum = sum(int(r.get('qty', 1)) for r in _ml.get('rows', []))
+        _anames = [a.get('name') for a in _md.get('areas6', [])]
+        ok(_psum == 18 and _mp.get('meta', {}).get('counts', {}).get('합계') == 18
+           and _lsum == 6 and len(_ml.get('rows', [])) == 6
+           and _anames == ['대기', '폐수', 'UT', '가스', '화학물질', '폐기물']
+           and _md.get('floor', {}).get('kpTotal') == 26,
+           'E-SUPERVISION: 마곡사업소 DP2파트 데이터 — 6대 분야 + 안전밸브 18개소 + LOTO 함 6개소 + 키포인트 26개')
+    except Exception as _e2:
+        ok(False, 'E-SUPERVISION: magok.js 데이터 파싱 실패 %s' % _e2)
 
     # 결과 출력
     print('PASS %d · FAIL %d · WARN %d' % (len(passes), len(fails), len(warns)))

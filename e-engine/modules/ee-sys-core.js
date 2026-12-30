@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   SUVIOL E-ENGINE — 시스템 센터 코어 (7대 독립 모듈 레지스트리 · 2026-12-26)
+   E-ENGINE — 시스템 센터 코어 (7대 독립 모듈 레지스트리 · 2026-12-26)
    · 기존 17뷰·저장값(se_ee_*)·디자인을 건드리지 않고, 상단 "🛡 시스템 센터"
      버튼 하나로 여는 전체화면 패널에서 7대 모듈을 독립적으로 조립한다.
    · 각 모듈 파일: ee-rbac.js · ee-audit.js · ee-integrity.js · ee-3dguard.js ·
@@ -109,8 +109,8 @@ function buildOverlay(){
   var ov = document.createElement('div');
   ov.className = 'sys-ov'; ov.id = 'eeSysOverlay'; ov.hidden = true;
   ov.setAttribute('data-testid', 'sys-overlay');
-  ov.innerHTML = '<div class="sys-shell" role="dialog" aria-modal="true" aria-label="SUVIOL E-ENGINE 시스템 센터 — 7대 독립 모듈">'
-    + '<div class="sys-head"><div class="sys-tt"><em>SUVIOL E-ENGINE · SYSTEM CENTER · 7 INDEPENDENT MODULES</em><strong>🛡 시스템 센터 — 7대 독립 모듈</strong></div>'
+  ov.innerHTML = '<div class="sys-shell" role="dialog" aria-modal="true" aria-label="E-ENGINE 시스템 센터 — 7대 독립 모듈">'
+    + '<div class="sys-head"><div class="sys-tt"><em>E-ENGINE · SYSTEM CENTER · 7 INDEPENDENT MODULES</em><strong>🛡 시스템 센터 — 7대 독립 모듈</strong></div>'
     + '<div class="sys-head-r"><span class="chip g" id="sysRoleChip" data-testid="sys-role-chip">ADMIN</span>'
     + '<button class="btn xs gh" type="button" data-sact="sys-refresh" data-testid="sys-refresh">↻ 새로고침</button>'
     + '<button class="btn xs gh" type="button" data-sact="sys-close" data-testid="sys-close">✕ 닫기</button></div></div>'

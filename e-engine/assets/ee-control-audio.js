@@ -1,5 +1,5 @@
 /*! ══════════════════════════════════════════════════════════════════════════
-   SuviolAudio v1.0.0 — ENV 통합 관제 Web Audio 사운드 엔진 (Phase 1)
+   EEAudio v1.0.0 — ENV 통합 관제 Web Audio 사운드 엔진 (Phase 1)
    ──────────────────────────────────────────────────────────────────────────
    · 기존 Suno 테마/인트로/BGM(<audio>)은 앱이 그대로 재생하고, 이 모듈은
      관제 시그니처·3단 경보음·이상예지 알림·전환/선택 SFX를 합성한다(외부 파일 0).
@@ -8,17 +8,17 @@
    · 경보 채널(alarmBus)을 SFX 버스와 분리해 BGM·효과음에 묻히지 않게 한다.
    · 음소거 토글 상태는 localStorage('suviol.audio.mute.v1')에 공유 저장한다.
    · API
-       SuviolAudio.play('select'|'confirm'|'cancel'|'transition'|'data'|'signature'|'predict')
-       SuviolAudio.alarm(1|2|3)   // 1 주의 · 2 경고 · 3 위험
-       SuviolAudio.predict()      // 이상예지 알림
-       SuviolAudio.signature()    // 관제 진입 시그니처
-       SuviolAudio.mute(bool) · toggleMute() · isMuted() · setVolume(0~1)
-       SuviolAudio.bindButton(el) // 버튼 텍스트·aria-pressed·음소거 아이콘 동기화
-       SuviolAudio.unlock() · status()
+       EEAudio.play('select'|'confirm'|'cancel'|'transition'|'data'|'signature'|'predict')
+       EEAudio.alarm(1|2|3)   // 1 주의 · 2 경고 · 3 위험
+       EEAudio.predict()      // 이상예지 알림
+       EEAudio.signature()    // 관제 진입 시그니처
+       EEAudio.mute(bool) · toggleMute() · isMuted() · setVolume(0~1)
+       EEAudio.bindButton(el) // 버튼 텍스트·aria-pressed·음소거 아이콘 동기화
+       EEAudio.unlock() · status()
    ══════════════════════════════════════════════════════════════════════════ */
 (function (global) {
   'use strict';
-  if (global.SuviolAudio && global.SuviolAudio.__sa) return;
+  if (global.EEAudio && global.EEAudio.__sa) return;
 
   var VERSION = '1.0.0';
   var K_MUTE = 'suviol.audio.mute.v1';
@@ -234,7 +234,7 @@
     else attachGestures();
   } catch (e0) {}
 
-  global.SuviolAudio = {
+  global.EEAudio = {
     __sa: true,
     version: VERSION,
     play: play,

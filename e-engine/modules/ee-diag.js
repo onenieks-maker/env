@@ -98,7 +98,7 @@ function runAll(){
   var warn = checks.filter(function(c){ return c.status === 'WARN'; }).length;
   var fail = checks.filter(function(c){ return c.status === 'FAIL'; }).length;
   M.model = {
-    at: at, app: 'SUVIOL E-ENGINE', site: meta.site || '마곡 DP2', version: meta.version || '1.0.0', sysVersion: SYS.version,
+    at: at, app: 'E-ENGINE', site: meta.site || '마곡 DP2', version: meta.version || '1.0.0', sysVersion: SYS.version,
     role: SYS.role(), summary: { pass: pass, warn: warn, fail: fail, total: checks.length },
     checks: checks, errors: errs.map(function(e){ return { ts: e.ts, type: e.type, message: e.message, source: e.source, line: e.line, col: e.col, hint: hint(e.message) }; }),
     data: { hazards: meta.hazards, works: meta.works, edu: meta.eduCourses, gasRows: (D.gas || []).length, chem: (D.chem || []).length, equip: (D.equip37 || []).length, equipExt: (D.equipExt74 || []).length, equipRecords: (D.equipStats || {}).records, wqRows: (D.wq || {}).rows, logRecords: (D.log || {}).records },
@@ -112,7 +112,7 @@ function runAll(){
 
 function toMarkdown(m){
   var L = [];
-  L.push('# SUVIOL E-ENGINE — 시스템 자체 진단 보고서');
+  L.push('# E-ENGINE — 시스템 자체 진단 보고서');
   L.push('');
   L.push('- 생성: ' + m.at);
   L.push('- 앱: ' + m.app + ' ' + m.version + ' · 시스템 센터 ' + m.sysVersion + ' · 사업장 ' + m.site);
@@ -148,7 +148,7 @@ function toMarkdown(m){
 function reportHtml(m){
   var rows = m.checks.map(function(c){ return '<tr><td>' + esc(c.name) + '</td><td class="st-' + c.status + '">' + c.status + '</td><td>' + esc(c.detail) + '</td></tr>'; }).join('');
   var errs = m.errors.length ? m.errors.map(function(e){ return '<li>[' + esc(e.ts) + '] (' + esc(e.type) + ') ' + esc(e.message) + ' — ' + esc(e.source || '?') + (e.line ? ':' + e.line : '') + ' · ' + esc(e.hint) + '</li>'; }).join('') : '<li>포착된 오류 없음</li>';
-  return '<h1>SUVIOL E-ENGINE — 시스템 자체 진단 보고서</h1><p>생성 ' + esc(m.at) + ' · 버전 ' + esc(m.version) + ' · 역할 ' + esc(m.role) + ' · PASS ' + m.summary.pass + ' / WARN ' + m.summary.warn + ' / FAIL ' + m.summary.fail + '</p>'
+  return '<h1>E-ENGINE — 시스템 자체 진단 보고서</h1><p>생성 ' + esc(m.at) + ' · 버전 ' + esc(m.version) + ' · 역할 ' + esc(m.role) + ' · PASS ' + m.summary.pass + ' / WARN ' + m.summary.warn + ' / FAIL ' + m.summary.fail + '</p>'
     + '<h2>검사 결과</h2><table><thead><tr><th>검사</th><th>결과</th><th>상세</th></tr></thead><tbody>' + rows + '</tbody></table>'
     + '<h2>API·연결 상태</h2><p>' + esc(m.api.detail) + '</p>'
     + '<h2>런타임 오류</h2><ul>' + errs + '</ul>';
@@ -200,7 +200,7 @@ var MOD = {
     'diag-run': function(){ var m = runAll(); SYS.log('ANALYSIS', { target: '자체 진단', memo: 'PASS ' + m.summary.pass + ' · WARN ' + m.summary.warn + ' · FAIL ' + m.summary.fail, skipDiff: true }); SYS.refresh(); },
     'diag-md': function(){ var m = M.model || runAll(); var md = toMarkdown(m); SYS.download('E-ENGINE_진단보고서_' + SYS.stamp() + '.md', md, 'text/markdown;charset=utf-8'); SYS.log('REPORT', { target: '진단 보고서 Markdown', memo: m.summary.pass + ' PASS · ' + m.summary.warn + ' WARN · ' + m.summary.fail + ' FAIL', skipDiff: true }); SYS.toast('진단 보고서 Markdown을 내려받았습니다', 'ok'); },
     'diag-json': function(){ var m = M.model || runAll(); SYS.download('E-ENGINE_진단보고서_' + SYS.stamp() + '.json', JSON.stringify(m, null, 2), 'application/json;charset=utf-8'); SYS.log('REPORT', { target: '진단 보고서 JSON', memo: m.summary.pass + ' PASS · ' + m.summary.warn + ' WARN · ' + m.summary.fail + ' FAIL', skipDiff: true }); SYS.toast('진단 보고서 JSON을 내려받았습니다', 'ok'); },
-    'diag-print': function(){ var m = M.model || runAll(); SYS.printHtml('SUVIOL E-ENGINE 진단 보고서', reportHtml(m)); SYS.log('REPORT', { target: '진단 보고서 인쇄', memo: m.summary.pass + ' PASS', skipDiff: true }); }
+    'diag-print': function(){ var m = M.model || runAll(); SYS.printHtml('E-ENGINE 진단 보고서', reportHtml(m)); SYS.log('REPORT', { target: '진단 보고서 인쇄', memo: m.summary.pass + ' PASS', skipDiff: true }); }
   },
   selfTest: function(){
     var m = M.model || runAll();

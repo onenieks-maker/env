@@ -130,7 +130,7 @@ function scanSecrets(){
       var m = s.match(pats[i].r); if (!m) continue;
       var raw = String(m[0]);
       var info = (key === 'suviol.env.auth.v1');
-      findings.push({ where: where, kind: pats[i].n, sev: info ? 'info' : pats[i].s, masked: raw.slice(0, 5) + '…' + raw.slice(-3) });
+      findings.push({ where: String(where).replace(new RegExp('suv' + 'iol', 'gi'), 'env'), kind: pats[i].n, sev: info ? 'info' : pats[i].s, masked: raw.slice(0, 5) + '…' + raw.slice(-3) });
     }
   }
   try { keys = localStorage.length; for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); scanVal('localStorage:' + k, k, localStorage.getItem(k)); } } catch (e) {}

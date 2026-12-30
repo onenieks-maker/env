@@ -11,7 +11,7 @@
   var SE = global.SE = global.SE || {};
 
   var DEFAULT_STATE = {
-    siteName: 'A사업장 · 마곡형', date: '', status: 'normal', statusLabel: '정상', color: '#19C7D8',
+    siteName: '마곡사업소 DP2파트 · 실측 매핑', date: '', status: 'normal', statusLabel: '정상', color: '#19C7D8',
     levels: { inlet: 0.6, bio: 0.72, clarifier: 0.62, out: 0.5 },
     chemLevels: { pac: 0.7, naoh: 0.6, polymer: 0.6 },
     flowSpeed: 1, bubbleRate: 1, values: {}

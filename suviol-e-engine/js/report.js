@@ -124,7 +124,7 @@
       html += '<h2 class="rp-h2">6. Gemini 심층 분석 <small>(' + e(opts.aiGemini.model || '') + ')</small></h2><div class="rp-ai-body rp-gemini">' + SE.AI.renderGeminiText(opts.aiGemini.text) + '</div>';
     }
     html += '<div class="rp-foot"><div>SUVIOL E-ENGINE — From Excel Data to Environmental Intelligence</div><div>' +
-      (A.source.type === 'virtual' ? '※ 본 보고서는 전국 통합 관제 데모용 가상 시연 데이터를 기반으로 자동 생성된 예시이며 실제 현장 데이터가 아닙니다.' : (A.source.type === 'real' ? '※ 본 보고서는 마곡 DP2 실데이터 매핑(IWAP 실측·자가측정·IRP·E-ENGINE DP2 요약)과 규칙·통계 기반 자동 분석 결과로 작성되었습니다. 자가측정은 2026-11-15 최신 실측, 방류 COD는 TOC×2.5 환산값입니다.' : '※ 본 보고서는 업로드된 데이터와 규칙·통계 기반 자동 분석 결과로 작성되었습니다. 최종 보고 전 현장 확인이 필요합니다.')) +
+      (A.source.type === 'virtual' ? '※ 본 보고서는 전국 통합 관제 데모용 가상 시연 데이터를 기반으로 자동 생성된 예시이며 실제 현장 데이터가 아닙니다.' : (A.source.type === 'real' ? '※ 본 보고서는 마곡사업소 DP2파트 실데이터 매핑(IWAP 실측·자가측정·IRP·E-ENGINE DP2 요약)과 규칙·통계 기반 자동 분석 결과로 작성되었습니다. 자가측정은 2026-11-15 최신 실측, 방류 COD는 TOC×2.5 환산값입니다.' : '※ 본 보고서는 업로드된 데이터와 규칙·통계 기반 자동 분석 결과로 작성되었습니다. 최종 보고 전 현장 확인이 필요합니다.')) +
       '</div></div>';
 
     var filenameBase = 'SUVIOL_E-ENGINE_' + site.name + '_' + (m ? m.key : String(A.range.start || '').slice(0, 7)) + '_월간분석보고서';
@@ -147,7 +147,7 @@
       '<th>사업장</th><th>유형</th><th>데이터</th><th>유입유량<br>(m³/d)</th><th>COD 효율<br>(%)</th><th>방류 COD<br>(mg/L)</th><th>TOC 효율<br>(%)</th><th>약품 원단위<br>(kg/m³)</th><th>전력 원단위<br>(kWh/m³)</th><th>슬러지 원단위<br>(kg/m³)</th><th>기준초과<br>(일)</th><th>이상<br>에피소드</th></tr></thead><tbody>';
     comparisons.forEach(function (c) {
       var A = c.analysis, d = A.domain;
-      html += '<tr><td><b>' + e(c.site.name) + '</b></td><td>' + e(c.site.type) + '</td><td>' + (A.source.type === 'upload' ? '업로드' : '가상') + '</td>' +
+      html += '<tr><td><b>' + e(c.site.name) + '</b></td><td>' + e(c.site.type) + '</td><td>' + (A.source.type === 'upload' ? '업로드' : (A.source.type === 'real' ? '실측 매핑' : '가상')) + '</td>' +
         '<td class="num">' + fi(d.wastewater.inflowAvg) + '</td><td class="num">' + f(A.eff.cod.pct, 1) + '</td><td class="num">' + f(A.fields.codOut.mean, 1) + '</td><td class="num">' + f(A.eff.toc.pct, 1) + '</td>' +
         '<td class="num">' + f(d.chemical.unit, 4) + '</td><td class="num">' + f(d.energy.unit, 3) + '</td><td class="num">' + f(d.sludge.unit, 3) + '</td><td class="num">' + d.water.exceedDaysTotal + '</td><td class="num">' + A.anomalies.episodes.length + '</td></tr>';
     });
@@ -167,7 +167,7 @@
         (A.anomalies.episodes.length ? ('주요 이상: ' + e(A.anomalies.episodes[0].rangeLabel + ' · ' + A.anomalies.episodes[0].fields.slice(0, 4).join(', ') + ' (' + A.anomalies.episodes[0].severity + ')')) : '기간 내 주요 이상 없음.') + '</li>';
     });
     html += '</ul>';
-    html += '<div class="rp-foot"><div>SUVIOL E-ENGINE — From Excel Data to Environmental Intelligence</div><div>※ 본 비교 리포트는 마곡 DP2 실데이터 매핑 · 전국 통합 관제 데모(가상) 데이터 및 업로드 데이터 기반 자동 생성 결과입니다.</div></div>';
+    html += '<div class="rp-foot"><div>SUVIOL E-ENGINE — From Excel Data to Environmental Intelligence</div><div>※ 본 비교 리포트는 마곡사업소 DP2파트 실데이터 매핑 · 전국 통합 관제 데모(가상) 데이터 및 업로드 데이터 기반 자동 생성 결과입니다.</div></div>';
     return { title: title, subtitle: periodLabel, html: html, filenameBase: 'SUVIOL_E-ENGINE_현장비교리포트_' + String(periodLabel).replace(/[^\d\-~]/g, '').replace(/\s/g, ''), generatedAt: genAt };
   };
 

@@ -1,6 +1,6 @@
 /* ============================================================
    SUVIOL E-SUPERVISION — magok3d.js
-   마곡 DP2(A) · 마곡사업소 DP2파트(E) 3D 디지털 트윈(도식) — E-ENGINE DP2 + IWAP 최신 스냅샷 매핑
+   마곡사업소 DP2파트(E) 3D 디지털 트윈(도식) — E-ENGINE DP2 + IWAP 최신 스냅샷 매핑
    · 구역: W1동 6F~B2F · SLC동 B2F~4F · 폐수·WWT · 가스저장소·LN2·스크러버 · 대기방지시설 · UT
    · Three.js r160(로컬 번들) + Mini3D Runtime(자동 품질 하향 · webglcontextlost 2D 폴백 · 드로우콜 경량화)
    · 실측 아닌 도식(개략 배치) — 치수·시공 위치를 보증하지 않음
@@ -413,7 +413,7 @@
     container.classList.add('fac-container');
     var canvas = document.createElement('canvas');
     canvas.className = 'fac-canvas';
-    canvas.setAttribute('aria-label', '3D 마곡 DP2 디지털 트윈 (드래그 회전, 휠 줌) — E-ENGINE DP2 · IWAP 최신 데이터 매핑 도식');
+    canvas.setAttribute('aria-label', '3D 마곡사업소 DP2파트 디지털 트윈 (드래그 회전, 휠 줌) — E-ENGINE DP2 · IWAP 최신 데이터 매핑 도식');
     canvas.style.touchAction = 'none';
     container.appendChild(canvas);
     var svgWrap = document.createElement('div');
@@ -1098,7 +1098,7 @@
         try {
           var fresh = document.createElement('canvas');
           fresh.className = 'fac-canvas';
-          fresh.setAttribute('aria-label', '3D 마곡 DP2 디지털 트윈 (드래그 회전, 휠 줌) — E-ENGINE DP2 · IWAP 최신 데이터 매핑 도식');
+          fresh.setAttribute('aria-label', '3D 마곡사업소 DP2파트 디지털 트윈 (드래그 회전, 휠 줌) — E-ENGINE DP2 · IWAP 최신 데이터 매핑 도식');
           fresh.style.touchAction = 'none';
           if (canvas.parentNode) canvas.parentNode.replaceChild(fresh, canvas);
           canvas = fresh;
@@ -1131,11 +1131,11 @@
       var ps = 18, lt = 6;
       var w1 = { cyl: 17, cab: 16, det: 16 };
       var svg = '';
-      svg += '<svg class="fac-svg" viewBox="0 0 980 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="2D 마곡 DP2 디지털 트윈 도식 — E-ENGINE DP2 · IWAP 최신 데이터 매핑">';
+      svg += '<svg class="fac-svg" viewBox="0 0 980 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="2D 마곡사업소 DP2파트 디지털 트윈 도식 — E-ENGINE DP2 · IWAP 최신 데이터 매핑">';
       svg += '<defs><linearGradient id="m3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1930"/><stop offset="1" stop-color="#071426"/></linearGradient></defs>';
       svg += '<rect x="0" y="0" width="980" height="640" rx="14" fill="url(#m3-bg)"/>';
       svg += '<g transform="translate(0,40)">';
-      svg += '<text x="20" y="64" fill="#F4F7FB" style="font:800 17px sans-serif">마곡 DP2 3D 디지털 트윈 — 2D 대체 화면</text>';
+      svg += '<text x="20" y="64" fill="#F4F7FB" style="font:800 17px sans-serif">마곡사업소 DP2파트 3D 디지털 트윈 — 2D 대체 화면</text>';
       svg += '<text x="960" y="64" text-anchor="end" fill="#a9c9e6" style="font:600 11.5px sans-serif">E-ENGINE DP2 · IWAP 스냅샷 ' + esc(snapAt()) + ' 기준 도식(비실측)</text>';
       svg += svgZone(20, 82, 300, 140, 'w1', 'W1동 6F~B2F — 7개 층', ['키포인트 ' + (floor.kpTotal || 26) + '개 (고위험 7 · 중 19)', 'UT 인입 ' + (ut.outletsTotal || 158) + '개소 · 대기 카드 ' + (air.cards || 57) + '대', '봄베 ' + w1.cyl + '(감지 0) · 캐비닛 ' + w1.cab + '(감지 ' + w1.det + ')', '화학물질 ' + (chem.count || 55) + '건 · ' + (chem.types || 48) + '종 · 세안 ' + (chem.wash || 35) + '대'], 'caution');
       svg += svgZone(340, 82, 300, 140, 'slc', 'SLC동 B2F~4F — 5개 층', ['봄베 45(감지 0) · 캐비닛 16(감지 98)', 'VMB 10기 · SLC 4F FAB', 'LOTO 함 4개소 (SLC_FAB_4F·3F·가스실·B2F)', '가스 안전밸브 11개소 (LN2)'], 'caution');

@@ -493,14 +493,14 @@
       cost: hasPower ? (pSum('power') * (prices.power || 0)) : null,
       momSum: monthlyDeltaOf('power'), momUnit: monthlyDeltaOf('powerUnit')
     };
-    // 설비/고장이력 — 마곡 DP2(실측 매핑)는 IWAP 실측 요약, B~D(전국 통합 관제 데모)는 가상 현장 기본 이력
+    // 설비/고장이력 — 마곡사업소 DP2파트(실측 매핑 E)는 IWAP 실측 요약, B~D(전국 통합 관제 데모)는 가상 현장 기본 이력
     var isReal = !!(SE.DP2 && SE.DP2.isRealSite && SE.DP2.isRealSite(site.id));
     var equipAll = isReal ? SE.DP2.equipmentEvents(range.start, range.end) : SE.siteEquipment(site.id, range.start, range.end);
     var equipment = isReal ? {
       events: equipAll,
       total: SE.DP2.equip.records, danger: SE.DP2.equip.fault, caution: 0, open: 0, downtimeSum: 0,
       summary: SE.DP2.equip,
-      note: '마곡 DP2 실측 매핑 — IWAP 설비이력 ' + SE.DP2.equip.records + '건(점검 ' + SE.DP2.equip.inspect + '·교체 ' + SE.DP2.equip.replace + '·고장 ' + SE.DP2.equip.fault + ') · 설비 ' + SE.DP2.equip.base + '+' + SE.DP2.equip.ext + '대 · 12개월↑ 미점검 ' + SE.DP2.equip.stale19 + '대 · 건별 이력은 IWAP 설비이력 탭에서 확인'
+      note: site.name + ' 실측 매핑 — IWAP 설비이력 ' + SE.DP2.equip.records + '건(점검 ' + SE.DP2.equip.inspect + '·교체 ' + SE.DP2.equip.replace + '·고장 ' + SE.DP2.equip.fault + ') · 설비 ' + SE.DP2.equip.base + '+' + SE.DP2.equip.ext + '대 · 12개월↑ 미점검 ' + SE.DP2.equip.stale19 + '대 · 건별 이력은 IWAP 설비이력 탭에서 확인'
     } : {
       events: equipAll,
       total: equipAll.length,

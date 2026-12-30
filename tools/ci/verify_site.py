@@ -487,10 +487,18 @@ def main():
        and ("LOCK_LEGACY_DEFAULT_HASH = '%s'" % _h0001) in _sup,
        'E-SUPERVISION: 잠금 비밀번호 0011(sha256) 기본값 적용 · 기존 0001 해시는 레거시 마이그레이션으로만 유지')
     _supdata = H('suviol-e-engine/js/data.js'); _supapp = H('suviol-e-engine/js/app.js'); _supdp2 = H('suviol-e-engine/js/dp2.js')
-    ok("id: 'E', name: '마곡사업소 DP2파트'" in _supdata
-       and "isRealSite = function (siteId) { return siteId === 'A' || siteId === 'E'; }" in _supdp2
-       and "id: 'A', name: '마곡 DP2'" in _supdata and "id: 'B', name: 'B사업장'" in _supdata,
-       'E-SUPERVISION: 현장 「마곡사업소 DP2파트」(E) 추가 — 기존 A~D 사업장·세이브 유지')
+    _sites_m = re.search(r"SE\.SITES\s*=\s*\[(.*?)\n  \];", _supdata, re.S)
+    _site_ids = re.findall(r"\bid:\s*'([A-Z])'", _sites_m.group(1)) if _sites_m else []
+    ok(_site_ids == ['E', 'B', 'C', 'D']
+       and "id: 'E', name: '마곡사업소 DP2파트'" in _supdata
+       and "id: 'A', name: '마곡 DP2'" not in _supdata
+       and all(("id: '%s', name: '%s사업장'" % (_sid, _sid)) in _supdata for _sid in ('B', 'C', 'D')),
+       'E-SUPERVISION: 현장 4개만 유지(E 마곡사업소 DP2파트[기본] · B · C · D) — 중복 A(마곡 DP2) 제거 %s' % _site_ids)
+    ok("isRealSite = function (siteId) { return siteId === 'E'; }" in _supdp2
+       and "if (S.settings.site === 'A') { S.settings.site = 'E'; mig = true; }" in _supapp
+       and "if (S.settings.siteData['A'])" in _supapp and "if (/마곡/.test(s)) return 'E';" in _supapp
+       and "site: 'E', period: '12m'" in _supapp,
+       'E-SUPERVISION: 기존 localStorage site:\'A\'·업로드 적용·매핑 규칙·마곡 파일 추정을 E로 자동 승계, 기본 선택 E')
     ok('./js/magok.js' in _sup and os.path.exists(os.path.join(ROOT, 'suviol-e-engine/js/magok.js'))
        and 'SE.MAGOK' in _supapp and 'renderMagokDashboard' in _supapp and 'SE.MAGOK.renderTab' in _supapp,
        'E-SUPERVISION: 마곡사업소 DP2파트 전용 데이터(magok.js) · 6대 분야·안전밸브·LOTO·설비·도면 탭 연결')
@@ -520,7 +528,7 @@ def main():
         _m3 = H('suviol-e-engine/js/magok3d.js')
         ok('SE.MagokFacilityView' in _m3 and 'SE.MagokFacilityView' in _supapp and 'facilityProfile' in _supapp
            and 'id="facPresets"' in _sup and 'renderFacPresets' in _supapp,
-           'E-SUPERVISION 3D: A·E 현장 마곡 3D 뷰 전환(facilityProfile) · 구역 프리셋 동적 연결')
+           'E-SUPERVISION 3D: 마곡사업소 DP2파트 마곡 3D 뷰 전환(facilityProfile) · 구역 프리셋 동적 연결')
         _need = ['W1동', 'SLC동', '폐수·WWT', '가스저장소', 'LN2', '스크러버', '대기방지시설', 'UT',
                  '키포인트', '인입', 'VMB', 'MCC Panel', '안전밸브', 'LOTO', '미점검',
                  'H₂SO₄', 'NaOH', 'FeCl₃', 'CaCl₂', '약품 순환형', '37', '74']

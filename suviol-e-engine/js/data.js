@@ -1,6 +1,6 @@
 /* ============================================================
    SUVIOL E-ENGINE — data.js
-   표준 항목 정의 · 4개 가상 사업장 · 가상 시연 데이터 생성기
+   표준 항목 정의 · 4개 사업장(E 마곡사업소 DP2파트 실측 매핑 + B~D 데모) · 가상 시연 데이터 생성기
    ※ 모든 수치는 화면 시연용 가상 데이터이며 실제 회사/현장 데이터가 아닙니다.
    ============================================================ */
 (function (global) {
@@ -63,15 +63,8 @@
     { key: 'all', label: '전체 기간', months: 0 }
   ];
 
-  /* ---------- 사업장 목록 (A 마곡 DP2 · E 마곡사업소 DP2파트 실측 매핑 / B~D 전국 통합 관제 데모) ---------- */
+  /* ---------- 사업장 목록 (E 마곡사업소 DP2파트 실측 매핑 [기본] / B~D 전국 통합 관제 데모) ---------- */
   SE.SITES = [
-    {
-      id: 'A', name: '마곡 DP2', type: '실측 매핑', region: '서울 마곡 LG사이언스파크', designFlow: 200, seed: 101, real: true,
-      desc: '실데이터 매핑 · IWAP 폐수처리장 실측(7,744값·352일) · 자가측정 282건 · IRP 위험성평가 2,663건 · E-ENGINE DP2(대기 5기·UT·가스·화학) 요약',
-      limits: { codOut: 130, tocOut: 75, ssOut: 120, tnOut: 60, tpOut: 8, phMin: 5.8, phMax: 8.6, odor: 250 },
-      prices: { pac: 380, naoh: 520, polymer: 2800, power: 165, sludge: 120 },
-      base: { inflow: 96, codIn: 30, codOut: 24.8, tocIn: 12, tocOut: 9.9, ssIn: 5, ssOut: 1.0, tnIn: 2.5, tnOut: 1.9, tpIn: 0.03, tpOut: 0.024, phIn: 7.25, phOut: 6.84, do: 2.1, mlss: 3200, temp: 18.5, pac: 42, naoh: 12, polymer: 4.2, sludge: 780, sludgeMoisture: 78.5, power: 5400, odor: 170, deodorChem: 8 }
-    },
     {
       id: 'E', name: '마곡사업소 DP2파트', type: '실측 매핑', region: '서울 마곡 LG사이언스파크 W1동·SLC동', designFlow: 200, seed: 101, real: true, eng: true,
       desc: 'E-ENGINE DP2 통합 현장 — 대기·폐수·UT·가스·화학물질·폐기물 6대 분야 · 안전밸브 18개소 · LOTO 함 6개소 · 설비/점검/도면 현황',
@@ -103,11 +96,11 @@
   ];
   SE.SITE_MAP = {};
   SE.SITES.forEach(function (s) { SE.SITE_MAP[s.id] = s; });
-  /* 데이터 출처 표기 — 실측 매핑(마곡 DP2) · 업로드 · 전국 통합 관제 데모(가상 B~D) */
+  /* 데이터 출처 표기 — 실측 매핑(마곡사업소 DP2파트) · 업로드 · 전국 통합 관제 데모(가상 B~D) */
   SE.sourceLabel = function (src) {
     if (!src) return '가상 시연 데이터';
     if (src.type === 'upload') return '업로드 데이터 · ' + src.name;
-    if (src.type === 'real') return '실데이터 매핑 · ' + (src.name || '마곡 DP2');
+    if (src.type === 'real') return '실데이터 매핑 · ' + (src.name || '마곡사업소 DP2파트');
     return '가상 시연 데이터';
   };
   SE.sourceShort = function (src) {
@@ -124,11 +117,6 @@
 
   /* ---------- 가상 돌발 이벤트 (시연용) ---------- */
   var EVENTS = [
-    // A사업장
-    { site: 'A', start: '2025-08-12', end: '2025-08-15', label: '집중호우 유입', mods: { inflow: 1.32, ssIn: 1.45, codIn: 0.92, power: 1.08 }, eff: 1.35 },
-    { site: 'A', start: '2026-03-04', end: '2026-03-06', label: '고분자 주입 저하', mods: { polymer: 0.35, pac: 0.55 }, eff: 2.0 },
-    { site: 'A', start: '2026-07-13', end: '2026-07-16', label: '고농도 충격부하', mods: { codIn: 1.75, tocIn: 1.7, ssIn: 1.55, inflow: 1.15, power: 1.12 }, eff: 1.5 },
-    { site: 'A', start: '2026-11-24', end: '2026-11-26', label: '고분자 주입 저하(최근)', mods: { polymer: 0.5, pac: 0.8 }, eff: 1.8 },
     // B사업장
     { site: 'B', start: '2025-09-02', end: '2025-09-04', label: '고농도 충격부하', mods: { codIn: 1.65, tocIn: 1.6, ssIn: 1.45, inflow: 1.1 }, eff: 1.5 },
     { site: 'B', start: '2026-02-10', end: '2026-02-11', label: '송풍기 전원 이상', mods: { power: 0.62, do: 0.65, mlss: 1.05 }, eff: 1.75 },
@@ -145,15 +133,6 @@
 
   /* ---------- 가상 설비·고장 이력 ---------- */
   SE.EQUIPMENT = [
-    { site: 'A', date: '2025-05-14', equipment: '송풍기 BL-101', category: '동력', issue: '베어링 진동 상승 (6.8 mm/s)', severity: '주의', downtimeH: 2.5, action: '그리스 보충 및 정밀점검', status: '조치완료' },
-    { site: 'A', date: '2025-10-02', equipment: '유입펌프 P-101', category: '펌프', issue: '임펠러 마모로 토출유량 8% 저하', severity: '주의', downtimeH: 4.0, action: '임펠러 교체', status: '조치완료' },
-    { site: 'A', date: '2026-01-20', equipment: '고분자 정량펌프 DP-102', category: '약품', issue: '체크밸브 막힘으로 주입량 불안정', severity: '주의', downtimeH: 1.5, action: '밸브 세척 및 교체', status: '조치완료' },
-    { site: 'A', date: '2026-03-04', equipment: '고분자 용해조 MT-101', category: '약품', issue: '용해 불량(겔화)으로 실질 주입 저하', severity: '위험', downtimeH: 3.0, action: '용해조 배출·세척, 농도 재조정', status: '조치완료' },
-    { site: 'A', date: '2026-06-22', equipment: '슬러지 스크레이퍼 SC-101', category: '기계', issue: '체인 장력 이완', severity: '주의', downtimeH: 2.0, action: '장력 조정', status: '조치완료' },
-    { site: 'A', date: '2026-07-14', equipment: '생물반응조 산기관', category: '공정', issue: '충격부하로 DO 저하 (1.1 mg/L)', severity: '위험', downtimeH: 0, action: '송풍량 증대, 유입 분산', status: '조치완료' },
-    { site: 'A', date: '2026-09-09', equipment: '방류펌프 P-201', category: '펌프', issue: '기계시일 누수', severity: '주의', downtimeH: 2.5, action: '시일 교체', status: '조치완료' },
-    { site: 'A', date: '2026-11-27', equipment: '탈수기 FP-101', category: '슬러지', issue: '벨트 장력 저하 및 케이크 함수율 상승', severity: '주의', downtimeH: 0, action: '벨트 장력 조정 및 롤러 점검 예정', status: '점검중' },
-
     { site: 'B', date: '2025-04-08', equipment: '송풍기 BL-201', category: '동력', issue: '모터 전류 불균형', severity: '주의', downtimeH: 3.0, action: '전기 점검·결선 조정', status: '조치완료' },
     { site: 'B', date: '2025-12-11', equipment: '침전조 슬러지 호퍼', category: '기계', issue: '호퍼 막힘', severity: '주의', downtimeH: 2.0, action: '준설 및 세척', status: '조치완료' },
     { site: 'B', date: '2026-02-10', equipment: '송풍기 BL-202', category: '동력', issue: '전원 차단(보호계전기 동작)', severity: '위험', downtimeH: 5.5, action: '보호계전기 리셋, 절연 점검', status: '조치완료' },

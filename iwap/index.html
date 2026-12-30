@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko" data-wide data-theme="light">
+<html lang="ko" data-wide data-theme="dark">
 <head>
 <script src="../assets/env-auth-guard.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D7377">
+<meta name="theme-color" content="#081321">
 <meta name="color-scheme" content="light dark">
 <title>IWAP — 폐수처리장 AI 이상예지시스템</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AD%3C/text%3E%3C/svg%3E">
@@ -30,7 +30,7 @@ window.iwapEnsureXlsx = function () {
 <script src="vendor/iwap_twin3d.js"></script>
 <script src="assets/photos/photos_data.js"></script>
 <script>
-try { var t0 = localStorage.getItem('iwap.v2.theme'); document.documentElement.setAttribute('data-theme', t0 === 'dark' ? 'dark' : 'light'); } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+try { var t0 = localStorage.getItem('iwap.v2.theme'); document.documentElement.setAttribute('data-theme', t0 === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
 </script>
 <style>
 /* ============================================================================
@@ -59,19 +59,20 @@ try { var t0 = localStorage.getItem('iwap.v2.theme'); document.documentElement.s
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 html[data-theme="dark"]{
-  --bg:#0F171E; --bg2:#131E27; --panel:#18242F; --panel2:#1D2B38; --panel3:#223241;
-  --line:#2C3F50; --line2:#3B5367; --grid:rgba(140,200,220,.09);
-  --tx:#E6EEF6; --tx2:#A9BDCF; --tx3:#7E95AA;
-  --acc:#2DD4BF; --acc2:#22D3EE; --acc3:#67E8F9; --acc-soft:rgba(34,211,238,.12); --acc-line:rgba(34,211,238,.45);
-  --grad:linear-gradient(135deg,#0D7377 0%,#0E7490 100%);
-  --grad-soft:linear-gradient(135deg,rgba(45,212,191,.12),rgba(34,211,238,.08));
-  --ok:#34D399; --ok-bg:rgba(5,150,105,.16); --ok-line:rgba(52,211,153,.45); --ok-tx:#A7F3D0;
-  --cau:#FBBF24; --cau-bg:rgba(217,119,6,.16); --cau-line:rgba(251,191,36,.45); --cau-tx:#FDE68A;
-  --warn:#FB923C; --warn-bg:rgba(234,88,12,.17); --warn-line:rgba(251,146,60,.5); --warn-tx:#FED7AA;
-  --dan:#F87171; --dan-bg:rgba(220,38,38,.17); --dan-line:rgba(248,113,113,.5); --dan-tx:#FECACA;
-  --unk:#94A3B8; --unk-bg:rgba(100,116,139,.16); --unk-line:rgba(148,163,184,.4); --unk-tx:#CBD5E1;
-  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px -16px rgba(0,0,0,.6);
-  --shadow-lg:0 18px 42px -18px rgba(0,0,0,.65);
+  /* NEXT-GEN CONTROL CENTER — Deep Space #081321 · Panel Navy #11263B · Electric Cyan #35D9FF · Normal #23C99A · Warning #F4B74B · Critical #F05260 */
+  --bg:#081321; --bg2:#0a1a2c; --panel:#11263B; --panel2:#142b43; --panel3:#1a3350;
+  --line:rgba(120,190,235,.16); --line2:rgba(120,190,235,.34); --grid:rgba(120,190,235,.08);
+  --tx:#eaf4ff; --tx2:#a9c1da; --tx3:#7d97b3;
+  --acc:#35D9FF; --acc2:#35D9FF; --acc3:#7ee6ff; --acc-soft:rgba(53,217,255,.12); --acc-line:rgba(53,217,255,.45);
+  --grad:linear-gradient(180deg,#0e2238 0%,#0a1a2c 100%);
+  --grad-soft:linear-gradient(135deg,rgba(53,217,255,.12),rgba(53,217,255,.06));
+  --ok:#23C99A; --ok-bg:rgba(35,201,154,.14); --ok-line:rgba(35,201,154,.45); --ok-tx:#a9f2da;
+  --cau:#E8C35A; --cau-bg:rgba(232,195,90,.14); --cau-line:rgba(232,195,90,.45); --cau-tx:#f6e3a6;
+  --warn:#F4B74B; --warn-bg:rgba(244,183,75,.16); --warn-line:rgba(244,183,75,.5); --warn-tx:#ffdca0;
+  --dan:#F05260; --dan-bg:rgba(240,82,96,.16); --dan-line:rgba(240,82,96,.5); --dan-tx:#ffc0c7;
+  --unk:#7d97b3; --unk-bg:rgba(125,151,179,.16); --unk-line:rgba(125,151,179,.4); --unk-tx:#cbd5e1;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -16px rgba(0,0,0,.65);
+  --shadow-lg:0 18px 42px -18px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -84,7 +85,19 @@ body{
                    radial-gradient(900px 360px at -10% 0,rgba(13,115,119,.07),transparent 70%);
   background-attachment:fixed;
 }
-html[data-theme="dark"] body{background-image:radial-gradient(1100px 380px at 85% -80px,rgba(34,211,238,.08),transparent 70%)}
+html[data-theme="dark"] body{background-image:radial-gradient(1100px 380px at 85% -80px,rgba(53,217,255,.08),transparent 70%),radial-gradient(900px 360px at -10% 0,rgba(53,217,255,.04),transparent 70%)}
+html[data-theme="dark"] .sidebar{box-shadow:4px 0 24px -12px rgba(0,0,0,.65)}
+html[data-theme="dark"] .sidebar::after{opacity:.3}
+html[data-theme="dark"] .sb-plant{background:rgba(53,217,255,.07);border-color:rgba(53,217,255,.28)}
+html[data-theme="dark"] .nav-item{color:#a9c1da}
+html[data-theme="dark"] .nav-item:hover{background:rgba(53,217,255,.09);color:#fff}
+html[data-theme="dark"] .nav-item.on{background:rgba(53,217,255,.16);color:#e6fbff;box-shadow:inset 0 0 0 1px rgba(53,217,255,.45)}
+html[data-theme="dark"] .nav-item.on .bdg{background:var(--dan);color:#fff}
+html[data-theme="dark"] .sb-mode{background:rgba(53,217,255,.1);border-color:rgba(53,217,255,.3)}
+html[data-theme="dark"] .tw-legend i.n{background:#23C99A}
+html[data-theme="dark"] .tw-lbl i{background:#23C99A}
+html[data-theme="dark"] .st.normal{color:#04241b} html[data-theme="dark"] .st.caution{color:#2a2008}
+html[data-theme="dark"] .st.warning{color:#2a1a05} html[data-theme="dark"] .st.danger{color:#2a080c} html[data-theme="dark"] .st.unknown{color:#0b1622}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--acc2)}
@@ -139,7 +152,7 @@ a{color:var(--acc2)}
   padding:3px 16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
-html[data-theme="dark"] .topbar{background:rgba(24,36,47,.92)}
+html[data-theme="dark"] .topbar{background:rgba(17,38,59,.92)}
 .topbar .t-ttl{min-width:0;flex:1}
 .topbar .t-ttl[data-act]{cursor:pointer;border-radius:10px;transition:background .15s}
 .topbar .t-ttl[data-act]:hover,.topbar .t-ttl[data-act]:focus-visible{background:var(--acc-soft);outline:none}
@@ -776,7 +789,7 @@ details.qx .qxol b{color:var(--tx)}
 .tw-canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .tw-labels{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
 .tw-lbl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;padding:2px 6px 2px 5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.90);color:var(--tx);font-size:10px;font-weight:700;line-height:1.3;white-space:nowrap;pointer-events:auto;cursor:pointer;box-shadow:0 2px 8px -3px rgba(15,36,51,.25);will-change:transform;min-height:0}
-html[data-theme="dark"] .tw-lbl{background:rgba(24,36,47,.88)}
+html[data-theme="dark"] .tw-lbl{background:rgba(17,38,59,.88)}
 .tw-lbl i{width:7px;height:7px;border-radius:50%;background:#0D9488;flex:0 0 auto;display:block}
 .tw-lbl.caution i{background:var(--cau)}
 .tw-lbl.warning i,.tw-lbl.danger i{background:var(--dan);animation:twblink .72s steps(1,end) infinite}
@@ -788,10 +801,10 @@ html[data-theme="dark"] .tw-lbl{background:rgba(24,36,47,.88)}
 .tw-lbl.minor{display:none}
 @media (min-width:900px){.tw-lbl.minor{display:flex}}
 .tw-badge{position:absolute;left:10px;top:10px;display:flex;gap:5px;align-items:center;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.86);border:1px solid var(--line);color:var(--tx2);pointer-events:none;letter-spacing:.01em}
-html[data-theme="dark"] .tw-badge{background:rgba(24,36,47,.84)}
+html[data-theme="dark"] .tw-badge{background:rgba(17,38,59,.84)}
 .tw-badge b{font-family:var(--mono);font-weight:700;color:var(--acc)}
 .tw-hint{position:absolute;right:10px;top:10px;font-size:10px;color:var(--tx2);background:rgba(255,255,255,.84);border:1px solid var(--line);border-radius:99px;padding:3px 9px;pointer-events:none;white-space:nowrap}
-html[data-theme="dark"] .tw-hint{background:rgba(24,36,47,.84)}
+html[data-theme="dark"] .tw-hint{background:rgba(17,38,59,.84)}
 @media (max-width:640px){.tw-hint{display:none}}
 .tw-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 2px 2px;font-size:11px;color:var(--tx2)}
 .tw-legend span{display:inline-flex;align-items:center;gap:5px}
@@ -801,7 +814,7 @@ html[data-theme="dark"] .tw-hint{background:rgba(24,36,47,.84)}
 .tw-legend i.w{background:var(--dan);animation:twblink .72s steps(1,end) infinite}
 .tw-legend i.u{background:var(--unk)}
 .tw-hud{position:absolute;left:10px;bottom:10px;width:352px;max-width:calc(100% - 20px);max-height:calc(100% - 20px);overflow:auto;background:rgba(255,255,255,.97);border:1px solid var(--acc-line);border-radius:14px;box-shadow:0 14px 34px -14px rgba(13,80,100,.45);padding:11px 12px;z-index:6;min-width:0}
-html[data-theme="dark"] .tw-hud{background:rgba(24,36,47,.97)}
+html[data-theme="dark"] .tw-hud{background:rgba(17,38,59,.97)}
 .tw-hud.empty{display:none}
 @media (max-width:760px){.tw-hud{position:static;width:auto;max-width:none;max-height:none;margin-top:10px;box-shadow:var(--shadow)}}
 .tw-hud-h{display:flex;align-items:center;gap:6px;font-size:12.5px;flex-wrap:wrap}
@@ -1185,7 +1198,7 @@ body.modal-open .present-exit{display:none!important}
 
 /* --- 상단 1줄 현황 바 --- */
 .pres-top{flex:0 0 auto;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-height:46px;padding:5px 8px 5px 12px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(246,250,253,.96));box-shadow:0 10px 30px -22px rgba(15,36,51,.45);position:relative;z-index:20}
-html[data-theme="dark"] .pres-top{background:linear-gradient(180deg,rgba(29,43,56,.98),rgba(24,36,47,.96))}
+html[data-theme="dark"] .pres-top{background:linear-gradient(180deg,rgba(29,43,56,.98),rgba(17,38,59,.96))}
 .pres-brand{display:flex;align-items:center;gap:8px;min-width:0}
 .pres-live{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:var(--grad);color:#fff;font-family:var(--disp);font-size:11px;font-weight:800;letter-spacing:.12em;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(8,145,178,.8)}
 .pres-live i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:presPulse 1.8s ease-out infinite}
@@ -1769,6 +1782,94 @@ html.iwap-lb-open,html.iwap-lb-open body{overflow:hidden;touch-action:none}
   .topbar .t-ttl { flex: 1 1 120px; min-width: 0; }
   .tb-right { flex-wrap: wrap !important; justify-content: flex-end; row-gap: 4px; }
   .tb-sync { display: none !important; }
+}
+</style>
+<style id="iwap-pov-css">
+/* ══════════════════════════════════════════════════════════════════════
+   Process Overview (6대 물리·화학 공정 흐름도) · Twin 모드 전환 · 3D 인스펙터 (2026-12-30)
+   ══════════════════════════════════════════════════════════════════════ */
+.tw-modebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tw-modebar .tm-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--tx2);font-size:12.5px;font-weight:800;cursor:pointer}
+.tw-modebar .tm-btn:hover{border-color:var(--acc-line);color:var(--tx)}
+.tw-modebar .tm-btn.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc-line)}
+.tw-modebar .tm-note{margin-left:auto;font-size:11px;color:var(--tx3)}
+.pov-card{padding:12px;min-width:0}
+.pov-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pov-head b{font-size:15px}
+.pov-head small{font-size:11px;color:var(--tx3)}
+.pov-head .pov-live{margin-left:auto;font-size:11px;color:var(--tx2)}
+.pov-svgwrap{overflow-x:auto;border-radius:12px;-webkit-overflow-scrolling:touch}
+.pov-svg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:var(--panel2);min-width:0}
+@media(max-width:900px){.pov-svg{min-width:860px}}
+.pov-node{cursor:pointer;outline:none}
+.pov-node .pov-box{fill:var(--panel);stroke:var(--line2);stroke-width:1.5;transition:stroke .12s}
+.pov-node:hover .pov-box{stroke-width:2.2}
+.pov-node.on .pov-box{stroke-width:2.8;filter:drop-shadow(0 0 6px rgba(53,217,255,.35))}
+.pov-node:focus-visible .pov-box{stroke:#fff;stroke-width:2.4}
+.pov-node .pov-tag{font:800 9.5px var(--mono);fill:var(--tx3);letter-spacing:.06em}
+.pov-node .pov-name{font:800 14px 'Pretendard',system-ui,sans-serif;fill:var(--tx)}
+.pov-node .pov-val{font:700 11.5px var(--mono);fill:var(--tx2)}
+.pov-node .pov-sub{font:600 10px 'Pretendard',system-ui,sans-serif;fill:var(--tx3)}
+.pov-node.st-normal .pov-box{stroke:#23C99A}
+.pov-node.st-caution .pov-box{stroke:#E8C35A}
+.pov-node.st-warning .pov-box{stroke:#F4B74B;stroke-dasharray:6 3}
+.pov-node.st-danger .pov-box{stroke:#F05260}
+.pov-node.st-unknown .pov-box{stroke:var(--unk)}
+.pov-chip{fill:var(--panel2);stroke:var(--line2);stroke-width:1.2}
+.pov-chip.st-normal{stroke:rgba(35,201,154,.75)}
+.pov-chip.st-caution{stroke:rgba(232,195,90,.75)}
+.pov-chip.st-warning{stroke:#F4B74B}
+.pov-chip.st-danger{stroke:#F05260;stroke-width:1.8}
+.pov-chip.st-unknown{stroke:var(--line2)}
+.pov-ct{font:800 9.5px var(--mono);fill:var(--tx2)}
+.pov-cs{font:600 8.5px 'Pretendard',system-ui,sans-serif;fill:var(--tx3)}
+.pov-cv{font:800 11px var(--mono);fill:var(--tx)}
+.pov-bar{fill:rgba(125,151,179,.22)}
+.pov-barf{fill:#35D9FF}
+.pov-barf.st-caution{fill:#E8C35A}.pov-barf.st-warning{fill:#F4B74B}.pov-barf.st-danger{fill:#F05260}.pov-barf.st-unknown{fill:#7d97b3}
+.pov-led{fill:#23C99A}
+.pov-led.st-caution{fill:#E8C35A}.pov-led.st-warning{fill:#F4B74B}.pov-led.st-danger{fill:#F05260}.pov-led.st-unknown{fill:#7d97b3}
+.pov-pipe{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.pov-pipe.st-normal{stroke:#23C99A}
+.pov-pipe.st-caution{stroke:#E8C35A}.pov-pipe.st-warning{stroke:#F4B74B}
+.pov-pipe.st-danger{stroke:#F05260}.pov-pipe.st-unknown{stroke:rgba(125,151,179,.55)}
+.pov-arr.st-normal{fill:#23C99A}
+.pov-arr.st-caution{fill:#E8C35A}.pov-arr.st-warning{fill:#F4B74B}.pov-arr.st-danger{fill:#F05260}.pov-arr.st-unknown{fill:rgba(125,151,179,.75)}
+.pov-flow{fill:none;stroke:#35D9FF;stroke-width:2;stroke-dasharray:3 11;stroke-linecap:round;opacity:.9;animation:povflow 1.4s linear infinite}
+@keyframes povflow{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion: reduce){.pov-flow{animation:none}}
+.pov-dose{fill:none;stroke:#35D9FF;stroke-width:2;stroke-dasharray:4 4;opacity:.75}
+.pov-ret{fill:none;stroke:var(--tx3);stroke-width:2;stroke-dasharray:2 6;opacity:.7}
+.pov-legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:8px 2px 0;font-size:11px;color:var(--tx2)}
+.pov-legend span{display:inline-flex;align-items:center;gap:5px}
+.pov-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pov-legend i.st-normal{background:#23C99A}.pov-legend i.st-caution{background:#E8C35A}
+.pov-legend i.st-warning{background:#F4B74B}.pov-legend i.st-danger{background:#F05260}
+.pov-legend i.st-unknown{background:#7d97b3}
+.pov-legend .pov-leg-hint{margin-left:auto;color:var(--tx3)}
+.pov-leg-mo{display:none;color:var(--acc2);font-weight:700}
+@media(max-width:900px){.pov-leg-mo{display:inline-flex}}
+.pov-insp{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:9px 11px;min-width:0}
+.pov-insp-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pov-insp-h b{font-size:13.5px}
+.pov-insp-hint{font-size:11px;color:var(--tx3);flex:1 1 200px;min-width:0;line-height:1.45}
+.pov-irow-list{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.pov-irow{display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:11.5px;color:var(--tx2);text-align:left;min-width:0}
+.pov-irow-btn{cursor:pointer;width:100%}
+.pov-irow-btn:hover{border-color:var(--acc-line);color:var(--tx)}
+.pov-itag{flex:none;min-width:44px;font-size:10.5px;color:var(--tx3)}
+.pov-inm{flex:none;min-width:86px;color:var(--tx);font-weight:700}
+.pov-ival,.pov-ikey{flex:1 1 auto;min-width:0;text-align:right;font-size:11px;color:var(--tx2);overflow-wrap:anywhere}
+.pov-igo{flex:none;color:var(--acc2);font-weight:800}
+.pov-irow .st{flex:none}
+@media(max-width:640px){
+  .pov-inm{min-width:64px}
+  .pov-legend .pov-leg-hint{display:none}
+  .tw-modebar .tm-note{display:none}
+}
+/* 3D Digital Twin — 우측 인스펙터(데스크톱) · 발광 최소화 */
+@media(min-width:1100px){
+  .tw-hud{left:auto;right:10px;top:52px;bottom:10px;width:330px;max-height:none}
 }
 </style>
 </head>
@@ -4117,7 +4218,7 @@ var TABS = [
   {k: 'guide', n: '안내', i: '?', en: 'GUIDE', desc: '산식·기준·데이터 출처·한계'}
 ];
 var S = {
-  tab: 'dash', theme: 'light', selTag: null, dashChart: null, liveModule: 'all',
+  tab: 'dash', theme: 'dark', twinMode: 'twin', povSel: null, selTag: null, dashChart: null, liveModule: 'all',
   dataTab: 'status', period: 'daily', date: '', report: null, alertFilter: 'all',
   navOpen: false, diagOpen: {}, modalAction: null, engineMode: true, lastSaved: null,
   up: {preview: null, file: null, msg: null, busy: false, replace: 'sim', sel: {}, ovr: {}, local: null},
@@ -4416,7 +4517,7 @@ function initData() {
   ALERTS = lsGet(LS.alerts, []) || [];
   if (!Array.isArray(ALERTS)) ALERTS = [];
   try { SIM_CLEARED = localStorage.getItem(LS.simCleared) === '1'; } catch (e) { SIM_CLEARED = false; }
-  try { S.theme = localStorage.getItem(LS.theme) === 'dark' ? 'dark' : 'light'; } catch (e) { S.theme = 'light'; }
+  try { S.theme = localStorage.getItem(LS.theme) === 'light' ? 'light' : 'dark'; } catch (e) { S.theme = 'dark'; }
   S.lastSaved = (function () { try { return localStorage.getItem(LS.seen) || null; } catch (e) { return null; } })();
   S.date = (EMBED.meta.snapshot_ts || '').slice(0, 10);
   rebuildData();
@@ -4426,7 +4527,7 @@ function initData() {
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', S.theme);
   var m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute('content', S.theme === 'dark' ? '#0F171E' : '#0D7377');
+  if (m) m.setAttribute('content', S.theme === 'dark' ? '#081321' : '#0D7377');
 }
 function toggleTheme() {
   S.theme = S.theme === 'dark' ? 'light' : 'dark';
@@ -6997,7 +7098,7 @@ function render() {
   try { if (S.tab === 'live' && !S.present) drawScope(); } catch (eRS0) {}
   try { enhanceStepperIw(); } catch (eRS) {}
   if (S.tab === 'dev' && !S.present) bindTuneInputs();
-  if (window.TW) { try { if (S.tab === 'twin' || S.present) TW.mount(); else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
+  if (window.TW) { try { var _twOn = S.present || (S.tab === 'twin' && S.twinMode !== 'overview'); if (_twOn) TW.mount(); else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
   iwHistSync();
 }
 
@@ -9542,7 +9643,246 @@ ACTIONS['idt-replay-live'] = function () {
   if (S.tab === 'twin' && !S.present) render();
 };
 
-function renderTwin() { return TW.viewHtml(); }
+/* ═══════════════════════════════════════════════════════════════════════════
+   Process Overview — 6대 물리·화학 공정 흐름도 (2026-12-30 · Command Center)
+   유입 → 집수조 → 중화·반응 → 약품 4기 → 슬러지·농축 → 방류
+   상태색 배관·노드(실측 상태) · 노드 클릭 → 인스펙터 · 3D Digital Twin 1클릭 전환
+   ═══════════════════════════════════════════════════════════════════════════ */
+var POV_DEF = [
+  { id:'inlet',  no:'01', en:'INLET',          nm:'유입',        c3:'INLET',  desc:'HF 폐수 유입 → 자동 스크린 SC-1101 → HF 폐수 집수조 S-1101' },
+  { id:'sump',   no:'02', en:'SUMP · S-1101',  nm:'집수조',      c3:'S-1101', desc:'HF 폐수 집수조 S-1101 (약 30 m³) · 수위계 LT-1101 · 이송펌프 PU-1101' },
+  { id:'react',  no:'03', en:'NEUTRALIZATION', nm:'중화·반응',   c3:'S-1105', desc:'1차 pH 조정 S-1102 → 1차 반응 S-1103(FeCl₃) → 2차 반응 S-1104(CaCl₂) → 2차 pH 조정 S-1105 → 응집 S-1106' },
+  { id:'chem',   no:'04', en:'CHEMICAL DOSING',nm:'약품 4기',    c3:'D-1701', desc:'황산 H₂SO₄ D-1701 · 가성소다 NaOH D-1702 · 염화제이철 FeCl₃ D-1703 · 염화칼슘 CaCl₂ D-1704' },
+  { id:'sludge', no:'05', en:'SLUDGE',         nm:'슬러지·농축', c3:'S-1501', desc:'침전조 S-1107 → 슬러지 저류조 S-1501 → 탈수기 DH-1501 · 탈수여액 반환' },
+  { id:'outlet', no:'06', en:'EFFLUENT',       nm:'방류',        c3:'S-1401', desc:'여과 C-1401/C-1402 → 방류수조(재이용수) S-1401 → 방류 · TMS FT-1401 · AT-1402 · AT-1401' },
+  { id:'filter', no:'',   en:'FILTER',         nm:'여과',        c3:'C-1401', desc:'샌드필터 C-1401 · 활성탄필터 C-1402 · 여과 12 m³/hr' }
+];
+function povDef(id){ for (var i = 0; i < POV_DEF.length; i++) if (POV_DEF[i].id === id) return POV_DEF[i]; return null; }
+function povSen(tag){ try { return (A && A.sensors && A.sensors[tag]) ? A.sensors[tag] : null; } catch (e) { return null; } }
+function povTank(id){ try { var a = A.tanks || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; } catch (e) {} return null; }
+function povChem(id){ try { var a = A.chemicals || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; } catch (e) {} return null; }
+function povSt(tag){ var s = povSen(tag); return s ? (s.status || 'unknown') : 'unknown'; }
+function povW(){ var w = 'normal'; for (var i = 0; i < arguments.length; i++) { var s = arguments[i]; if (s) w = worse(w, s); } return w; }
+function povStatusMap(){
+  var m = null; try { m = (window.TW && TW.model) ? TW.model() : null; } catch (e) { m = null; }
+  function u(uid){ return (m && m.units && m.units[uid]) ? m.units[uid].sev : null; }
+  function t(id){ var k = povTank(id); return k ? k.status : null; }
+  function c(id){ var k = povChem(id); return k ? k.status : null; }
+  return {
+    inlet:  povW(povSt('FT-1101'), povSt('AT-1101A'), u('INLET')),
+    sump:   povW(povSt('LT-1101'), t('S-1101'), u('S-1101')),
+    react:  povW(povSt('AT-1101A'), povSt('AT-1101B'), povSt('AT-1101C'), t('S-1102'), t('S-1103'), t('S-1104'), t('S-1105'), t('S-1106'), u('S-1102'), u('S-1103'), u('S-1104'), u('S-1105'), u('S-1106')),
+    chem:   povW(c('D-1701'), c('D-1702'), c('D-1703'), c('D-1704'), u('D-1701'), u('D-1702'), u('D-1703'), u('D-1704')),
+    sludge: povW(povSt('LT-1501'), t('S-1501'), t('S-1107'), u('S-1501'), u('DH-1501'), u('S-1107')),
+    filter: povW(u('C-1401'), u('C-1402'), t('C-1401'), t('C-1402')),
+    outlet: povW(povSt('FT-1401'), povSt('AT-1402'), povSt('AT-1401-COD'), povSt('AT-1401-TOC'), t('S-1401'), u('S-1401'), u('OUTLET'), u('C-1401'), u('C-1402'))
+  };
+}
+function povNum(tag){ var s = povSen(tag); return (s && s.value != null) ? fmt(s.value, s.decimals) : '—'; }
+function povTxt(tag){ var s = povSen(tag); return (s && s.value != null) ? (fmt(s.value, s.decimals) + (s.unit ? ' ' + s.unit : '')) : '—'; }
+function povKeyVal(id){
+  if (id === 'inlet') return povTxt('FT-1101');
+  if (id === 'sump') return '수위 ' + povTxt('LT-1101');
+  if (id === 'react') return 'pH ' + povNum('AT-1101A') + ' · ' + povNum('AT-1101B') + ' · ' + povNum('AT-1101C');
+  if (id === 'chem') { var lo = null; ((A && A.chemicals) || []).forEach(function (c) { if (lo == null || c.level_pct < lo) lo = c.level_pct; }); return lo == null ? '—' : '최저 ' + fmt(lo, 1) + '%'; }
+  if (id === 'sludge') return '수위 ' + povTxt('LT-1501');
+  if (id === 'filter') return 'C-1401 · C-1402';
+  if (id === 'outlet') return '유량 ' + povTxt('FT-1401') + ' · pH ' + povNum('AT-1402');
+  return '';
+}
+function povRows(id){
+  var out = [];
+  function SN(tag, name){ var s = povSen(tag); if (!s) return; out.push([tag, name || s.name, (s.value == null ? '—' : fmt(s.value, s.decimals) + (s.unit ? ' ' + s.unit : '')), s.status || 'unknown']); }
+  function TN(tid){ var k = povTank(tid); if (!k) { return; } out.push([tid, k.name, '수위 ' + (k.level == null ? '—' : fmt(k.level, 1) + '%'), k.status || 'unknown']); }
+  function CN(cid){ var k = povChem(cid); if (!k) return; out.push([cid, (k.chem || '') + ' ' + k.name, fmt(k.level_pct, 1) + '% · ' + fmtInt(k.current_L) + ' / ' + fmtInt(k.capacity_L) + ' L', k.status || 'unknown']); }
+  if (id === 'inlet') { SN('FT-1101'); SN('AT-1101A'); }
+  else if (id === 'sump') { SN('LT-1101'); TN('S-1101'); }
+  else if (id === 'react') { SN('AT-1101A'); SN('AT-1101B'); SN('AT-1101C'); TN('S-1102'); TN('S-1103'); TN('S-1104'); TN('S-1105'); TN('S-1106'); TN('S-1107'); }
+  else if (id === 'chem') { CN('D-1701'); CN('D-1702'); CN('D-1703'); CN('D-1704'); }
+  else if (id === 'sludge') { SN('LT-1501'); TN('S-1501'); TN('S-1107'); }
+  else if (id === 'filter') { TN('C-1401'); TN('C-1402'); }
+  else if (id === 'outlet') { SN('FT-1401'); SN('AT-1402'); SN('AT-1401-TOC'); SN('AT-1401-COD'); TN('S-1401'); }
+  return out;
+}
+function povInspectorHtml(){
+  var sel = S.povSel || '';
+  var ST = povStatusMap();
+  var h = '';
+  if (!sel) {
+    h += '<div class="pov-insp-h"><b>공정 상태 요약</b><span class="pov-insp-hint">노드를 클릭하면 공정별 상세 · 「3D에서 보기」로 3D Digital Twin 이동</span></div><div class="pov-irow-list">';
+    POV_DEF.forEach(function (d) {
+      if (d.id === 'filter') return;
+      var st = ST[d.id] || 'unknown';
+      h += '<button type="button" class="pov-irow pov-irow-btn" data-act="pov-select" data-arg="' + d.id + '" data-testid="pov-row-' + d.id + '"><span class="pov-itag mono">' + esc(d.no) + '</span><span class="pov-inm">' + esc(d.nm) + '</span><span class="pov-ikey mono">' + esc(povKeyVal(d.id)) + '</span>' + statusChip(st) + '<span class="pov-igo" aria-hidden="true">→</span></button>';
+    });
+    h += '</div>';
+    return h;
+  }
+  var d = povDef(sel); if (!d) return '';
+  var st = ST[sel] || 'unknown';
+  h += '<div class="pov-insp-h"><b>' + esc((d.no ? d.no + ' · ' : '') + d.nm) + '</b>' + statusChip(st)
+    + '<span class="pov-insp-hint">' + esc(d.desc) + '</span>'
+    + '<button type="button" class="btn sm primary" data-act="pov-to3d" data-arg="' + esc(d.c3) + '" data-testid="pov-to3d">3D에서 보기 →</button></div>';
+  h += '<div class="pov-irow-list">';
+  povRows(sel).forEach(function (r) {
+    h += '<div class="pov-irow"><span class="pov-itag mono">' + esc(r[0]) + '</span><span class="pov-inm">' + esc(r[1]) + '</span><b class="pov-ival mono">' + esc(r[2]) + '</b>' + statusChip(r[3]) + '</div>';
+  });
+  h += '</div>';
+  return h;
+}
+function procOverviewHtml(){
+  if (!A) return '<div class="card"><div class="empty">데이터를 불러오는 중입니다.</div></div>';
+  var ST = povStatusMap();
+  var sel = S.povSel || '';
+  var snap = A.latest_ts || '';
+  var h = '<div class="pov-card card" data-testid="process-overview">';
+  h += '<div class="pov-head"><b>◈ Process Overview — 6대 물리·화학 공정 흐름도</b><small>유입 → 집수조 → 중화·반응 → 약품 4기 → 슬러지·농축 → 방류</small>'
+    + '<span class="pov-live">기준 <b class="mono">' + esc(snap || '—') + '</b> · ' + esc((A.data_status && A.data_status.mode_label) || '') + '</span></div>';
+  h += '<div class="pov-svgwrap"><svg class="pov-svg" viewBox="0 0 1000 458" role="img" aria-label="Process Overview — 6대 물리·화학 공정 흐름도 (유입·집수조·중화반응·약품 4기·슬러지 농축·방류)">';
+  h += '<defs>';
+  ['normal', 'caution', 'warning', 'danger', 'unknown'].forEach(function (k) {
+    h += '<marker id="povArr-' + k + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pov-arr st-' + k + '" d="M0 0 L10 5 L0 10 z"/></marker>';
+  });
+  h += '</defs>';
+  function pipe(d, st, id) {
+    return '<path class="pov-pipe st-' + st + '" d="' + d + '" marker-end="url(#povArr-' + st + ')"' + (id ? ' data-testid="' + id + '"' : '') + '/>';
+  }
+  function flow(d) { return '<path class="pov-flow" d="' + d + '"/>'; }
+  /* 배관: 유입 → 집수조 → 중화·반응 → 여과 → 방류 (상태색) */
+  var segs = [
+    ['M148 206 H172', povW(ST.inlet, ST.sump)],
+    ['M312 206 H336', povW(ST.sump, ST.react)],
+    ['M654 206 H680', povW(ST.react, ST.filter)],
+    ['M788 206 H812', povW(ST.filter, ST.outlet)]
+  ];
+  segs.forEach(function (s) { h += pipe(s[0], s[1]); });
+  segs.forEach(function (s) { h += flow(s[0]); });
+  /* 약품 4기 → 중화·반응 도징 라인 */
+  [461, 515, 569, 623].forEach(function (cx) { h += '<path class="pov-dose" d="M' + cx + ' 94 V 112"/>'; });
+  /* 중화·반응 → 슬러지·농축 */
+  h += pipe('M520 300 V 326', povW(ST.react, ST.sludge), 'pov-pipe-sludge');
+  /* 탈수여액 반환 (점선) */
+  h += '<path class="pov-ret" d="M500 396 H242 V 264" marker-end="url(#povArr-unknown)"/>';
+  /* 유입 스텁 */
+  h += '<text class="pov-sub" x="8" y="142">INFLUENT ▸</text>';
+  h += '<text class="pov-sub" x="926" y="100">▸ EFFLUENT</text>';
+
+  function nodeOpen(id, x, y, w, hh, no, en, nm) {
+    var st = ST[id] || 'unknown';
+    var on = (sel === id) ? ' on' : '';
+    return '<g class="pov-node st-' + st + on + '" data-act="pov-select" data-arg="' + id + '" data-testid="pov-node-' + id + '" tabindex="0" role="button" aria-label="' + esc((no ? no + ' ' : '') + nm + ' — ' + (SK[st] || st)) + '">'
+      + '<rect class="pov-box" x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="12"/>'
+      + '<circle class="pov-led st-' + st + '" cx="' + (x + 16) + '" cy="' + (y + 15) + '" r="4"/>'
+      + '<text class="pov-tag" x="' + (x + 25) + '" y="' + (y + 19) + '">' + esc((no ? no + ' · ' : '') + en) + '</text>'
+      + '<text class="pov-name" x="' + (x + 12) + '" y="' + (y + 43) + '">' + esc(nm) + '</text>';
+  }
+  /* 01 유입 */
+  h += nodeOpen('inlet', 8, 150, 140, 112, '01', 'INLET', '유입');
+  h += '<text class="pov-val" x="20" y="218">' + esc(povTxt('FT-1101')) + '</text>';
+  h += '<text class="pov-sub" x="20" y="240">pH ' + esc(povNum('AT-1101A')) + ' · SC-1101</text>';
+  h += '</g>';
+  /* 02 집수조 */
+  h += nodeOpen('sump', 172, 150, 140, 112, '02', 'SUMP', '집수조');
+  h += '<text class="pov-val" x="184" y="218">수위 ' + esc(povTxt('LT-1101')) + '</text>';
+  h += '<text class="pov-sub" x="184" y="240">S-1101 · 30 m³</text>';
+  h += '</g>';
+  /* 04 약품 4기 (상단) */
+  h += nodeOpen('chem', 336, 8, 318, 86, '04', 'CHEM', '약품 4기');
+  [['D-1701', 'H₂SO₄'], ['D-1702', 'NaOH'], ['D-1703', 'FeCl₃'], ['D-1704', 'CaCl₂']].forEach(function (c, i) {
+    var k = povChem(c[0]); var pct = (k && k.level_pct != null) ? Number(k.level_pct) : null;
+    var st = k ? (k.status || 'unknown') : 'unknown';
+    var x = 436 + i * 54;
+    h += '<rect class="pov-chip st-' + st + '" x="' + x + '" y="16" width="50" height="62" rx="8"/>';
+    h += '<text class="pov-ct" x="' + (x + 25) + '" y="34" text-anchor="middle">' + esc(c[1]) + '</text>';
+    h += '<text class="pov-cv" x="' + (x + 25) + '" y="54" text-anchor="middle">' + (pct == null ? '—' : fmt(pct, 1) + '%') + '</text>';
+    h += '<rect class="pov-bar" x="' + (x + 5) + '" y="64" width="40" height="4" rx="2"/>';
+    if (pct != null) h += '<rect class="pov-barf st-' + st + '" x="' + (x + 5) + '" y="64" width="' + Math.max(2, Math.min(40, 40 * Math.min(1, Math.max(0, pct) / 100))).toFixed(1) + '" height="4" rx="2"/>';
+  });
+  h += '</g>';
+  /* 03 중화·반응 */
+  h += nodeOpen('react', 336, 112, 318, 188, '03', 'NEUTRALIZATION', '중화·반응');
+  [['S-1102', '1차 pH', 'AT-1101A'], ['S-1103', '1차 반응', null], ['S-1104', '2차 반응', 'AT-1101B'], ['S-1105', '2차 pH', 'AT-1101C'], ['S-1106', '응집', null]].forEach(function (c, i) {
+    var x = 365 + i * 53;
+    var tk = povTank(c[0]); var st = c[2] ? povSt(c[2]) : (tk ? tk.status : 'unknown');
+    h += '<rect class="pov-chip st-' + st + '" x="' + x + '" y="168" width="48" height="64" rx="8"/>';
+    h += '<text class="pov-ct" x="' + (x + 24) + '" y="184" text-anchor="middle">' + esc(c[0]) + '</text>';
+    h += '<text class="pov-cs" x="' + (x + 24) + '" y="198" text-anchor="middle">' + esc(c[1]) + '</text>';
+    h += '<text class="pov-cv" x="' + (x + 24) + '" y="218" text-anchor="middle">' + (c[2] ? esc(povNum(c[2])) : '—') + '</text>';
+  });
+  h += '<text class="pov-sub" x="348" y="252">pH AT-1101A · B · C — 방류 기준 5.8~8.6</text>';
+  h += '<text class="pov-sub" x="348" y="270">침전조 S-1107 · 슬러지 인발 → S-1501</text>';
+  h += '</g>';
+  /* 여과 (중간 노드) */
+  var fst = ST.filter || 'unknown';
+  h += '<g class="pov-node st-' + fst + (sel === 'filter' ? ' on' : '') + '" data-act="pov-select" data-arg="filter" data-testid="pov-node-filter" tabindex="0" role="button" aria-label="여과 C-1401 C-1402 — ' + esc(SK[fst] || fst) + '">'
+    + '<rect class="pov-box" x="680" y="150" width="108" height="112" rx="12"/>'
+    + '<circle class="pov-led st-' + fst + '" cx="696" cy="165" r="4"/>'
+    + '<text class="pov-tag" x="705" y="169">FILTER</text>'
+    + '<text class="pov-name" x="692" y="193">여과</text>'
+    + '<text class="pov-val" x="692" y="218">C-1401 · 1402</text>'
+    + '<text class="pov-sub" x="692" y="240">12 m³/hr</text>'
+    + '</g>';
+  /* 06 방류 */
+  h += nodeOpen('outlet', 812, 112, 178, 188, '06', 'EFFLUENT', '방류');
+  h += '<text class="pov-val" x="824" y="182">유량 ' + esc(povTxt('FT-1401')) + '</text>';
+  h += '<text class="pov-val" x="824" y="204">pH ' + esc(povNum('AT-1402')) + ' (5.8~8.6)</text>';
+  h += '<text class="pov-val" x="824" y="226">TOC ' + esc(povTxt('AT-1401-TOC')) + '</text>';
+  h += '<text class="pov-val" x="824" y="248">COD ' + esc(povTxt('AT-1401-COD')) + '</text>';
+  h += '<text class="pov-sub" x="824" y="272">방류수조 S-1401 → 방류</text>';
+  h += '</g>';
+  /* 05 슬러지·농축 */
+  h += nodeOpen('sludge', 500, 326, 380, 126, '05', 'SLUDGE', '슬러지·농축');
+  [['S-1107', '침전조', 'RD-1101'], ['S-1501', '슬러지 저류조', '수위 ' + povTxt('LT-1501')], ['DH-1501', '탈수기', '필터프레스']].forEach(function (c, i) {
+    var x = 512 + i * 122;
+    var tk = povTank(c[0]); var st = tk ? (tk.status || 'unknown') : 'unknown';
+    h += '<rect class="pov-chip st-' + st + '" x="' + x + '" y="374" width="112" height="62" rx="8"/>';
+    h += '<text class="pov-ct" x="' + (x + 56) + '" y="392" text-anchor="middle">' + esc(c[0]) + '</text>';
+    h += '<text class="pov-cs" x="' + (x + 56) + '" y="406" text-anchor="middle">' + esc(c[1]) + '</text>';
+    h += '<text class="pov-cv" x="' + (x + 56) + '" y="424" text-anchor="middle">' + esc(c[2]) + '</text>';
+  });
+  h += '</g>';
+  h += '</svg></div>';
+  h += '<div class="pov-legend"><span><i class="st-normal"></i>정상</span><span><i class="st-caution"></i>주의</span><span><i class="st-warning"></i>경고</span><span><i class="st-danger"></i>위험</span><span><i class="st-unknown"></i>계측없음</span>'
+    + '<span class="pov-leg-mo">← → 좌우로 밀어 전체 공정 보기</span>'
+    + '<span class="pov-leg-hint">노드 클릭 → 인스펙터 · 상단에서 3D Digital Twin과 1클릭 전환</span></div>';
+  h += '<div class="pov-insp" id="povInspector" data-testid="pov-inspector" aria-live="polite">' + povInspectorHtml() + '</div>';
+  h += '</div>';
+  return h;
+}
+function twinModeBar(){
+  var m = (S.twinMode === 'overview') ? 'overview' : 'twin';
+  return '<div class="tw-modebar" data-testid="iwap-twin-modebar">'
+    + '<button type="button" class="tm-btn' + (m === 'overview' ? ' on' : '') + '" data-act="twin-mode" data-arg="overview" data-testid="twin-mode-overview" aria-pressed="' + (m === 'overview') + '">◈ Process Overview</button>'
+    + '<button type="button" class="tm-btn' + (m === 'twin' ? ' on' : '') + '" data-act="twin-mode" data-arg="twin" data-testid="twin-mode-twin" aria-pressed="' + (m === 'twin') + '">🏭 3D Digital Twin</button>'
+    + '<span class="tm-note">' + (m === 'overview' ? '6대 물리·화학 공정 전체 흐름 — 노드 클릭 → 인스펙터' : 'IDT 3D 공정 관제 — 설비 클릭 → 우측 인스펙터 · Process Overview 1클릭 전환') + '</span>'
+    + '</div>';
+}
+ACTIONS['twin-mode'] = function (k) {
+  S.twinMode = (k === 'overview') ? 'overview' : 'twin';
+  try { if (S.twinMode === 'overview' && window.TW && TW.select) TW.select(null); } catch (e) {}
+  render();
+  try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+};
+ACTIONS['pov-select'] = function (id, el) {
+  S.povSel = (S.povSel === id) ? null : id;
+  try {
+    Array.prototype.forEach.call(document.querySelectorAll('.pov-node'), function (n) {
+      n.classList.toggle('on', n.getAttribute('data-arg') === S.povSel);
+    });
+    var ins = document.getElementById('povInspector');
+    if (ins) ins.innerHTML = povInspectorHtml();
+  } catch (e) {}
+};
+ACTIONS['pov-to3d'] = function (uid, el) {
+  S.twinMode = 'twin';
+  render();
+  setTimeout(function () { try { if (window.TW && TW.select) TW.select(uid); } catch (e) {} }, 500);
+};
+function renderTwin() {
+  var bar = twinModeBar();
+  if (S.twinMode === 'overview') return bar + procOverviewHtml();
+  return bar + TW.viewHtml();
+}
 
 
 

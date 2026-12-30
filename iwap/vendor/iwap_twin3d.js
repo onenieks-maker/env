@@ -4456,8 +4456,8 @@ var TW = (function () {
   }
   function viewHtml() {
     X.model = model();
+    var _replayCard = idtReplayCardHtml();
     var h = idtHeaderHtml();
-    h += idtReplayCardHtml();
     h += '<div class="alertbar normal"><span>◈</span><span><b>IDT 3D 공정 관제 — 운영 데이터 연계형 3D 공정 모델</b> (도식 배치 · 실측 디지털 트윈 아님 · Intelligent Digital Twin) — 실제 SCADA 공정 구성(유입·집수조 S-1101 → 1차 반응·중화 S-1102·1103 → 2차 반응·중화 S-1104·1105 → 응집·침전 S-1106·1107 → 여과시설 C-1401/1402 → 방류수조(재이용수) S-1401, 약품 D-1701~1704, 슬러지 S-1501 → DH-1501)을 입체로 표시하고 IWAP 적재 센서·EWMA/AI 예측·13종 시나리오 이상예지·IES 10종·과거 재생과 연동합니다. <b>실측/업로드 데이터와 시뮬레이션(LIVE 데모·IES)을 구분 표기</b>하며, <b>현재값(태그 최신값)과 누적(기간 집계)을 혼용하지 않습니다</b>. PLC/SCADA 실시간 연결은 되어 있지 않습니다.</span></div>';
     h += '<section class="sec"><div class="card tw-card">' +
       '<div class="tw-bar" id="tw-bar">' + barHtml() + '</div>' +
@@ -4477,6 +4477,7 @@ var TW = (function () {
       '<div class="tw-grade-note" data-testid="iwap-3d-notice">본 화면은 운영정보 이해를 위한 시각화 모델입니다. 별도 표기된 실측 자료가 없는 형상과 배치는 개략 표현이며, 실제 치수·시공 위치·배관 경로를 보증하지 않습니다.</div>' +
       '<div class="tw-legend"><span><i class="n"></i>정상 (청록)</span><span><i class="c"></i>주의 (황색)</span><span><i class="w"></i>경고·위험 · 임계 도달 임박 (적색 점멸)</span><span><i class="u"></i>계측 없음</span></div>' +
       '</div></section>';
+    h += _replayCard;
     var _iesPanel = (typeof iesMechPanelHtml === 'function') ? iesMechPanelHtml() : '';
     if (_iesPanel) h += '<section class="sec">' + _iesPanel + '</section>';
     h += '<section class="sec"><div class="card"><div class="ch"><span>공정 설비 상태</span><small>설비를 누르면 3D에서 선택됩니다 · 계측 데이터 연동</small></div><div class="tw-chips" id="tw-chips">' + chipsHtml() + '</div></div></section>';

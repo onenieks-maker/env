@@ -725,6 +725,184 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
 .ee3d-grade-note{margin-top:6px;font-size:11.5px;line-height:1.5;color:var(--dim)}
 #stage3d .hud .chip b{display:inline-flex;align-items:center;padding:1px 5px;border-radius:5px;background:var(--yellow);color:#1b1500;font-family:var(--mono);font-weight:900;margin-right:3px}
 </style>
+<style id="ee-cc-css">
+/* ══════════════════════════════════════════════════════════════════
+   NEXT-GEN CONTROL CENTER — 공통 디자인 시스템 (2026-12-30)
+   Deep Space #081321 · Panel Navy #11263B · Electric Cyan #35D9FF
+   Normal #23C99A · Warning #F4B74B · Critical #F05260
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --deep:#081321; --pnl:#11263B; --cyan:#35D9FF;
+  --st-normal:#23C99A; --st-warn:#F4B74B; --st-crit:#F05260;
+  --navy-950:#081321; --navy-900:#0a1a2c; --navy-850:#0d1f33; --navy-800:#11263B; --navy-700:#173250;
+  --panel:#11263B; --panel-2:#142a41; --panel-3:#1a3350;
+  --line:rgba(120,190,235,.15); --line-2:rgba(120,190,235,.32);
+  --ink:#eaf4ff; --dim:#a9c1da; --dim2:#7d97b3;
+  --yellow:#F4B74B; --yellow-2:#e0a43c; --yellow-bg:rgba(244,183,75,.12); --yellow-line:rgba(244,183,75,.5);
+  --red:#F05260; --red-2:#d84250; --red-bg:rgba(240,82,96,.14); --red-line:rgba(240,82,96,.55);
+  --green:#23C99A; --green-bg:rgba(35,201,154,.13); --green-line:rgba(35,201,154,.5);
+  --blue:#35D9FF; --blue-bg:rgba(53,217,255,.12); --blue-line:rgba(53,217,255,.45);
+  --sans:"Pretendard","Inter",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+body{background-image:radial-gradient(1100px 520px at 8% -10%, rgba(53,217,255,.08), transparent 62%),radial-gradient(900px 500px at 100% 0%, rgba(53,217,255,.05), transparent 60%)}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.topbar{background:rgba(8,19,33,.94)}
+.topbar::after{background:linear-gradient(90deg,var(--st-crit) 0%,var(--st-crit) 22%,var(--st-warn) 22%,var(--st-warn) 56%,rgba(53,217,255,.35) 56%)}
+/* 활성·선택·데이터 흐름 — Electric Cyan */
+.nav-top button.on,.nav-sub button.on,.nav button.on{background:linear-gradient(180deg,rgba(53,217,255,.24),rgba(53,217,255,.10));color:#e6fbff;border-color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(53,217,255,.22)}
+.z3-tab.on{background:linear-gradient(180deg,rgba(53,217,255,.26),rgba(53,217,255,.10));color:#eafcff;border-color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(53,217,255,.22)}
+.kpi.kpi-btn.on{border-color:var(--cyan);background:linear-gradient(180deg,rgba(53,217,255,.16),rgba(11,26,43,.96));box-shadow:0 0 0 2px rgba(53,217,255,.22)}
+.kpi.kpi-btn::after{color:var(--cyan)}
+.kpi.kpi-btn:hover{border-color:var(--cyan)}
+.btn.pri{background:linear-gradient(180deg,#62e3ff,#35D9FF);border-color:var(--cyan);color:#04202b}
+.btn.pri:hover{background:linear-gradient(180deg,#84eaff,#4fdcff)}
+.wchip.on{color:#04202b;background:var(--cyan);border-color:var(--cyan)}
+.maj.on{border-color:var(--cyan);background:var(--blue-bg)}
+.tt.on{border-color:var(--cyan);background:var(--blue-bg);color:#c9f3ff}
+.lab-stat.on{border-color:var(--cyan)}
+.mday.today{border-color:var(--cyan);background:rgba(53,217,255,.08)}
+.mday.today .md-n{color:var(--cyan)}
+.bgm-toggle{border-color:var(--blue-line);background:rgba(53,217,255,.08);color:#bfeeff}
+.bgm-toggle .viz{background:rgba(53,217,255,.2)}
+.tb-brief{border-color:var(--cyan);background:rgba(53,217,255,.1);color:#c9f4ff}
+.tb-brief:hover{background:rgba(53,217,255,.2);color:#fff}
+.eq-card{border-color:var(--blue-line);background:linear-gradient(180deg,rgba(53,217,255,.05),rgba(17,38,59,.72))}
+.mcal-btn.pri{border-color:var(--cyan);background:rgba(53,217,255,.1);color:#c9f4ff}
+.prio-row .p-go{color:var(--cyan)}
+.hub-res .tg{color:var(--cyan);border-color:var(--blue-line)}
+.mod-card em,.hub-card em,.wiz-step .n{color:var(--cyan)}
+
+/* ── Command Center 기본(모바일·태블릿: 세로 스택) ── */
+.cc-grid{display:flex;flex-direction:column;gap:10px}
+.cc-rail{display:none}
+.cc-k{font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--cyan)}
+.cc-stage-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cc-stage-title{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cc-stage-title h2{font-size:15px;color:#fff;letter-spacing:-.01em}
+.cc-stage .z3-tabs{margin-left:auto}
+.cc-intel{display:block}
+.cc-intel-head{display:flex;align-items:center;gap:8px;padding:9px 11px;border-bottom:1px solid var(--line);cursor:pointer;list-style:none;user-select:none}
+.cc-intel-head::-webkit-details-marker{display:none}
+.cc-intel-head b{font-size:12.5px;color:#eaf4ff}
+.cc-intel-head em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--st-warn)}
+.cc-intel-head::after{content:'▾';font-size:10px;color:var(--dim2)}
+.cc-intel:not([open]) .cc-intel-head::after{content:'▸'}
+.cc-intel-scroll{padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.cc-mod{border:1px solid var(--line);border-radius:12px;background:rgba(8,19,33,.5);padding:8px 9px;min-width:0}
+.cc-mod-h{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.cc-mod-h b{font-size:12px;color:#eaf4ff}
+.cc-mod-h em{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--dim2);margin-left:auto}
+.dot{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block}
+.dot.crit{background:var(--st-crit);box-shadow:0 0 0 3px rgba(240,82,96,.18)}
+.dot.warn{background:var(--st-warn);box-shadow:0 0 0 3px rgba(244,183,75,.16)}
+.dot.ok{background:var(--st-normal);box-shadow:0 0 0 3px rgba(35,201,154,.16)}
+.dot.cyan{background:var(--cyan);box-shadow:0 0 0 3px rgba(53,217,255,.16)}
+.cc-mod .z3-insp{margin-top:0;border:0;background:transparent;padding:0}
+.cc-mod .prio-row{padding:7px 8px}
+.cc-timeline{display:flex;flex-direction:column;gap:10px}
+.cc-tl-block{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(17,38,59,.78),rgba(8,19,33,.94));padding:8px 10px;min-width:0}
+.cc-tl-h{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+.cc-tl-h b{font-size:12px;color:#fff}
+.cc-tl-h small{font-size:10px;color:var(--dim2)}
+.cc-tl-strip{display:flex;gap:6px;flex-wrap:wrap}
+.cc-timeline .cc-tl-strip{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:thin}
+.cc-timeline .cc-ev-chip,.cc-timeline .cc-gauge{flex:none}
+.cc-ev-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(17,38,59,.7);color:var(--dim);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:30px}
+.cc-ev-chip b{color:#eaf4ff;overflow:hidden;text-overflow:ellipsis}
+.cc-ev-chip .d{font-family:var(--mono);font-size:10px;color:var(--cyan)}
+.cc-gauge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(17,38,59,.7);font-size:11px;color:var(--dim);min-height:30px}
+.cc-gauge .g-nm{font-size:10.5px;color:var(--dim2)}
+.cc-gauge b{font-family:var(--mono);font-size:12px;color:#eaf4ff}
+.cc-gauge .g-u{font-size:9.5px;color:var(--dim2)}
+.cc-gauge i{display:block;width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.cc-gauge i em{display:block;height:100%;border-radius:99px;background:var(--cyan)}
+.cc-gauge.warn i em{background:var(--st-warn)} .cc-gauge.warn b{color:var(--st-warn)}
+.cc-gauge.crit i em{background:var(--st-crit)} .cc-gauge.crit b{color:var(--st-crit)}
+.cc-rail-brand{display:flex;flex-direction:column;gap:1px;padding:2px 4px 6px;border-bottom:1px solid var(--line)}
+.cc-rail-brand b{font-size:12.5px;letter-spacing:.06em;color:#fff}
+.cc-rail-nav{display:flex;flex-direction:column;gap:2px}
+.cc-grp{display:flex;align-items:center;gap:7px;width:100%;min-height:32px;padding:0 8px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--dim);font-size:12px;font-weight:750;text-align:left;cursor:pointer}
+.cc-grp:hover{background:rgba(53,217,255,.07);color:#fff}
+.cc-grp.on{background:rgba(53,217,255,.13);border-color:rgba(53,217,255,.45);color:#eafcff}
+.cc-grp .ic{width:16px;text-align:center;flex:none}
+.cc-grp .cr{margin-left:auto;font-size:9px;opacity:.7}
+.cc-sub{display:flex;flex-direction:column;gap:1px;padding:2px 0 4px 14px;border-left:1px solid var(--line);margin-left:16px}
+.cc-sub button{display:flex;align-items:center;gap:6px;min-height:27px;padding:0 6px;border-radius:7px;border:0;background:transparent;color:var(--dim);font-size:11.5px;font-weight:650;text-align:left;cursor:pointer}
+.cc-sub button:hover{background:rgba(53,217,255,.07);color:#fff}
+.cc-sub button.on{background:rgba(53,217,255,.14);color:#eafcff}
+.cc-rail-h{display:flex;align-items:baseline;gap:6px;margin-top:8px;padding:0 4px}
+.cc-rail-h span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--cyan);font-weight:800}
+.cc-rail-h b{font-size:11.5px;color:var(--dim)}
+.cc-rail-zones{display:flex;flex-direction:column;gap:2px}
+.cc-zone{display:flex;align-items:center;gap:6px;width:100%;min-height:27px;padding:0 8px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--dim);font-size:11.5px;font-weight:650;text-align:left;cursor:pointer}
+.cc-zone:hover{background:rgba(53,217,255,.07);color:#fff}
+.cc-zone i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--dim2));flex:none}
+.cc-zone span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-zone em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--dim2);white-space:nowrap}
+.cc-rail-foot{margin-top:auto;padding-top:6px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.cc-rail-btn{display:flex;align-items:center;gap:6px;min-height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:rgba(17,38,59,.6);color:var(--dim);font-size:11.5px;font-weight:700;cursor:pointer;text-align:left}
+.cc-rail-btn:hover{border-color:var(--cyan);color:#fff}
+.cc-intel .prio-row{border-left:3px solid var(--st-warn);background:rgba(244,183,75,.05)}
+.cc-intel .prio-row:first-child{border-left-color:var(--st-crit);background:rgba(240,82,96,.07)}
+.cc-intel .z3-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cc-intel .z3-row b{min-width:64px}
+.cc-intel .u3-panel{margin-top:0}
+@media(max-width:1279px){
+  .cc-status{order:0}
+  .cc-stage{order:1}
+  .cc-intel{order:2}
+  .cc-timeline{order:3}
+}
+/* 모바일(≤640px) 스테이지 안전 배치 — 3D 컨트롤을 캔버스 아래 한 줄로 내려 HUD 겹침 제거 */
+@media(max-width:640px){
+  .cc-stage .stage3d{display:flex;flex-direction:column}
+  .cc-stage .stage3d canvas{position:static;height:300px;width:100%;flex:none}
+  .cc-stage .stage3d .fb2d{height:300px}
+  .cc-stage .stage3d .hud{display:none}
+  .cc-stage .stage3d .hint3d{display:none}
+  .cc-stage .stage3d .ctl{position:static;display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px;justify-content:flex-start;max-width:none;background:rgba(6,15,32,.5);border-top:1px solid var(--line)}
+  .cc-stage .stage3d .badge3d{top:8px;bottom:auto;right:8px}
+}
+/* ── PC(1280px+) Command Center — Top Bar 8% · Left Rail 12% · Main Stage 48% · Right Intel 22% · Bottom Timeline 10% ── */
+@media(min-width:1280px){
+  body.ee-home .nav-wrap{display:none}
+  body.ee-home .view-wrap{max-width:1760px;padding:10px 14px 36px}
+  body.ee-home .tb-in,body.ee-home .topbar .nav-wrap{max-width:1760px}
+  .cc-grid{display:grid;grid-template-columns:176px minmax(0,1fr) 332px;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;height:calc(100vh - 88px);min-height:660px}
+  .cc-rail{display:flex;flex-direction:column;gap:6px;grid-column:1;grid-row:1 / -1;min-height:0;overflow-y:auto;padding:10px 9px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(17,38,59,.92),rgba(8,19,33,.96))}
+  .cc-status{grid-column:2 / -1;grid-row:1}
+  .cc-stage{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(17,38,59,.7),rgba(8,19,33,.92));padding:8px 10px 6px}
+  .cc-stage .stage3d{flex:1 1 auto;min-height:260px}
+  .cc-stage .stage3d canvas{position:absolute;inset:0;width:100%;height:100%}
+  .cc-stage .stage3d .fb2d{height:100%}
+  .cc-stage .ee3d-grade-note{margin-top:0}
+  .cc-intel{grid-column:3;grid-row:2;display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(17,38,59,.92),rgba(8,19,33,.96));overflow:hidden}
+  .cc-intel .cc-intel-scroll{flex:1 1 auto;min-height:0;overflow-y:auto}
+  .cc-timeline{grid-column:2 / -1;grid-row:3;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px}
+  .cc-timeline .kpis{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .cc-timeline .kpi{padding:6px 8px;border-radius:10px}
+  .cc-timeline .kpi b{font-size:17px}
+  .cc-timeline .kpi span{font-size:10px;margin-top:0;line-height:1.25}
+  .cc-timeline .kpi em{display:none}
+  .cc-timeline .kpi.kpi-btn::after{top:5px;right:7px;font-size:10px}
+  .cc-timeline .cc-tl-ev{display:flex;flex-direction:column;min-width:0}
+  .cc-timeline .cc-tl-ev .cc-tl-strip{flex:1 1 auto;align-items:center}
+  /* 스테이지 내부 HUD 정리 — 상단 2칩(코어 · L3) + 하단 컨트롤 바 */
+  .cc-stage .stage3d .hud{left:10px;top:10px;max-width:calc(100% - 20px);gap:4px}
+  .cc-stage .stage3d .hud .chip:nth-child(n+2):nth-child(-n+5){display:none}
+  .cc-stage .stage3d .hint3d{display:none}
+  .cc-stage .stage3d .ctl{top:auto;bottom:8px;left:10px;right:auto;justify-content:flex-start;max-width:calc(100% - 20px)}
+  .cc-stage .stage3d .badge3d{bottom:8px;right:10px}
+  /* 우측 인텔리전스 — 알람 행 컴팩트(인스펙터가 바로 보이도록) */
+  .cc-intel .prio-row{padding:6px 8px;gap:7px;min-height:0}
+  .cc-intel .prio-row .p-ic{width:22px;height:22px;font-size:12px}
+  .cc-intel .prio-row .p-tx b{font-size:11.5px;line-height:1.3}
+  .cc-intel .prio-row .p-tx span{font-size:10px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+  .cc-intel .prio-row .p-go{font-size:10.5px}
+}
+</style>
 </head>
 <body class="locked">
 <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen">
@@ -1075,6 +1253,7 @@ function render(){
   if(window.__EE_AFTER && window.__EE_AFTER[STATE.view]) { try { window.__EE_AFTER[STATE.view](); } catch(e){ console.warn('after', e); } }
   window.__EE_RENDERED_VIEW = STATE.view;
   window.__EE_STATE = STATE;
+  try { document.body.classList.toggle('ee-home', STATE.view === 'home'); } catch (eCC) {}
   eePush();
 }
 window.__EE = { D:D, STATE:STATE, LS:LS, VIEWS:VIEWS, NAV_GROUPS:NAV_GROUPS, $:$, $$:$$, esc:esc, fmt:fmt, num:num, pad:pad, lget:lget, lset:lset, toast:toast, openModal:openModal, closeModal:closeModal, closeModalRaw:closeModalRaw, render:render, data:data, WORK_STATUS:WORK_STATUS, CAPA_STATUS:CAPA_STATUS, SAFETY_RULES:SAFETY_RULES, LOTO_STEPS:LOTO_STEPS, todayStr:todayStr, nextId:nextId, nextWorkId:nextWorkId, BASE_JSON:BASE_JSON, sha256:sha256HexSync, LOCK_HASH:LOCK_HASH, LOCK_SESSION_KEY:LOCK_SESSION_KEY };
@@ -1665,6 +1844,102 @@ ACTS['month-day'] = function(el, arg){
   EE.openModal('📅 ' + p.y + '년 ' + p.m + '월 ' + p.d + '일 (' + wd + ') 일정', h);
 };
 
+/* ═══════════════════════ Command Center (2026-12-30) — PC 1순위 관제 레이아웃 ═══════════════════════ */
+function ccZoneStatus(zid){
+  try {
+    var t = data.gasTotals(), es = D.equipStats || {}, chem = D.chem || [];
+    if (zid === 'w1' || zid === 'slc') {
+      var bn = zid === 'w1' ? 'W1동' : 'SLC동';
+      var rows = data.gasRows(bn); var cyl = 0, det = 0;
+      rows.forEach(function(r){ cyl += r.cylN; det += r.cylDet; });
+      if (cyl > 0 && det === 0) return { c:'var(--st-crit)', s:'감지0', t: bn + ' 단독용기 ' + cyl + ' · 감지기 0' };
+      return { c:'var(--st-normal)', s:'정상', t: bn + ' 봄베 ' + cyl + ' · 감지 ' + det };
+    }
+    if (zid === 'ww') {
+      var g = (es.gap8 || []).length, st = (es.stale || []).length;
+      return { c: g ? 'var(--st-warn)' : 'var(--st-normal)', s:'공백' + g + '·미점검' + st, t:'점검공백 ' + g + '대 · 12개월↑ 미점검 ' + st + '대' };
+    }
+    if (zid === 'tank') {
+      var low = chem.filter(function(c){ return Number(c.level_pct) < 25; });
+      return { c: low.length ? 'var(--st-crit)' : 'var(--st-normal)', s:'25%↓' + low.length + '기', t: low.length ? low.map(function(c){ return c.name + ' ' + c.level_pct + '%'; }).join(' · ') : '약품 잔량 25% 이상' };
+    }
+    if (zid === 'gaschem') {
+      return { c:(t.cylN > 0 && t.cylDet === 0) ? 'var(--st-crit)' : 'var(--st-normal)', s:'봄베' + t.cylN + '/감지' + t.cylDet, t:'봄베 ' + t.cylN + '개 · 감지기 ' + t.cylDet + ' · 캐비닛 ' + t.cabN + ' · 감지 ' + t.cabDet };
+    }
+    if (zid === 'chem') {
+      var cnt = ((window.SE_EE_DP2 || {}).chem || []).length;
+      return { c:'var(--cyan)', s:'목록' + (cnt || '—'), t:'화학물질 목록 ' + (cnt || '—') + '종' };
+    }
+    return { c:'var(--dim2)', s:'', t:'' };
+  } catch (e) { return { c:'var(--dim2)', s:'', t:'' }; }
+}
+function ccViewDef(id){ var a = EE.VIEWS || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+function ccGroupOf(viewId){ var g = EE.NAV_GROUPS || []; for (var i = 0; i < g.length; i++) if (g[i].views.indexOf(viewId) >= 0) return g[i]; return g[0]; }
+function ccRailHtml(){
+  var cur = S.view, grp = ccGroupOf(cur);
+  var h = '<aside class="cc-rail" data-testid="cc-rail" aria-label="Command Center 기능 메뉴">';
+  h += '<div class="cc-rail-brand"><span class="cc-k">E-ENGINE</span><b>CONTROL MENU</b></div>';
+  h += '<nav class="cc-rail-nav" aria-label="기능 메뉴">';
+  (EE.NAV_GROUPS || []).forEach(function(g){
+    var on = (g.id === grp.id), single = (g.views.length === 1);
+    h += '<button type="button" class="cc-grp' + (on ? ' on' : '') + '" data-act="nav-grp" data-arg="' + g.id + '" data-testid="cc-grp-' + g.id + '"><span class="ic" aria-hidden="true">' + esc(g.ico) + '</span><span class="lb">' + esc(g.label) + '</span>' + (single ? '' : '<span class="cr" aria-hidden="true">' + (on ? '▾' : '▸') + '</span>') + '</button>';
+    if (g.views.length > 1 && on) {
+      h += '<div class="cc-sub">' + g.views.map(function(vid){
+        var v = ccViewDef(vid); if (!v) return '';
+        return '<button type="button" class="' + (cur === v.id ? 'on' : '') + '" data-act="nav" data-arg="' + v.id + '" data-testid="cc-sub-' + v.id + '"><span aria-hidden="true">' + esc(v.ico) + '</span>' + esc(v.label) + '</button>';
+      }).join('') + '</div>';
+    }
+  });
+  h += '</nav>';
+  h += '<div class="cc-rail-h"><span>ZONE FOCUS</span><b>구역 이동</b></div>';
+  var ccShort = { w1:'W1동', slc:'SLC동', ww:'폐수', tank:'약품탱크', gaschem:'가스·질소', chem:'화학물질' };
+  h += '<div class="cc-rail-zones">' + (__UI.ZONE_TABS || []).filter(function(z){ return z.id !== 'all'; }).map(function(z){
+    var st = ccZoneStatus(z.id);
+    return '<button type="button" class="cc-zone" data-act="ee3d-focus" data-arg="' + z.id + '" data-testid="cc-zone-' + z.id + '" title="' + esc(z.label + ' — ' + st.t) + '"><i style="--c:' + st.c + '"></i><span>' + esc(ccShort[z.id] || z.label) + '</span><em>' + esc(st.s) + '</em></button>';
+  }).join('') + '</div>';
+  h += '<div class="cc-rail-foot">'
+    + '<button type="button" class="cc-rail-btn" data-act="nav" data-arg="brief" data-testid="cc-rail-brief"><span aria-hidden="true">🎯</span>현황 브리핑</button>'
+    + '<button type="button" class="cc-rail-btn" data-act="nav" data-arg="upload" data-testid="cc-rail-upload"><span aria-hidden="true">📤</span>통합 업로드</button>'
+    + '<button type="button" class="cc-rail-btn" data-act="sys-open" data-testid="cc-rail-sys"><span aria-hidden="true">🛡</span>시스템 센터</button>'
+    + '</div>';
+  h += '</aside>';
+  return h;
+}
+function ccSeriesLatest(tag){ try { var s = (D.log && D.log.seriesLatest) || {}; var v = s[tag]; return (v && isFinite(Number(v[1]))) ? { at:String(v[0] || ''), v:Number(v[1]) } : null; } catch (e) { return null; } }
+function ccTimelineEventsHtml(){
+  var out = [];
+  /* 다가오는 일정 — 실험실 공사·정비 / CAPA 기한 / ONE WORK (실데이터) */
+  var td = EE.todayStr();
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1;
+  var evs = [];
+  try {
+    evs = mEvents(y, m).filter(function(ev){ return ev.spanEnd >= td; });
+    if (evs.length < 3) {
+      var ny = (m === 12) ? y + 1 : y, nm = (m === 12) ? 1 : m + 1;
+      evs = evs.concat(mEvents(ny, nm).filter(function(ev){ return ev.spanEnd >= td; }));
+    }
+  } catch (e) { evs = []; }
+  evs.sort(function(a, b){ return a.spanStart < b.spanStart ? -1 : (a.spanStart > b.spanStart ? 1 : 0); });
+  evs.slice(0, 3).forEach(function(ev){
+    var ic = ev.kind === 'lab' ? '🧪' : (ev.kind === 'capa' ? '📈' : '🧩');
+    var tt = String(ev.title || ''); if (tt.length > 22) tt = tt.slice(0, 21) + '…';
+    out.push('<button type="button" class="cc-ev-chip" data-act="' + esc(ev.act) + '" data-arg="' + esc(ev.id) + '" data-testid="cc-ev-' + esc(ev.kind) + '"><span class="d">' + esc(String(ev.spanStart).slice(5)) + '</span><span aria-hidden="true">' + ic + '</span><b>' + esc(tt) + '</b><span class="chip ' + mChipCls(ev) + '">' + esc(ev.status || '—') + '</span></button>');
+  });
+  /* 실측 스냅샷 — IWAP 운영일지 최신 수신값(가짜 추세·임의 수치 없음) */
+  var phLim = (D.wq && D.wq.limits && D.wq.limits.pH) || { lo:5.8, hi:8.6 };
+  var gauges = [];
+  var ph = ccSeriesLatest('AT-1402'), inFt = ccSeriesLatest('FT-1101'), outFt = ccSeriesLatest('FT-1401'), lt = ccSeriesLatest('LT-1101'), lt2 = ccSeriesLatest('LT-1702');
+  if (ph) gauges.push({ tag:'AT-1402', nm:'방류 pH', v:ph.v, u:'pH', dec:2, max:9, cls:(ph.v < phLim.lo || ph.v > phLim.hi) ? 'crit' : ((Math.abs(ph.v - (phLim.lo + phLim.hi) / 2) > 0.9) ? 'warn' : '') });
+  if (inFt) gauges.push({ tag:'FT-1101', nm:'유입 유량', v:inFt.v, u:'m³/h', dec:1, max:60, cls:(inFt.v > 52 ? 'crit' : (inFt.v > 40 ? 'warn' : '')) });
+  if (outFt) gauges.push({ tag:'FT-1401', nm:'방류 유량', v:outFt.v, u:'m³/h', dec:1, max:60, cls:(outFt.v > 52 ? 'crit' : (outFt.v > 40 ? 'warn' : '')) });
+  if (lt) gauges.push({ tag:'LT-1101', nm:'집수조 수위', v:lt.v, u:'%', dec:1, max:100, cls:(lt.v < 20 ? 'warn' : '') });
+  if (lt2) gauges.push({ tag:'LT-1702', nm:'가성소다', v:lt2.v, u:'%', dec:1, max:100, cls:(lt2.v < 25 ? 'crit' : (lt2.v < 40 ? 'warn' : '')) });
+  gauges.forEach(function(g){
+    var pct = Math.max(3, Math.min(100, Math.round(g.v / g.max * 100)));
+    out.push('<span class="cc-gauge ' + g.cls + '" data-testid="cc-gauge-' + esc(g.tag) + '" title="' + esc(g.tag + ' · 실측 스냅샷 ' + ((D.log && D.log.snapshot) || '')) + '"><span class="g-nm">' + esc(g.nm) + '</span><b>' + Number(g.v).toFixed(g.dec) + '</b><span class="g-u">' + esc(g.u) + '</span><i><em style="width:' + pct + '%"></em></i></span>');
+  });
+  return out.join('');
+}
 function homeView(){
   var t = data.gasTotals();
   var mc = D.meta || {};
@@ -1678,9 +1953,16 @@ function homeView(){
   var alerts = homeAlerts();
   var envOp = envOpCardData();
   var h = '';
+  var zk = S.z3 || 'all';
 
-  /* ── 0. 축약 사업장 헤더 (ChatGPT 협의: 히어로 → 간결한 현황 헤더) ── */
-  h += '<section class="hero-slim" data-testid="home-hero">'
+  /* ═══ 0. COMMAND CENTER GRID — 좌측 레일 · 상단 상태 스트립 · 메인 스테이지(3D) · 우측 인텔리전스 · 하단 타임라인 ═══ */
+  h += '<div class="cc-grid" data-testid="cc-grid">';
+
+  /* 0-0. 좌측 레일 — 기능 메뉴 · 구역 빠른 이동 (PC 1280px+) */
+  h += ccRailHtml();
+
+  /* 0-1. 상단 상태 스트립 (사업장 · 상태 요약) */
+  h += '<section class="hero-slim cc-status" data-testid="home-hero">'
     + '<span class="hs-sym" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" focusable="false"><path d="M12 2.6 20.4 7.3v9.4L12 21.4 3.6 16.7V7.3L12 2.6Z" stroke="#7fd0ff" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.2v9.6M8.2 9.4l7.6 5.2M15.8 9.4l-7.6 5.2" stroke="#7fd0ff" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="#7fd0ff"/></svg></span>'
     + '<div class="hs-main"><b>E-ENGINE — 마곡 토탈 엔진</b><span>MAGOK DP2 · 3D 관제 · 환경 운영 · 안전·작업 · 실험실 공사정비</span></div>'
     + '<div class="hs-chips"><span class="chip y">MAGOK DP2</span><span class="chip">위험성평가 ' + fmt(mc.hazards) + '</span><span class="chip">설비 ' + fmt((D.equip37 || []).length) + ' / ' + fmt(mc.ext74 || (D.equipExt74 || []).length) + '</span><span class="chip r">감지기 ' + fmt(t.cylDet) + ' · 봄베 ' + fmt(t.cylN) + '</span><span class="chip g">Advisory Only</span></div>'
@@ -1688,12 +1970,12 @@ function homeView(){
     + '<button class="btn sm gh" type="button" data-act="nav" data-arg="upload" data-testid="hero-upload">📤 통합 업로드</button></div>'
     + '</section>';
 
-  /* ── 04 공간 통합 관제 — 3D 마곡 토탈 뷰(최상단 유지) + 바로 아래 층별 도면 ── */
-  var zk = S.z3 || 'all';
-  h += '<div class="sec-h" id="sec3d"><h2>🧊 3D 마곡 토탈 뷰</h2><span class="line"></span><span class="hint">구역 탭 또는 건물·설비 클릭 → 카메라 부드럽게 이동 · 드래그 회전 · 휠/핀치 확대 · 더블클릭 초기화</span></div>';
+  /* 0-2. 메인 스테이지 — 3D 마곡 토탈 뷰 */
+  h += '<section class="cc-stage" id="sec3d" data-testid="cc-stage">';
+  h += '<div class="cc-stage-top"><div class="cc-stage-title"><span class="cc-k">MAIN STAGE · 3D PROCESS TWIN</span><h2>🧊 3D 마곡 토탈 뷰</h2></div>';
   h += '<div class="z3-tabs" role="tablist" aria-label="3D 구역 포커스">' + __UI.ZONE_TABS.map(function(z){
       return '<button type="button" role="tab" class="z3-tab'+(zk===z.id?' on':'')+'" data-act="ee3d-focus" data-arg="'+z.id+'" aria-selected="'+(zk===z.id?'true':'false')+'" aria-pressed="'+(zk===z.id?'true':'false')+'" data-testid="z3-tab-'+z.id+'">'+esc(z.label)+'</button>';
-    }).join('') + '</div>';
+    }).join('') + '</div></div>';
   h += '<div class="stage3d" id="stage3d">'
     + '<canvas id="ee3dCanvas" tabindex="0" aria-label="E-ENGINE 3D 마곡 토탈 뷰 — 드래그 회전, 휠 확대, 건물·설비 클릭 시 구역 포커스"></canvas>'
     + '<canvas class="fb2d" id="ee3dFb" aria-label="2D 대체 화면"></canvas>'
@@ -1702,16 +1984,29 @@ function homeView(){
     + '<div class="hint3d" id="ee3dHint">구역 탭 · <b>W1동</b>·<b>SLC동</b>·<b>폐수</b>·<b>가스·화학</b>·<b>설비</b> 클릭 → 카메라 포커스 + 아래 <b>설비/구역 인스펙터</b>에 실데이터 표시 · 상태 링: <b style="color:#22e58a">정상</b>/<b style="color:#ffd23f">주의</b>/<b style="color:#ff4a5c">위험</b>/<b style="color:#8498bd">미확인</b></div>'
     + '<div class="badge3d" id="ee3dBadge">3D · Three.js</div>'
     + '</div>';
-  /* ── 층별 도면(2D CAD) — 3D 마곡 토탈 뷰 바로 아래 (대표님 지시) ── */
   h += '<div class="ee3d-grade-note" data-testid="ee3d-grade-note">본 화면은 운영정보 이해를 위한 시각화 모델입니다. 별도 표기된 실측 자료가 없는 형상과 배치는 개략 표현이며, 실제 치수·시공 위치·배관 경로를 보증하지 않습니다.</div>';
-  h += '<div class="flr-embed" id="flrEmbed" data-testid="flr-embed">' + ((__UI.flrBlockHtml) ? __UI.flrBlockHtml(S.flr || '6F', { embedded: true }) : '') + '</div>';
-  /* 설비 단위 상태 매핑 18칩 — ChatGPT 협의: 기본 접힘(누르면 펼침) */
+  h += '</section>';
+
+  /* 0-3. 우측 인텔리전스 — 우선 알람 · 구역/설비 인스펙터 · AI 분석 · 설비 단위 상태 */
+  h += '<details class="cc-intel" id="ccIntel" open data-testid="cc-intel">'
+    + '<summary class="cc-intel-head"><span class="cc-k">INTELLIGENCE</span><b>알람 · 인스펙터 · AI</b><em>' + alerts.length + ' ALERTS</em></summary>'
+    + '<div class="cc-intel-scroll">';
+  h += '<div class="cc-mod"><div class="cc-mod-h"><span class="dot crit" aria-hidden="true"></span><b>우선 알람</b><em>' + alerts.length + '건 · ISA-101 우선 배치</em></div>'
+  h += '<div class="prio-list mt6" data-testid="home-alerts">' + alerts.map(function(a){
+      return '<button type="button" class="prio-row" data-act="home-alert-open" data-arg="' + a.id + '" data-testid="home-alert-' + a.id + '"><span class="p-ic">' + a.ico + '</span><span class="p-tx"><b>' + esc(a.title) + '</b><span>' + esc(a.short) + '</span></span><span class="p-go">상세 →</span></button>';
+    }).join('') + '</div></div>';
+  h += '<div class="cc-mod"><div class="cc-mod-h"><span class="dot cyan" aria-hidden="true"></span><b>구역 · 설비 인스펙터</b><em>구역 탭 · 3D 클릭 연동</em></div>'
+  h += '<div class="z3-insp" id="ee3dInspector" data-testid="z3-inspector" aria-live="polite">' + ((S.u3sel && __UI.eeUnitInspectorHtml) ? __UI.eeUnitInspectorHtml(S.u3sel) : __UI.zoneInspectorHtml(zk)) + '</div></div>';
+  h += '<div class="cc-mod"><div class="cc-mod-h"><span class="dot ok" aria-hidden="true"></span><b>AI 분석 · 데이터 구분</b><em>Advisory Only</em></div>'
+    + '<div class="z3-dsplit" id="ee3dDataSplit" data-testid="ee3d-datasplit">' + (__UI.eeDataSplitHtml ? __UI.eeDataSplitHtml() : '') + '</div>'
+    + '<div class="row mt6"><button type="button" class="btn xs gh" data-act="nav" data-arg="brief" data-testid="ai-go-brief">🎯 현황 브리핑 →</button><button type="button" class="btn xs gh" data-act="nav" data-arg="ww" data-testid="ai-go-ww">💧 폐수 상세 →</button></div></div>';
   h += '<div class="u3-panel" id="ee3dUnits" data-testid="ee3d-units">' + (__UI.eeUnitsToggleHtml ? __UI.eeUnitsToggleHtml(S.u3open) : '')
     + '<div id="ee3dUnitsBody"' + (S.u3open ? '' : ' hidden') + '>' + (__UI.eeUnitsStripHtml ? __UI.eeUnitsStripHtml() : '') + '</div></div>';
-  h += '<div class="z3-insp" id="ee3dInspector" data-testid="z3-inspector" aria-live="polite">' + ((S.u3sel && __UI.eeUnitInspectorHtml) ? __UI.eeUnitInspectorHtml(S.u3sel) : __UI.zoneInspectorHtml(zk)) + '</div>';
+  h += '</div></details>';
 
-  /* ── 01 통합 현황 브리핑 — 핵심 KPI 6 + 주요 경보 ── */
-  h += '<div class="sec-h jt" id="secKpi"><h2>📊 통합 현황 브리핑</h2><span class="line"></span><span class="hint">핵심 KPI 6 — 누르면 해당 모듈 · 경보는 상세 모달</span></div>';
+  /* 0-4. 하단 타임라인 — 실시간 KPI · 이벤트/추세 스냅샷 */
+  h += '<div class="cc-timeline" data-testid="cc-timeline">'
+    + '<div class="cc-tl-block cc-tl-kpi" id="secKpi"><div class="cc-tl-h"><b>실시간 KPI</b><small>현재값 스냅샷 · 누르면 해당 모듈로 이동</small></div>'
   h += '<div class="kpis">'
     + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="risk" data-testid="kpi-risk-hazards"><b class="y">' + fmt(grade[2] + grade[3]) + '</b><span>고위험(10↑) 항목</span><em>전체 ' + fmt(mc.hazards) + ' · 평균 ' + esc(mc.avg) + '점</em></button>'
     + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="ww" data-testid="kpi-ww-equip"><b>' + fmt((D.equip37 || []).length) + ' <small style="font-size:13px;color:var(--dim)">/ ' + fmt(mc.ext74 || (D.equipExt74 || []).length) + '</small></b><span>폐수 설비(회전 / 운영)</span><em>점검공백 ' + (es.gap8 || []).length + ' · 미점검 ' + (es.stale || []).length + ' · 이력 ' + fmt(es.records) + '</em></button>'
@@ -1720,9 +2015,16 @@ function homeView(){
     + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="labwork" data-testid="kpi-lab-active"><b class="' + (labStats.delayed ? 'r' : (labStats.active ? 'y' : '')) + '">' + fmt(labStats.active + labStats.delayed) + '</b><span>실험실 공사·정비 진행+지연</span><em>진행 ' + labStats.active + ' · 지연 ' + labStats.delayed + ' · 예정 ' + labStats.upcoming + ' · 완료 ' + labStats.done + '</em></button>'
     + '<button type="button" class="kpi kpi-btn" data-act="nav" data-arg="ww" data-testid="kpi-ww-wq"><b>' + fmt(wq.rows) + '</b><span>자가측정 기록</span><em>최신 ' + esc(wq.lastDate) + ' · TOC ' + esc(last.TOC ? last.TOC.v : '—') + '/75</em></button>'
     + '</div>';
-  h += '<div class="prio-list mt6" data-testid="home-alerts">' + alerts.map(function(a){
-      return '<button type="button" class="prio-row" data-act="home-alert-open" data-arg="' + a.id + '" data-testid="home-alert-' + a.id + '"><span class="p-ic">' + a.ico + '</span><span class="p-tx"><b>' + esc(a.title) + '</b><span>' + esc(a.short) + '</span></span><span class="p-go">상세 →</span></button>';
-    }).join('') + '</div>';
+  h += '</div>'
+    + '<div class="cc-tl-block cc-tl-ev"><div class="cc-tl-h"><b>이벤트 · 추세 스냅샷</b><small>일정 + 실측 최신 수신값 (' + esc(lg.snapshot || '—') + ')</small></div>'
+    + '<div class="cc-tl-strip" data-testid="cc-events">' + ccTimelineEventsHtml() + '</div></div>'
+    + '</div>';
+
+  h += '</div>'; /* end cc-grid */
+
+  /* ═══ 1. 층별 도면(2D CAD) — Command Center 아래 상세 섹션 ═══ */
+  h += '<div class="sec-h jt" id="secFloor" style="margin-top:18px"><h2>🏢 층별 도면 (2D CAD)</h2><span class="line"></span><span class="hint">3D 토탈 뷰 아래 상세 — 층 선택 · 레이어 강조 · 실 클릭 상세</span></div>';
+  h += '<div class="flr-embed" id="flrEmbed" data-testid="flr-embed">' + ((__UI.flrBlockHtml) ? __UI.flrBlockHtml(S.flr || '6F', { embedded: true }) : '') + '</div>';
 
   /* ── 02 우선 조치 및 일정 ── */
   var lotoDone = 0; myWorks.forEach(function(w){ var c = lotoSt[w.id]; if (c && c.done && EE.LOTO_STEPS.every(function(_, i){ return c.done[i]; })) lotoDone++; });
@@ -1756,11 +2058,6 @@ function homeView(){
   h += '<div class="sec-h jt" id="secSearch"><h2>🔎 설비 · 물질 통합 검색</h2><span class="line"></span><span class="hint">설비 바로찾기(장비 TAG·호실) + 통합 빠른 검색(작업·교육·약품·가스·위험분류)</span></div>';
   if (window.EE_EQ_SEARCH_HTML) h += window.EE_EQ_SEARCH_HTML();
   h += '<div class="card mt6" data-testid="hub-quick-search"><div class="hub-search"><input id="hubQ" class="field" type="search" placeholder="예: 탈수기 · 가스캐비닛 · 황산 · 추락 · G-1101" aria-label="통합 빠른 검색" value="' + esc(S.hubQ || '') + '"><button class="btn gh" type="button" data-act="hub-q-clear">초기화</button></div><div class="hub-res" id="hubRes" data-testid="hub-res">' + hubResultsHtml(S.hubQ || '') + '</div></div>';
-
-  /* ── 07 AI 분석 · 운영 브리핑 (데이터 구분 3카드) ── */
-  h += '<div class="sec-h jt" id="secAi"><h2>🤖 AI 분석 · 운영 브리핑</h2><span class="line"></span><span class="hint">현재값 스냅샷 · 누적 기간 합계 · AI 분석 근거를 구분 — 브리핑 모드에서 보고용 요약</span></div>';
-  h += '<div class="z3-dsplit" id="ee3dDataSplit" data-testid="ee3d-datasplit">' + (__UI.eeDataSplitHtml ? __UI.eeDataSplitHtml() : '') + '</div>';
-  h += '<div class="row mt6"><button type="button" class="btn sm gh" data-act="nav" data-arg="brief" data-testid="ai-go-brief">🎯 현황 브리핑 열기 →</button><button type="button" class="btn sm gh" data-act="nav" data-arg="ww" data-testid="ai-go-ww">💧 폐수 상세 →</button></div>';
 
   /* ── 08 작업 안전 통제 (5단계 위저드 이동) ── */
   var wsCount = function(st){ return myWorks.filter(function(w){ return w.status === st; }).length; };
@@ -3839,7 +4136,8 @@ function init3D(){
     inspector: function(){ return SITE.inspector(zkey()); }
   };
 }
-window.__EE_AFTER.home = function(){ try{ init3D(); }catch(e){ console.warn('3D init', e); try{ var st = document.getElementById('stage3d'); if(st) st.classList.add('fallback'); var b = document.getElementById('ee3dBadge'); if(b) b.textContent = '2D 대체 화면'; }catch(e2){} } try{ dp2InitCad(); }catch(e3){ console.warn('flr cad', e3); } };
+function ccHomeAfter(){ try { var d = document.getElementById('ccIntel'); if (d) d.open = (window.innerWidth >= 1280); } catch (e) {} }
+window.__EE_AFTER.home = function(){ try{ init3D(); }catch(e){ console.warn('3D init', e); try{ var st = document.getElementById('stage3d'); if(st) st.classList.add('fallback'); var b = document.getElementById('ee3dBadge'); if(b) b.textContent = '2D 대체 화면'; }catch(e2){} } try{ dp2InitCad(); }catch(e3){ console.warn('flr cad', e3); } try{ ccHomeAfter(); }catch(e4){} };
 ACTS['ee3d-view'] = function(){ if(window.__EE_3D){ window.__EE_3D.toggle(); if(window.__EE_3D.is2d && window.__EE_3D.is2d()) refreshZoneUI(S.z3 || 'all'); } };
 ACTS['ee3d-reset'] = function(){ var s = ee3dSite(); if(T3 && s){ T3.goal = s.focus((S.z3 && s.zones[S.z3]) ? S.z3 : 'all', T3.camera.aspect); } };
 ACTS['ee3d-spin'] = function(el){ if(T3){ T3.spin = !T3.spin; el.setAttribute('aria-pressed', T3.spin ? 'true' : 'false'); el.textContent = T3.spin ? '■ 정지' : '↻ 회전'; } };

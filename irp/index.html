@@ -1746,6 +1746,365 @@ body.focus3d-on{overflow:hidden}
   .deck-meta { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
 }
 </style>
+<style id="irp-forest-hmi-css">
+/* =====================================================================
+   IRP · DEEP FOREST & TEAL HMI (2026-12-31, IMAGE UI/UX 고도화)
+   - 딥 포레스트 & 틸 팔레트 통일 (#071412 / #0D211E / #34D399)
+   - 정상 #23C99A · 주의 #F4B74B · 위험 #F05260
+   - 통합 안전 관제 / BowTie / 현장 작업(TBM) / AI 분석 / 조치 보드
+   ===================================================================== */
+:root{
+  --bg:#071412; --bg2:#0a1b18; --panel:#0d211e; --panel2:#112a26; --panel3:#16342f;
+  --line:#1d453e; --line2:#2a5c54; --ink:#e6f4ef; --dim:#93b4ab; --dim2:#6d9188;
+  --blue:#34d399; --blue-d:#1fa97a; --blue-bg:rgba(52,211,153,.14);
+  --orange:#f4b74b; --orange-d:#c98f22; --orange-bg:rgba(244,183,75,.14);
+  --green:#23c99a; --green-bg:rgba(35,201,154,.15);
+  --yellow:#f4b74b; --yellow-bg:rgba(244,183,75,.14);
+  --vhigh:#f05260; --vhigh-bg:rgba(240,82,96,.16);
+  --ok:#23c99a; --warn:#f4b74b; --bad:#f05260;
+  --top:rgba(7,20,18,.92); --sel:rgba(52,211,153,.10);
+  --shadow:0 12px 32px rgba(0,8,6,.5);
+  --hmi-teal:#23c99a; --hmi-acc:#34d399; --hmi-amber:#f4b74b; --hmi-red:#f05260;
+  --hmi-line:rgba(52,211,153,.22); --hmi-glow:rgba(52,211,153,.28);
+}
+html[data-theme="light"]{
+  --bg:#eef6f2; --bg2:#e4f0ea; --panel:#ffffff; --panel2:#f1f8f4; --panel3:#e3efe9;
+  --line:#c9ded5; --line2:#a9c8bb; --ink:#0b241e; --dim:#3f5f56; --dim2:#547268;
+  --blue:#0f7a5a; --blue-d:#0b5f46; --blue-bg:rgba(15,122,90,.10);
+  --orange:#9a6a05; --orange-d:#7d5504; --orange-bg:rgba(196,137,13,.12);
+  --green:#0e7a5a; --green-bg:rgba(14,122,90,.11);
+  --yellow:#9a6a05; --yellow-bg:rgba(154,106,5,.13);
+  --vhigh:#c02b3a; --vhigh-bg:rgba(192,43,58,.11);
+  --ok:#0e7a5a; --warn:#9a6a05; --bad:#c02b3a;
+  --top:rgba(255,255,255,.95); --sel:rgba(15,122,90,.07);
+  --shadow:0 8px 24px rgba(10,40,30,.10);
+  --hmi-line:rgba(15,122,90,.22); --hmi-glow:rgba(15,122,90,.18);
+}
+body{
+  background-image:radial-gradient(1100px 520px at 8% -10%,rgba(52,211,153,.16),transparent 70%),
+    radial-gradient(900px 480px at 100% 0%,rgba(35,201,154,.09),transparent 70%);
+  background-attachment:fixed;
+}
+html[data-theme="light"] body{background-image:radial-gradient(1000px 480px at 8% -10%,rgba(15,122,90,.09),transparent 70%);}
+.brand .shield{background:linear-gradient(160deg,#34d399,#0a3b2e 78%);box-shadow:0 4px 14px rgba(52,211,153,.32);}
+html[data-theme="light"] .brand .shield{background:linear-gradient(160deg,#12a578,#0a4a38 78%);}
+.btn.pri{box-shadow:0 3px 12px rgba(52,211,153,.26);}
+.topbar{border-bottom-color:var(--line);}
+.side{border-right-color:var(--line);}
+.deck{background:linear-gradient(180deg,rgba(13,33,30,.96),rgba(8,24,21,.96));border-color:var(--hmi-line);}
+html[data-theme="light"] .deck{background:var(--panel);}
+.kpi::after{background:linear-gradient(90deg,var(--hmi-acc),var(--hmi-teal));}
+
+/* ---------- 공통 HMI ---------- */
+.hmi-wrap{max-width:1560px;margin:0 auto;min-width:0}
+.hmi-wrap *{min-width:0}
+.hmi-head{
+  position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;
+  padding:16px 18px;border-radius:16px;margin-bottom:12px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(13,33,30,.98) 0%,rgba(7,20,18,.98) 55%,rgba(10,40,34,.98) 100%);
+  border:1px solid var(--hmi-line);box-shadow:0 14px 36px rgba(0,6,4,.45),inset 0 1px 0 rgba(52,211,153,.14);
+}
+.hmi-head::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0,rgba(52,211,153,.05) 50%,transparent 100%),
+  repeating-linear-gradient(0deg,rgba(52,211,153,.045) 0 1px,transparent 1px 4px);opacity:.55}
+html[data-theme="light"] .hmi-head{background:linear-gradient(135deg,#ffffff,#eef7f3 60%,#e2f1ea);box-shadow:0 10px 26px rgba(10,40,30,.10)}
+.hmi-brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.hmi-logo{font-family:var(--cond);font-size:40px;font-weight:800;letter-spacing:.06em;line-height:1;
+  background:linear-gradient(180deg,#8ff5d4,#23c99a 55%,#0f8f68);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(52,211,153,.35));}
+.hmi-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--hmi-acc);text-transform:uppercase}
+.hmi-head h1{font-size:22px;line-height:1.2;margin-top:2px;color:var(--ink)}
+.hmi-sub{font-size:11.5px;color:var(--dim);margin-top:3px;word-break:keep-all}
+.hmi-clock{position:relative;z-index:1;text-align:right;font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.5}
+.hmi-clock b{display:block;font-size:20px;color:var(--ink);letter-spacing:.04em}
+.hmi-clock .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hmi-teal);margin-right:5px;box-shadow:0 0 8px var(--hmi-teal);animation:hmiPulse 2.2s infinite}
+@keyframes hmiPulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.hmi-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.hmi-kpi{position:relative;padding:11px 12px 10px;border-radius:12px;border:1px solid var(--hmi-line);
+  background:linear-gradient(180deg,var(--panel) 0%,var(--bg2) 100%);overflow:hidden;text-align:left;color:inherit;font:inherit}
+button.hmi-kpi{cursor:pointer}
+button.hmi-kpi:hover{border-color:var(--hmi-acc)}
+.hmi-kpi::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--hmi-acc);opacity:.85}
+.hmi-kpi.r::before{background:var(--hmi-red)} .hmi-kpi.o::before{background:var(--hmi-amber)} .hmi-kpi.g::before{background:var(--hmi-teal)}
+.hmi-kpi .lb{font-size:10.5px;color:var(--dim);letter-spacing:.02em}
+.hmi-kpi .vl{font-family:var(--cond);font-size:28px;line-height:1.05;margin-top:3px;letter-spacing:.02em}
+.hmi-kpi .vl small{font-size:11px;font-family:var(--sans);color:var(--dim2);margin-left:3px}
+.hmi-kpi .ft{font-size:10px;color:var(--dim2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmi-kpi.r .vl{color:var(--hmi-red)} .hmi-kpi.o .vl{color:var(--hmi-amber)} .hmi-kpi.g .vl{color:var(--hmi-teal)}
+
+.hmi-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 340px;gap:10px;align-items:start}
+.hmi-panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--hmi-line);border-radius:14px;overflow:hidden}
+html[data-theme="light"] .hmi-panel{background:var(--panel)}
+.hmi-ph{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700}
+.hmi-ph .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--hmi-acc);font-weight:600}
+.hmi-ph .hint{margin-left:auto;font-size:10px;color:var(--dim2);font-weight:500}
+.hmi-side-body{padding:9px 10px 12px;max-height:640px;overflow:auto}
+.hmi-fgroup{margin-bottom:10px}
+.hmi-fgroup>.t{font-size:10px;letter-spacing:.1em;color:var(--dim2);font-family:var(--mono);margin:0 2px 5px;display:flex;justify-content:space-between}
+.hmi-f{display:flex;align-items:center;gap:6px;width:100%;padding:6px 8px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:11.5px;cursor:pointer;text-align:left;margin-bottom:2px}
+.hmi-f:hover{background:var(--panel3)}
+.hmi-f.on{border-color:var(--hmi-acc);background:rgba(52,211,153,.12);box-shadow:inset 0 0 0 1px rgba(52,211,153,.18)}
+.hmi-f i.d{width:8px;height:8px;border-radius:50%;flex:none;background:var(--dim2)}
+.hmi-f span.n{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.hmi-f.on span.n{color:var(--hmi-acc)}
+.hmi-f .bar{flex:none;width:34px;height:4px;border-radius:2px;background:var(--panel3);overflow:hidden}
+.hmi-f .bar b{display:block;height:100%;background:var(--hmi-acc)}
+
+.hmi-stage{position:relative;height:520px;border-radius:14px;overflow:hidden;border:1px solid var(--hmi-line);
+  background:radial-gradient(120% 90% at 50% 0%,rgba(19,54,48,.9) 0%,rgba(7,20,18,.98) 60%,#04100e 100%)}
+html[data-theme="light"] .hmi-stage{background:radial-gradient(120% 90% at 50% 0%,#dff1ea 0%,#f4faf7 60%,#ffffff 100%)}
+.hmi-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.hmi-stage canvas:focus-visible{outline:2px solid var(--hmi-acc);outline-offset:-2px}
+.hmi-legend{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:5px;z-index:2;pointer-events:none}
+.hmi-legend span{display:inline-flex;align-items:center;gap:5px;font-size:10px;padding:3px 8px;border-radius:99px;background:rgba(7,20,18,.72);border:1px solid var(--hmi-line);color:var(--ink);backdrop-filter:blur(4px)}
+html[data-theme="light"] .hmi-legend span{background:rgba(255,255,255,.86)}
+.hmi-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.hmi-ctl{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:5px;z-index:2;justify-content:flex-end;max-width:62%}
+.hmi-ctl button{font:inherit;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:8px;border:1px solid var(--hmi-line);background:rgba(7,20,18,.72);color:var(--ink);cursor:pointer;backdrop-filter:blur(4px)}
+html[data-theme="light"] .hmi-ctl button{background:rgba(255,255,255,.9)}
+.hmi-ctl button:hover{border-color:var(--hmi-acc);color:var(--hmi-acc)}
+.hmi-ctl button.on{background:rgba(52,211,153,.18);border-color:var(--hmi-acc);color:var(--hmi-acc)}
+.hmi-hint{position:absolute;left:10px;bottom:8px;font-size:10px;color:var(--dim);z-index:2;background:rgba(7,20,18,.6);padding:3px 8px;border-radius:8px;pointer-events:none}
+html[data-theme="light"] .hmi-hint{background:rgba(255,255,255,.82)}
+.hmi-pincount{position:absolute;right:10px;bottom:8px;font-size:10px;color:var(--dim);z-index:2;background:rgba(7,20,18,.6);padding:3px 8px;border-radius:8px;pointer-events:none}
+html[data-theme="light"] .hmi-pincount{background:rgba(255,255,255,.82)}
+.hmi-fallback{position:absolute;inset:0;z-index:1;padding:46px 10px 34px;overflow:auto;display:none}
+.hmi-fallback.on{display:block}
+.hmi-fallback-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hmi-fb-z{border:1px solid var(--hmi-line);border-left-width:4px;border-radius:9px;padding:6px 7px;background:var(--panel2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.hmi-fb-z b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmi-fb-z span{display:block;font-size:10px;color:var(--dim)}
+.hmi-fb-pins{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.hmi-fb-pin{font-size:9.5px;padding:1px 6px;border-radius:99px;border:1px solid transparent;cursor:pointer;font-family:var(--mono)}
+.hmi-stagefoot{margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--hmi-line);background:var(--panel)}
+.hmi-zbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:5px 10px}
+.hmi-zb{display:flex;flex-direction:column;gap:2px;font-size:10px;color:var(--dim)}
+.hmi-zb .r{display:flex;justify-content:space-between;gap:6px}
+.hmi-zb .r b{color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmi-zb .t{height:4px;border-radius:2px;background:var(--panel3);overflow:hidden}
+.hmi-zb .t i{display:block;height:100%;border-radius:2px}
+
+.hmi-detail{max-height:718px;overflow:auto;padding:0}
+.hmi-dbody{padding:10px 12px 14px}
+.hmi-dtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.hmi-dtop .code{font-family:var(--mono);font-size:10.5px;color:var(--hmi-acc);border:1px solid var(--hmi-line);border-radius:6px;padding:1px 6px}
+.hmi-dtop .x{margin-left:auto}
+.hmi-dbody h3{font-size:14px;line-height:1.35;word-break:keep-all;margin-bottom:4px}
+.hmi-dmeta{font-size:10.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 8px;margin-bottom:8px}
+.hmi-kv{font-size:11.5px;line-height:1.5;padding:6px 0;border-top:1px dashed var(--line)}
+.hmi-kv b.k{display:block;font-size:10px;letter-spacing:.06em;color:var(--dim2);font-family:var(--mono);margin-bottom:2px}
+.hmi-kv .v{color:var(--ink);word-break:break-word;overflow-wrap:anywhere}
+.hmi-kv ul{margin:2px 0 0;padding-left:16px}
+.hmi-kv li{margin:1px 0}
+.hmi-tag{display:inline-block;font-size:10px;font-weight:700;padding:0 5px;border-radius:5px;background:var(--blue-bg);color:var(--hmi-acc);margin-right:4px}
+.hmi-dacts{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.hmi-btn{font:inherit;font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;border:1px solid var(--hmi-line);background:var(--panel2);color:var(--ink);cursor:pointer;min-height:32px}
+.hmi-btn:hover{border-color:var(--hmi-acc);color:var(--hmi-acc)}
+.hmi-btn.pri{background:linear-gradient(180deg,#34d399,#1fa97a);border-color:transparent;color:#04231a}
+.hmi-btn.amb{background:rgba(244,183,75,.14);border-color:rgba(244,183,75,.4);color:var(--hmi-amber)}
+.hmi-btn.red{background:rgba(240,82,96,.14);border-color:rgba(240,82,96,.4);color:var(--hmi-red)}
+.hmi-btn.on{background:rgba(52,211,153,.18);border-color:var(--hmi-acc);color:var(--hmi-acc)}
+.hmi-list{display:flex;flex-direction:column;gap:5px}
+.hmi-item{display:flex;gap:7px;align-items:flex-start;text-align:left;width:100%;padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer}
+.hmi-item:hover{border-color:var(--hmi-acc)}
+.hmi-item.on{border-color:var(--hmi-acc);background:rgba(52,211,153,.10)}
+.hmi-item .g{flex:1;min-width:0}
+.hmi-item .t1{font-size:11.5px;font-weight:700;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.hmi-item .t2{font-size:11px;color:var(--dim);line-height:1.4;word-break:break-word}
+.hmi-item .t3{font-size:10px;color:var(--dim2);margin-top:2px}
+.hmi-empty{padding:16px 10px;text-align:center;font-size:11.5px;color:var(--dim2);line-height:1.5}
+.hmi-feed{margin-top:10px}
+.hmi-feed .hmi-item{border-left:3px solid var(--hmi-red)}
+.hmi-note{font-size:10.5px;color:var(--dim2);line-height:1.5;padding:8px 2px 0}
+.hmi-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;border:1px solid var(--line2);background:var(--panel2);white-space:nowrap}
+.hmi-chip.r{color:var(--hmi-red);border-color:rgba(240,82,96,.45);background:rgba(240,82,96,.12)}
+.hmi-chip.o{color:var(--hmi-amber);border-color:rgba(244,183,75,.45);background:rgba(244,183,75,.12)}
+.hmi-chip.g{color:var(--hmi-teal);border-color:rgba(35,201,154,.45);background:rgba(35,201,154,.12)}
+.hmi-chip.b{color:var(--hmi-acc);border-color:var(--hmi-line);background:var(--blue-bg)}
+.hmi-chip.m{color:var(--dim2)}
+
+/* ---------- BowTie ---------- */
+.bt-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.bt-top input.hmi-in{flex:1 1 220px;min-width:0;height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--hmi-line);background:var(--panel2);color:var(--ink);font:inherit;font-size:12px}
+.bt-top input.hmi-in:focus{outline:none;border-color:var(--hmi-acc);box-shadow:0 0 0 3px var(--blue-bg)}
+.bt-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:10px;align-items:start}
+.bt-list{max-height:660px;overflow:auto;padding:8px 10px 12px}
+.bt-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bt-diagram{padding:6px 8px 10px}
+.bt-svg{width:100%;height:auto;display:block}
+.bt-svg text{font-family:var(--sans)}
+.bt-svg .bt-lbl{font-size:10px;font-weight:700;letter-spacing:.08em;fill:var(--dim2)}
+.bt-svg .bt-tt{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.bt-svg .bt-sm{font-size:10.5px;fill:var(--dim)}
+.bt-svg .bt-box{fill:var(--panel2);stroke:var(--hmi-line);stroke-width:1}
+.bt-svg .bt-top-evt{fill:rgba(240,82,96,.14);stroke:#f05260;stroke-width:1.6}
+.bt-svg .bt-bar-p{fill:rgba(52,211,153,.12);stroke:rgba(52,211,153,.55);stroke-width:1}
+.bt-svg .bt-bar-m{fill:rgba(244,183,75,.12);stroke:rgba(244,183,75,.6);stroke-width:1}
+.bt-svg .bt-link{stroke:var(--line2);stroke-width:1.4;fill:none}
+.bt-svg .bt-wrap{fill:var(--panel);stroke:var(--hmi-line);stroke-width:1}
+.bt-legend{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 6px}
+.bt-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px}
+.bt-gauges{display:flex;flex-direction:column;gap:6px}
+.bt-g{display:grid;grid-template-columns:74px 1fr 64px;gap:7px;align-items:center;font-size:11px}
+.bt-g .gbar{height:9px;border-radius:5px;background:var(--panel3);overflow:hidden}
+.bt-g .gbar i{display:block;height:100%;border-radius:5px}
+.bt-g b{font-family:var(--mono);text-align:right}
+.bt-stat{display:flex;flex-direction:column;justify-content:center;padding:8px 10px;border-radius:10px;border:1px solid var(--hmi-line);background:var(--panel2)}
+.bt-stat .lb{font-size:10px;color:var(--dim2);font-family:var(--mono);letter-spacing:.08em}
+.bt-stat .vl{font-family:var(--cond);font-size:22px;line-height:1.15}
+.bt-stat .ft{font-size:10px;color:var(--dim)}
+.bt-mxwrap{padding:8px 12px 12px}
+.bt-mx{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:4px;max-width:430px}
+.bt-mx .hd{font-size:10px;color:var(--dim2);display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.bt-mx button.cell{position:relative;aspect-ratio:1/1;border-radius:8px;border:1px solid var(--line);color:#04231a;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .08s}
+.bt-mx button.cell:hover{transform:scale(1.04)}
+.bt-mx button.cell.on{box-shadow:0 0 0 2px #e6f4ef,0 0 0 4px var(--hmi-acc)}
+.bt-mx button.cell.cur::after{content:'';position:absolute;inset:3px;border:2px solid #04231a;border-radius:6px;opacity:.6}
+.bt-mx button.cell:disabled{cursor:default;color:var(--dim);background:var(--panel2);border-style:dashed}
+.bt-mx button.cell span{position:relative;z-index:1}
+.bt-mxfoot{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:10.5px;color:var(--dim2);align-items:center}
+.bt-selinfo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px 0}
+
+/* ---------- 현장 작업 (TBM) ---------- */
+.fw-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:10px;align-items:start}
+.fw-groups{padding:8px 10px 12px;max-height:700px;overflow:auto}
+.fw-g{margin-bottom:10px}
+.fw-g>.gh{font-size:10px;letter-spacing:.08em;color:var(--hmi-acc);font-family:var(--mono);display:flex;justify-content:space-between;margin:4px 2px 4px}
+.fw-task{display:flex;gap:6px;align-items:center;width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:11px;line-height:1.35;text-align:left;cursor:pointer;margin-bottom:4px}
+.fw-task:hover{border-color:var(--hmi-acc)}
+.fw-task.on{border-color:var(--hmi-acc);background:rgba(52,211,153,.12)}
+.fw-task .num{flex:none;font-family:var(--mono);font-size:9.5px;color:var(--dim2)}
+.fw-task .st{flex:none;margin-left:auto;display:flex;gap:3px}
+.fw-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.fw-card{padding:12px 14px}
+.fw-title{font-size:16px;line-height:1.35;margin:2px 0 4px}
+.fw-meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.fw-sec{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--hmi-acc);font-family:var(--mono);margin:12px 0 6px;display:flex;align-items:center;gap:6px}
+.fw-sec::after{content:'';flex:1;height:1px;background:var(--line)}
+.fw-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:5px}
+.fw-chk button{display:flex;gap:7px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--ink);padding:7px 9px;font:inherit;font-size:11.5px;line-height:1.4;cursor:pointer;min-height:34px}
+.fw-chk button .mk{font-weight:900;color:var(--dim2);flex:none}
+.fw-chk button.on{border-color:var(--hmi-acc);background:rgba(52,211,153,.10)}
+.fw-chk button.on .mk{color:var(--hmi-acc)}
+.fw-tbm{border:1px solid var(--hmi-line);border-radius:12px;padding:10px 12px;background:linear-gradient(135deg,rgba(52,211,153,.07),transparent 60%),var(--panel2)}
+.fw-tbm .big{font-size:12px;font-weight:700;line-height:1.45}
+.fw-tbm ul{margin:4px 0 0;padding-left:16px;font-size:11.5px;line-height:1.5}
+.fw-photos{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.fw-thumb{position:relative;display:inline-block}
+.fw-thumb img{display:block;width:92px;height:70px;object-fit:cover;border-radius:8px;border:1px solid var(--hmi-line)}
+.fw-thumb button{position:absolute;top:-6px;right:-6px;border:0;border-radius:50%;width:20px;height:20px;background:var(--hmi-red);color:#fff;font-weight:800;cursor:pointer;line-height:1}
+.fw-up{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border:1px dashed var(--hmi-line);border-radius:9px;padding:6px 10px;cursor:pointer;color:var(--hmi-acc);min-height:34px}
+.fw-up input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* ---------- AI 분석 ---------- */
+.ax-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:10px;align-items:start}
+.ax-left{padding:8px 10px 12px;max-height:760px;overflow:auto}
+.ax-right{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ax-card{padding:12px 14px}
+.ax-ai{border:1px solid rgba(244,183,75,.5);border-radius:12px;padding:10px 12px;background:linear-gradient(135deg,rgba(244,183,75,.10),transparent 65%),var(--panel2)}
+.ax-op{border:1px solid rgba(52,211,153,.55);border-radius:12px;padding:10px 12px;background:linear-gradient(135deg,rgba(52,211,153,.10),transparent 65%),var(--panel2)}
+.ax-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:99px;border:1px solid}
+.ax-badge.ai{color:var(--hmi-amber);border-color:rgba(244,183,75,.55);background:rgba(244,183,75,.14)}
+.ax-badge.op{color:var(--hmi-acc);border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.14)}
+.ax-badge.lock{color:var(--dim2);border-color:var(--line2);background:var(--panel)}
+.ax-box-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px;font-size:12px;font-weight:700}
+.ax-box-h .hint{margin-left:auto;font-size:10px;color:var(--dim2);font-weight:500}
+.ax-text{font-size:11.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.ax-textarea{width:100%;min-height:92px;border-radius:9px;border:1px solid var(--hmi-line);background:var(--panel);color:var(--ink);font:inherit;font-size:12px;line-height:1.5;padding:8px 10px;resize:vertical}
+.ax-textarea:focus{outline:none;border-color:var(--hmi-acc);box-shadow:0 0 0 3px var(--blue-bg)}
+.ax-five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:6px 0}
+.ax-five .f{border:1px solid var(--line);border-radius:9px;padding:6px 5px;text-align:center;font-size:10.5px;line-height:1.35;background:var(--panel2)}
+.ax-five .f b{display:block;font-size:11.5px}
+.ax-five .f.ok{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.10);color:var(--hmi-acc)}
+.ax-five .f.no{border-color:rgba(240,82,96,.5);background:rgba(240,82,96,.10);color:var(--hmi-red)}
+.ax-gaps{display:flex;flex-direction:column;gap:4px}
+.ax-gap{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.45;padding:5px 8px;border-radius:8px;background:rgba(240,82,96,.08);border:1px solid rgba(240,82,96,.28)}
+.ax-gap.ok{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.3)}
+.ax-gap .ct{flex:none;font-size:9.5px;font-family:var(--mono);color:var(--hmi-red);font-weight:800;margin-top:1px}
+.ax-gap.ok .ct{color:var(--hmi-acc)}
+.ax-rec{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--panel2);margin-bottom:5px}
+.ax-rec .h{font-size:10px;color:var(--dim2);display:flex;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.ax-rec .b{font-size:11.5px;line-height:1.45}
+.ax-sample{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+
+/* ---------- 조치 보드 ---------- */
+.ab-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.ab-col{border:1px solid var(--hmi-line);border-radius:14px;background:linear-gradient(180deg,var(--panel),var(--bg2));overflow:hidden;min-width:0}
+.ab-col>.h{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:800}
+.ab-col>.h .n{margin-left:auto;font-family:var(--mono);font-size:11px;padding:1px 8px;border-radius:99px;background:var(--panel3);color:var(--dim)}
+.ab-col.wait>.h{border-top:3px solid var(--hmi-amber)}
+.ab-col.ing>.h{border-top:3px solid var(--hmi-acc)}
+.ab-col.done>.h{border-top:3px solid var(--hmi-teal)}
+.ab-body{padding:8px;display:flex;flex-direction:column;gap:6px;max-height:600px;overflow:auto}
+.ab-card{text-align:left;border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer;width:100%}
+.ab-card:hover{border-color:var(--hmi-acc)}
+.ab-card .t{font-size:11.5px;font-weight:700;line-height:1.4;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.ab-card .m{font-size:10.5px;color:var(--dim);line-height:1.45;margin-top:2px}
+.ab-card .f{font-size:10px;color:var(--dim2);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap}
+.ab-hint{font-size:11px;color:var(--dim2);padding:8px 4px}
+.ab-cmp{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--hmi-line);background:var(--panel);max-width:100%;line-height:0}
+.ab-cmp img{width:100%;height:auto;display:block;max-height:300px;object-fit:cover}
+.ab-cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ab-cmp .tag{position:absolute;top:6px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(7,20,18,.78);color:var(--ink);line-height:1.4}
+.ab-cmp .tag.l{left:6px} .ab-cmp .tag.r{right:6px;color:var(--hmi-acc)}
+.ab-cmp input[type=range]{position:absolute;left:8px;right:8px;bottom:8px;width:calc(100% - 16px);accent-color:#34d399;height:18px}
+.ab-two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ab-two figure{margin:0;position:relative}
+.ab-two figcaption{font-size:10px;color:var(--dim2);margin-top:2px}
+.ab-hist{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:6px;padding-left:10px}
+.ab-hist .ev{position:relative;font-size:11px;line-height:1.45;padding:3px 0 8px}
+.ab-hist .ev::before{content:'';position:absolute;left:-15px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--hmi-acc);box-shadow:0 0 0 2px var(--bg)}
+.ab-hist .ev .at{font-size:10px;color:var(--dim2);font-family:var(--mono)}
+.ab-seg{display:flex;gap:4px;flex-wrap:wrap}
+
+@media(max-width:1360px){
+  .hmi-grid{grid-template-columns:204px minmax(0,1fr) 304px}
+  .hmi-side-body{max-height:600px}
+  .hmi-detail{max-height:680px}
+  .hmi-stage{height:470px}
+  .hmi-f{font-size:11px;padding:5px 6px}
+  .hmi-legend span:nth-child(4){display:none}
+  .bt-layout{grid-template-columns:1fr}
+  .bt-list{max-height:230px}
+}
+@media(max-width:1180px){
+  .hmi-grid{grid-template-columns:224px minmax(0,1fr)}
+  .hmi-detail{grid-column:1/-1;max-height:none}
+  .hmi-stage{height:460px}
+  .hmi-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:980px){
+  .hmi-grid{display:flex;flex-direction:column;grid-template-columns:1fr}
+  .hmi-grid>section{order:1;width:100%}
+  .hmi-grid>aside:not(.hmi-detail){order:2;width:100%}
+  .hmi-grid>.hmi-detail{order:3;width:100%}
+  .hmi-side-body{max-height:320px}
+  .hmi-stage{height:400px}
+  .bt-layout,.fw-layout,.ax-layout{grid-template-columns:1fr}
+  .bt-list,.ax-left,.fw-groups{max-height:340px}
+  .ab-board{grid-template-columns:1fr}
+  .bt-mxwrap{padding:8px 10px 12px}
+}
+@media(max-width:640px){
+  .hmi-head{padding:12px}
+  .hmi-logo{font-size:30px}
+  .hmi-head h1{font-size:18px}
+  .hmi-clock{text-align:left}
+  .hmi-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .hmi-kpi .vl{font-size:23px}
+  .hmi-stage{height:330px}
+  .hmi-ctl{max-width:78%;top:auto;bottom:34px;right:6px}
+  .hmi-legend{left:6px;top:6px}
+  .hmi-fallback{padding:40px 6px 30px}
+  .hmi-fallback-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-summary{grid-template-columns:1fr}
+  .ax-five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-two{grid-template-columns:1fr}
+  .hmi-dbody{padding:9px 10px 12px}
+}
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -4590,6 +4949,10 @@ const NAV = [
   { id:'autogen',    n:'', name:'주제 자동생성',      grp:'시작',   icon:'spark' },
   { id:'quick',      n:'', name:'간편 위험성평가',    grp:'시작',   icon:'bolt' },
   { id:'legal',      n:'', name:'법규·과태료 점검',      grp:'시작',   icon:'gavel' },
+  { id:'control',    n:'', name:'통합 안전 관제',      grp:'개요',   icon:'cube' },
+  { id:'bowtie',     n:'', name:'BowTie 위험 시각화',  grp:'개요',   icon:'shield' },
+  { id:'fieldwork',  n:'', name:'현장 작업 · TBM',     grp:'운영',   icon:'wrench' },
+  { id:'aix',        n:'', name:'AI 분석 (유사·누락·대책)', grp:'운영', icon:'spark' },
   { id:'dashboard',  n:1,  name:'통합 대시보드',        grp:'개요',   icon:'grid' },
   { id:'prep',       n:2,  name:'위험성평가 사전준비',  grp:'평가',   icon:'file' },
   { id:'opinions',   n:3,  name:'근로자 의견청취',      grp:'평가',   icon:'chat' },
@@ -4611,7 +4974,7 @@ const NAV = [
 ];
 
 const VIEW_CAPS = {
-  quick:null, legal:null, autogen:null,
+  quick:null, legal:null, autogen:null, control:null, bowtie:null, fieldwork:null, aix:null,
   dashboard:null, heatmap:null, prep:['project.write','project.read'], opinions:['opinion.read','opinion.read.own'],
   hazards:['hazard.write','hazard.read'], assessment:['risk.write','risk.review'],
   measures:['measure.write','hazard.read'], actions:['action.write','action.assign','action.verify'],
@@ -5139,9 +5502,9 @@ function navVisible(n){
   if(n.id==='quick') return true;
   if(n.id==='autogen') return role!=='worker';
   if(n.id==='legal') return role!=='worker';
-  if(role==='worker') return ['dashboard','heatmap','opinions','incidents','share'].includes(n.id);
-  if(role==='ceo') return ['dashboard','heatmap','assessment','approvals','reportS','share'].includes(n.id) || n.id==='reports';
-  if(role==='admin') return ['dashboard','heatmap','settings','reports','knowledge','library','laws'].includes(n.id);
+  if(role==='worker') return ['control','fieldwork','dashboard','heatmap','opinions','incidents','share'].includes(n.id);
+  if(role==='ceo') return ['control','bowtie','dashboard','heatmap','assessment','approvals','reportS','share'].includes(n.id) || n.id==='reports';
+  if(role==='admin') return ['control','bowtie','dashboard','heatmap','settings','reports','knowledge','library','laws'].includes(n.id);
   return true;
 }
 function gradeCounts(list){
@@ -9272,6 +9635,7 @@ function render(keepSearch){
   renderChrome();
   try{ syncTwBars(); }catch(e){}
   try{ heatAfterRender(); }catch(e){ console.error(e); }
+  try{ if(typeof hmiAfterRender==='function') hmiAfterRender(); }catch(e){ console.error(e); }
   try{ eduAfterRender(); }catch(e){}
   try{ histPush(); }catch(e){}
 }
@@ -17981,7 +18345,7 @@ async function applyProjectReview2026(){
 
 /* ---------- 부트 ---------- */
 /* 2026-12-24 사용자 요청: IRP 진입 첫 화면 = 통합 대시보드(현황판) — 상단 핵심 현황 요약 + 3D 히트맵이 먼저 보이고, 15단계 흐름은 메뉴/간편평가에서 그대로 사용 */
-function homeView(){ return 'dashboard'; }
+function homeView(){ return 'control'; }
 
 /* 미니앱 저장값 동기화 한도(값 1개 1MB) 때문에 실제 평가 데이터는 gzip+base64 묶음(irp_boot_gz_v1)으로
    전달될 수 있다. 한 번만 적용(적용 id 기록)하고 IndexedDB·localStorage 에 저장한다. */
@@ -18031,6 +18395,7 @@ async function boot(){
   await applyDefaultOrgSetup();
   await applyProjectReview2026();
   enforceLockedState();
+  try{ if(Store.db && Store.db.meta && !Store.db.meta.forestHmiV1){ Store.db.meta.forestHmiV1=true; Store.db.settings.theme='dark'; Store.persist(); } }catch(e){}
   if(S.view==='dashboard') S.view=homeView();
   bindEvents();
   render();
@@ -18044,6 +18409,1414 @@ if(typeof document!=='undefined'){
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
   else boot();
 }
+</script>
+<script id="irp-forest-hmi-js">
+/* =====================================================================
+   IRP · DEEP FOREST & TEAL HMI MODULE (2026-12-31 · IMAGE UI/UX 고도화)
+   1) 통합 안전 관제(control)   2) BowTie 위험 시각화(bowtie)
+   3) 현장 작업·TBM(fieldwork)  4) AI 분석 — 유사·누락·대책(aix)
+   5) 조치 보드/전후 사진/승인 이력(actions 강화)
+   - 실제 Store.db 데이터만 사용 (임의 데이터·확률 % 생성 없음)
+   - Three.js r160(로컬 vendor/three.min.js) 재사용 · 외부 CDN 0 · 오프라인
+   ===================================================================== */
+(function(){
+  'use strict';
+  var TEAL='#23c99a', ACC='#34d399', AMBER='#f4b74b', RED='#f05260', DIM='#6d9188';
+  var LVC=[TEAL,AMBER,RED];
+  var MAXPINS=420;
+
+  var HMI={
+    control:{ zone:'', proc:'', lv:'', sel:'', spin:false },
+    bt:{ sel:'', cell:'', q:'', all:false },
+    fw:{ sel:'' },
+    ax:{ q:'', sel:'' }
+  };
+
+  function db(){ return (typeof Store!=='undefined' && Store && Store.db) ? Store.db : null; }
+  function HAZ(){ var d=db(); return (d && d.hazards) || []; }
+  function risk(h){ try{ return hazardRisk(h); }catch(e){ return null; } }
+  function risk2(h){ try{ return hazardRisk2(h); }catch(e){ return null; } }
+  function lvl(r){ if(r==null) return -1; return r>=10?2:(r>=5?1:0); }
+  function lvColor(r){ var l=lvl(r); return l<0?DIM:LVC[l]; }
+  function lvName(r){ var l=lvl(r); return l<0?'미산정':(l===2?'고위험':l===1?'주의':'정상'); }
+  function lvCls(r){ var l=lvl(r); return l===2?'r':(l===1?'o':(l===0?'g':'m')); }
+  function pname(h){ try{ return Store.processName(h.processId)||'—'; }catch(e){ return '—'; } }
+  function zdef(zid){ for(var i=0;i<HEAT_ZONES.length;i++){ if(HEAT_ZONES[i].id===zid) return HEAT_ZONES[i]; } return null; }
+  function zname(zid){ var z=zdef(zid); return z?z.name:(zid||'미지정'); }
+  function zshort(zid){ return HEAT_SHORT[zid]||zname(zid); }
+  function zof(h){ try{ return heatZoneIdOf(h)||''; }catch(e){ return ''; } }
+  function userNow(){ try{ return Store.userName(); }catch(e){ return '사용자'; } }
+
+  /* ---------- 위험도 칩(문자열) ---------- */
+  function rchip(r){
+    if(r==null) return '<span class="hmi-chip m">미산정</span>';
+    return '<span class="hmi-chip '+lvCls(r)+'">'+lvName(r)+' '+r+'</span>';
+  }
+
+  /* ---------- 캐시: 항목별 구역 매핑 ---------- */
+  var C_={key:'', zmap:{}};
+  function dkey(){ var d=db(); return d ? (String((d.meta&&d.meta.savedAt)||'')+'|'+((d.hazards||[]).length)+'|'+((d.measures||[]).length)) : ''; }
+  function prep(){
+    var k=dkey();
+    if(C_.key===k && C_.zmap) return C_;
+    var m={};
+    HAZ().forEach(function(h){ m[h.id]=zof(h); });
+    C_={key:k, zmap:m};
+    return C_;
+  }
+  function zoneOfH(h){ return prep().zmap[h.id]||''; }
+
+  function lvCounts(list){
+    var c={high:0,caution:0,normal:0,none:0};
+    list.forEach(function(h){ var l=lvl(risk(h)); if(l===2) c.high++; else if(l===1) c.caution++; else if(l===0) c.normal++; else c.none++; });
+    return c;
+  }
+
+  function zoneAgg(list){
+    var bag={}; HEAT_ZONES.forEach(function(z){ bag[z.id]={z:z,hs:[],rk:[],high:0,caution:0,normal:0}; });
+    list.forEach(function(h){ var zid=zoneOfH(h); if(!bag[zid]) return; var b=bag[zid]; b.hs.push(h); var r=risk(h); if(r!=null){ b.rk.push(r); if(r>=10) b.high++; else if(r>=5) b.caution++; else b.normal++; } });
+    return HEAT_ZONES.map(function(z){
+      var b=bag[z.id]; var n=b.rk.length; var avg=n?b.rk.reduce(function(a,c){return a+c;},0)/n:0;
+      var midW=(b.high + 0.5*b.caution) + (b.high + b.caution); /* hi·mid 가중 비중(중·고위험 비중) */
+      var idx=0;
+      if(b.hs.length){ var midWeight=b.high + 0.5*b.caution; idx=Math.round(avg/25*60 + (midWeight/Math.max(1,b.hs.length))*40); }
+      var lv=idx>=22?2:(idx>=13?1:0);
+      return { z:z, n:b.hs.length, highs:b.high, caution:b.caution, normal:b.normal, avg:avg, idx:idx, lv:lv, hs:b.hs };
+    });
+  }
+
+  /* =====================================================================
+     1) 통합 안전 관제 (control)
+     ===================================================================== */
+  function ctlList(){
+    var st=HMI.control, out=[];
+    HAZ().forEach(function(h){
+      if(st.zone && zoneOfH(h)!==st.zone) return;
+      if(st.proc && h.processId!==st.proc) return;
+      if(st.lv!==''){ var l=lvl(risk(h)); if(String(l)!==st.lv) return; }
+      out.push(h);
+    });
+    return out;
+  }
+  function ctlPinList(list){
+    /* 표시 핀: 고위험 우선, 그다음 주의(위험도 순), 정상(위험도 순) — 최대 MAXPINS (초과 시 캡션에 실제 표시 수를 명시) */
+    var scored=list.filter(function(h){ return risk(h)!=null; });
+    scored.sort(function(a,b){
+      var la=lvl(risk(a)), lb=lvl(risk(b));
+      if(la!==lb) return lb-la;
+      return (risk(b)||0)-(risk(a)||0) || String(a.no||'').localeCompare(String(b.no||''));
+    });
+    return scored.slice(0, MAXPINS);
+  }
+
+  function ctlKpis(){
+    var d=db(), all=HAZ();
+    var lc=lvCounts(all);
+    var acts=(d.actions||[]);
+    var open=acts.filter(function(a){ return ACTION_OPEN.indexOf(a.status)>=0; });
+    var overdue=open.filter(function(a){ return a.due && dateDiff(a.due, todayStr())>0; });
+    var waitApp=(d.projects||[]).filter(function(p){ return p.status==='승인 대기'||p.status==='관리감독자 검토'; });
+    var nEdu=(typeof EDU_COURSES!=='undefined')?EDU_COURSES.length:15;
+    var nTask=(typeof AUTO_TOPIC_CHIPS!=='undefined')?AUTO_TOPIC_CHIPS.length:27;
+    return { total:all.length, high:lc.high, caution:lc.caution, normal:lc.normal, none:lc.none, open:open.length, overdue:overdue.length, waitApp:waitApp.length, nEdu:nEdu, nTask:nTask, acts:acts.length };
+  }
+
+  function ctlSideHtml(){
+    var d=db(), st=HMI.control, all=HAZ(), zagg=zoneAgg(all.filter(function(h){ return zoneOfH(h)!==''; }));
+    var maxIdx=Math.max(1, Math.max.apply(null, zagg.map(function(z){ return z.idx; })));
+    var lc=lvCounts(all);
+    var h='';
+    h+='<div class="hmi-fgroup"><div class="t"><span>구역 · ZONE (13)</span><span>위험지수</span></div>';
+    h+='<button class="hmi-f'+(st.zone===''?' on':'')+'" data-act="hmiZone" data-z=""><i class="d" style="background:'+ACC+'"></i>전체 구역<span class="n">'+all.length.toLocaleString()+'</span></button>';
+    zagg.slice().sort(function(a,b){ return b.idx-a.idx; }).forEach(function(e){
+      var col=e.n?LVC[e.lv]:DIM;
+      h+='<button class="hmi-f'+(st.zone===e.z.id?' on':'')+'" data-act="hmiZone" data-z="'+e.z.id+'" title="'+esc(e.z.name+' · '+e.n+'건 · 위험지수 '+e.idx)+'">'
+        +'<i class="d" style="background:'+col+'"></i>'+esc(zshort(e.z.id))
+        +'<span class="bar"><b style="width:'+Math.round(100*e.idx/maxIdx)+'%;background:'+col+'"></b></span>'
+        +'<span class="n" style="color:'+col+'">'+(e.n?e.idx:'–')+'</span></button>';
+    });
+    h+='</div>';
+    /* 공정(파트) 필터 — 실제 DB processId 기준 */
+    var pm={}; all.forEach(function(x){ pm[x.processId]=(pm[x.processId]||0)+1; });
+    h+='<div class="hmi-fgroup"><div class="t"><span>공정 · PART</span><span>건수</span></div>';
+    h+='<button class="hmi-f'+(st.proc===''?' on':'')+'" data-act="hmiProc" data-p=""><i class="d" style="background:'+ACC+'"></i>전체 공정<span class="n">'+all.length.toLocaleString()+'</span></button>';
+    Object.keys(pm).sort(function(a,b){ return pm[b]-pm[a]; }).forEach(function(pid){
+      var nm='—'; try{ nm=Store.processName(pid)||'—'; }catch(e){}
+      h+='<button class="hmi-f'+(st.proc===pid?' on':'')+'" data-act="hmiProc" data-p="'+esc(pid)+'"><i class="d"></i>'+esc(nm)+'<span class="n">'+pm[pid].toLocaleString()+'</span></button>';
+    });
+    h+='</div>';
+    /* 위험등급 필터 */
+    h+='<div class="hmi-fgroup"><div class="t"><span>위험등급 · LEVEL</span><span>건수</span></div>';
+    [['2','고위험 (10↑)',lc.high,RED],['1','주의 (5–9)',lc.caution,AMBER],['0','정상 (1–4)',lc.normal,TEAL]].forEach(function(r){
+      h+='<button class="hmi-f'+(st.lv===r[0]?' on':'')+'" data-act="hmiLv" data-l="'+r[0]+'"><i class="d" style="background:'+r[3]+'"></i>'+r[1]+'<span class="n">'+r[2].toLocaleString()+'</span></button>';
+    });
+    h+='<button class="hmi-f'+(st.lv==='-1'?' on':'')+'" data-act="hmiLv" data-l="-1"><i class="d" style="background:'+DIM+'"></i>미산정 (빈도·강도 없음)<span class="n">'+lc.none+'</span></button>';
+    h+='</div>';
+    h+='<div class="hmi-note">구역·공정·등급을 누르면 3D 조감도 핀과 오른쪽 상세가 즉시 갱신됩니다. (전체 '+all.length.toLocaleString()+'건 = 판단 근거가 모두 실제 DB 항목)</div>';
+    return h;
+  }
+
+  function ctlStageFoot(list){
+    var agg=zoneAgg(list.filter(function(h){ return zoneOfH(h)!==''; }));
+    var maxN=Math.max(1, Math.max.apply(null, agg.map(function(z){ return z.n; })));
+    var h='<div class="hmi-ph"><span class="k">ZONE DISTRIBUTION</span> 구역별 위험 분포 요약 <span class="hint">현재 필터 '+list.length.toLocaleString()+'건 · 막대=항목 수 · 색=구역 등급</span></div><div style="padding:8px 10px 10px" class="hmi-zbars">';
+    agg.forEach(function(e){
+      var col=e.n?LVC[e.lv]:DIM;
+      h+='<button type="button" class="hmi-zb" data-act="hmiZone" data-z="'+e.z.id+'" style="border:0;background:none;padding:0;text-align:left;cursor:pointer">'
+        +'<span class="r"><b>'+esc(zshort(e.z.id))+'</b><span>'+e.n.toLocaleString()+'건'+(e.highs?' · <b style="color:'+RED+'">'+e.highs+'</b>':'')+'</span></span>'
+        +'<span class="t"><i style="width:'+Math.max(2,Math.round(100*e.n/maxN))+'%;background:'+col+'"></i></span></button>';
+    });
+    h+='</div>';
+    return h;
+  }
+
+  function ctlDetailHtml(){
+    var st=HMI.control, d=db();
+    if(!st.sel){
+      var all=HAZ(); var high=all.filter(function(h){ return lvl(risk(h))===2; });
+      high.sort(function(a,b){ return (risk(b)||0)-(risk(a)||0) || String(a.no||'').localeCompare(String(b.no||'')); });
+      var openA=(d.actions||[]).filter(function(a){ return ACTION_OPEN.indexOf(a.status)>=0; });
+      var overdue=openA.filter(function(a){ return a.due && dateDiff(a.due, todayStr())>0; });
+      var needMea=all.filter(function(h){ var r=risk(h); return r!=null && !isAllowed(d,r) && !(Store.measuresOf(h.id)||[]).length; }).length;
+      var highNoAct=high.filter(function(h){ return !(Store.actionsOf(h.id)||[]).length; }).length;
+      var h='<div class="hmi-ph"><span class="k">HAZARD DETAIL</span> 위험 위치 상세 <span class="hint">고위험 '+high.length+'건</span></div><div class="hmi-dbody">';
+      h+='<div class="hmi-note" style="padding-top:0">3D 조감도의 <b>핀</b> 또는 왼쪽 <b>구역</b>을 누르면 작업명·위험요인·사고유형·기존 조치·개선대책이 여기에 바로 연결됩니다.</div>';
+      h+='<div class="hmi-sec" style="margin-top:8px">실시간 경보 · 미조치</div>';
+      h+='<div class="hmi-list">'
+        +'<button class="hmi-item" data-act="hmiLvGo" data-l="2"><div class="g"><div class="t1">고위험(10↑) '+high.length+'건 <span class="hmi-chip r">조치 확인</span></div><div class="t2">고위험 중 개선조치 미등록 '+highNoAct+'건</div></div></button>'
+        +'<button class="hmi-item" data-act="go" data-v="actions"><div class="g"><div class="t1">미완료 개선조치 '+openA.length+'건 <span class="hmi-chip o">기한 초과 '+overdue.length+'</span></div><div class="t2">조치 보드에서 담당·기한·상태를 관리합니다</div></div></button>'
+        +'<button class="hmi-item" data-act="go" data-v="measures"><div class="g"><div class="t1">허용기준 초과 · 대책 미작성 '+needMea+'건</div><div class="t2">허용기준 위험도 '+(settingsOf(d).allowThreshold)+' 초과 항목 중 감소대책이 비어 있는 건</div></div></button>'
+        +'<button class="hmi-item" data-act="go" data-v="approvals"><div class="g"><div class="t1">승인 대기 '+ctlKpis().waitApp+'건</div><div class="t2">평가계획 검토·승인 현황</div></div></button>'
+        +'</div>';
+      h+='<div class="hmi-sec">고위험 항목 목록 · '+high.length+'건</div><div class="hmi-list">';
+      high.slice(0,14).forEach(function(x){
+        h+='<button class="hmi-item" data-act="hmiSel" data-id="'+x.id+'">'
+          +'<div class="g"><div class="t1"><span class="code" style="font-family:var(--mono);font-size:10px;color:var(--hmi-acc)">'+esc(x.no||'')+'</span>'+rchip(risk(x))+'</div>'
+          +'<div class="t2"><b>'+esc(x.taskName||'')+'</b> · '+esc((x.hazard||'').slice(0,64))+'</div>'
+          +'<div class="t3">'+esc(pname(x))+' · '+esc(zshort(zoneOfH(x)))+' · 빈도 '+esc(x.freq||'-')+' × 강도 '+esc(x.sev||'-')+'</div></div></button>';
+      });
+      h+='</div><div class="hmi-note">상위 14건 표시 · 전체 고위험 '+high.length+'건은 BowTie 화면에서 볼 수 있습니다. <button class="hmi-btn" data-act="go" data-v="bowtie" style="margin-left:4px">BowTie 70건 →</button></div>';
+      h+='</div>';
+      return h;
+    }
+    var h2=Store.get('hazards', st.sel);
+    if(!h2) { HMI.control.sel=''; return ctlDetailHtml(); }
+    var r=risk(h2), r2=risk2(h2), ms=Store.measuresOf(h2.id)||[], zid=zoneOfH(h2);
+    var f=L(settingsOf(d).freqLabels||[], h2.freq), sv=L(settingsOf(d).sevLabels||[], h2.sev);
+    var h='<div class="hmi-ph"><span class="k">HAZARD DETAIL</span> 위험 위치 상세 <button class="hmi-btn" data-act="hmiSel" data-id="" style="margin-left:auto;min-height:26px;padding:3px 8px">✕ 닫기</button></div><div class="hmi-dbody">';
+    h+='<div class="hmi-dtop"><span class="code">'+esc(h2.no||'')+'</span>'+rchip(r)+(isAllowed(d,r)?'<span class="hmi-chip g">허용</span>':'<span class="hmi-chip r">허용기준 초과</span>')+'</div>';
+    h+='<h3>'+esc(h2.taskName||'')+'</h3>';
+    h+='<div class="hmi-dmeta"><span>공정 '+esc(pname(h2))+'</span><span>구역 '+esc(zname(zid))+'</span><span>분류 '+esc(h2.category||'—')+'</span><span>평가일 '+esc(h2.date||'—')+'</span></div>';
+    h+='<div class="hmi-kv"><b class="k">유해·위험요인</b><div class="v">'+esc(h2.hazard||'—')+'</div></div>';
+    h+='<div class="hmi-kv"><b class="k">사고유형 · 재해형태</b><div class="v">'+esc(h2.accident||'기타')+' <span style="color:var(--dim2)">(DB 재해형태 값 그대로)</span></div></div>';
+    h+='<div class="hmi-kv"><b class="k">기존 안전보건조치</b><div class="v">'+ctlControlsHtml(h2.controls)+'</div></div>';
+    h+='<div class="hmi-kv"><b class="k">개선대책 ('+ms.length+'건)</b><div class="v">'+(ms.length?'<ul>'+ms.map(function(m){ var mt=MT(m.type); return '<li>'+(mt?'<span class="hmi-tag">'+esc(mt)+'</span>':'')+esc(m.text)+'</li>'; }).join('')+'</ul>':'<span style="color:var(--hmi-red)">등록된 감소대책 없음</span>')+'</div></div>';
+    h+='<div class="hmi-kv"><b class="k">위험도 (빈도 × 강도)</b><div class="v">개선 전 <b>'+esc(h2.freq||'-')+' × '+esc(h2.sev||'-')+' = '+(r==null?'미산정':r)+'</b> <span style="color:var(--dim2)">('+esc(lvName(r))+')</span>'
+      +(r!=null?'<br><span style="color:var(--dim2)">빈도: '+esc(f)+' · 강도: '+esc(sv)+'</span>':'')
+      +'<br>개선 후 '+(r2!=null?'<b>'+esc(h2.freq2)+' × '+esc(h2.sev2)+' = '+r2+'</b> ('+esc(lvName(r2))+')':'<span style="color:var(--dim2)">재평가 전</span>')+'</div></div>';
+    h+='<div class="hmi-dacts"><button class="hmi-btn pri" data-act="hmiOpenBt" data-id="'+h2.id+'">BowTie 분석</button>'
+      +'<button class="hmi-btn amb" data-act="hmiOpenAx" data-id="'+h2.id+'">AI 분석(참고)</button>'
+      +'<button class="hmi-btn" data-act="hmiNewAction" data-id="'+h2.id+'">개선조치 등록</button>'
+      +'<button class="hmi-btn" data-act="openHazard" data-id="'+h2.id+'">원문 상세</button></div>';
+    h+='<div class="hmi-note">위 내용은 모두 실제 위험성평가 DB(항목·대책)에서 직접 표시합니다.</div>';
+    h+='</div>';
+    return h;
+  }
+  function L(arr, score){ for(var i=0;i<arr.length;i++){ if(String(arr[i].score)===String(score)) return arr[i].label||''; } return '—'; }
+  function MT(id){ for(var i=0;i<MEASURE_TYPES.length;i++){ if(MEASURE_TYPES[i].id===id) return MEASURE_TYPES[i].name; } return ''; }
+  function ctlControlsHtml(s){
+    var arr=parseControls(s);
+    if(!arr.length) return '<span style="color:var(--dim2)">—</span>';
+    return arr.map(function(c){ return '<div style="margin:2px 0"><span class="hmi-tag">'+esc(c.tag)+'</span>'+esc(c.text)+'</div>'; }).join('');
+  }
+  function parseControls(s){
+    var out=[], re=/\[([^\]]+)\]\s*([^[]*)/g, m;
+    s=String(s||'');
+    while((m=re.exec(s))!==null){
+      var txt=String(m[2]||'').replace(/^\s*\/\s*/,'').replace(/\s*\/\s*$/,'').trim();
+      if(txt) out.push({tag:String(m[1]).trim(), text:txt});
+    }
+    if(!out.length && s.trim()) out.push({tag:'조치', text:s.trim()});
+    return out;
+  }
+
+  function ctlFallbackHtml(list){
+    var agg=zoneAgg(list.filter(function(h){ return zoneOfH(h)!==''; }));
+    var pins=ctlPinList(list).slice(0,80);
+    var h='<div class="hmi-fallback-grid">';
+    agg.forEach(function(e){
+      var col=e.n?LVC[e.lv]:DIM;
+      h+='<button class="hmi-fb-z" data-act="hmiZone" data-z="'+e.z.id+'" style="border-left-color:'+col+'"><b>'+esc(zshort(e.z.id))+'</b><span>'+e.n.toLocaleString()+'건 · '+(e.n?LVC_NAME(e.lv)+' · 지수 '+e.idx:'항목 없음')+'</span>'
+        +'<span class="hmi-fb-pins">'+pins.filter(function(p){ return zoneOfH(p)===e.z.id; }).slice(0,4).map(function(p){ var c=lvColor(risk(p)); return '<span class="hmi-fb-pin" style="color:'+c+';border-color:'+c+';background:rgba(0,0,0,.15)" data-act="hmiSel" data-id="'+p.id+'">'+esc(p.no||'')+'</span>'; }).join('')+'</span></button>';
+    });
+    h+='</div>';
+    return h;
+  }
+  function LVC_NAME(l){ return l===2?'고위험':(l===1?'주의':'정상'); }
+
+  Views.control = function(){
+    prep();
+    var d=db();
+    var k=ctlKpis();
+    var list=ctlList();
+    var st=HMI.control;
+    var html='';
+    html+='<div class="hmi-wrap">';
+    html+='<div class="hmi-head"><div class="hmi-brand"><span class="hmi-logo">IRP</span><div>'
+      +'<div class="hmi-kicker">NEXT-GEN INDUSTRIAL SAFETY HMI · DEEP FOREST &amp; TEAL</div>'
+      +'<h1>통합 안전 관제</h1>'
+      +'<div class="hmi-sub">'+esc((settingsOf(d).site)||'')+' · 위험성평가 '+k.total.toLocaleString()+'건 실데이터 · 고위험 '+k.high+'건 · 실작업 '+k.nTask+'건 · '+k.nEdu+'대 안전교육</div>'
+      +'</div></div>'
+      +'<div class="hmi-clock"><span class="dot"></span>LIVE · <span data-hmi-clock>'+todayStr()+' '+nowStr().slice(11)+'</span><b id="hmiClockBig">'+nowStr().slice(11)+'</b></div></div>';
+    html+='<div class="hmi-kpis">'
+      +'<div class="hmi-kpi"><div class="lb">전체 위험성평가</div><div class="vl">'+k.total.toLocaleString()+'<small>건</small></div><div class="ft">실제 DB 항목 전량</div></div>'
+      +'<button class="hmi-kpi r" data-act="hmiLv" data-l="2"><div class="lb">고위험 (10↑)</div><div class="vl">'+k.high.toLocaleString()+'<small>건</small></div><div class="ft">허용기준 초과 · 클릭 필터</div></button>'
+      +'<button class="hmi-kpi o" data-act="hmiLv" data-l="1"><div class="lb">주의 (5–9)</div><div class="vl">'+k.caution.toLocaleString()+'<small>건</small></div><div class="ft">모니터링 대상</div></button>'
+      +'<button class="hmi-kpi g" data-act="hmiLv" data-l="0"><div class="lb">정상 (1–4)</div><div class="vl">'+k.normal.toLocaleString()+'<small>건</small></div><div class="ft">허용 기준 이내</div></button>'
+      +'<button class="hmi-kpi o" data-act="go" data-v="actions"><div class="lb">미완료 개선조치</div><div class="vl">'+k.open.toLocaleString()+'<small>건</small></div><div class="ft">기한 초과 '+k.overdue+'건</div></button>'
+      +'<button class="hmi-kpi" data-act="go" data-v="fieldwork"><div class="lb">실작업 · TBM</div><div class="vl">'+k.nTask+'<small>건</small></div><div class="ft">15대 안전교육 '+k.nEdu+'편 연동</div></button>'
+      +'</div>';
+    html+='<div class="hmi-grid">';
+    html+='<aside class="hmi-panel"><div class="hmi-ph"><span class="k">FILTER</span> 구역·공정·등급 <span class="hint">클릭 필터</span></div><div class="hmi-side-body" id="hmiSide">'+ctlSideHtml()+'</div></aside>';
+    html+='<section style="min-width:0">'
+      +'<div class="hmi-stage" id="hmiStage">'
+        +'<canvas id="hmiCanvas" tabindex="0" role="img" aria-label="3D 사업장 조감도 — 위험 핀(고위험 빨강·주의 주황·정상 초록)과 구역 선택. 드래그 회전, 휠 확대"></canvas>'
+        +'<div class="hmi-legend"><span><i style="background:'+RED+'"></i>고위험 10↑</span><span><i style="background:'+AMBER+'"></i>주의 5–9</span><span><i style="background:'+TEAL+'"></i>정상 1–4</span><span>구역 색 = 구역 위험등급</span></div>'
+        +'<div class="hmi-ctl">'
+          +'<button type="button" data-act="hmiSpin" id="hmiSpinBtn" aria-pressed="false" title="자동 회전">↻ 회전</button>'
+          +'<button type="button" data-act="hmiZoom" data-d="1" title="확대">＋</button>'
+          +'<button type="button" data-act="hmiZoom" data-d="-1" title="축소">－</button>'
+          +'<button type="button" data-act="hmiReset" title="시점 초기화">⟲ 초기화</button>'
+          +'<button type="button" data-act="hmiFocusLv" data-l="2" title="고위험 핀(70건)만 보기">고위험 핀</button>'
+        +'</div>'
+        +'<div class="hmi-hint">드래그 회전 · 휠/핀치 확대 · 핀 클릭 → 상세 · 구역 클릭 → 필터</div>'
+        +'<div class="hmi-pincount" id="hmiPinCount"></div>'
+        +'<div class="hmi-fallback" id="hmiFallback">'+ctlFallbackHtml(list)+'</div>'
+      +'</div>'
+      +'<div class="hmi-panel" id="hmiStageFoot" style="margin-top:8px">'+ctlStageFoot(list)+'</div>'
+    +'</section>';
+    html+='<aside class="hmi-panel hmi-detail" id="hmiDetail">'+ctlDetailHtml()+'</aside>';
+    html+='</div>';
+    html+='<div class="hmi-note" style="margin-top:8px">※ 3D 조감도는 기존 IRP 3D 히트맵과 동일한 13개 공정 구역 좌표·로컬 Three.js r160을 재사용한 개략 배치 모델입니다. 핀은 실제 위험성평가 항목(빈도×강도)을 구역에 배치한 것이며, 표시 상한 '+MAXPINS+'건을 넘으면 고위험 우선으로 표시하고 상단 캡션에 실제 표시 수를 적습니다.</div>';
+    html+='</div>';
+    return html;
+  };
+
+  function ctlPinCountText(list){
+    var pins=ctlPinList(list);
+    var sh=lvCounts(list);
+    return '핀 '+pins.length.toLocaleString()+' / 필터 '+list.length.toLocaleString()+'건 (고위험 '+sh.high+' 포함)';
+  }
+  function ctlSyncKpiActive(){
+    try{
+      document.querySelectorAll('.hmi-kpis [data-act="hmiLv"]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-l')===HMI.control.lv); });
+    }catch(e){}
+  }
+  function ctlRefresh(){
+    if(S.view!=='control') return;
+    var side=document.getElementById('hmiSide'); if(side) side.innerHTML=ctlSideHtml();
+    var det=document.getElementById('hmiDetail'); if(det) det.innerHTML=ctlDetailHtml();
+    var list=ctlList();
+    var foot=document.getElementById('hmiStageFoot'); if(foot) foot.innerHTML=ctlStageFoot(list);
+    var fb=document.getElementById('hmiFallback'); if(fb) fb.innerHTML=ctlFallbackHtml(list);
+    var pc=document.getElementById('hmiPinCount'); if(pc) pc.textContent=ctlPinCountText(list);
+    ctlSyncKpiActive();
+    m3ApplyFilter();
+  }
+  function ctlSyncDetail(){
+    var det=document.getElementById('hmiDetail'); if(det) det.innerHTML=ctlDetailHtml();
+    var nodes=document.querySelectorAll('#view [data-hmi-hid]');
+    for(var i=0;i<nodes.length;i++){ nodes[i].classList.toggle('on', nodes[i].getAttribute('data-hmi-hid')===HMI.control.sel); }
+    m3Highlight();
+  }
+  function ctlSel(id){ HMI.control.sel=id||''; ctlSyncDetail(); }
+
+  /* =====================================================================
+     1-b) 3D 사업장 조감도 (Three.js r160 로컬)
+     ===================================================================== */
+  var M3={ r:null, scene:null, cam:null, canvas:null, raf:0, yaw:0.64, pitch:0.78, dist:48, target:{x:0,y:1.0,z:3.4},
+    drag:null, ptrs:new Map(), moved:0, pins:null, pinIds:[], pinPos:null, slabs:[], zoneMats:{}, labels:[],
+    ring:null, tt:0, last:0, loadP:null, unavailable:false, boundResize:false };
+
+  function m3LoadThree(cb){
+    if(typeof THREE!=='undefined' && THREE.WebGLRenderer){ cb(); return; }
+    if(M3.loadP){ M3.loadP.then(function(ok){ if(ok) cb(); }); return; }
+    M3.loadP=new Promise(function(res){
+      try{
+        var sc=document.createElement('script'); sc.src='vendor/three.min.js'; sc.async=true;
+        sc.onload=function(){ res(!!(window.THREE && THREE.WebGLRenderer)); };
+        sc.onerror=function(){ res(false); };
+        document.head.appendChild(sc);
+      }catch(e){ res(false); }
+    });
+    M3.loadP.then(function(ok){ if(ok){ cb(); } else { M3.unavailable=true; m3Fallback(); } });
+  }
+  function m3Fallback(){
+    var fb=document.getElementById('hmiFallback'); if(fb) fb.classList.add('on');
+    var cv=document.getElementById('hmiCanvas'); if(cv) cv.style.display='none';
+    var pc=document.getElementById('hmiPinCount'); if(pc) pc.textContent='2D 구역 맵 표시 중 (WebGL 미지원)';
+  }
+  function m3Dispose(){
+    if(M3.raf) try{ cancelAnimationFrame(M3.raf); }catch(e){}
+    M3.raf=0;
+    try{ if(M3.r){ M3.r.dispose(); } }catch(e2){}
+    M3.r=null; M3.scene=null; M3.cam=null; M3.canvas=null; M3.pins=null; M3.pinIds=[]; M3.slabs=[]; M3.zoneMats={}; M3.labels=[]; M3.ring=null; M3.drag=null; M3.ptrs=new Map();
+  }
+  function m3LabelSprite(text, sub, color){
+    try{
+      var c=document.createElement('canvas'); c.width=512; c.height=128;
+      var g=c.getContext('2d');
+      g.clearRect(0,0,512,128);
+      g.fillStyle='rgba(7,20,18,0.78)'; g.strokeStyle=color; g.lineWidth=4;
+      roundRect(g, 8, 14, 496, 100, 22); g.fill(); g.stroke();
+      g.textAlign='center'; g.fillStyle='#e6f4ef'; g.font='700 40px Pretendard, sans-serif'; g.fillText(text, 256, 60);
+      g.fillStyle=color; g.font='600 24px Pretendard, sans-serif'; g.fillText(sub, 256, 94);
+      var tex=new THREE.CanvasTexture(c); tex.needsUpdate=true;
+      var mat=new THREE.SpriteMaterial({ map:tex, transparent:true, depthTest:false, depthWrite:false });
+      var sp=new THREE.Sprite(mat); sp.scale.set(4.3, 1.08, 1); sp.renderOrder=20;
+      return sp;
+    }catch(e){ return null; }
+  }
+  function roundRect(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+
+  function m3Init(){
+    var stage=document.getElementById('hmiStage'), canvas=document.getElementById('hmiCanvas');
+    if(!stage || !canvas || S.view!=='control') return;
+    if(M3.r && M3.canvas===canvas) return;
+    m3Dispose();
+    m3LoadThree(m3Start);
+  }
+  function m3Start(){
+    if(S.view!=='control') return;
+    var stage=document.getElementById('hmiStage'), canvas=document.getElementById('hmiCanvas');
+    if(!stage || !canvas) return;
+    if(typeof THREE==='undefined' || !THREE.WebGLRenderer){ m3Fallback(); return; }
+    var renderer;
+    try{ renderer=new THREE.WebGLRenderer({ canvas:canvas, antialias:true, alpha:true, powerPreference:'high-performance' }); }
+    catch(e){ M3.unavailable=true; m3Fallback(); return; }
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+    var scene=new THREE.Scene();
+    var cam=new THREE.PerspectiveCamera(42, 16/9, 0.1, 500);
+    M3.r=renderer; M3.scene=scene; M3.cam=cam; M3.canvas=canvas; M3.tt=0; M3.last=0;
+    M3.yaw=0.64; M3.pitch=0.78; M3.dist=44; M3.target={x:0,y:1.0,z:3.8};
+
+    /* 바닥 사업장 슬래브 + 그리드 */
+    var ground=new THREE.Mesh(new THREE.BoxGeometry(43, 0.35, 31), new THREE.MeshBasicMaterial({ color:0x0a201c }));
+    ground.position.set(0, -0.18, 3.6); scene.add(ground);
+    var ge=new THREE.LineSegments(new THREE.EdgesGeometry(ground.geometry), new THREE.LineBasicMaterial({ color:0x1f5f52 }));
+    ge.position.copy(ground.position); scene.add(ge);
+    try{
+      var grid=new THREE.GridHelper(42, 14, 0x1d5a4d, 0x123128); grid.position.set(0, 0.01, 3.6);
+      grid.material.transparent=true; grid.material.opacity=0.55; scene.add(grid);
+    }catch(eG){}
+
+    /* 구역 슬래브 13개 (색 = 전체 데이터 기준 구역 위험등급) */
+    var aggAll=zoneAgg(HAZ().filter(function(h){ return zoneOfH(h)!==''; }));
+    var amap={}; aggAll.forEach(function(e){ amap[e.z.id]=e; });
+    HEAT_ZONES.forEach(function(z){
+      var e=amap[z.id]||{ n:0, lv:0, idx:0 };
+      var col=e.n?LVC[e.lv]:DIM;
+      var mat=new THREE.MeshBasicMaterial({ color:new THREE.Color(col), transparent:true, opacity:0.42, depthWrite:true });
+      var slab=new THREE.Mesh(new THREE.BoxGeometry(z.w-0.35, 0.3, z.d-0.35), mat);
+      slab.position.set(z.x, 0.15, z.z); slab.userData.zoneId=z.id;
+      scene.add(slab); M3.slabs.push(slab); M3.zoneMats[z.id]={ mat:mat, base:0.42, lv:e.lv, n:e.n };
+      var ed=new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry), new THREE.LineBasicMaterial({ color:new THREE.Color(col), transparent:true, opacity:0.85 }));
+      ed.position.copy(slab.position); scene.add(ed);
+      var sp=m3LabelSprite(zshort(z.id), (e.n?(LVC_NAME(e.lv)+' · '+e.n+'건 · #'+e.idx):'해당 없음'), col);
+      if(sp){ sp.position.set(z.x, 3.15, z.z); scene.add(sp); M3.labels.push(sp); }
+    });
+
+    /* 선택 하이라이트 링 */
+    try{
+      var ring=new THREE.Mesh(new THREE.RingGeometry(0.42, 0.62, 36), new THREE.MeshBasicMaterial({ color:0x34d399, transparent:true, opacity:0.95, side:THREE.DoubleSide, depthWrite:false }));
+      ring.rotation.x=-Math.PI/2; ring.position.set(0, 0.42, 0); ring.visible=false; scene.add(ring); M3.ring=ring;
+    }catch(eR){ M3.ring=null; }
+
+    m3BuildPins();
+    m3Bind(canvas);
+    m3Resize();
+    if(!M3.boundResize){ M3.boundResize=true; window.addEventListener('resize', function(){ if(M3.r) m3Resize(); }); }
+    try{ toastOnceControl(); }catch(e){}
+    M3.raf=requestAnimationFrame(m3Loop);
+  }
+  function toastOnceControl(){}
+
+  function m3PinColor(h){ return new THREE.Color(lvColor(risk(h))); }
+  function m3PinPosition(h, zid){
+    var z=zdef(zid); if(!z) return null;
+    var hx=(heatHashIdx(String(h.id)+'x', 1000)/1000-0.5);
+    var hz=(heatHashIdx(String(h.id)+'z', 1000)/1000-0.5);
+    var px=z.x + hx * Math.max(0.6,(z.w-1.4)) + (z.dx||0)*0.5;
+    var pz=z.z + hz * Math.max(0.6,(z.d-1.4));
+    return { x:px, y:0.72, z:pz };
+  }
+  function m3BuildPins(){
+    if(!M3.scene) return;
+    if(M3.pins){ try{ M3.scene.remove(M3.pins); M3.pins.geometry.dispose(); M3.pins.material.dispose(); }catch(e){} M3.pins=null; }
+    var list=ctlList(); var pins=ctlPinList(list);
+    M3.pinIds=[]; M3.pinPos={};
+    if(!pins.length) return;
+    var geo=new THREE.ConeGeometry(0.17, 0.62, 8); geo.rotateX(Math.PI); /* 뾰족한 끝이 아래(구역)를 향하도록 */
+    var mat=new THREE.MeshBasicMaterial({ transparent:true, opacity:0.96 });
+    var inst=new THREE.InstancedMesh(geo, mat, pins.length);
+    var dummy=new THREE.Object3D(); var col=new THREE.Color();
+    var valid=0; var mapIdx=[];
+    pins.forEach(function(h){
+      var zid=zoneOfH(h); var p=m3PinPosition(h, zid); if(!p) return;
+      dummy.position.set(p.x, p.y + 0.55, p.z); dummy.rotation.set(0,0,0); dummy.scale.set(1,1,1); dummy.updateMatrix();
+      inst.setMatrixAt(valid, dummy.matrix);
+      col.set(lvColor(risk(h))); inst.setColorAt(valid, col);
+      mapIdx[valid]=h.id; M3.pinPos[h.id]=p; valid++;
+    });
+    if(!valid){ try{ inst.dispose&&inst.dispose(); }catch(e){} return; }
+    if(valid<pins.length){ inst.count=valid; }
+    inst.instanceMatrix.needsUpdate=true; if(inst.instanceColor) inst.instanceColor.needsUpdate=true;
+    inst.userData.pinIds=mapIdx;
+    M3.pinIds=mapIdx; M3.pins=inst; M3.scene.add(inst);
+    var pc=document.getElementById('hmiPinCount'); if(pc) pc.textContent=ctlPinCountText(list);
+    /* 선택 항목이 있으면 핀에 맞춰 링 위치 갱신 */
+    m3Highlight();
+    /* 필터에 따른 구역 슬래브 강조/딤 */
+    var st=HMI.control;
+    HEAT_ZONES.forEach(function(z){
+      var o=M3.zoneMats[z.id]; if(!o) return;
+      var dim=1;
+      if(st.zone && st.zone!==z.id) dim=0.18;
+      o.mat.opacity=o.base*dim;
+    });
+  }
+  function m3ApplyFilter(){ if(!M3.r) return; m3BuildPins(); }
+  function m3Highlight(){
+    if(!M3.ring) return;
+    var id=HMI.control.sel;
+    if(id && M3.pinPos && M3.pinPos[id]){ var p=M3.pinPos[id]; M3.ring.position.set(p.x, 0.44, p.z); M3.ring.visible=true; }
+    else M3.ring.visible=false;
+  }
+  function m3Resize(){
+    if(!M3.r || !M3.canvas) return;
+    var st=M3.canvas.parentElement; if(!st) return;
+    var w=st.clientWidth||0, h=st.clientHeight||0;
+    if(w<40 || h<40) return;
+    M3.r.setSize(w, h, false);
+    if(M3.cam){ M3.cam.aspect=w/h; M3.cam.updateProjectionMatrix(); }
+  }
+  function m3Loop(ts){
+    if(!M3.r || !M3.scene || !M3.cam){ M3.raf=0; return; }
+    M3.raf=requestAnimationFrame(m3Loop);
+    var now=(typeof ts==='number')?ts:0;
+    var dt=Math.min(0.06, Math.max(0,(now-(M3.last||now))/1000)); M3.last=now; M3.tt+=dt;
+    if(document.hidden) return;
+    if(HMI.control.spin) M3.yaw += dt*0.22;
+    var cp=Math.cos(M3.pitch), sp=Math.sin(M3.pitch);
+    M3.cam.position.set(M3.target.x + M3.dist*Math.sin(M3.yaw)*cp, M3.target.y + M3.dist*sp, M3.target.z + M3.dist*Math.cos(M3.yaw)*cp);
+    M3.cam.lookAt(M3.target.x, M3.target.y, M3.target.z);
+    if(M3.ring && M3.ring.visible){
+      var s=1 + 0.18*Math.sin(M3.tt*4.2); M3.ring.scale.set(s, s, 1);
+      M3.ring.material.opacity=0.65 + 0.3*Math.sin(M3.tt*4.2);
+    }
+    try{ M3.r.render(M3.scene, M3.cam); }catch(e){}
+  }
+  function m3Bind(canvas){
+    canvas.addEventListener('pointerdown', function(e){
+      try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+      M3.ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY}); M3.moved=0;
+      if(M3.ptrs.size===1) M3.drag={x:e.clientX, y:e.clientY, yaw:M3.yaw, pitch:M3.pitch};
+      else { M3.drag=null; M3.pinch0=m3Dist(); M3.dist0=M3.dist; }
+    });
+    canvas.addEventListener('pointermove', function(e){
+      if(!M3.ptrs.has(e.pointerId)) return;
+      var p=M3.ptrs.get(e.pointerId); var dx=e.clientX-p.x, dy=e.clientY-p.y;
+      p.x=e.clientX; p.y=e.clientY; M3.moved += Math.abs(dx)+Math.abs(dy);
+      if(M3.ptrs.size===1 && M3.drag){
+        if(M3.moved>4 && HMI.control.spin){ HMI.control.spin=false; hmiSpinUI(); }
+        M3.yaw = M3.drag.yaw - (e.clientX-M3.drag.x)*0.0075;
+        M3.pitch = Math.max(0.22, Math.min(1.32, M3.drag.pitch + (e.clientY-M3.drag.y)*0.006));
+      } else if(M3.ptrs.size===2){
+        var d=m3Dist(); if(M3.pinch0>0) M3.dist=Math.max(14, Math.min(88, M3.dist0*(M3.pinch0/d)));
+      }
+    });
+    var up=function(e){
+      if(!M3.ptrs.has(e.pointerId)) return;
+      M3.ptrs.delete(e.pointerId);
+      if(M3.ptrs.size<2) M3.pinch0=0;
+      if(e.type==='pointerup' && M3.moved<9 && M3.ptrs.size===0) m3Pick(e.clientX, e.clientY);
+      if(M3.ptrs.size===0) M3.drag=null;
+    };
+    canvas.addEventListener('pointerup', up);
+    canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('wheel', function(e){ e.preventDefault(); M3.dist=Math.max(14, Math.min(88, M3.dist*(1+(e.deltaY>0?0.09:-0.09)))); }, { passive:false });
+    canvas.addEventListener('dblclick', function(){ m3Reset(); });
+    canvas.addEventListener('keydown', function(e){
+      if(e.key==='ArrowLeft'){ M3.yaw-=0.12; e.preventDefault(); }
+      else if(e.key==='ArrowRight'){ M3.yaw+=0.12; e.preventDefault(); }
+      else if(e.key==='ArrowUp'){ M3.pitch=Math.min(1.32, M3.pitch+0.06); e.preventDefault(); }
+      else if(e.key==='ArrowDown'){ M3.pitch=Math.max(0.22, M3.pitch-0.06); e.preventDefault(); }
+      else if(e.key==='+'||e.key==='='){ M3.dist=Math.max(14, M3.dist*0.88); e.preventDefault(); }
+      else if(e.key==='-'){ M3.dist=Math.min(88, M3.dist*1.12); e.preventDefault(); }
+    });
+  }
+  function m3Dist(){ var a=Array.from(M3.ptrs.values()); if(a.length<2) return 0; var dx=a[0].x-a[1].x, dy=a[0].y-a[1].y; return Math.sqrt(dx*dx+dy*dy)||1; }
+  function m3Pick(cx, cy){
+    if(!M3.r || !M3.cam || !M3.canvas || typeof THREE==='undefined') return;
+    var r=M3.canvas.getBoundingClientRect(); if(!r.width || !r.height) return;
+    var nx=((cx-r.left)/r.width)*2-1, ny=-(((cy-r.top)/r.height)*2-1);
+    var ray=new THREE.Raycaster(); ray.setFromCamera({x:nx, y:ny}, M3.cam);
+    if(M3.pins){
+      var ph=ray.intersectObject(M3.pins, false);
+      if(ph && ph.length && ph[0].instanceId!=null){ var id=M3.pinIds[ph[0].instanceId]; if(id){ ctlSel(id); return; } }
+    }
+    var sh=ray.intersectObjects(M3.slabs, false);
+    if(sh && sh.length){ var zid=sh[0].object.userData.zoneId; if(zid){ hmiSetZone(HMI.control.zone===zid?'':zid); return; } }
+  }
+  function m3Reset(){ M3.yaw=0.64; M3.pitch=0.78; M3.dist=44; M3.target={x:0,y:1.0,z:3.8}; HMI.control.spin=false; hmiSpinUI(); }
+  function hmiSpinUI(){ var b=document.getElementById('hmiSpinBtn'); if(b){ b.classList.toggle('on', !!HMI.control.spin); b.setAttribute('aria-pressed', HMI.control.spin?'true':'false'); } }
+  function m3Zoom(dir){ if(!M3.r) return; M3.dist=Math.max(14, Math.min(88, M3.dist*(dir>0?0.84:1.19))); }
+
+  function hmiSetZone(z){ HMI.control.zone=z||''; if(S.view==='control') ctlRefresh(); }
+  function hmiSetProc(p){ HMI.control.proc=p||''; if(S.view==='control') ctlRefresh(); }
+  function hmiSetLv(l){ HMI.control.lv=(l==null?'':String(l)); if(S.view==='control') ctlRefresh(); }
+
+  /* =====================================================================
+     2) BowTie 위험 시각화 (bowtie)
+     ===================================================================== */
+  function btList(){
+    var st=HMI.bt; var list=HAZ().filter(function(h){ return risk(h)!=null; });
+    if(st.cell){ var p=st.cell.split('x'); var f=Number(p[0]), s=Number(p[1]); list=list.filter(function(h){ return Number(h.freq)===f && Number(h.sev)===s; }); }
+    if(!st.cell && !st.all && !st.q) list=list.filter(function(h){ return risk(h)>=10; });
+    if(st.q){ var q=String(st.q).toLowerCase(); list=list.filter(function(h){ return ((h.no||'')+' '+(h.taskName||'')+' '+(h.hazard||'')).toLowerCase().indexOf(q)>=0; }); }
+    list.sort(function(a,b){ return (risk(b)||0)-(risk(a)||0) || String(a.no||'').localeCompare(String(b.no||'')); });
+    return list;
+  }
+  function btCurrent(){
+    var st=HMI.bt, list=btList();
+    var h=st.sel?Store.get('hazards', st.sel):null;
+    if(h) return h;
+    return list[0]||null;
+  }
+  function btMitigation(t){ return /비상|대피|경보|소화|세안|샤워|응급|구급|감지|인터록|정지.?보호|구출|구조|제독|확산/.test(String(t||'')); }
+  function btSplit(h){
+    var prev=[], mit=[];
+    var cov=fiveCoverage(h);
+    var ms=Store.measuresOf(h.id)||[];
+    /* 대책(measures)을 완화/예방으로 분리 — 텍스트 키워드 기반, 중복 텍스트 제거 */
+    var seen={};
+    ms.forEach(function(m){
+      var t=String(m.text||'').trim(); if(!t) return; var key=t.replace(/\s+/g,'');
+      if(seen[key]) return; seen[key]=1;
+      if(btMitigation(t)) mit.push({ text:t, tag:(MT(m.type)||'대책') });
+      else prev.push({ text:t, tag:(MT(m.type)||'대책') });
+    });
+    /* 대책이 비어 있으면 controls 원문 파싱으로 보강 */
+    if(!prev.length && !mit.length){
+      parseControls(h.controls).forEach(function(c){ if(btMitigation(c.text)) mit.push({text:c.text, tag:c.tag}); else prev.push({text:c.text, tag:c.tag}); });
+    }
+    return { prev:prev, mit:mit, cov:cov };
+  }
+  function wrapTxt(s, n, max){
+    s=String(s||'').replace(/\s+/g,' ').trim(); var out=[], i=0;
+    while(s.length && out.length<max){ out.push(s.slice(0,i+n)); s=s.slice(i+n); i=0; }
+    if(s && out.length) out[out.length-1]=out[out.length-1].slice(0, Math.max(0,n-1))+'…';
+    return out;
+  }
+  function svgTextLines(lines, x, y, lh, cls, anchor){
+    return lines.map(function(t,i){ return '<text x="'+x+'" y="'+(y+i*lh)+'" class="'+(cls||'bt-sm')+'" text-anchor="'+(anchor||'start')+'">'+esc(t)+'</text>'; }).join('');
+  }
+  function btSvg(h){
+    var r=risk(h), sp=btSplit(h), sevLabel=L(settingsOf(db()).sevLabels||[], h.sev);
+    var th=wrapTxt((h.taskName||'')+' — '+(h.hazard||''), 13, 5);
+    var ev=wrapTxt((h.category||'')+' · '+(h.hazard||''), 10, 4);
+    var con=wrapTxt((h.accident||'기타')+' · 강도 '+esc(h.sev||'-')+' — '+sevLabel, 14, 4);
+    var prev=sp.prev.slice(0,4), mit=sp.mit.slice(0,4);
+    var H=430, W=1120, cy=215;
+    var s='<svg class="bt-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="BowTie 다이어그램 — 작업·위험요인, 예방대책, 사고 시나리오, 완화대책, 결과">';
+    /* 연결선 */
+    s+='<line x1="228" y1="'+cy+'" x2="490" y2="'+cy+'" class="bt-link"/>';
+    s+='<line x1="630" y1="'+cy+'" x2="892" y2="'+cy+'" class="bt-link"/>';
+    /* 위협 박스 */
+    s+='<rect x="14" y="'+(cy-86)+'" width="214" height="172" rx="14" class="bt-box"/>';
+    s+='<text x="26" y="'+(cy-64)+'" class="bt-lbl">THREAT · 작업·위험요인</text>';
+    s+=svgTextLines(th, 26, cy-38, 20, 'bt-tt');
+    /* 결과 박스 */
+    s+='<rect x="892" y="'+(cy-86)+'" width="214" height="172" rx="14" class="bt-box"/>';
+    s+='<text x="904" y="'+(cy-64)+'" class="bt-lbl">CONSEQUENCE · 결과</text>';
+    s+=svgTextLines(con, 904, cy-38, 19, 'bt-tt');
+    /* Top event 원 */
+    s+='<circle cx="560" cy="'+cy+'" r="76" class="bt-top-evt"/>';
+    s+='<text x="560" y="'+(cy-46)+'" class="bt-lbl" text-anchor="middle" style="fill:#f05260">TOP EVENT</text>';
+    s+='<text x="560" y="'+(cy-31)+'" class="bt-lbl" text-anchor="middle" style="fill:#f05260">사고 시나리오</text>';
+    s+=svgTextLines(ev, 560, cy-12, 16, 'bt-tt', 'middle');
+    /* 예방 대책 (좌) */
+    s+='<text x="358" y="52" class="bt-lbl" text-anchor="middle" style="fill:#34d399">PREVENTION · 예방대책 (좌) '+prev.length+'개</text>';
+    var py0=cy - (prev.length*54)/2;
+    if(!prev.length){ s+='<rect x="244" y="'+(cy-26)+'" width="228" height="52" rx="10" class="bt-bar-p"/><text x="358" y="'+(cy+4)+'" class="bt-sm" text-anchor="middle">예방대책 미등록</text>'; }
+    prev.forEach(function(b,i){
+      var y=py0+i*54; var ln=wrapTxt('['+b.tag+'] '+b.text, 17, 2);
+      s+='<rect x="244" y="'+y+'" width="228" height="46" rx="10" class="bt-bar-p"/>';
+      s+=svgTextLines(ln, 254, y+18, 15, 'bt-sm');
+    });
+    /* 완화 대책 (우) */
+    s+='<text x="762" y="52" class="bt-lbl" text-anchor="middle" style="fill:#f4b74b">MITIGATION · 완화대책 (우) '+mit.length+'개</text>';
+    var my0=cy - (mit.length*54)/2;
+    if(!mit.length){ s+='<rect x="648" y="'+(cy-26)+'" width="228" height="52" rx="10" class="bt-bar-m"/><text x="762" y="'+(cy-2)+'" class="bt-sm" text-anchor="middle" style="fill:#f4b74b">완화대책 미등록</text><text x="762" y="'+(cy+14)+'" class="bt-sm" text-anchor="middle">사고 후 대응 보완 필요</text>'; }
+    mit.forEach(function(b,i){
+      var y=my0+i*54; var ln=wrapTxt('['+b.tag+'] '+b.text, 17, 2);
+      s+='<rect x="648" y="'+y+'" width="228" height="46" rx="10" class="bt-bar-m"/>';
+      s+=svgTextLines(ln, 658, y+18, 15, 'bt-sm');
+    });
+    /* 하단 캡션 */
+    s+='<text x="14" y="'+(H-6)+'" class="bt-lbl">실제 DB 조치(감소대책) 텍스트를 파싱·분류: 완화대책=비상·대피·경보·감지·소화·세안·샤워·응급 등 사고 후 영향 저감 조치</text>';
+    s+='</svg>';
+    return s;
+  }
+  function btMatrixHtml(cur){
+    var st=HMI.bt;
+    var counts={}; var total=0;
+    HAZ().forEach(function(h){ var r=risk(h); if(r==null) return; var f=Number(h.freq), s=Number(h.sev); if(!f||!s) return; var k=f+'x'+s; counts[k]=(counts[k]||0)+1; total++; });
+    var cf=cur?Number(cur.freq):0, cs=cur?Number(cur.sev):0;
+    var h='<div class="bt-mx" role="grid" aria-label="5×5 위험성 매트릭스 — 셀을 누르면 해당 점수 항목만 필터">';
+    h+='<div class="hd">빈도\\강도</div>';
+    for(var sv=1; sv<=5; sv++) h+='<div class="hd">강도 '+sv+'</div>';
+    for(var f=5; f>=1; f--){
+      h+='<div class="hd">빈도 '+f+'</div>';
+      for(var sv2=1; sv2<=5; sv2++){
+        var score=f*sv2, n=counts[f+'x'+sv2]||0;
+        var col=score>=10?RED:(score>=5?AMBER:TEAL);
+        var on=st.cell===(f+'x'+sv2);
+        var iscur=(cf===f&&cs===sv2);
+        if(!n){ h+='<button type="button" class="cell" disabled><span>·</span></button>'; continue; }
+        h+='<button type="button" class="cell'+(on?' on':'')+(iscur?' cur':'')+'" data-act="hmiBtCell" data-c="'+f+'x'+sv2+'" title="빈도 '+f+' × 강도 '+sv2+' = '+score+' · '+n+'건" style="background:'+col+';opacity:'+(on?1:0.86)+'"><span>'+n+'</span></button>';
+      }
+    }
+    h+='</div><div class="bt-mxfoot"><span>색 = 위험도(초록 1–4 · 주황 5–9 · 빨강 10↑) · 숫자 = 해당 점수 항목 수 · 합계 '+total.toLocaleString()+'건</span>'
+      +(st.cell?'<button class="hmi-btn on" data-act="hmiBtCell" data-c="'+st.cell+'">셀 필터 '+esc(st.cell.replace('x',' × '))+' · 해제 ✕</button>':'<span>셀을 누르면 해당 등급 항목만 목록·BowTie에 적용</span>')+'</div>';
+    return h;
+  }
+  function btDetailHtml(h){
+    if(!h) return '<div class="hmi-empty">선택할 항목이 없습니다. 필터를 해제하세요.</div>';
+    var d=db(), r=risk(h), r2=risk2(h), sp=btSplit(h);
+    var fL=L(settingsOf(d).freqLabels||[], h.freq), sL=L(settingsOf(d).sevLabels||[], h.sev);
+    var fL2=L(settingsOf(d).freqLabels||[], h.freq2), sL2=L(settingsOf(d).sevLabels||[], h.sev2);
+    var red=(r!=null&&r2!=null&&typeof reductionOf==='function')?reductionOf(r,r2):null;
+    var okN=sp.cov.filter(function(c){ return c.ok; }).length;
+    var hh='';
+    hh+='<div class="bt-selinfo"><span class="hmi-chip b" style="font-family:var(--mono)">'+esc(h.no||'')+'</span>'+rchip(r)+'<span class="hmi-chip m">'+esc(pname(h))+' · '+esc(zname(zoneOfH(h)))+'</span>'
+      +'<span style="margin-left:auto;display:flex;gap:5px"><button class="hmi-btn" data-act="hmiOpenAx" data-id="'+h.id+'">AI 분석(참고)</button><button class="hmi-btn" data-act="openHazard" data-id="'+h.id+'">원문 상세</button></span></div>';
+    hh+='<div class="hmi-dbody" style="padding-top:4px"><h3>'+esc(h.taskName||'')+'</h3>'
+      +'<div class="hmi-dmeta"><span>'+esc(h.category||'—')+'</span><span>재해형태 '+esc(h.accident||'기타')+'</span><span>5대 안전조치 '+okN+'/5</span></div>'
+      +'<div class="hmi-kv"><b class="k">유해·위험요인</b><div class="v">'+esc(h.hazard||'—')+'</div></div></div>';
+    hh+='<div class="bt-summary">'
+      +'<div class="bt-stat"><span class="lb">개선 전 · BEFORE</span><span class="vl" style="color:'+lvColor(r)+'">'+(r==null?'미산정':(h.freq+' × '+h.sev+' = '+r))+'</span><span class="ft">'+esc(lvName(r))+(r!=null?' · 허용기준 '+(isAllowed(d,r)?'이하':'초과'):'')+'<br>'+esc(fL)+' / '+esc(sL)+'</span></div>'
+      +'<div class="bt-stat"><span class="lb">개선 후 · AFTER</span><span class="vl" style="color:'+(r2!=null?lvColor(r2):'var(--dim2)')+'">'+(r2!=null?(h.freq2+' × '+h.sev2+' = '+r2):'재평가 전')+'</span><span class="ft">'+(r2!=null?esc(lvName(r2))+' · 감소율 '+(red==null?'—':red.toFixed(1)+'%')+'<br>'+esc(fL2)+' / '+esc(sL2):'개선 후 재평가가 입력되지 않았습니다')+'</span></div>'
+      +'<div class="bt-gauges" style="grid-column:1/-1">'
+        +'<div class="bt-g"><span>개선 전</span><span class="gbar"><i style="width:'+Math.round((r||0)/25*100)+'%;background:'+lvColor(r)+'"></i></span><b style="color:'+lvColor(r)+'">'+(r==null?'—':r+'/25')+'</b></div>'
+        +'<div class="bt-g"><span>개선 후</span><span class="gbar"><i style="width:'+Math.round((r2||0)/25*100)+'%;background:'+lvColor(r2)+'"></i></span><b style="color:'+(r2!=null?lvColor(r2):'var(--dim2)')+'">'+(r2==null?'미평가':r2+'/25')+'</b></div>'
+        +'<div class="hmi-note" style="padding-top:2px">게이지 = 빈도×강도 ÷ 25. 개선 후 값은 DB 재평가(freq2·sev2)만 표시하며, 없으면 임의 수치를 만들지 않고 “재평가 전”으로 둡니다.</div>'
+      +'</div></div>';
+    return hh;
+  }
+  function btNoteHtml(){
+    return '<div class="hmi-note" style="padding:0 12px 10px">완화대책(우측)은 실제 감소대책·조치 텍스트에서 비상·대피·경보·감지·소화·세안·샤워·응급 등 사고 후 영향 저감 조치를 키워드로 분류한 결과입니다. 분류되지 않으면 “완화대책 미등록”으로 표시하며, 없는 대책을 지어내지 않습니다.</div>';
+  }
+
+  Views.bowtie = function(){
+    prep();
+    var st=HMI.bt, list=btList(), cur=btCurrent();
+    if(!st.sel && cur) st.sel=cur.id;
+    var highAll=HAZ().filter(function(h){ return lvl(risk(h))===2; }).length;
+    var html='<div class="hmi-wrap">';
+    html+='<div class="hmi-head"><div class="hmi-brand"><span class="hmi-logo">BT</span><div>'
+      +'<div class="hmi-kicker">BOWTIE RISK VISUALIZATION · 5×5 MATRIX</div><h1>BowTie 위험 시각화</h1>'
+      +'<div class="hmi-sub">작업 → 위험요인 → 사고 시나리오 → 결과 · 예방대책(좌) / 완화대책(우) · 개선 전후 위험등급 비교 · 대표 고위험 '+highAll+'건</div>'
+      +'</div></div>'
+      +'<div class="hmi-clock"><span class="dot"></span>실제 DB 파싱<small style="display:block;color:var(--dim2);font-family:var(--sans)">위험성평가 '+HAZ().length.toLocaleString()+'건 · 대책 '+(db().measures||[]).length.toLocaleString()+'건</small></div></div>';
+    html+='<div class="bt-top">'
+      +'<input class="hmi-in" id="btSearch" data-hmi-input="bt" value="'+esc(st.q)+'" placeholder="작업명·위험요인·번호 검색 (예: 가스용기, 추락, 감전)">'
+      +'<button class="hmi-btn'+(st.all?' on':'')+'" data-act="hmiBtAll">'+(st.all?'전체 2,663건 보기 중':'대표 고위험 70건')+'</button>'
+      +'<button class="hmi-btn" data-act="hmiBtCell" data-c="">'+(st.cell?'셀 필터 해제':'셀 필터 없음')+'</button>'
+      +'</div>';
+    html+='<div class="bt-layout">';
+    html+='<aside class="hmi-panel"><div class="hmi-ph"><span class="k">SELECT</span> 항목 선택 <span class="hint" id="btCount">'+list.length.toLocaleString()+'건</span></div><div class="bt-list hmi-list" id="btList">'+btListHtml(list,cur?cur.id:'')+'</div></aside>';
+    html+='<div class="bt-main">'
+      +'<div class="hmi-panel" id="btStage">'+btDetailHtml(cur)+btNoteHtml()
+        +'<div class="bt-diagram" id="btDiagram">'+btSvg(cur)+'</div></div>'
+      +'<div class="hmi-panel"><div class="hmi-ph"><span class="k">5×5 RISK MATRIX</span> 위험 매트릭스 <span class="hint">셀 클릭 → 해당 등급 항목 필터</span></div><div class="bt-mxwrap" id="btMatrix">'+btMatrixHtml(cur)+'</div></div>'
+      +'</div>';
+    html+='</div></div>';
+    return html;
+  };
+  function btListHtml(list, selId){
+    if(!list.length) return '<div class="hmi-empty">조건에 맞는 항목이 없습니다.<br>검색어를 지우거나 셀 필터를 해제하세요.</div>';
+    return list.slice(0,120).map(function(h){
+      return '<button class="hmi-item'+(h.id===selId?' on':'')+'" data-act="hmiBtSel" data-id="'+h.id+'" data-hmi-hid="'+h.id+'">'
+        +'<div class="g"><div class="t1"><span style="font-family:var(--mono);font-size:10px;color:var(--hmi-acc)">'+esc(h.no||'')+'</span>'+rchip(risk(h))+'</div>'
+        +'<div class="t2"><b>'+esc(h.taskName||'')+'</b> · '+esc((h.hazard||'').slice(0,70))+'</div>'
+        +'<div class="t3">'+esc(pname(h))+' · '+esc(zshort(zoneOfH(h)))+' · '+esc(h.freq||'-')+'×'+esc(h.sev||'-')+'='+(risk(h)==null?'-':risk(h))+'</div></div></button>';
+    }).join('') + (list.length>120?'<div class="hmi-note">상위 120건 표시 · 검색·셀 필터로 좁혀 보세요</div>':'');
+  }
+  function btRefreshList(){
+    if(S.view!=='bowtie') return;
+    var list=btList(); var el=document.getElementById('btList'); if(el) el.innerHTML=btListHtml(list, HMI.bt.sel);
+    var c=document.getElementById('btCount'); if(c) c.textContent=list.length.toLocaleString()+'건';
+  }
+  function btRefreshStage(){
+    if(S.view!=='bowtie') return;
+    var cur=btCurrent(); if(cur) HMI.bt.sel=cur.id;
+    var stg=document.getElementById('btStage'); if(stg) stg.innerHTML=btDetailHtml(cur)+btNoteHtml()+'<div class="bt-diagram" id="btDiagram">'+btSvg(cur)+'</div>';
+    var mx=document.getElementById('btMatrix'); if(mx) mx.innerHTML=btMatrixHtml(cur);
+    var list=document.getElementById('btList'); if(list){ var nodes=list.querySelectorAll('[data-hmi-hid]'); for(var i=0;i<nodes.length;i++) nodes[i].classList.toggle('on', nodes[i].getAttribute('data-hmi-hid')===(cur?cur.id:'')); }
+  }
+
+  /* =====================================================================
+     3) 현장 작업 · TBM (fieldwork)
+     ===================================================================== */
+  var FWK='irp_fieldwork_v1';
+  function fwAll(){ try{ var o=JSON.parse(localStorage.getItem(FWK)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; } }
+  function fwSave(o){ try{ localStorage.setItem(FWK, JSON.stringify(o)); return true; }catch(e){ return false; } }
+  function fwRec(t){ var o=fwAll(); var r=o[t]; if(!r||typeof r!=='object') r={checks:{}, photos:[], tbm:{confirmed:false, by:'', at:''}, verify:{done:false, by:'', at:'', note:''}, memo:''}; if(!r.checks) r.checks={}; if(!r.photos) r.photos=[]; if(!r.tbm) r.tbm={confirmed:false,by:'',at:''}; if(!r.verify) r.verify={done:false,by:'',at:'',note:''}; return r; }
+  function fwUpdate(t, patch){ var o=fwAll(); var cur=fwRec(t); var nxt=Object.assign({}, cur, patch); o[t]=nxt; return fwSave(o); }
+
+  var TASK27=null;
+  function tasks27(){
+    if(TASK27) return TASK27;
+    var out=[]; var gs=(typeof AUTO_TOPIC_GROUPS!=='undefined')?AUTO_TOPIC_GROUPS:[];
+    gs.forEach(function(g){ (g.items||[]).forEach(function(it){ out.push({ t:it.t, proc:it.proc, facets:it.facets||[], edu:it.edu||[], group:g.name, gid:g.id, idx:out.length+1 }); }); });
+    TASK27=out; return out;
+  }
+  var FACET_KW={
+    gascab:['가스캐비닛','가스용기','가스','밸브','누출'], ln2:['액화질소','질소','탱크','압력','충진','기화기'],
+    cargo:['중량물','운반','이송','지게차','하역','용기'], airut:['cda','건조기','필터','흡착','드라이어','압축공기','배관'],
+    height:['추락','고소','사다리','난간','상부','작업발판'], paint:['도장','페인트','유기용제','화학물질'],
+    elec:['감전','전기','배전반','인버터','제어반','차단기','전원'], pipe:['배관','밸브','교체','절단','용접'],
+    confined:['밀폐','질식','산소','중계조','수조','탱크'], chem:['화학물질','약품','황산','가성','누출','msds'],
+    machine:['끼임','회전체','베어링','교반기','펌프','벨트','정비','loto'], scrub:['스크러버','세정','폴링','약품'],
+    waterut:['폐수','펌프','수조','여과','약품','교반'], dust:['집진','필터','분진','흡착탑'],
+    chemops:['화학물질','입출고','지정폐기물','반출','불출','보관']
+  };
+  var FACET_RISK={
+    elec:['감전','전기','누전','아크','합선'], height:['추락','낙하','고소','사다리'], confined:['질식','산소결핍','밀폐'],
+    chem:['화학물질','약품','누출','황산','중독'], machine:['끼임','협착','회전','말려'], dust:['분진','흡입'],
+    cargo:['중량물','전도','깔림','근골격','운반'], pipe:['배관','절단','용접','잔류'], paint:['도장','유기용제','화재','폭발'],
+    scrub:['스크러버','약품','세정','폴링'], ln2:['액화질소','동상','질식','압력'], gascab:['가스','누출','중독','폭발'], airut:['필터','압축공기','배관','압력'], waterut:['폐수','펌프','수조','약품']
+  };
+  var PROC_KEY={ '가스':'가스', '대기방지시설':'대기', '폐수처리시설':'폐수', 'PCW 및 UT 시설':'UT', '화학물질 저장시설':'화학물질' };
+
+  var FWMATCH={key:''};
+  function fwMatch(task){
+    var k=dkey()+'|'+task.t;
+    if(FWMATCH.key===k && FWMATCH.res) return FWMATCH.res;
+    var qt=tokens(task.t);
+    (task.facets||[]).forEach(function(f){ (FACET_KW[f]||[]).forEach(function(w){ if(qt.indexOf(w)<0) qt.push(w); }); });
+    var rk=[]; (task.facets||[]).forEach(function(f){ rk=rk.concat(FACET_RISK[f]||[]); });
+    rk=uniq(rk);
+    var pk=PROC_KEY[task.proc]||'';
+    var qb=bigrams(task.t);
+    var out=[];
+    HAZ().forEach(function(h){
+      var text=((h.taskName||'')+' '+(h.hazard||'')).toLowerCase();
+      var pn=pname(h);
+      var pm=(pk && pn.indexOf(pk)>=0)?0.35:0;
+      var hits=0; for(var i=0;i<qt.length;i++){ if(qt[i] && text.indexOf(qt[i].toLowerCase())>=0) hits++; }
+      var kw=Math.min(1, hits/Math.max(3, Math.min(qt.length, 6)))*0.55;
+      var rh=0; for(var j=0;j<rk.length;j++){ if(text.indexOf(rk[j])>=0) rh++; }
+      var rs=rk.length?Math.min(1, rh/Math.max(2, rk.length))*0.35:0;
+      var jm=(typeof jaccard==='function')?jaccard(qb, bigrams(h.taskName||''))*0.25:0;
+      var sc=pm+kw+rs+jm;
+      if(sc>0.30) out.push({ h:h, s:sc });
+    });
+    out.sort(function(a,b){ return b.s-a.s || (risk(b.h)||0)-(risk(a.h)||0); });
+    FWMATCH={key:k, res:out.slice(0,8)};
+    return FWMATCH.res;
+  }
+
+  function fwChecks(task){
+    var m=fwMatch(task); var top=m.slice(0,3).map(function(x){ return x.h; });
+    var items=[];
+    items.push({k:'tbm', t:'작업 전 TBM 실시 — 위험요인·안전조치·보호구 공유'});
+    items.push({k:'ppe', t:'보호구 착용 확인 (안전모·안전화·장갑 등 현장 기준)'});
+    items.push({k:'permit', t:'작업허가·에너지 차단(LOTO)·잠금표지 확인'});
+    items.push({k:'stop', t:'이상 상황 시 작업중지·보고 절차 확인'});
+    items.push({k:'sign', t:'TBM 참석자 서명·확인 완료'});
+    top.forEach(function(h,i){ if(i<2) items.push({k:'hz'+i, t:'핵심 위험요인 '+h.no+' 공유 — '+String(h.hazard||'').slice(0,58)}); });
+    return items;
+  }
+  function fwEduCourses(task){
+    var out=[]; (task.edu||[]).forEach(function(id){
+      var c=null; if(typeof EDU_COURSES!=='undefined'){ for(var i=0;i<EDU_COURSES.length;i++){ if(EDU_COURSES[i].id===id){ c=EDU_COURSES[i]; break; } } }
+      if(c) out.push(c);
+    });
+    return out;
+  }
+  function fwState(t){ return fwRec(t); }
+
+  function fwDetailHtml(task){
+    if(!task) return '<div class="hmi-empty">왼쪽에서 작업을 선택하세요.</div>';
+    var st=fwRec(task.t), m=fwMatch(task), chk=fwChecks(task), cs=fwEduCourses(task);
+    var h='<div class="hmi-panel fw-card">';
+    h+='<div class="hmi-kicker">FIELD WORK · TBM</div><div class="fw-title">'+esc(task.t)+'</div>';
+    h+='<div class="fw-meta"><span class="hmi-chip b">'+esc(task.group)+'</span><span class="hmi-chip">'+esc(task.proc)+'</span>'
+      +(st.tbm.confirmed?'<span class="hmi-chip g">TBM 확인 '+esc(st.tbm.at||'')+' · '+esc(st.tbm.by||'')+'</span>':'<span class="hmi-chip o">TBM 미확인</span>')
+      +(st.verify.done?'<span class="hmi-chip g">현장 검증 완료</span>':'<span class="hmi-chip m">현장 검증 전</span>')
+      +'<span class="hmi-chip m">사진 '+(st.photos||[]).length+'장</span></div>';
+    /* TBM 정보 */
+    var top3=m.slice(0,3).map(function(x){ return x.h; });
+    var controls=[]; top3.forEach(function(x){ parseControls(x.controls).forEach(function(c){ var t=c.tag+' · '+c.text; if(controls.indexOf(t)<0) controls.push(t); }); });
+    var ppeLine=''; if(cs.length) ppeLine=cs.map(function(c){ return c.ppe||''; }).filter(Boolean)[0]||'';
+    var emgLine=''; if(cs.length) emgLine=cs.map(function(c){ return c.emergency||''; }).filter(Boolean)[0]||'';
+    h+='<div class="fw-sec">작업 전 TBM 정보</div>';
+    h+='<div class="fw-tbm"><div class="big">① 오늘의 작업: '+esc(task.t)+' <span style="color:var(--dim2);font-weight:500">('+esc(task.proc)+')</span></div>'
+      +'<div class="hmi-note" style="padding:4px 0 2px">연관 위험성평가 항목 '+m.length+'건(공정·키워드·위험유형 매칭 상위) · 핵심 위험요인 '+(top3.length?top3.map(function(x){return esc(x.no);}).join(', '):'—')+'</div>'
+      +'<ul>'+(top3.length?top3.map(function(x){ return '<li><b>'+esc(x.no)+'</b> '+esc(x.hazard||'')+' '+rchip(risk(x))+'</li>'; }).join(''):'<li>연관 위험요인 없음</li>')+'</ul>'
+      +'<div class="hmi-note" style="padding:6px 0 0"><b style="color:var(--hmi-acc)">안전조치</b></div><ul>'+(controls.length?controls.slice(0,6).map(function(c){ return '<li>'+esc(c)+'</li>'; }).join(''):'<li>—</li>')+'</ul>'
+      +(ppeLine?'<div class="hmi-note" style="padding:5px 0 0"><b style="color:var(--hmi-acc)">보호구</b> '+esc(ppeLine)+'</div>':'')
+      +(emgLine?'<div class="hmi-note" style="padding:3px 0 0"><b style="color:var(--hmi-amber)">비상대응</b> '+esc(emgLine)+'</div>':'')
+      +'</div>';
+    /* 관련 15대 안전교육 */
+    h+='<div class="fw-sec">관련 15대 안전교육</div><div class="inline" style="flex-wrap:wrap;gap:5px">';
+    h+=(cs.length?cs.map(function(c){ return '<button class="hmi-btn" data-act="hmiFwEdu" data-id="'+c.id+'">▶ '+esc(c.icon+' '+c.name)+' <small style="opacity:.7">15초</small></button>'; }).join(''):'<span class="hmi-note">연결된 교육 코스 없음</span>');
+    h+='</div>';
+    /* TBM 확인 체크리스트 */
+    h+='<div class="fw-sec">TBM 확인 · 검증 체크</div><div class="fw-chk">';
+    chk.forEach(function(c){
+      var on=!!st.checks[c.k];
+      h+='<button type="button" class="'+(on?'on':'')+'" data-act="hmiFwChk" data-t="'+esc(task.t)+'" data-k="'+c.k+'" aria-pressed="'+(on?'true':'false')+'"><span class="mk">'+(on?'✓':'○')+'</span><span>'+esc(c.t)+'</span></button>';
+    });
+    h+='</div>';
+    h+='<div class="hmi-dacts">'
+      +'<button class="hmi-btn pri" data-act="hmiFwTbm" data-t="'+esc(task.t)+'">TBM 확인 완료 저장</button>'
+      +'<button class="hmi-btn'+(st.verify.done?' on':'')+'" data-act="hmiFwVerify" data-t="'+esc(task.t)+'">'+(st.verify.done?'현장 검증 완료 ✓':'현장 검증 확인')+'</button>'
+      +'</div>';
+    if(st.tbm.confirmed) h+='<div class="hmi-note">TBM 확인 저장됨 · '+esc(st.tbm.by||'')+' · '+esc(st.tbm.at||'')+' (localStorage)</div>';
+    if(st.verify.done) h+='<div class="hmi-note">현장 검증 저장됨 · '+esc(st.verify.by||'')+' · '+esc(st.verify.at||'')+'</div>';
+    /* 현장 사진 첨부 */
+    h+='<div class="fw-sec">현장 사진 (오프라인 · 이 기기 localStorage 저장)</div>';
+    h+='<div class="fw-photos" id="fwPhotos" data-t="'+esc(task.t)+'">'+(st.photos||[]).map(function(p,i){ return '<span class="fw-thumb"><img src="'+p+'" alt="현장 사진 '+(i+1)+'"><button type="button" data-act="hmiFwDelPhoto" data-t="'+esc(task.t)+'" data-i="'+i+'" aria-label="사진 삭제">×</button></span>'; }).join('')+'</div>';
+    h+='<label class="fw-up">'+ico('camera',14)+' 사진 촬영/선택<input type="file" accept="image/*" multiple data-hmi-fwphoto="'+esc(task.t)+'"></label>';
+    h+='<div class="hmi-note">사진은 브라우저에서 축소(긴 변 900px, JPEG) 후 이 기기의 localStorage에만 저장됩니다. 서버·외부로 전송하지 않습니다. (작업당 최대 4장)</div>';
+    /* 연관 위험성평가 항목 */
+    h+='<div class="fw-sec">연관 위험성평가 항목 · '+m.length+'건</div><div class="hmi-list">';
+    h+=(m.length?m.map(function(x){
+      var hh=x.h, ms=Store.measuresOf(hh.id)||[];
+      return '<div class="hmi-item" data-act="hmiFwHaz" data-id="'+hh.id+'" role="button" tabindex="0">'
+        +'<div class="g"><div class="t1"><span style="font-family:var(--mono);font-size:10px;color:var(--hmi-acc)">'+esc(hh.no||'')+'</span>'+rchip(risk(hh))+'<span class="hmi-chip m">'+esc(pname(hh))+'</span></div>'
+        +'<div class="t2"><b>'+esc(hh.taskName||'')+'</b> · '+esc(hh.hazard||'')+'</div>'
+        +'<div class="t3">'+esc((hh.controls||'').slice(0,120))+(ms.length?' · 대책 '+ms.length+'건':'')+'</div></div>'
+        +'<span class="hmi-btn" style="flex:none" data-act="hmiOpenBt" data-id="'+hh.id+'">BowTie</span></div>';
+    }).join(''):'<div class="hmi-empty">매칭된 항목이 없습니다.</div>');
+    h+='</div></div>';
+    return h;
+  }
+
+  Views.fieldwork = function(){
+    prep();
+    var tasks=tasks27(); var st=HMI.fw;
+    var cur=st.sel?tasks.filter(function(x){ return x.t===st.sel; })[0]:null;
+    if(!cur){ cur=tasks[0]||null; if(cur) st.sel=cur.t; }
+    var doneN=0; var o=fwAll(); tasks.forEach(function(t){ if(o[t.t]&&o[t.t].tbm&&o[t.t].tbm.confirmed) doneN++; });
+    var html='<div class="hmi-wrap">';
+    html+='<div class="hmi-head"><div class="hmi-brand"><span class="hmi-logo">FW</span><div>'
+      +'<div class="hmi-kicker">FIELD WORK VISUALIZATION · TBM · PHOTO</div><h1>현장 작업 · TBM</h1>'
+      +'<div class="hmi-sub">실제 작업 '+tasks.length+'건 (사내 공유폴더 작업별 위험성평가) · 위험성평가 연동 · 작업 전 TBM · 모바일 사진 첨부(오프라인)</div>'
+      +'</div></div><div class="hmi-clock"><span class="dot"></span>TBM 확인 '+doneN+' / '+tasks.length+'<small style="display:block;color:var(--dim2);font-family:var(--sans)">localStorage 영속 저장</small></div></div>';
+    html+='<div class="fw-layout">';
+    html+='<aside class="hmi-panel"><div class="hmi-ph"><span class="k">TASKS</span> 실작업 27건 <span class="hint">'+tasks.length+'건</span></div><div class="fw-groups" id="fwGroups">';
+    var groups=[]; tasks.forEach(function(t){ if(groups.indexOf(t.group)<0) groups.push(t.group); });
+    groups.forEach(function(g){
+      var its=tasks.filter(function(t){ return t.group===g; });
+      html+='<div class="fw-g"><div class="gh"><span>'+esc(g)+'</span><span>'+its.length+'</span></div>';
+      its.forEach(function(t){
+        var rec=o[t.t]||{}; var hasTbm=rec.tbm&&rec.tbm.confirmed; var np=(rec.photos||[]).length;
+        html+='<button class="fw-task'+(st.sel===t.t?' on':'')+'" data-act="hmiFwSel" data-t="'+esc(t.t)+'" data-hmi-fw="'+esc(t.t)+'">'
+          +'<span class="num">'+String(t.idx).padStart(2,'0')+'</span><span style="flex:1">'+esc(t.t)+'</span>'
+          +'<span class="st">'+(hasTbm?'<span class="hmi-chip g" title="TBM 확인">TBM</span>':'')+(np?'<span class="hmi-chip b" title="현장 사진">📷 '+np+'</span>':'')+'</span></button>';
+      });
+      html+='</div>';
+    });
+    html+='</div></aside>';
+    html+='<div class="fw-main" id="fwDetail">'+fwDetailHtml(cur)+'</div>';
+    html+='</div></div>';
+    return html;
+  };
+
+  /* =====================================================================
+     4) AI 분석 — 유사 위험 · 누락 위험요인 · 개선대책 추천 (aix)
+     ===================================================================== */
+  var AXK='irp_ai_review_v1';
+  function axLoad(){ try{ var o=JSON.parse(localStorage.getItem(AXK)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; } }
+  function axSave(o){ try{ localStorage.setItem(AXK, JSON.stringify(o)); return true; }catch(e){ return false; } }
+  function axRec(hid){ var o=axLoad(); var r=o[hid]; return (r&&typeof r==='object')?r:{}; }
+  function axPatch(hid, patch){ var o=axLoad(); var cur=axRec(hid); o[hid]=Object.assign({}, cur, patch); return axSave(o); }
+
+  var SIDX={key:'', docs:null};
+  function searchIndex(){
+    var k=dkey(); if(SIDX.key===k && SIDX.docs) return SIDX.docs;
+    var docs=HAZ().map(function(h){
+      var txt=(h.taskName||'')+' '+(h.hazard||'')+' '+(h.category||'')+' '+(h.controls||'');
+      return { h:h, tk:tokens(txt), bg:bigrams((h.taskName||'')+' '+(h.hazard||'')) };
+    });
+    SIDX={key:k, docs:docs}; return docs;
+  }
+  function axSearch(q, limit){
+    var qt=tokens(q); if(!qt.length) return [];
+    var qb=bigrams(q); var docs=searchIndex(); var out=[]; var qset=qt;
+    for(var i=0;i<docs.length;i++){
+      var d=docs[i]; var set={}; d.tk.forEach(function(w){ set[w]=1; });
+      var hit=[]; qset.forEach(function(w){ if(set[w]) hit.push(w); });
+      var ov=0; if(d.tk.length){ ov=hit.length/Math.min(qset.length, d.tk.length); }
+      var jb=(typeof jaccard==='function')?jaccard(qb, d.bg):0;
+      var sc=ov*0.62 + jb*0.38;
+      if(sc<=0.06) continue;
+      out.push({ h:d.h, sc:sc, hit:hit });
+    }
+    out.sort(function(a,b){ return b.sc-a.sc || (risk(b.h)||0)-(risk(a.h)||0); });
+    return out.slice(0, limit||24);
+  }
+  function axSimilarHigh(h, n){
+    var t=tokens((h.taskName||'')+' '+(h.hazard||'')), b=bigrams((h.taskName||'')+' '+(h.hazard||''));
+    var out=[];
+    HAZ().forEach(function(o){
+      if(o.id===h.id) return; var ro=risk(o); if(ro==null||ro<10) return;
+      var ot=tokens((o.taskName||'')+' '+(o.hazard||'')); var ob=bigrams((o.taskName||'')+' '+(o.hazard||''));
+      var ov=0; if(t.length&&ot.length){ var s={}; ot.forEach(function(w){ s[w]=1; }); var n0=0; t.forEach(function(w){ if(s[w]) n0++; }); ov=n0/Math.min(t.length, ot.length); }
+      var jb=(typeof jaccard==='function')?jaccard(b, ob):0;
+      var sc=ov*0.6 + jb*0.4 + (o.processId===h.processId?0.12:0) + (o.category===h.category?0.08:0);
+      out.push({ h:o, s:sc });
+    });
+    out.sort(function(a,b){ return b.s-a.s || String(a.h.no||'').localeCompare(String(b.h.no||'')); });
+    var lim=n||5, strong=out.filter(function(x){ return x.s>0.12; });
+    if(strong.length>=Math.min(3,lim)) return strong.slice(0,lim);
+    return out.slice(0,lim);
+  }
+  function fiveCoverage(h){
+    var c=String(h.controls||''); var ms=Store.measuresOf(h.id)||[];
+    function has(tag, type){ if(c.indexOf('['+tag+']')>=0) return true; for(var i=0;i<ms.length;i++){ if(ms[i].type===type) return true; } return false; }
+    return [
+      { k:'elim', name:'근원적', ok:has('근원적','elim') },
+      { k:'eng', name:'공학적', ok:has('공학적','eng') },
+      { k:'adm', name:'관리적', ok:has('관리적','adm') },
+      { k:'ppe', name:'보호구', ok:has('보호구','ppe') },
+      { k:'edu', name:'교육', ok:has('교육','edu') }
+    ];
+  }
+  function axGaps(h){
+    var d=db(), out=[], cov=fiveCoverage(h), r=risk(h);
+    cov.forEach(function(c){ if(!c.ok) out.push({ ct:'조치', text:'5대 안전조치 누락 — '+c.name+' 대책이 비어 있습니다 ('+h.no+')' }); });
+    if(r==null) out.push({ ct:'필수', text:'발생빈도·사고강도(위험도)가 입력되지 않았습니다' });
+    if(!(Store.measuresOf(h.id)||[]).length) out.push({ ct:'필수', text:'위험성 감소대책이 등록되지 않았습니다' });
+    if(!String(h.opinionText||'').trim()) out.push({ ct:'참고', text:'근로자 의견이 기재되지 않았습니다' });
+    if(risk2(h)==null) out.push({ ct:'참고', text:'개선 후 재평가 위험도(freq2·sev2)가 없습니다' });
+    if(!(Store.actionsOf(h.id)||[]).length) out.push({ ct:'참고', text:'연계된 개선조치가 없습니다 — 고위험은 조치 등록을 권장합니다' });
+    if(String(h.accident||'')==='기타' || !String(h.accident||'').trim()) out.push({ ct:'참고', text:'재해형태가 “기타”로만 기록되어 있습니다 — 사고유형 구체화 검토' });
+    return out;
+  }
+  function axRecommend(h){
+    var sim=axSimilarHigh(h, 6); var recs=[]; var seen={};
+    sim.forEach(function(x){
+      var ms=Store.measuresOf(x.h.id)||[];
+      ms.forEach(function(m){
+        var t=String(m.text||'').trim(); if(!t) return; var key=t.replace(/\s+/g,'').toLowerCase(); if(seen[key]) return; seen[key]=1;
+        recs.push({ text:t, type:MT(m.type)||'대책', src:x.h, sameProc:x.h.processId===h.processId });
+      });
+    });
+    return { sim:sim, recs:recs.slice(0,14) };
+  }
+  function axRefText(h){
+    var d=db(), r=risk(h), r2=risk2(h), cov=fiveCoverage(h), miss=cov.filter(function(c){ return !c.ok; }).map(function(c){ return c.name; });
+    var rec=axRecommend(h);
+    var lines=[];
+    lines.push('['+h.no+'] '+h.taskName+' — '+h.hazard);
+    lines.push('현재 위험도: '+(r==null?'빈도·강도 미산정':(h.freq+' × '+h.sev+' = '+r+' ('+lvName(r)+')'))+' · 허용기준 '+(settingsOf(d).allowThreshold)+' '+(r!=null&&isAllowed(d,r)?'이하':'초과')+(r2!=null?(' · 개선 후 '+r2+' ('+lvName(r2)+')'):' · 개선 후 재평가 전'));
+    lines.push('5대 안전조치 충족 '+(5-miss.length)+'/5'+(miss.length?(' — 누락: '+miss.join(', ')):' — 누락 없음'));
+    if(rec.sim.length){
+      lines.push('유사 고위험 항목 '+rec.sim.length+'건 참조(작업명·위험요인 키워드 일치): '+rec.sim.map(function(x){ return x.h.no; }).join(', '));
+      if(rec.recs.length) lines.push('유사 고위험 항목에서 실제로 쓰인 대책(참고): '+rec.recs.slice(0,6).map(function(x){ return x.text; }).join(' / '));
+    } else {
+      lines.push('유사 고위험 항목을 찾지 못했습니다 — 키워드가 겹치는 고위험 항목 없음.');
+    }
+    var gaps=axGaps(h);
+    var must=gaps.filter(function(g){ return g.ct!=='참고'; });
+    if(must.length) lines.push('보완 필요: '+must.map(function(g){ return g.text; }).join('; '));
+    lines.push('※ 위 문장은 로컬 규칙 엔진이 실제 DB('+HAZ().length.toLocaleString()+'건)의 키워드 일치로 생성한 참고안입니다. 확정 의견이 아니며, 담당자 확정 의견과 별도로 저장됩니다.');
+    return lines.join('\n');
+  }
+
+  function axListHtml(){
+    var st=HMI.ax;
+    if(String(st.q||'').trim()){
+      var res=axSearch(st.q, 24);
+      if(!res.length) return '<div class="hmi-empty">“'+esc(st.q)+'”와 겹치는 위험요인이 없습니다.<br>다른 키워드로 검색하세요.</div>';
+      return res.map(function(x){
+        var h=x.h;
+        return '<button class="hmi-item'+(h.id===st.sel?' on':'')+'" data-act="hmiAxSel" data-id="'+h.id+'">'
+          +'<div class="g"><div class="t1"><span style="font-family:var(--mono);font-size:10px;color:var(--hmi-acc)">'+esc(h.no||'')+'</span>'+rchip(risk(h))+'</div>'
+          +'<div class="t2"><b>'+esc(h.taskName||'')+'</b> · '+esc((h.hazard||'').slice(0,72))+'</div>'
+          +'<div class="t3">'+(x.hit.length?'일치 키워드: '+x.hit.slice(0,6).map(function(w){ return '<span class="hmi-chip b">'+esc(w)+'</span>'; }).join(' '):'문장 유사도 기반')+' · '+esc(pname(h))+'</div></div></button>';
+      }).join('');
+    }
+    var list=HAZ().filter(function(h){ return lvl(risk(h))===2; }).sort(function(a,b){ return (risk(b)||0)-(risk(a)||0) || String(a.no||'').localeCompare(String(b.no||'')); });
+    return list.map(function(h){
+      return '<button class="hmi-item'+(h.id===st.sel?' on':'')+'" data-act="hmiAxSel" data-id="'+h.id+'">'
+        +'<div class="g"><div class="t1"><span style="font-family:var(--mono);font-size:10px;color:var(--hmi-acc)">'+esc(h.no||'')+'</span>'+rchip(risk(h))+'</div>'
+        +'<div class="t2"><b>'+esc(h.taskName||'')+'</b> · '+esc((h.hazard||'').slice(0,72))+'</div>'
+        +'<div class="t3">'+esc(pname(h))+' · '+esc(zshort(zoneOfH(h)))+'</div></div></button>';
+    }).join('');
+  }
+  function axDetailHtml(){
+    var st=HMI.ax; var h=st.sel?Store.get('hazards', st.sel):null;
+    if(!h) return '<div class="hmi-empty">왼쪽에서 유사 검색 결과나 고위험 항목을 선택하면<br>누락 위험요인·개선대책 추천·확정 의견 입력이 열립니다.</div>';
+    var d=db(), r=risk(h), r2=risk2(h), cov=fiveCoverage(h), gaps=axGaps(h), rec=axRecommend(h), rec0=axRec(h.id);
+    var ai=rec0.aiRef||null, op=rec0.managerOpinion||null;
+    var hh='';
+    hh+='<div class="hmi-panel ax-card">';
+    hh+='<div class="hmi-dtop"><span class="code">'+esc(h.no||'')+'</span>'+rchip(r)+(isAllowed(d,r)?'<span class="hmi-chip g">허용</span>':'<span class="hmi-chip r">허용기준 초과</span>')+'<span class="hmi-chip m">'+esc(pname(h))+' · '+esc(zshort(zoneOfH(h)))+'</span></div>';
+    hh+='<h3>'+esc(h.taskName||'')+'</h3>';
+    hh+='<div class="hmi-kv"><b class="k">유해·위험요인</b><div class="v">'+esc(h.hazard||'—')+'</div></div>';
+    hh+='<div class="hmi-kv"><b class="k">현재 안전보건조치 (DB 원문)</b><div class="v">'+ctlControlsHtml(h.controls)+'</div></div>';
+    hh+='<div class="hmi-kv"><b class="k">위험도</b><div class="v">개선 전 '+(r==null?'미산정':(esc(h.freq)+' × '+esc(h.sev)+' = <b>'+r+'</b> ('+esc(lvName(r))+')'))+' · 개선 후 '+(r2!=null?('<b>'+r2+'</b> ('+esc(lvName(r2))+')'):'재평가 전')+'</div></div>';
+    hh+='</div>';
+
+    /* 누락 위험요인 탐색 */
+    hh+='<div class="hmi-panel ax-card"><div class="ax-box-h">누락 위험요인 탐색 <span class="hmi-chip '+(gaps.filter(function(g){return g.ct!=='참고';}).length?'r':'g')+'">보완 필요 '+gaps.length+'건</span><span class="hint">5대 안전조치(근원·공학·관리·보호구·교육) + 필수 입력 점검</span></div>';
+    hh+='<div class="ax-five">'+cov.map(function(c){ return '<div class="f '+(c.ok?'ok':'no')+'"><b>'+(c.ok?'✓':'✕')+' '+esc(c.name)+'</b>'+(c.ok?'충족':'누락')+'</div>'; }).join('')+'</div>';
+    hh+='<div class="ax-gaps">'+(gaps.length?gaps.map(function(g){ return '<div class="ax-gap'+(g.ct==='참고'?'':'')+'"><span class="ct">'+esc(g.ct)+'</span><span>'+esc(g.text)+'</span></div>'; }).join(''):'<div class="ax-gap ok"><span class="ct">OK</span><span>5대 안전조치·필수 입력 항목 모두 충족합니다.</span></div>')+'</div></div>';
+
+    /* 개선대책 추천 */
+    hh+='<div class="hmi-panel ax-card"><div class="ax-box-h">개선대책 추천 <span class="hmi-chip o">참고 · 유사 고위험 조치 인용</span><span class="hint">유사 고위험 '+rec.sim.length+'건에서 실제 쓰인 대책 '+rec.recs.length+'건</span></div>';
+    if(rec.sim.length){
+      hh+='<div class="hmi-note" style="padding:0 0 6px">유사 고위험 항목: '+rec.sim.map(function(x){ return '<button class="hmi-chip b" data-act="hmiAxSel" data-id="'+x.h.id+'" style="cursor:pointer;border:1px solid var(--hmi-line)">'+esc(x.h.no)+'</button>'; }).join(' ')+'</div>';
+    }
+    hh+='<div class="ax-gaps">'+(rec.recs.length?rec.recs.map(function(x){ return '<div class="ax-rec"><div class="h"><span class="hmi-chip b">'+esc(x.type)+'</span><span>출처 '+esc(x.src.no)+' · '+esc(x.src.taskName||'')+(x.sameProc?' · 같은 공정':'')+'</span></div><div class="b">'+esc(x.text)+'</div></div>'; }).join(''):'<div class="hmi-empty">유사 고위험 항목이 없어 추천 대책이 없습니다.</div>')+'</div>';
+    hh+='<div class="hmi-note">추천 대책은 실제 고위험 항목의 감소대책을 그대로 인용한 참고안입니다. 자동 확정되지 않습니다.</div></div>';
+
+    /* AI 분석(참고) */
+    hh+='<div class="ax-ai" id="aixAiRefBox"><div class="ax-box-h">AI 분석(참고) <span class="ax-badge ai">참고 · 확정 아님</span><span class="hint">로컬 규칙 엔진 · 확률 % 없음</span></div>';
+    hh+='<div class="ax-text" id="aixAiRefText">'+(ai?esc(ai.text):'아직 AI 참고 분석을 생성하지 않았습니다. 아래 버튼을 누르면 실제 DB 기반 참고안을 만듭니다.')+'</div>';
+    hh+='<div class="hmi-dacts"><button class="hmi-btn amb" data-act="hmiAxRef" data-id="'+h.id+'">'+(ai?'AI 참고 분석 다시 생성':'AI 참고 분석 생성')+'</button>'
+      +(ai?'<span class="hmi-note" style="padding:6px 0 0">생성 '+esc(ai.at||'')+' · 엔진 '+esc(ai.engine||'')+'</span>':'')+'</div></div>';
+
+    /* 담당자 확정 의견 */
+    hh+='<div class="ax-op" id="aixOpinionBox"><div class="ax-box-h">담당자 확정 의견 <span class="ax-badge '+(op?'op':'lock')+'">'+(op?'확정 저장됨':'미확정')+'</span><span class="hint">AI 참고와 별도 필드(managerOpinion)에 저장</span></div>';
+    hh+='<textarea class="ax-textarea" id="axOpinion" placeholder="담당자 검토 후 확정 의견을 입력하세요 (예: 현장 확인 결과 … / 추가 조치 …)">'+esc(op?op.text:'')+'</textarea>';
+    hh+='<div class="hmi-dacts"><button class="hmi-btn pri" data-act="hmiAxOpinion" data-id="'+h.id+'">확정 의견 저장</button>'
+      +(op?'<span class="hmi-note" style="padding:6px 0 0">확정 '+esc(op.by||'')+' · '+esc(op.at||'')+'</span>':'<span class="hmi-note" style="padding:6px 0 0">저장 전까지는 AI 참고 분석과 섞이지 않습니다</span>')+'</div></div>';
+    return hh;
+  }
+
+  Views.aix = function(){
+    prep();
+    var st=HMI.ax; var d=db();
+    if(!st.sel){ var hi=HAZ().filter(function(h){ return lvl(risk(h))===2; }); if(hi.length) st.sel=String(hi[0].id); }
+    var samples=['가스용기','추락','화학물질 누출','감전','끼임','밀폐공간','LOTO','중량물','스크러버','배관'];
+    var html='<div class="hmi-wrap">';
+    html+='<div class="hmi-head"><div class="hmi-brand"><span class="hmi-logo">AI</span><div>'
+      +'<div class="hmi-kicker">AI RISK ANALYSIS · LOCAL DB SEARCH · NO PROBABILITY %</div><h1>AI 분석 — 유사 위험 · 누락 대책</h1>'
+      +'<div class="hmi-sub">위험성평가 '+HAZ().length.toLocaleString()+'건 로컬 DB 즉시 검색(오프라인) · 누락 위험요인 탐색 · 개선대책 추천 · AI 분석(참고) ≠ 담당자 확정 의견 분리 저장</div>'
+      +'</div></div><div class="hmi-clock"><span class="dot"></span>'+esc(aiModeLabel?aiModeLabel():'내부 규칙 엔진')+'<small style="display:block;color:var(--dim2);font-family:var(--sans)">키워드·문장 유사도 기반 · 임의 확률 % 없음</small></div></div>';
+    html+='<div class="bt-top">'
+      +'<input class="hmi-in" id="axQ" data-hmi-input="axQ" value="'+esc(st.q)+'" placeholder="유사 위험 검색 — 작업명·위험요인 키워드 (예: 가스용기 누출, 추락, 감전)">'
+      +'</div>';
+    html+='<div class="ax-sample">'+samples.map(function(w){ return '<button class="hmi-chip b" data-act="hmiAxSample" data-w="'+esc(w)+'" style="cursor:pointer;border:1px solid var(--hmi-line);padding:3px 9px">'+esc(w)+'</button>'; }).join('')+'</div>';
+    html+='<div class="ax-layout">';
+    html+='<aside class="hmi-panel"><div class="hmi-ph"><span class="k">'+(String(st.q||'').trim()?'SEARCH RESULT':'HIGH RISK')+'</span> <span id="axListTitle">'+(String(st.q||'').trim()?'유사 위험 검색 결과':'대표 고위험 70건')+'</span><span class="hint" id="axCount"></span></div><div class="ax-left hmi-list" id="axList">'+axListHtml()+'</div></aside>';
+    html+='<div class="ax-right" id="axDetail">'+axDetailHtml()+'</div>';
+    html+='</div>';
+    html+='<div class="hmi-note" style="margin-top:8px">※ 유사도는 키워드 겹침·문장 유사도(토큰/2글자) 순위이며 사고확률(%)이 아닙니다. AI 분석(참고)은 로컬 규칙 엔진 문장으로 <b>irp_ai_review_v1[항목].aiRef</b>, 담당자 확정 의견은 <b>irp_ai_review_v1[항목].managerOpinion</b>에 각각 따로 저장합니다.</div>';
+    html+='</div>';
+    return html;
+  };
+  function axRefreshList(){
+    if(S.view!=='aix') return;
+    var st=HMI.ax; var el=document.getElementById('axList'); if(el) el.innerHTML=axListHtml();
+    var res=String(st.q||'').trim()?axSearch(st.q,24):HAZ().filter(function(h){ return lvl(risk(h))===2; });
+    var c=document.getElementById('axCount'); if(c) c.textContent=res.length.toLocaleString()+'건';
+    var t=document.getElementById('axListTitle'); if(t) t.textContent=String(st.q||'').trim()?'유사 위험 검색 결과':'대표 고위험 70건';
+  }
+  function axRefreshDetail(){
+    if(S.view!=='aix') return;
+    var el=document.getElementById('axDetail'); if(el) el.innerHTML=axDetailHtml();
+    var list=document.getElementById('axList'); if(list){ var nodes=list.querySelectorAll('[data-act="hmiAxSel"]'); for(var i=0;i<nodes.length;i++) nodes[i].classList.toggle('on', nodes[i].getAttribute('data-id')===HMI.ax.sel); }
+  }
+
+  /* =====================================================================
+     5) 조치 보드 · 전/후 사진 비교 · 검증/승인 이력 (Views.actions 강화)
+     ===================================================================== */
+  function actPhase(a){
+    var s=String(a.status||'');
+    if(s==='개선 완료') return 'done';
+    if(s==='개선 필요'||s==='개선계획 수립'||s==='추가 개선 필요'||!s) return 'wait';
+    return 'ing';
+  }
+  var PHASE_LABEL={ wait:'대기', ing:'진행', done:'완료' };
+  function actHist(a){ return Array.isArray(a.history)?a.history:[]; }
+  function actPushHist(id, ev){
+    var a=Store.get('actions', id); if(!a) return null;
+    var hist=actHist(a).slice();
+    hist.unshift(Object.assign({ at:nowStr(), by:userNow() }, ev));
+    return Store.update('actions', id, { history: hist });
+  }
+  function actSetPhase(id, phase){
+    var a=Store.get('actions', id); if(!a) return;
+    var stMap={ wait:'개선 필요', ing:'개선 진행 중', done:'개선 완료' };
+    var patch={ status: stMap[phase]||'개선 필요' };
+    if(phase==='done'){ if(!a.done) patch.done=todayStr(); if(!a.verifier) patch.verifier=userNow(); if(!a.verifyDate) patch.verifyDate=todayStr(); }
+    var from=PHASE_LABEL[actPhase(a)];
+    var rec=Store.update('actions', id, patch);
+    actPushHist(id, { kind:'상태변경', from:from, to:PHASE_LABEL[phase], memo:'' });
+    if(phase==='done'){ var h=Store.get('hazards', a.hazardId); if(h && h.freq2!=null && h.freq2!=='' && h.sev2!=null && h.sev2!=='') Store.update('hazards', h.id, {confirm:'개선 완료 확인', risk2:riskOf(h.freq2,h.sev2)}); }
+    toast('진행상태를 "'+PHASE_LABEL[phase]+'"로 변경했습니다','ok');
+  }
+  function actVerify(id){
+    var a=Store.get('actions', id); if(!a) return;
+    Store.update('actions', id, { verifier:userNow(), verifyDate:todayStr() });
+    actPushHist(id, { kind:'검증', memo:'현장 검증 완료 ('+userNow()+')' });
+    toast('현장 검증을 기록했습니다','ok');
+  }
+  function actApprove(id){
+    var a=Store.get('actions', id); if(!a) return;
+    var patch={ approvedBy:userNow(), approvedAt:nowStr() };
+    if(actPhase(a)!=='done'){ patch.status='개선 완료'; if(!a.done) patch.done=todayStr(); if(!a.verifier){ patch.verifier=userNow(); patch.verifyDate=todayStr(); } }
+    Store.update('actions', id, patch);
+    actPushHist(id, { kind:'승인', memo:'조치 완료 승인 ('+userNow()+')' });
+    var h=Store.get('hazards', a.hazardId); if(h) Store.update('hazards', h.id, {confirm:'개선 완료 확인'});
+    toast('승인 이력을 기록했습니다','ok');
+  }
+  function actCmpHtml(a){
+    var b=(a.photosBefore||[]), af=(a.photosAfter||[]);
+    if(b.length && af.length){
+      return '<div class="ab-cmp" id="abCmp"><img src="'+b[0]+'" alt="조치 전 사진"><img class="after" id="abCmpAfter" src="'+af[0]+'" alt="조치 후 사진" style="clip-path:inset(0 0 0 50%)">'
+        +'<span class="tag l">조치 전</span><span class="tag r">조치 후</span>'
+        +'<input type="range" min="0" max="100" value="50" id="abCmpRange" aria-label="조치 전/후 비교 슬라이더 (좌우로 밀어 비교)"></div>'
+        +'<div class="hmi-note">슬라이더를 좌우로 밀면 조치 전·후 사진이 나란히 겹쳐 비교됩니다.</div>';
+    }
+    var h='<div class="ab-two">'
+      +'<figure>'+(b.length?'<img src="'+b[0]+'" alt="조치 전 사진" style="width:100%;border-radius:9px;border:1px solid var(--hmi-line)">':'<div class="hmi-empty" style="border:1px dashed var(--hmi-line);border-radius:9px">조치 전 사진 없음</div>')+'<figcaption>조치 전 ('+b.length+'장)</figcaption></figure>'
+      +'<figure>'+(af.length?'<img src="'+af[0]+'" alt="조치 후 사진" style="width:100%;border-radius:9px;border:1px solid var(--hmi-line)">':'<div class="hmi-empty" style="border:1px dashed var(--hmi-line);border-radius:9px">조치 후 사진 없음</div>')+'<figcaption>조치 후 ('+af.length+'장)</figcaption></figure>'
+      +'</div><div class="hmi-note">전·후 사진이 모두 있으면 슬라이더 비교로 표시됩니다.</div>';
+    return h;
+  }
+  function actSheetHtml(a){
+    var h=Store.get('hazards', a.hazardId); var ph=actPhase(a); var dd=dday(a.due);
+    var hist=actHist(a);
+    var s='';
+    var stCls=(ph==='done'?'g':(ph==='ing'?'b':'o'));
+    s+='<div class="inline" style="margin-bottom:8px;flex-wrap:wrap;gap:5px"><span class="hmi-chip '+(ph==='done'?'g':ph==='ing'?'b':'o')+'">단계 '+PHASE_LABEL[ph]+'</span>'
+      +'<span class="hmi-chip '+stCls+'">'+esc(a.status||'')+'</span>'
+      +(dd.text?'<span class="hmi-chip '+(dd.cls==='warn'?'o':(ph!=='done'&&dd.n!=null&&dd.n<0?'r':'m'))+'">'+esc(dd.text)+'</span>':'')
+      +(a.approvedBy?'<span class="hmi-chip g">승인 '+esc(a.approvedBy)+' '+esc(a.approvedAt||'')+'</span>':'<span class="hmi-chip m">승인 전</span>')+'</div>';
+    s+=kv('관련 항목', esc(h?h.no+' · '+h.taskName:'—'));
+    s+=kv('개선 필요사항', esc(a.need||'—'));
+    s+=kv('개선방법', esc(a.method||'—'));
+    s+=kv('담당', esc((a.dept||'')+' · '+(a.owner||'미지정')));
+    s+=kv('요청일 / 완료예정 / 완료일', esc((a.requestDate||'—')+' / '+(a.due||'미설정')+' / '+(a.done||'—')));
+    s+=kv('비용', '예상 '+num(a.costEst).toLocaleString()+'원 / 실제 '+num(a.costAct).toLocaleString()+'원');
+    s+=kv('완료 증빙', esc(a.evidence||'—'));
+    s+='<div class="sec-h"><h2>진행상태 (대기 / 진행 / 완료)</h2><span class="line"></span></div>';
+    s+='<div class="ab-seg"><button class="hmi-btn'+(ph==='wait'?' on':'')+'" data-act="hmiActPhase" data-id="'+a.id+'" data-ph="wait">대기</button>'
+      +'<button class="hmi-btn'+(ph==='ing'?' on':'')+'" data-act="hmiActPhase" data-id="'+a.id+'" data-ph="ing">진행</button>'
+      +'<button class="hmi-btn'+(ph==='done'?' on':'')+'" data-act="hmiActPhase" data-id="'+a.id+'" data-ph="done">완료</button></div>';
+    s+='<div class="sec-h"><h2>조치 전 / 후 사진 비교</h2><span class="line"></span></div>';
+    s+=actCmpHtml(a);
+    s+='<div class="hmi-dacts">'
+      +'<label class="hmi-btn">'+ico('camera',13)+' 조치 전 사진 추가<input type="file" accept="image/*" multiple hidden data-hmi-actphoto="before" data-id="'+a.id+'"></label>'
+      +'<label class="hmi-btn">'+ico('camera',13)+' 조치 후 사진 추가<input type="file" accept="image/*" multiple hidden data-hmi-actphoto="after" data-id="'+a.id+'"></label>'
+      +((a.photosBefore&&a.photosBefore.length)?'<button class="hmi-btn" data-act="hmiActPhotoDel" data-id="'+a.id+'" data-k="before">전 사진 비우기</button>':'')
+      +((a.photosAfter&&a.photosAfter.length)?'<button class="hmi-btn" data-act="hmiActPhotoDel" data-id="'+a.id+'" data-k="after">후 사진 비우기</button>':'')
+      +'</div>';
+    s+='<div class="sec-h"><h2>검증 및 승인</h2><span class="line"></span></div>';
+    s+='<div class="hmi-dacts">'
+      +'<button class="hmi-btn amb" data-act="hmiActVerify" data-id="'+a.id+'">현장 검증 기록</button>'
+      +'<button class="hmi-btn pri" data-act="hmiActApprove" data-id="'+a.id+'">승인</button>'
+      +'<span class="hmi-note" style="padding:6px 0 0">현장 확인 '+esc(a.verifier?a.verifier+' '+(a.verifyDate||''):'미확인')+'</span></div>';
+    s+='<div class="sec-h"><h2>검증·승인 이력 ('+hist.length+'건)</h2><span class="line"></span></div>';
+    s+=(hist.length?'<div class="ab-hist">'+hist.map(function(e){ return '<div class="ev"><span class="hmi-chip '+(e.kind==='승인'?'g':e.kind==='검증'?'b':e.kind==='상태변경'?'o':'m')+'">'+esc(e.kind||'기록')+'</span> <b>'+esc(e.by||'')+'</b> <span class="at">'+esc(e.at||'')+'</span>'+(e.from||e.to?'<div>'+esc((e.from||'')+(e.from&&e.to?' → ':'')+(e.to||''))+'</div>':'')+(e.memo?'<div>'+esc(e.memo)+'</div>':'')+'</div>'; }).join('')+'</div>':'<div class="hmi-empty">아직 이력이 없습니다. 상태 변경·검증·승인 시 자동으로 기록됩니다.</div>');
+    s+='<div class="hmi-note">이력은 개선조치 레코드(history[])에 저장되어 IndexedDB·localStorage에 영속됩니다.</div>';
+    return s;
+  }
+  function actOpenSheet(id){
+    var a=Store.get('actions', id); if(!a){ toast('조치를 찾을 수 없습니다','bad'); return; }
+    openSheet('개선조치 '+a.no+' · 조치 관리', actSheetHtml(a),
+      '<button class="btn gh" data-act="openAction" data-id="'+a.id+'">기존 상세</button><button class="btn pri" data-close="1">닫기</button>');
+  }
+  function actBoardHtml(){
+    var d=db(), acts=d.actions||[];
+    var cols={ wait:[], ing:[], done:[] };
+    acts.forEach(function(a){ cols[actPhase(a)].push(a); });
+    Object.keys(cols).forEach(function(k){ cols[k].sort(function(a,b){ return String(a.due||'9999').localeCompare(String(b.due||'9999')); }); });
+    var overdue=acts.filter(function(a){ return ACTION_OPEN.indexOf(a.status)>=0 && a.due && dateDiff(a.due, todayStr())>0; }).length;
+    var h='<div class="hmi-wrap">';
+    h+='<div class="hmi-head"><div class="hmi-brand"><span class="hmi-logo">ACT</span><div>'
+      +'<div class="hmi-kicker">ACTION MANAGEMENT · BEFORE/AFTER · VERIFY &amp; APPROVE</div><h1>개선조치 관리 · 조치 보드</h1>'
+      +'<div class="hmi-sub">담당자 · 조치기한 · 진행상태(대기/진행/완료) · 조치 전/후 사진 비교 · 검증·승인 이력(localStorage 영속)</div></div></div>'
+      +'<div class="hmi-clock"><span class="dot"></span>조치 '+acts.length+'건<small style="display:block;color:var(--dim2);font-family:var(--sans)">미완료 '+(cols.wait.length+cols.ing.length)+' · 기한 초과 '+overdue+'</small></div></div>';
+    h+='<div class="hmi-kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">'
+      +'<div class="hmi-kpi o"><div class="lb">대기</div><div class="vl">'+cols.wait.length+'<small>건</small></div><div class="ft">개선 필요·계획</div></div>'
+      +'<div class="hmi-kpi"><div class="lb">진행</div><div class="vl">'+cols.ing.length+'<small>건</small></div><div class="ft">개선 진행·확인 대기</div></div>'
+      +'<div class="hmi-kpi g"><div class="lb">완료</div><div class="vl">'+cols.done.length+'<small>건</small></div><div class="ft">개선 완료</div></div>'
+      +'<div class="hmi-kpi r"><div class="lb">기한 초과</div><div class="vl">'+overdue+'<small>건</small></div><div class="ft">미완료 조치 기준</div></div></div>';
+    h+='<div class="hmi-dacts" style="margin-bottom:10px"><button class="hmi-btn pri" data-act="newAction">＋ 개선조치 등록</button><button class="hmi-btn" data-act="autoActions">미흡 항목 자동 생성 (허용기준 초과)</button>'
+      +'<button class="hmi-btn gh" data-act="tab" data-v="actions" data-t="list">전체 목록</button><button class="hmi-btn gh" data-act="tab" data-v="actions" data-t="stats">통계</button></div>';
+    if(!acts.length){
+      h+='<div class="banner o">'+ico('alert',15)+'<div><b>등록된 개선조치가 없습니다.</b> 실제 DB의 허용기준 초과 항목('+HAZ().filter(function(x){ var r=risk(x); return r!=null && !isAllowed(d,r); }).length+'건)에서 자동 생성하거나 새로 등록하세요. 조치를 만들면 보드에서 상태·사진·이력이 바로 관리됩니다.</div></div>';
+    }
+    h+='<div class="ab-board">';
+    [['wait','대기',cols.wait],['ing','진행',cols.ing],['done','완료',cols.done]].forEach(function(c){
+      h+='<div class="ab-col '+c[0]+'"><div class="h">'+c[1]+'<span class="n">'+c[2].length+'</span></div><div class="ab-body">';
+      if(!c[2].length){ h+='<div class="ab-hint">항목 없음</div>'; }
+      c[2].forEach(function(a){
+        var hz=Store.get('hazards', a.hazardId); var dd=dday(a.due);
+        var late=ACTION_OPEN.indexOf(a.status)>=0 && a.due && dateDiff(a.due,todayStr())>0;
+        var npb=(a.photosBefore||[]).length, npa=(a.photosAfter||[]).length, nh=actHist(a).length;
+        h+='<button class="ab-card" data-act="hmiActOpen" data-id="'+a.id+'">'
+          +'<div class="t"><span style="font-family:var(--mono);font-size:10px;color:var(--hmi-acc)">'+esc(a.no||'')+'</span>'+esc(a.need||'')+(late?'<span class="hmi-chip r">기한 초과</span>':'')+'</div>'
+          +'<div class="m">'+esc(a.method||'')+'</div>'
+          +'<div class="f"><span>담당 '+esc(a.owner||'미지정')+'</span><span>기한 '+esc(a.due||'미설정')+'</span>'+(dd.text?'<span>'+esc(dd.text)+'</span>':'')+'</div>'
+          +'<div class="f"><span>'+esc(hz?hz.no+' · '+(hz.taskName||''):'관련 항목 없음')+'</span></div>'
+          +'<div class="f"><span>📷 전 '+npb+' / 후 '+npa+'</span><span>이력 '+(nh?nh+'건':'0')+'</span>'+(a.approvedBy?'<span class="hmi-chip g">승인</span>':'')+'</div>'
+          +'</button>';
+      });
+      h+='</div></div>';
+    });
+    h+='</div></div>';
+    return h;
+  }
+
+  /* =====================================================================
+     CLICK_ACTS · 이벤트 · after-render 훅
+     ===================================================================== */
+  Object.assign(CLICK_ACTS, {
+    hmiZone:(el)=>hmiSetZone(el.dataset.z||''),
+    hmiProc:(el)=>hmiSetProc(el.dataset.p||''),
+    hmiLv:(el)=>hmiSetLv(el.dataset.l),
+    hmiLvGo:(el)=>{ hmiSetLv(el.dataset.l); var det=document.getElementById('hmiDetail'); if(det) det.scrollIntoView({block:'nearest'}); },
+    hmiFocusLv:(el)=>{ HMI.control.lv='2'; HMI.control.zone=''; HMI.control.proc=''; if(S.view==='control') ctlRefresh(); },
+    hmiSel:(el)=>ctlSel(el.dataset.id||''),
+    hmiSpin:()=>{ HMI.control.spin=!HMI.control.spin; hmiSpinUI(); },
+    hmiZoom:(el)=>m3Zoom(Number(el.dataset.d)||1),
+    hmiReset:()=>m3Reset(),
+    hmiOpenBt:(el)=>{ HMI.bt.sel=el.dataset.id||''; go('bowtie'); },
+    hmiOpenAx:(el)=>{ HMI.ax.sel=el.dataset.id||''; go('aix'); },
+    hmiNewAction:(el)=>{ var hid=el.dataset.id||''; actionForm({ hazardId:hid, need:hid?((Store.get('hazards',hid)||{}).taskName||'')+' 개선':'' }); },
+    hmiBtSel:(el)=>{ HMI.bt.sel=el.dataset.id||''; btRefreshStage(); },
+    hmiBtAll:(el)=>{ HMI.bt.all=!HMI.bt.all; HMI.bt.cell=''; render(); },
+    hmiBtCell:(el)=>{ var c=el.dataset.c||''; HMI.bt.cell=(HMI.bt.cell===c)?'':c; var l=btList(); if(!l.some(function(h){ return h.id===HMI.bt.sel; })) HMI.bt.sel=l.length?l[0].id:''; render(); },
+    hmiFwSel:(el)=>{ HMI.fw.sel=el.dataset.t||''; if(S.view==='fieldwork'){ var d=document.getElementById('fwDetail'); var tasks=tasks27(); var cur=tasks.filter(function(x){ return x.t===HMI.fw.sel; })[0]; if(d) d.innerHTML=fwDetailHtml(cur); var ns=document.querySelectorAll('#fwGroups [data-hmi-fw]'); for(var i=0;i<ns.length;i++) ns[i].classList.toggle('on', ns[i].getAttribute('data-hmi-fw')===HMI.fw.sel); } },
+    hmiFwChk:(el)=>{ var t=el.dataset.t||'', k=el.dataset.k||''; var r=fwRec(t); r.checks[k]=!r.checks[k]; fwUpdate(t,{checks:r.checks}); if(S.view==='fieldwork'){ var d=document.getElementById('fwDetail'); var tasks=tasks27(); var cur=tasks.filter(function(x){ return x.t===t; })[0]; if(d) d.innerHTML=fwDetailHtml(cur); } },
+    hmiFwTbm:(el)=>{ var t=el.dataset.t||''; var r=fwRec(t); r.tbm={ confirmed:true, by:userNow(), at:nowStr() }; if(!r.checks.tbm) r.checks.tbm=true; fwUpdate(t,{tbm:r.tbm, checks:r.checks}); toast('TBM 확인을 저장했습니다 (localStorage)','ok'); if(S.view==='fieldwork'){ var d=document.getElementById('fwDetail'); var tasks=tasks27(); var cur=tasks.filter(function(x){ return x.t===t; })[0]; if(d) d.innerHTML=fwDetailHtml(cur); var ns=document.querySelectorAll('#fwGroups [data-hmi-fw]'); for(var i=0;i<ns.length;i++) ns[i].classList.toggle('on', ns[i].getAttribute('data-hmi-fw')===HMI.fw.sel); } },
+    hmiFwVerify:(el)=>{ var t=el.dataset.t||''; var r=fwRec(t); r.verify={ done:!r.verify.done, by:userNow(), at:nowStr(), note:'' }; fwUpdate(t,{verify:r.verify}); toast(r.verify.done?'현장 검증을 확인했습니다':'현장 검증을 해제했습니다','ok'); if(S.view==='fieldwork'){ var d=document.getElementById('fwDetail'); var tasks=tasks27(); var cur=tasks.filter(function(x){ return x.t===t; })[0]; if(d) d.innerHTML=fwDetailHtml(cur); } },
+    hmiFwDelPhoto:(el)=>{ var t=el.dataset.t||'', i=Number(el.dataset.i); var r=fwRec(t); r.photos.splice(i,1); fwUpdate(t,{photos:r.photos}); if(S.view==='fieldwork'){ var d=document.getElementById('fwDetail'); var tasks=tasks27(); var cur=tasks.filter(function(x){ return x.t===t; })[0]; if(d) d.innerHTML=fwDetailHtml(cur); } },
+    hmiFwEdu:(el)=>{ try{ eduOpen(el.dataset.id||'', {autoplay:true}); }catch(e){ toast('교육 코스를 열 수 없습니다','bad'); } },
+    hmiFwHaz:(el)=>{ var id=el.dataset.id||''; if(id && typeof openHazard==='function'){ try{ openHazard(id); }catch(e){} } },
+    hmiAxSample:(el)=>{ HMI.ax.q=el.dataset.w||''; var inp=document.getElementById('axQ'); if(inp) inp.value=HMI.ax.q; axRefreshList(); },
+    hmiAxSel:(el)=>{ HMI.ax.sel=el.dataset.id||''; axRefreshDetail(); },
+    hmiAxRef:(el)=>{ var h=Store.get('hazards', el.dataset.id||''); if(!h) return; var text=axRefText(h); axPatch(h.id, { aiRef:{ text:text, at:nowStr(), engine:'local-rule-v1' } }); toast('AI 참고 분석을 생성했습니다 (확정 아님)','ok'); axRefreshDetail(); },
+    hmiAxOpinion:(el)=>{ var id=el.dataset.id||''; var h=Store.get('hazards', id); if(!h) return; var ta=document.getElementById('axOpinion'); var txt=ta?String(ta.value||'').trim():''; if(!txt){ toast('확정 의견을 입력하세요','bad'); return; } axPatch(id, { managerOpinion:{ text:txt, by:userNow(), at:nowStr(), status:'확정' } }); toast('담당자 확정 의견을 저장했습니다 (AI 참고와 별도 필드)','ok'); axRefreshDetail(); },
+    hmiActOpen:(el)=>actOpenSheet(el.dataset.id||''),
+    hmiActPhase:(el)=>{ var id=el.dataset.id||''; actSetPhase(id, el.dataset.ph||'wait'); actOpenSheet(id); if(S.view==='actions'){ var host=document.getElementById('view'); if(host) render(); } },
+    hmiActVerify:(el)=>{ var id=el.dataset.id||''; actVerify(id); actOpenSheet(id); if(S.view==='actions') render(); },
+    hmiActApprove:(el)=>{ var id=el.dataset.id||''; actApprove(id); actOpenSheet(id); if(S.view==='actions') render(); },
+    hmiActPhotoDel:(el)=>{ var id=el.dataset.id||''; var k=el.dataset.k==='after'?'photosAfter':'photosBefore'; var a=Store.get('actions', id); if(!a) return; var patch={}; patch[k]=[]; Store.update('actions', id, patch); toast((k==='photosAfter'?'조치 후':'조치 전')+' 사진을 비웠습니다','ok'); actOpenSheet(id); }
+  });
+
+  /* 기존 Views.actions 래핑 — 기본 탭을 '조치 보드'로, 기존 탭(list/overdue/stats)은 그대로 보존 */
+  var _actionsOrig=Views.actions;
+  Views.actions = function(){
+    var tab=(S.tab && S.tab.actions) || 'board';
+    if(tab==='board' || tab==='boardList') return actBoardHtml();
+    return _actionsOrig.apply(this, arguments);
+  };
+
+  /* 사진 첨부(input type=file accept=image/*) — 현장 작업 · 조치 전/후 */
+  function hmiReadPhoto(file, maxW, q){
+    if(typeof readImage==='function') return readImage(file, maxW||900, q||0.62);
+    return Promise.reject(new Error('이미지 도구 없음'));
+  }
+  async function hmiHandleFiles(files, maxW, q){
+    var out=[]; var arr=Array.prototype.slice.call(files||[]);
+    for(var i=0;i<arr.length;i++){
+      var f=arr[i]; if(!f || !/^image\//.test(f.type||'')) continue;
+      try{ var data=await hmiReadPhoto(f, maxW, q); out.push(data); }catch(e){ toast('사진 처리 실패: '+(e&&e.message?e.message:e),'bad'); }
+    }
+    return out;
+  }
+  document.addEventListener('change', function(e){
+    var t=e.target;
+    if(!t || !t.getAttribute) return;
+    var fwT=t.getAttribute('data-hmi-fwphoto');
+    if(fwT){
+      var files=Array.prototype.slice.call(t.files||[]); try{ t.value=''; }catch(e0){}
+      hmiHandleFiles(files, 900, 0.62).then(function(arr){
+        if(!arr.length) return;
+        var r=fwRec(fwT); var cur=(r.photos||[]).slice(); var room=4-cur.length;
+        if(room<=0){ toast('작업당 사진은 최대 4장까지 저장됩니다','bad'); return; }
+        var add=arr.slice(0,room); var ok=fwUpdate(fwT, { photos: cur.concat(add) });
+        if(!ok){ toast('저장 공간이 부족해 사진을 저장하지 못했습니다','bad'); return; }
+        toast('현장 사진 '+add.length+'장을 이 기기에 저장했습니다','ok');
+        if(S.view==='fieldwork'){ var d=document.getElementById('fwDetail'); var tasks=tasks27(); var c=tasks.filter(function(x){ return x.t===fwT; })[0]; if(d) d.innerHTML=fwDetailHtml(c); var ns=document.querySelectorAll('#fwGroups [data-hmi-fw]'); for(var i=0;i<ns.length;i++) ns[i].classList.toggle('on', ns[i].getAttribute('data-hmi-fw')===HMI.fw.sel); }
+      });
+      return;
+    }
+    var actK=t.getAttribute('data-hmi-actphoto');
+    if(actK){
+      var id=t.getAttribute('data-id')||''; var files2=Array.prototype.slice.call(t.files||[]); try{ t.value=''; }catch(e1){}
+      hmiHandleFiles(files2, 900, 0.62).then(function(arr){
+        if(!arr.length) return;
+        var a=Store.get('actions', id); if(!a) return;
+        var key=(actK==='after')?'photosAfter':'photosBefore';
+        var next=(a[key]||[]).concat(arr).slice(0,4);
+        var patch={}; patch[key]=next; Store.update('actions', id, patch);
+        toast((actK==='after'?'조치 후':'조치 전')+' 사진 '+arr.length+'장을 추가했습니다','ok');
+        actOpenSheet(id);
+      });
+    }
+  });
+
+  /* 입력(검색) — 한글 IME 조합 중에는 목록만 갱신 */
+  var _inT=null;
+  document.addEventListener('input', function(e){
+    var t=e.target; if(!t || !t.getAttribute) return;
+    var k=t.getAttribute('data-hmi-input');
+    if(k==='bt'){ HMI.bt.q=String(t.value||''); clearTimeout(_inT); _inT=setTimeout(btRefreshList, 140); }
+    else if(k==='axQ'){ HMI.ax.q=String(t.value||''); clearTimeout(_inT); _inT=setTimeout(axRefreshList, 140); }
+    else if(t.id==='abCmpRange'){ var after=document.getElementById('abCmpAfter'); if(after) after.style.clipPath='inset(0 0 0 '+String(t.value)+'%)'; }
+  });
+
+  /* 테마 토글 등으로 재렌더돼도 3D 상태 유지 */
+
+  /* after-render 훅: render() 끝에서 호출 */
+  window.hmiAfterRender = function(){
+    if(typeof S==='undefined') return;
+    if(S.view==='control'){
+      ctlSyncKpiActive();
+      var pc=document.getElementById('hmiPinCount'); if(pc) pc.textContent=ctlPinCountText(ctlList());
+      hmiSpinUI();
+      if(!M3.r && !M3.unavailable){ setTimeout(function(){ try{ m3Init(); }catch(e){ console.error(e); } }, 0); }
+    } else {
+      if(M3.r) m3Dispose();
+    }
+  };
+
+  /* 실시간 시계 (1초) */
+  setInterval(function(){
+    if(typeof S==='undefined' || S.view!=='control') return;
+    try{
+      var s=nowStr(); var els=document.querySelectorAll('[data-hmi-clock]'); for(var i=0;i<els.length;i++) els[i].textContent=todayStr()+' '+s.slice(11);
+      var big=document.getElementById('hmiClockBig'); if(big) big.textContent=s.slice(11);
+    }catch(e){}
+  }, 1000);
+
+  /* QA/디버그 API */
+  window.__IRP_HMI = {
+    state:HMI,
+    sel:(id)=>ctlSel(id),
+    zone:(z)=>hmiSetZone(z),
+    lv:(l)=>hmiSetLv(l),
+    metrics:()=>M3.r?{ calls:M3.r.info&&M3.r.info.render?M3.r.info.render.calls:null, tris:M3.r.info&&M3.r.info.render?M3.r.info.render.triangles:null, pins:M3.pinIds.length, is3d:true }:({ is3d:false, pins:0 }),
+    search:(q)=>axSearch(q, 10).map(function(x){ return { no:x.h.no, task:x.h.taskName, hist:x.hit, sc:Math.round(x.sc*100)/100 }; }),
+    tasks:()=>tasks27().length,
+    five:fiveCoverage, gaps:axGaps,
+    pinScreen:(idx)=>{ try{ if(!M3.r || !M3.canvas || !M3.cam) return null; var ids=M3.pinIds||[]; if(!ids.length) return null; var i=(idx==null?0:idx); var id=ids[i]; var p=M3.pinPos&&M3.pinPos[id]; if(!p) return null; var v=new THREE.Vector3(p.x, p.y+0.55, p.z); v.project(M3.cam); var r=M3.canvas.getBoundingClientRect(); return { id:id, x:r.left+(v.x*0.5+0.5)*r.width, y:r.top+(-v.y*0.5+0.5)*r.height, w:r.width, h:r.height }; }catch(e){ return null; } }
+  };
+})();
+
 </script>
 <script id="env-tiny-font-boost">
 /* P3: 모바일에서 11px 미만 본문 텍스트를 11px 로 보정(초기·동적 렌더·해제 후 재스캔, SVG text 포함) */

@@ -2684,6 +2684,7 @@ function briefView(){
     + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="chem" data-testid="brief-bst-chem"><b>'+(D.chem || []).length+'</b><span>약품탱크</span><em>황산·가성소다·FeCl₃·CaCl₂</em></button>'
     + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="work" data-testid="brief-bst-work"><b>'+works.length+'</b><span>ONE WORK</span><em>진행 '+works.filter(function(w){ return w.status !== '완료'; }).length+'건 · CAPA 열림 '+openCapa.length+'건</em></button>'
     + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="ww" data-testid="brief-bst-log"><b>'+fmt(lg.records)+'</b><span>운영일지</span><em>'+fmt(lg.days)+'일 · 자가측정 '+fmt(wq.rows)+'건</em></button>'
+    + '<button type="button" class="bst bst-btn" data-act="psv-go" data-testid="brief-bst-psv"><b class="g">'+((typeof psvCounts === 'function') ? psvCounts().total : 20)+'</b><span>🛡 안전밸브(PSV)</span><em>가스 11 · 폐수 6 · UT 3 · 대기 0 — 대기·UT 화면 통합 현황</em></button>'
     + '</div>';
 
   h += '<div class="sec-h"><h2>상태판 — 정상 / 주의 / 위험</h2><span class="line"></span><span class="hint" data-testid="brief-status-count">8개 영역 · 정상 '+cnt.g+' · 주의 '+cnt.y+' · 위험 '+cnt.r+'</span></div>';

@@ -511,6 +511,31 @@ def main():
     except Exception as _e2:
         ok(False, 'E-SUPERVISION: magok.js 데이터 파싱 실패 %s' % _e2)
 
+    # SUVIOL E-SUPERVISION — 마곡 DP2(A)·마곡사업소 DP2파트(E) 3D 디지털 트윈 재매핑 (2026-12-30)
+    #   E-ENGINE DP2 + IWAP 최신 스냅샷 기준: W1동·SLC동·폐수·WWT·가스저장소/LN2/스크러버·대기방지시설·UT
+    _m3d_path = os.path.join(ROOT, 'suviol-e-engine/js/magok3d.js')
+    ok('./js/magok3d.js' in _sup and os.path.exists(_m3d_path),
+       'E-SUPERVISION 3D: magok3d.js 로드 연결')
+    if os.path.exists(_m3d_path):
+        _m3 = H('suviol-e-engine/js/magok3d.js')
+        ok('SE.MagokFacilityView' in _m3 and 'SE.MagokFacilityView' in _supapp and 'facilityProfile' in _supapp
+           and 'id="facPresets"' in _sup and 'renderFacPresets' in _supapp,
+           'E-SUPERVISION 3D: A·E 현장 마곡 3D 뷰 전환(facilityProfile) · 구역 프리셋 동적 연결')
+        _need = ['W1동', 'SLC동', '폐수·WWT', '가스저장소', 'LN2', '스크러버', '대기방지시설', 'UT',
+                 '키포인트', '인입', 'VMB', 'MCC Panel', '안전밸브', 'LOTO', '미점검',
+                 'H₂SO₄', 'NaOH', 'FeCl₃', 'CaCl₂', '약품 순환형', '37', '74']
+        _miss = [w for w in _need if w not in _m3]
+        ok(not _miss,
+           'E-SUPERVISION 3D: 구역/건물 구성 데이터 매핑 (W1·SLC·WWT·가스·LN2·스크러버·대기·UT · 약품 4기 · 안전밸브 · LOTO) %s' % _miss)
+        ok(('SE.MAGOK' in _m3) and ('SE.DP2' in _m3) and ('tankPct' in _m3) and ('psvCount' in _m3)
+           and ('lotoCount' in _m3) and ('안전밸브 18개소' in _m3) and ('LOTO 함 6개소' in _m3) and ('equip.base' in _m3),
+           'E-SUPERVISION 3D: 최신 MAGOK/DP2(IWAP) 스냅샷 동적 참조 — 안전밸브 18 · LOTO 6 · 설비 37+74')
+        ok(('Mini3D' in _m3) and ('webglcontextlost' in _m3) and ('simulateContextLoss' in _m3)
+           and ('fallback' in _m3) and ('InstancedMesh' in _m3) and ('vertexColors' in _m3),
+           'E-SUPERVISION 3D: Mini3D 규칙 — 자동 품질 하향 · webglcontextlost 2D 폴백 · 드로우콜 경량화(병합 메시·InstancedMesh)')
+        ok('도식' in _m3 and 'L3' in _sup and 'data-testid="esup-3d-notice"' in _sup,
+           'E-SUPERVISION 3D: 실측 아닌 도식 고지 문구 유지')
+
     # 결과 출력
     print('PASS %d · FAIL %d · WARN %d' % (len(passes), len(fails), len(warns)))
     for w in warns: print('  WARN', w)

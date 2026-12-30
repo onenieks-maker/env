@@ -53,7 +53,7 @@
     aiRule: null, aiGemini: null, aiStatus: { type: '', text: '' },
     geminiBusy: false, geminiKeySession: '',
     report: null, analyticsTab: 'monthly', module: 'dashboard',
-    facility: null, initError: null, facSel: ''
+    facility: null, facProfile: '', initError: null, facSel: ''
   };
 
   /* ============================================================
@@ -396,13 +396,36 @@
   /* ============================================================
      3D 시설
      ============================================================ */
-  function initFacility() {
+  function facilityProfile(site) {
+    return (site && site.real && SE.MAGOK && SE.MagokFacilityView) ? 'magok' : 'generic';
+  }
+
+  function renderFacPresets() {
+    var box = document.getElementById('facPresets');
+    if (!box || !S.facility || !S.facility.getPresets) return;
+    var list = S.facility.getPresets() || [];
+    if (!list.length) return;
+    box.innerHTML = list.map(function (p) {
+      return '<button type="button" class="tool-btn" data-fac-preset="' + e(p.id) + '" data-testid="fac-preset-' + e(p.id) + '" aria-pressed="false">' + e(p.label) + '</button>';
+    }).join('');
+    box.setAttribute('aria-label', S.facProfile === 'magok'
+      ? '3D 구역 프리셋 (전체·W1동·SLC동·폐수·WWT·가스·LN2·대기방지·UT)'
+      : '3D 카메라 시점 프리셋 (개요·유입·반응·침전·방류·약품)');
+  }
+
+  function initFacility(force) {
     var mount = document.getElementById('facilityMount');
     if (!mount || !SE.FacilityView) return;
+    var profile = facilityProfile(S.analysis && S.analysis.site);
+    if (S.facility && S.facProfile === profile && !force) { S.facility.update(S.facilityState); return; }
+    if (S.facility && S.facility.dispose) { try { S.facility.dispose(); } catch (eDis) {} }
+    S.facility = null; S.facSel = '';
+    var Ctor = (profile === 'magok') ? SE.MagokFacilityView : SE.FacilityView;
     try {
-      S.facility = SE.FacilityView(mount, {
+      S.facility = Ctor(mount, {
         quality: S.settings.quality,
         autoRotate: S.settings.autoRotate,
+        siteId: S.analysis && S.analysis.site ? S.analysis.site.id : 'A',
         onModeChange: function () { updateFacilityChrome(); },
         onSelect: function (uid, info) {
           S.facSel = uid;
@@ -411,12 +434,15 @@
         },
         onPresetChange: function (name) { syncFacPreset(name); }
       });
+      S.facProfile = profile;
       S.facility.update(S.facilityState);
+      renderFacPresets();
       syncFacPreset(S.facility.getPreset ? S.facility.getPreset() : 'overview');
       renderFacilityInspector();
+      updateFacilityChrome();
     } catch (err) {
       console.warn('[SUVIOL E-ENGINE] 시설 뷰 초기화 오류:', err);
-      S.facility = null;
+      S.facility = null; S.facProfile = '';
     }
   }
 
@@ -432,6 +458,11 @@
     var el = document.getElementById('facInspector'); if (!el) return;
     var uid = S.facSel || '';
     if (!uid || !S.facilityState) { el.classList.remove('is-on'); el.innerHTML = ''; return; }
+    /* 마곡 3D(A·E) — E-ENGINE DP2 · IWAP 최신 스냅샷 인스펙터 */
+    if (S.facility && typeof S.facility.getInspectorHtml === 'function') {
+      var mh = S.facility.getInspectorHtml(uid);
+      if (mh) { el.innerHTML = mh; el.classList.add('is-on'); return; }
+    }
     var info = {
       inlet: { name: '유입조', sub: 'INLET' }, bio: { name: '생물반응조', sub: 'BIOREACTOR' },
       clarifier: { name: '침전조', sub: 'CLARIFIER' }, out: { name: '방류조', sub: 'DISCHARGE' },
@@ -486,16 +517,15 @@
     if (A.site.real && SE.DP2) {
       var wD = SE.DP2.water, lD = SE.DP2.iwap.latest;
       var isMagokE = A.site.id === 'E';
+      var mag = SE.Magok3D ? SE.Magok3D.summary() : { psv: 18, loto: 6, base: 37, ext: 74 };
       hud.innerHTML =
         '<span class="hud-chip is-status ' + cls + '">● ' + SE.STATUS[st.status].label + '</span>' +
         '<span class="hud-chip"><b>' + e(A.site.name) + '</b> 실측 매핑</span>' +
-        '<span class="hud-chip">기준일 <b>' + e(SE.DP2.meta.iwapSnapshot.slice(0, 10)) + '</b></span>' +
-        '<span class="hud-chip">유입 <b>' + f(lD['FT-1101'], 1) + '</b> m³/h</span>' +
-        '<span class="hud-chip">방류 pH <b>' + f(lD['AT-1402'], 2) + '</b></span>' +
-        '<span class="hud-chip">방류 TOC <b>' + f(wD.items[2].v, 1) + '</b> mg/L 자가측정</span>' +
-        '<span class="hud-chip" data-testid="fac-datasplit"><b>값 구분</b> 현재값=스냅샷 · 누적=기간 분석</span>';
+        '<span class="hud-chip hud-opt">기준일 <b>' + e(SE.DP2.meta.iwapSnapshot.slice(0, 10)) + '</b> · 유입 <b>' + f(lD['FT-1101'], 1) + '</b> m³/h · 방류 pH <b>' + f(lD['AT-1402'], 2) + '</b> · TOC <b>' + f(wD.items[2].v, 1) + '</b> 자가측정</span>' +
+        '<span class="hud-chip" data-testid="fac-hud-sum" title="최신 E-ENGINE DP2 · IWAP 현장 확정">안전밸브 <b>' + mag.psv + '</b> · LOTO <b>' + mag.loto + '</b> · 설비 <b>' + mag.base + '+' + mag.ext + '</b>대</span>' +
+        '<span class="hud-chip hud-opt" data-testid="fac-ring-legend"><b>상태 링</b> ● 정상 · ● 주의 · ● 미점검 · 현재값=스냅샷 · 도식(비실측)</span>';
       var subD = document.getElementById('facSiteSub');
-      if (subD) subD.textContent = isMagokE ? ('마곡사업소 DP2파트 · E-ENGINE DP2 연계 · 6대 분야 · 안전밸브 18 · LOTO 6 · ' + SE.DP2.meta.iwapSnapshot + ' 기준') : ('마곡 DP2 · 실측 매핑 · IWAP 7,744값 · ' + SE.DP2.meta.iwapSnapshot + ' 기준');
+      if (subD) subD.textContent = isMagokE ? ('마곡사업소 DP2파트 · E-ENGINE DP2 연계 3D 도식 · 6대 분야 · 안전밸브 18 · LOTO 6 · W1동 7층·KP 26·UT 인입 158 · IWAP ' + SE.DP2.meta.iwapSnapshot + ' 기준') : ('마곡 DP2 · E-ENGINE DP2·IWAP 실측 매핑 3D 도식 · 안전밸브 18 · LOTO 6 · 설비 37+74대 · IWAP ' + SE.DP2.meta.iwapSnapshot + ' 기준');
       return;
     }
     hud.innerHTML =
@@ -1068,6 +1098,8 @@
     saveUpload(item);
     recompute();
     renderAll();
+    initFacility();
+    updateFacilityView();
     var idxEntry = S.uploadIndex.filter(function (x) { return x.id === uploadId; })[0];
     if (idxEntry) { idxEntry.siteId = siteId; saveIndex(); }
     toast(siteId + '사업장에 “' + item.fileName + ' · ' + item.sheetName + '” 데이터를 적용했습니다.', 'ok');
@@ -1577,7 +1609,7 @@
     // 헤더
     document.getElementById('projectNameBtn').addEventListener('click', openProjectModal);
     document.getElementById('siteSelect').addEventListener('change', function (ev) {
-      S.settings.site = ev.target.value; saveSettings(); recompute(); renderAll();
+      S.settings.site = ev.target.value; saveSettings(); recompute(); renderAll(); initFacility(); updateFacilityView();
     });
     document.getElementById('periodSelect').addEventListener('change', function (ev) {
       S.settings.period = ev.target.value; saveSettings(); recompute(); renderAll();
@@ -1659,15 +1691,15 @@
     document.getElementById('facReset').addEventListener('click', function () {
       if (S.facility) { S.facility.resetView(); syncFacPreset('overview'); toast('3D 시점을 초기화했습니다.', 'ok'); }
     });
-    /* Phase 1 — 카메라 시점 프리셋 6종(개요·유입·반응·침전·방류·약품) */
-    document.querySelectorAll('[data-fac-preset]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (!S.facility) return;
-        var nm = btn.getAttribute('data-fac-preset');
-        S.facility.setPreset(nm);
-        syncFacPreset(nm);
-        try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch (eA) {}
-      });
+    /* Phase 1 — 카메라 시점 프리셋 (일반 6종 / 마곡 3D 구역 7종) — 동적 버튼 위임 */
+    var facPresetBox = document.getElementById('facPresets');
+    if (facPresetBox) facPresetBox.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-fac-preset]');
+      if (!btn || !S.facility) return;
+      var nm = btn.getAttribute('data-fac-preset');
+      S.facility.setPreset(nm);
+      syncFacPreset(nm);
+      try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch (eA) {}
     });
     var facIns = document.getElementById('facInspector');
     if (facIns) facIns.addEventListener('click', function (ev) {
@@ -1694,7 +1726,7 @@
       var drop = ev.target.closest('#uploadDrop');
       if (drop && ev.target.tagName !== 'INPUT') { var inp = document.getElementById('uploadFileInput'); if (inp) inp.click(); return; }
       var siteBtn = ev.target.closest('[data-goto-site]');
-      if (siteBtn) { S.settings.site = siteBtn.getAttribute('data-goto-site'); saveSettings(); recompute(); renderAll(); setModule('dashboard'); return; }
+      if (siteBtn) { S.settings.site = siteBtn.getAttribute('data-goto-site'); saveSettings(); recompute(); renderAll(); initFacility(); updateFacilityView(); setModule('dashboard'); return; }
       var goUp = ev.target.closest('[data-goto="upload"]'); if (goUp) { setModule('upload'); return; }
       var btn = ev.target.closest('[data-up-act]'); if (!btn) return;
       var act = btn.getAttribute('data-up-act'), id = btn.getAttribute('data-id');

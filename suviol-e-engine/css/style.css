@@ -701,3 +701,14 @@ p { margin: 0; }
 .mk-group li { font-size: 12px; line-height: 1.5; color: var(--dim); overflow-wrap: anywhere; }
 .mk-group li b { color: #cfe4ff; }
 @media (max-width: 640px) { .mk-groups { grid-template-columns: 1fr; } }
+
+/* ── 마곡 3D 디지털 트윈(도식) 인스펙터 행·전역 요약 ── */
+.fac-inspector .m3-rows { margin-top: 7px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; }
+.fac-inspector .m3-row { display: flex; flex-direction: column; gap: 1px; border: 1px solid rgba(25, 199, 216, .14); border-radius: 8px; padding: 5px 8px; min-width: 0; background: rgba(10, 26, 46, .5); }
+.fac-inspector .m3-row b { font-size: 10px; color: #9fb6d4; font-weight: 700; }
+.fac-inspector .m3-row span { font-size: 11.5px; color: #eaf4ff; line-height: 1.45; overflow-wrap: anywhere; }
+.fac-inspector .m3-sum { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+.fac-inspector .m3-sum span { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(25, 199, 216, .3); background: rgba(25, 199, 216, .08); color: #bfeaf3; font-weight: 700; }
+@media (max-width: 640px) { .fac-inspector .m3-rows { grid-template-columns: 1fr; } }
+/* 마곡 3D HUD — 모바일(≤640px)에서는 보조 칩 숨김(3D 화면 가림 최소화) */
+@media (max-width: 640px) { .fac-hud .hud-opt { display: none; } }

@@ -934,7 +934,7 @@
     self.getState = function () { return state; };
     self.getDebug = function () {
       var d = {
-        mode: mode, status: state.status, color: state.color, levels: state.levels, chemLevels: state.chemLevels,
+        profile: 'generic', mode: mode, status: state.status, color: state.color, levels: state.levels, chemLevels: state.chemLevels,
         hasThree: !!global.THREE, webgl: hasWebGL(), autoRotate: autoRotate, quality: effectiveLow() ? 'low' : quality,
         preset: curPreset, selected: selectedUnit
       };

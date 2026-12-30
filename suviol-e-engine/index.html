@@ -175,7 +175,7 @@ html.se-locked #app { visibility: hidden; }
                 <button type="button" class="tool-btn" id="facAudioMute" data-suviol-mute data-testid="fac-audio-mute" aria-pressed="false" title="관제 효과음·경보음 음소거">🔊 관제음 소리 끄기</button>
               </div>
             </div>
-            <div class="fac-presets" role="group" aria-label="3D 카메라 시점 프리셋 (개요·유입·반응·침전·방류·약품)">
+            <div class="fac-presets" id="facPresets" role="group" aria-label="3D 카메라 시점 프리셋 (개요·유입·반응·침전·방류·약품)">
               <button type="button" class="tool-btn is-preset" data-fac-preset="overview" data-testid="fac-preset-overview" aria-pressed="true">개요</button>
               <button type="button" class="tool-btn" data-fac-preset="inlet" data-testid="fac-preset-inlet" aria-pressed="false">유입조</button>
               <button type="button" class="tool-btn" data-fac-preset="bio" data-testid="fac-preset-bio" aria-pressed="false">반응조</button>
@@ -298,6 +298,7 @@ html.se-locked #app { visibility: hidden; }
 <script src="./assets/suviol-control-audio.js"></script>
 <script src="./js/vendor/three.min.js"></script>
 <script src="./js/facility3d.js"></script>
+<script src="./js/magok3d.js"></script>
 <script src="./js/ai.js"></script>
 <script src="./js/report.js"></script>
 <script src="./js/app.js"></script>

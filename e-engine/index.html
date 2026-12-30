@@ -905,7 +905,7 @@ a{color:var(--cyan)}
 </style>
 </head>
 <body class="locked">
-<div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen">
+<div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen" hidden>
   <div class="lock-card" id="lockCard">
     <span class="lock-logo"><span class="lock-sym" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" focusable="false"><path d="M12 2.6 20.4 7.3v9.4L12 21.4 3.6 16.7V7.3L12 2.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.2v9.6M8.2 9.4l7.6 5.2M15.8 9.4l-7.6 5.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg></span><span>E-ENGINE</span></span>
     <h1 class="lock-title" id="lockTitle"><b>E-ENGINE</b></h1>
@@ -950,7 +950,7 @@ a{color:var(--cyan)}
   <footer class="foot">
     E-ENGINE — 마곡 토탈 엔진 · Advisory Only · Human-in-the-Loop (자동 제어 없음)<br>
     위험성평가 2,663건·실작업 27건·15대 안전교육(IRP) + 폐수 설비 37/74대·이력 773건·자가측정 282건·운영일지 7,744건(IWAP) + W1동·SLC동 가스 백자료 실데이터 스냅샷 2026-12-25<br>
-    © E-ENGINE 1.0.0 · <button type="button" class="ver-badge" id="env-eengine-ver-foot" title="E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드 (DEV MODE)" style="cursor:pointer;background:transparent;margin-left:4px">v2.0</button> · <a href="../">Portal HOME</a> · <a href="../suviol-ai-rules/">AI RULES</a> · <a href="../eis/">EIS</a> · <a href="../iwap/">IWAP</a>
+    © E-ENGINE 1.0.0 · <button type="button" class="ver-badge" id="env-eengine-ver-foot" title="E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드 (DEV MODE)" style="cursor:pointer;background:transparent;margin-left:4px">v2.0</button> · <a href="../">Portal HOME</a> · <a href="../iwap/">IWAP</a> · <a href="../irp/">IRP</a>
   </footer>
 </div>
 
@@ -1120,7 +1120,8 @@ function lockSubmit(){
 function initLock(){
   var form = $('#lockForm'); if(form) form.addEventListener('submit', function(e){ e.preventDefault(); lockSubmit(); });
   var inp = $('#lockInput'); if(inp) inp.addEventListener('input', function(){ var e = $('#lockErr'); if(e) e.hidden = true; inp.classList.remove('bad'); });
-  if(lockIsUnlocked()) hideLock(); else showLock();
+  /* 시연용(env) — 비밀번호 없이 바로 열림(0001 잠금 화면 제거 · 즉시 통과) */
+  hideLock();
 }
 
 /* ───────── 데이터 헬퍼 ───────── */
@@ -2111,11 +2112,8 @@ function homeView(){
 }
 function bridgeStrip(){
   var items = [
-    ['../eis/','🌍','EIS 환경 인텔리전스','E-LAW Q&A 3,124건 · 5대 섹터'],
     ['../iwap/','💧','IWAP 폐수처리장 AI','TOC 예측 · 3D 트윈 · 이상예지 10종'],
-    ['../suviol-ai-rules/','📘','AI RULES','경영방침 · 5대 Safety Rules · 규정 검색'],
     ['../irp/','🛡️','IRP 지능형 위험성평가','2,663건 · 3D 위험 히트맵 · 15대 교육영상'],
-    ['../suviol-e-engine/','🏭','E-SUPERVISION','전국 통합 관제 · Digital Twin'],
     ['../','🏠','Portal HOME','ECO INTELLIGENCE 업무 포털']
   ];
   return '<div class="bridge-grid">' + items.map(function(i){ return '<a class="bridge" href="'+i[0]+'" data-testid="bridge-link"><span class="ic">'+i[1]+'</span><span style="min-width:0"><b>'+esc(i[2])+'</b><span>'+esc(i[3])+'</span></span><span class="ar">→</span></a>'; }).join('') + '</div>';
@@ -2291,7 +2289,7 @@ function workView(){
     + '</div>';
   h += '<div class="sec-h jt" id="workListSec"><h2>작업 목록'+(wFlt ? ' <small style="color:var(--yellow);font-size:12px">· '+esc(wFlt)+'</small>' : '')+'</h2><span class="line"></span><span class="hint">'+wsView.length+'건'+(wFlt ? ' / 전체 '+ws.length+'건' : '')+' · 최신 순</span></div>';
   h += '<div>' + (wsView.length ? wsView.slice().reverse().map(workCardHtml).join('') : '<div class="empty">'+(ws.length ? '「'+esc(wFlt)+'」 상태의 작업이 없습니다.' : '등록된 작업이 없습니다. New 작업 등록으로 시작하세요.')+'</div>') + '</div>';
-  h += '<div class="banner y mt"><span>💡</span><div><b>5대 Safety Rules 게이트</b> — 작업 유형(밀폐·정비·케미컬·고소·장비)을 선택하면 WORK PERMIT에서 해당 유형의 필수 안전조치를 모두 확인해야 허가 요청이 가능합니다. <a href="../suviol-ai-rules/">AI RULES</a>의 「안전보건 경영방침 · 5대 Safety Rules」에서 근거를 확인하세요.</div></div>';
+  h += '<div class="banner y mt"><span>💡</span><div><b>5대 Safety Rules 게이트</b> — 작업 유형(밀폐·정비·케미컬·고소·장비)을 선택하면 WORK PERMIT에서 해당 유형의 필수 안전조치를 모두 확인해야 허가 요청이 가능합니다. 「안전보건 경영방침 · 5대 Safety Rules」 기준을 확인하세요.</div></div>';
   return h;
 }
 window.__EE_VIEWS.work = workView;
@@ -2865,7 +2863,6 @@ function chemView(){
   h += '</div>';
   h += '<div class="sec-h"><h2>5대 Safety Rules · 케미컬</h2><span class="line"></span><span class="hint">안전보건 경영방침</span></div>';
   h += '<div class="chk-list">' + EE.SAFETY_RULES['케미컬'].items.map(function(it){ return '<div class="chk on"><span class="mk">✓</span><span>'+esc(it)+'</span></div>'; }).join('') + '</div>';
-  h += '<div class="row mt"><a class="btn sm gh" href="../suviol-ai-rules/" style="text-decoration:none">📘 AI RULES — 안전보건 경영방침·5대 Safety Rules</a><a class="btn sm gh" href="../eis/" style="text-decoration:none">🌍 EIS — 화학물질 법규·MSDS</a></div>';
   return h;
 }
 window.__EE_VIEWS.chem = chemView;
@@ -2888,7 +2885,6 @@ function chemicalView(){
   h += '<div class="banner b"><span>💧</span><div><b>폐수 약품탱크는 수질관리 영역에서 함께 관리</b>합니다 — 가성소다·황산·염화철·염화칼슘·수산화칼륨 재고/누수/배관/주입 입회, 유입수·방류수 키트(HF, T-N) 관리. <button class="btn xs gh" type="button" data-act="nav" data-arg="chem" data-testid="goto-tank">⚗ 수질 약품탱크 모듈 →</button> <button class="btn xs gh" type="button" data-act="nav" data-arg="ww">💧 폐수 모듈 →</button></div></div>';
   h += chemDp2Html();
   h += washDp2Html();
-  h += '<div class="row mt"><a class="btn sm gh" href="../suviol-ai-rules/" style="text-decoration:none">📘 AI RULES — 5대 Safety Rules</a><a class="btn sm gh" href="../eis/" style="text-decoration:none">🌍 EIS — 화학물질 법규·MSDS</a></div>';
   return h;
 }
 window.__EE_VIEWS.chemical = chemicalView;
@@ -2896,20 +2892,17 @@ window.__EE_VIEWS.chemical = chemicalView;
 /* ═══════════════════ LIGHT BRIDGE ═══════════════════ */
 function bridgeView(){
   var items = [
-    ['../eis/','🌍','EIS 환경 인텔리전스','E-LAW Q&A 3,124건 · 5대 섹터 · 법규·공공데이터 — 규제·법령 근거 확인'],
     ['../iwap/','💧','IWAP 폐수처리장 AI 이상예지','TOC 예측 · 3D 디지털 트윈 · 이상예지 10종 · 관제 음성 — 실시간 공정 관제'],
-    ['../suviol-ai-rules/','📘','AI RULES','안전보건·환경·품질 경영방침 · 5대 Safety Rules · 윤리/인권 · 규정 검색'],
     ['../irp/','🛡️','IRP 지능형 위험성평가','2,663건 · 3D 위험 히트맵 · 15대 안전교육 영상'],
-    ['../suviol-e-engine/','🏭','E-SUPERVISION','E-ENGINE > 전국 통합 관제 · WWT·AIR·UTILITY · Digital Twin'],
-    ['../','🏠','Portal HOME — ECO INTELLIGENCE','업무 포털 (IWAP · IRP · ECO-CALC PRO · EIS · E-SUPERVISION · AI RULES)']
+    ['../','🏠','Portal HOME — ECO INTELLIGENCE','업무 포털 (E-ENGINE · IWAP · IRP)']
   ];
   var h = '';
   h += '<div class="page-h"><div><div class="kicker">E-ENGINE · LIGHT BRIDGE</div><h1>🔗 LIGHT BRIDGE — 1클릭 딥링크</h1>'
-    + '<div class="sub"><b>합치지 않습니다.</b> EIS · IWAP · AI RULES는 각자 전문 시스템으로 두고, E-ENGINE에서 <b>1클릭 딥링크</b>로만 연결합니다. 데이터 중복 없이 각 시스템의 단일 원본을 유지합니다.</div></div></div>';
+    + '<div class="sub"><b>합치지 않습니다.</b> IWAP · IRP는 각자 전문 시스템으로 두고, E-ENGINE에서 <b>1클릭 딥링크</b>로만 연결합니다. 데이터 중복 없이 각 시스템의 단일 원본을 유지합니다.</div></div></div>';
   h += '<div class="grid" style="grid-template-columns:repeat(1,minmax(0,1fr))">' + items.map(function(i){
     return '<a class="bridge" href="'+i[0]+'" data-testid="bridge-link"><span class="ic">'+i[1]+'</span><span style="min-width:0"><b>'+esc(i[2])+'</b><span>'+esc(i[3])+'</span></span><span class="ar">→</span></a>';
   }).join('') + '</div>';
-  h += '<div class="banner b mt"><span>ℹ</span><div><b>연결 원칙</b> — E-ENGINE은 <b>통합 관문(마곡 토탈 엔진)</b>입니다. 위험성평가(IRP)·폐수(IWAP)·법규(EIS)·규정(AI RULES)의 데이터를 복제하지 않고 각 모듈에서 1클릭으로 이동합니다. 각 링크는 정적 GitHub Pages의 상대 경로(<code>../</code>)로 동작합니다.</div></div>';
+  h += '<div class="banner b mt"><span>ℹ</span><div><b>연결 원칙</b> — E-ENGINE은 <b>통합 관문(마곡 토탈 엔진)</b>입니다. 위험성평가(IRP)·폐수(IWAP) 데이터를 복제하지 않고 각 모듈에서 1클릭으로 이동합니다. 각 링크는 정적 GitHub Pages의 상대 경로(<code>../</code>)로 동작합니다.</div></div>';
   return h;
 }
 window.__EE_VIEWS.bridge = bridgeView;

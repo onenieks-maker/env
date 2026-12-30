@@ -1,9 +1,13 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   BRIEFING 공용 편집·저장 모듈 (briefing-editor.js · v1.0 · 2026-12-30)
+   BRIEFING 공용 편집·저장 모듈 (briefing-editor.js · v1.1 · 2026-12-30)
    · 모든 BRIEFING 슬라이드 뷰어(briefing/, e-engine-7p/, loto/, risk-2027/ …)에
      <script src=".../assets/briefing-editor.js"></script> 한 줄로 붙여 쓴다.
    · 상단 바에 ✏️ 편집 · 💾 저장 · 📥 수정본 PPTX 버튼을 스스로 추가한다.
      - 편집: 1152×798 논리 스테이지 좌표 기준 텍스트/덮어쓰기 박스 추가·이동·크기·스타일·삭제
+       · 편집 모드에서 슬라이드 빈 곳을 클릭/탭 한 번 → 그 자리에 260×44 흰색 '+ 덮어쓰기' 박스 즉시 생성
+         + contenteditable 포커스·전체 선택(placeholder '내용 입력'). 아무것도 입력하지 않고 포커스를 잃으면 자동 삭제.
+         (다른 박스가 선택·입력 중이면 그 클릭은 선택 해제/입력 종료만 한다)
+       · 빈 박스(placeholder)는 입력·확정 전까지 저장 대상(state)에 기록하지 않는다
      - 읽기 모드에서도 저장된 편집 박스를 슬라이드 이미지 위에 같은 비율로 렌더링
      - 저장: Supabase(public.env_app_state, app='briefing', key='deck_<덱ID>') + localStorage 폴백
        · 포털 로그인 세션(suviol.env.auth.v1 · ADMIN/DP2)이 있으면 클라우드 upsert + 로드 시 자동 pull
@@ -34,6 +38,8 @@
   var COLORS = ['#111827', '#262D64', '#FFFFFF', '#DC2626'];
   var BGS = ['transparent', '#FFFFFF', '#262D64', '#F1F5F9'];
   var SIZES = [12, 14, 16, 18, 20, 24, 28, 32, 36, 40];
+  var PLACEHOLDER = '내용 입력';
+  var CLICK_W = 260, CLICK_H = 44;    /* 빈 곳 클릭 시 즉시 생성되는 덮어쓰기 박스 크기(논리 px) */
 
   /* ── 덱 ID (경로 기준) ─────────────────────────────────────────── */
   function resolveDeckId() {
@@ -202,6 +208,7 @@
       + '.bge-type-cover .bge-txt{text-align:center}'
       + '.bge-box.editing{cursor:text;user-select:text;-webkit-user-select:text}'
       + '.bge-box.editing .bge-txt{cursor:text;user-select:text;-webkit-user-select:text;outline:2px dashed #22d3ee;outline-offset:-2px;background:rgba(34,211,238,.08)}'
+      + '.bge-txt.is-ph::before{content:attr(data-ph);color:#64748b;font-weight:500;pointer-events:none}'
       + '.bge-handle{display:none;position:absolute;right:0;bottom:0;width:var(--bge-hs,18px);height:var(--bge-hs,18px);'
       + '  background:#22d3ee;border:2px solid #061022;border-radius:4px;cursor:nwse-resize;touch-action:none;box-sizing:border-box}'
       + '.bge-box.bge-sel>.bge-handle{display:block}'
@@ -267,7 +274,9 @@
     paintBox(el, it);
     var t = document.createElement('div');
     t.className = 'bge-txt';
+    t.setAttribute('data-ph', PLACEHOLDER);
     t.textContent = it.text || '';
+    if (!it.text) t.classList.add('is-ph');
     el.appendChild(t);
     var h = document.createElement('div');
     h.className = 'bge-handle';
@@ -303,6 +312,11 @@
     paintZoomOverlay();
   }
 
+  /* ── 슬라이드 이미지 클릭 — 편집 모드에서는 확대 대신 빈 곳 클릭 생성으로 연결 ──
+     뷰어 고유 스크립트가 .slide 클릭에 확대(zoom)를 걸어도, 편집 모드에서는
+     편집 레이어가 이벤트를 앞당겨(포인터 레이어가 위에 있음) 확대가 일어나지 않는다.
+     다만 확대 오버레이(zoom)가 열려 있을 때의 클릭은 편집 생성 대상이 아니다. */
+
   /* ── 선택·편집 ────────────────────────────────────────────────── */
   function select(id) {
     if (selectedId === id) { updateToolbar(); return; }
@@ -326,8 +340,10 @@
     box.classList.add('editing');
     txt.setAttribute('contenteditable', 'true');
     txt.setAttribute('spellcheck', 'false');
+    txt.classList.toggle('is-ph', !String(it.text || '').trim());
     txt.addEventListener('keydown', onEditKey);
     txt.addEventListener('blur', onEditBlur);
+    txt.addEventListener('input', onEditInput);
     try { txt.focus({ preventScroll: true }); } catch (e) { try { txt.focus(); } catch (e2) {} }
     try {
       var r = document.createRange();
@@ -340,7 +356,17 @@
     e.stopPropagation();
     if (e.key === 'Escape') { e.preventDefault(); commitEdit(); }
   }
-  function onEditBlur() { commitEdit(); }
+  var blurCleanupUntil = 0;   /* blur 직후 짧은 시간 — pointerdown 이 commit 을 재유발하지 않게 */
+  function onEditBlur() {
+    blurCleanupUntil = Date.now() + 350;
+    commitEdit();
+  }
+  function onEditInput() {
+    if (!editing) return;
+    var el = editing.el;
+    var v = String(el.innerText || el.textContent || '').replace(/\u00a0/g, ' ').trim();
+    el.classList.toggle('is-ph', !v);
+  }
 
   function commitEdit() {
     if (!editing) return;
@@ -349,18 +375,20 @@
     var txt = ed.el;
     try { txt.removeEventListener('keydown', onEditKey); } catch (e) {}
     try { txt.removeEventListener('blur', onEditBlur); } catch (e) {}
+    try { txt.removeEventListener('input', onEditInput); } catch (e) {}
     txt.removeAttribute('contenteditable');
     if (txt.parentNode) txt.parentNode.classList.remove('editing');
     var loc = findItemSlide(ed.id);
     var val = String(txt.innerText || txt.textContent || '').replace(/\u00a0/g, ' ').replace(/\r/g, '').replace(/\n+$/, '');
     if (loc) {
+      var hadText = !!String(loc.item.text || '').trim();
       if (!val.trim()) {
         loc.item.text = '';
         var arr = state.items[loc.key] || [];
         arr.splice(loc.index, 1);
         if (!arr.length) delete state.items[loc.key];
         if (selectedId === ed.id) selectedId = null;
-        markDirty();
+        if (hadText) markDirty();   /* 빈 채로 생성돼 버려진 박스는 저장 흔적을 남기지 않는다 */
       } else if (loc.item.text !== val) {
         loc.item.text = val;
         markDirty();
@@ -402,6 +430,67 @@
     var el = layer.querySelector('.bge-box[data-id="' + it.id + '"]');
     if (el) startEdit(it, el);
     return it;
+  }
+
+  /* ── 편집 모드 · 빈 곳 클릭(탭) 한 번 → 그 자리에 바로 '+ 덮어쓰기' 글상자 ──
+     · 짧은 클릭/탭(이동 8px 이내 · 800ms 이내)만 인정 — 드래그·스와이프·길게 누르기는 무시
+     · 클릭 지점을 중심으로 260×44, 스테이지(1152×798) 경계 안으로 클램핑
+     · 다른 박스가 선택·입력 중이면 이 클릭은 선택 해제/입력 종료만 하고 새 박스를 만들지 않는다
+     · 생성 직후 contenteditable 포커스 + 전체 선택 + placeholder '내용 입력' → 바로 타이핑 가능
+     · 아무것도 입력하지 않고 포커스를 잃으면 commitEdit 가 자동 삭제 */
+  function createCoverAt(clientX, clientY) {
+    if (!editMode) return null;
+    if (Date.now() < blurCleanupUntil) return null;  /* blur 클린업 직후 첫 클릭은 삼키지 않기 */
+    if (editing) commitEdit();
+    var p = toLogical({ clientX: clientX, clientY: clientY });
+    var x = clamp(Math.round(p.x - CLICK_W / 2), 0, PX_W - CLICK_W);
+    var y = clamp(Math.round(p.y - CLICK_H / 2), 0, PX_H - CLICK_H);
+    var k = slideKey();
+    if (!state.items[k]) state.items[k] = [];
+    var it = { id: uid(), type: 'cover', x: x, y: y, w: CLICK_W, h: CLICK_H, text: '', size: 18, bold: false, color: '#111827', bg: '#FFFFFF' };
+    state.items[k].push(it);
+    selectedId = it.id;
+    render();
+    var el = layer.querySelector('.bge-box[data-id="' + it.id + '"]');
+    if (el) startEdit(it, el);
+    return it;
+  }
+
+  var blankTap = null;
+  function endBlankTap() {
+    if (!blankTap) return;
+    try {
+      window.removeEventListener('pointermove', onBlankMove, true);
+      window.removeEventListener('pointerup', onBlankUp, true);
+      window.removeEventListener('pointercancel', onBlankCancel, true);
+    } catch (e) {}
+  }
+  function beginBlankTap(e, hadSel) {
+    endBlankTap();
+    blankTap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), had: !!hadSel, moved: false };
+    window.addEventListener('pointermove', onBlankMove, true);
+    window.addEventListener('pointerup', onBlankUp, true);
+    window.addEventListener('pointercancel', onBlankCancel, true);
+  }
+  function onBlankMove(ev) {
+    if (!blankTap || ev.pointerId !== blankTap.id) return;
+    if (Math.abs(ev.clientX - blankTap.x) > 8 || Math.abs(ev.clientY - blankTap.y) > 8) blankTap.moved = true;
+  }
+  function onBlankCancel(ev) {
+    if (!blankTap || ev.pointerId !== blankTap.id) return;
+    endBlankTap(); blankTap = null;
+  }
+  function onBlankUp(ev) {
+    if (!blankTap || ev.pointerId !== blankTap.id) { endBlankTap(); return; }
+    var tap = blankTap;
+    blankTap = null;
+    endBlankTap();
+    if (tap.moved) return;                  /* 드래그·스와이프 */
+    if (Date.now() - tap.t > 800) return;   /* 길게 누르기 */
+    if (tap.had) return;                    /* 방금 선택 해제/입력 종료만 */
+    if (Date.now() < blurCleanupUntil) return;  /* blur 클린업 직후 첫 클릭은 삼키지 않기 */
+    if (!editMode) return;
+    createCoverAt(ev.clientX, ev.clientY);
   }
 
   /* ── 박스 이벤트 ──────────────────────────────────────────────── */
@@ -490,7 +579,7 @@
       + '  <button type="button" class="bge-tb cy" id="bgeAddText" data-testid="bge-add-text" title="투명 배경 텍스트 박스 추가">＋ 텍스트</button>'
       + '  <button type="button" class="bge-tb cy" id="bgeAddCover" data-testid="bge-add-cover" title="흰색/네이비 덮어쓰기 박스 추가 — 기존 글자를 가리고 새 글자 작성">＋ 덮어쓰기</button>'
       + '  <button type="button" class="bge-tb em" id="bgeDone" data-testid="bge-done">✅ 편집 완료</button>'
-      + '  <span class="bge-hint">박스 드래그 이동 · 더블클릭/두 번 탭 수정 · 우하단 핸들 크기</span>'
+      + '  <span class="bge-hint">슬라이드 클릭 시 바로 덮어쓰기 · 드래그 이동</span>'
       + '</div>'
       + '<div class="bge-row" id="bgeRow2" data-testid="bge-box-toolbar" hidden>'
       + '  <span class="bge-lbl">크기</span><select class="bge-size" id="bgeSize" data-testid="bge-size" aria-label="글자 크기">' + sizeOpts + '</select>'
@@ -573,7 +662,7 @@
   function injectTopButtons() {
     var bar = $('topbar'); if (!bar) return;
     var ref = $('btnPptx') || bar.querySelector('a[download][href$=".pptx"]') || bar.querySelector('a[download]');
-    editBtn = mkTopBtn('bgeBtnEdit', 'bge-btn-edit', '✏️ <span class="lbl">편집</span><span class="lbl-xs">편집</span>', '슬라이드 위에 텍스트·덮어쓰기 박스를 추가해 직접 편집');
+    editBtn = mkTopBtn('bgeBtnEdit', 'bge-btn-edit', '✏️ <span class="lbl">편집</span><span class="lbl-xs">편집</span>', '편집 모드 — 슬라이드 빈 곳을 클릭/탭 한 번 하면 그 자리에 바로 덮어쓰기 글상자가 생깁니다');
     saveBtn = mkTopBtn('bgeBtnSave', 'bge-btn-save', '💾 <span class="lbl">저장</span><span class="lbl-xs">저장</span>', '편집 내용을 저장 (포털 ADMIN 로그인 시 Supabase 클라우드 · 미로그인 시 이 기기)');
     exportBtn = mkTopBtn('bgeBtnPptx', 'bge-btn-pptx', '📥 <span class="lbl">수정본 PPTX</span><span class="lbl-xs">PPTX</span>', '편집 내용을 반영한 수정본 PPTX 다운로드 (A4 가로 27.5×19.05cm)');
     exportBtn.classList.add('bge-export');
@@ -590,9 +679,16 @@
   function updateTopButtons() {
     if (editBtn) {
       editBtn.classList.toggle('on', editMode);
-      editBtn.innerHTML = editMode
-        ? '✅ <span class="lbl">완료</span><span class="lbl-xs">완료</span>'
-        : '✏️ <span class="lbl">편집</span><span class="lbl-xs">편집</span>';
+      /* 편집 중 blur → commitEdit → updateTopButtons 가 버튼 innerHTML 을 매번 새로 만들면
+         mousedown(옛 span) 과 mouseup(새 span) 대상이 달라져 클릭이 통째로 삼켜진다
+         (편집 중 '✅ 완료' 를 눌러도 반응 없음) → 상태가 바뀔 때만 교체 */
+      var wantState = editMode ? '1' : '0';
+      if (editBtn.getAttribute('data-bge-mode') !== wantState) {
+        editBtn.setAttribute('data-bge-mode', wantState);
+        editBtn.innerHTML = editMode
+          ? '✅ <span class="lbl">완료</span><span class="lbl-xs">완료</span>'
+          : '✏️ <span class="lbl">편집</span><span class="lbl-xs">편집</span>';
+      }
     }
     if (saveBtn) {
       saveBtn.classList.toggle('bge-dirty', !!(dirty || editMode) && saveState !== 'saving');
@@ -612,9 +708,10 @@
       var lbl = saveBtn.querySelector('.lbl');
       if (s === 'saving') { saveBtn.setAttribute('aria-busy', 'true'); }
       else saveBtn.removeAttribute('aria-busy');
-      if (lbl) lbl.textContent = s === 'saving' ? '저장 중…' : '저장';
+      var wantLbl = s === 'saving' ? '저장 중…' : '저장';
+      if (lbl && lbl.textContent !== wantLbl) lbl.textContent = wantLbl;
       var lxs = saveBtn.querySelector('.lbl-xs');
-      if (lxs) lxs.textContent = s === 'saving' ? '저장 중…' : '저장';
+      if (lxs && lxs.textContent !== wantLbl) lxs.textContent = wantLbl;
     }
   }
 
@@ -624,6 +721,11 @@
     if (editMode === on) { updateToolbar(); updateTopButtons(); return; }
     editMode = on;
     if (editMode) {
+      /* 직전 편집 세션의 blur 클린업(mousedown 무시 플래그·빈 박스 자동 삭제)이
+         새 세션 첫 클릭을 삼키지 않게 상태를 명시적으로 초기화한다 */
+      lastTap = { id: null, t: 0 };
+      blankTap = null;
+      endBlankTap();
       try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
       layer.classList.add('bge-edit');
       layer.style.pointerEvents = 'auto';
@@ -1032,11 +1134,13 @@
 
     layer.addEventListener('pointerdown', function (e) {
       if (!editMode) return;
-      if (e.target === layer) {
-        if (editing) commitEdit();
-        select(null);
-        try { layer.focus({ preventScroll: true }); } catch (err) {}
-      }
+      if (e.target !== layer) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var hadSel = !!(editing || selectedId);
+      if (editing) commitEdit();
+      if (selectedId) select(null);
+      try { layer.focus({ preventScroll: true }); } catch (err) {}
+      if (!hadSel) beginBlankTap(e, false);   /* 선택·입력 중이던 경우는 해제만 — 새 박스 없음 */
     });
 
     injectTopButtons();
@@ -1092,7 +1196,7 @@
 
   /* 테스트·디버그용 핸들 */
   window.__BRIEFING_EDITOR = {
-    version: '1.0', deckId: DECK_ID, cloudKey: cloudKey,
+    version: '1.1', deckId: DECK_ID, cloudKey: cloudKey,
     get state() { return state; },
     get dirty() { return dirty; },
     get editMode() { return editMode; },
@@ -1100,6 +1204,7 @@
     setEditMode: setEditMode,
     addText: function () { return addBox('text'); },
     addCover: function () { return addBox('cover'); },
+    clickCreate: createCoverAt,
     saveNow: saveNow,
     exportPptx: exportPptx,
     pullCloud: pullCloud,

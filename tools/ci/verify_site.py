@@ -419,6 +419,38 @@ def main():
        and 'ee-dev-cloud-save' in _edvjs and '💾 클라우드 저장' in _edvjs,
        'E-ENGINE: 상단 💾 저장 버튼(☁ 칩 옆 · 전체 SYNC 키 강제 upsert · 클라우드 저장 완료 (HH:MM)) + DEV MODE 💾 클라우드 저장 버튼')
 
+    # DP2 안전밸브(안전변) 통합 현황 18개소 + LOTO 함 6개소 (2026-12-30 현장 확정 — 가스 11 · 폐수 4 · UT 3 / NaOH 약품 순환형 수량 0)
+    try:
+        _dp2 = H('e-engine/assets/dp2_data.js')
+        _d = json.loads(_dp2[_dp2.index('{'):_dp2.rindex('}') + 1])
+        _psv = _d.get('psvList') or []
+        _pc = {}
+        for _r in _psv:
+            _pc[_r.get('key')] = _pc.get(_r.get('key'), 0) + int(_r.get('qty', 1))
+        ok(_pc.get('gas') == 11 and _pc.get('ww') == 4 and _pc.get('ut') == 3 and sum(_pc.values()) == 18
+           and (_d.get('psvMeta', {}).get('counts', {}) or {}).get('합계') == 18,
+           'E-ENGINE: DP2 안전밸브 통합 현황 18개소(가스 11·폐수 4·UT 3) — psvList 수량 합계 18')
+        ok(any(str(_r.get('equip', '')).startswith('NaOH') and int(_r.get('qty', 1)) == 0 for _r in _psv),
+           'E-ENGINE: NaOH(가성소다) 릴리프밸브 약품 순환형 · 수량 0 참고행')
+        _lb = _d.get('lotoBoxList') or []
+        ok(len(_lb) == 6 and sum(int(_r.get('qty', 1)) for _r in _lb) == 6
+           and sorted(_r.get('loc') for _r in _lb) == sorted(['SLC_FAB_4F', 'SLC_FAB_3F', 'SLC_가스실_3F', 'SLC_B2F', '폐수처리시설 內', '대기방지시설 MCC Panel']),
+           'E-ENGINE: LOTO 함 현황 6개소(가스 4·폐수 1·대기 1) 데이터')
+    except Exception as _e:
+        ok(False, 'E-ENGINE: DP2 안전밸브·LOTO 함 데이터 파싱 실패 %s' % _e)
+    _ee = H('e-engine/index.html')
+    ok('id="lotoBoxSec"' in _ee and 'data-testid="loto-box-table"' in _ee and 'lotoBoxHtml()' in _ee and 'function psvQty' in _ee,
+       'E-ENGINE: LOTO 화면 LOTO 함 현황 표(lotoBoxSec) + PSV 수량 0 처리(psvQty)')
+    try:
+        _ipf = re.search(r'<script id="iwap-prefill-data" type="application/json">(.*?)</script>', _iwap, re.S)
+        _ip = json.loads(_ipf.group(1))
+        _ex = {c.get('k'): c for c in (_ip.get('equipExtra') or [])}
+        ok(str(_ex.get('H2SO4 릴리프밸브', {}).get('q')) == '1' and str(_ex.get('NaOH 릴리프밸브', {}).get('q')) == '0'
+           and 'fixPsvX' in _iwap,
+           'IWAP: H2SO4 릴리프밸브 수량 1 · NaOH 약품 순환형 수량 0 + localStorage 수량 교정(점검이력 보존)')
+    except Exception as _e:
+        ok(False, 'IWAP: 릴리프밸브 내장 데이터 확인 실패 %s' % _e)
+
     # 결과 출력
     print('PASS %d · FAIL %d · WARN %d' % (len(passes), len(fails), len(warns)))
     for w in warns: print('  WARN', w)

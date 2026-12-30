@@ -1467,7 +1467,7 @@ function envOpCardData(){
     water: { name:'💧 수질 · 폐수', en:'WATER', tone:'#6cabff', val:'폐수처리장 200 m³/day · 설비 ' + (D.equip37 || []).length + '/' + (D.equipExt74 || []).length + '대 · 점검공백 ' + (es.gap8 || []).length + ' · 미점검 ' + (es.stale || []).length,
       tiny:'자가측정 ' + fmt(wq.rows) + '건(최신 ' + esc(wq.lastDate || '') + ' · TOC ' + esc(lastTOC.v || '—') + '/75) · 운영일지 ' + fmt(lg.records) + '건/' + fmt(lg.days) + '일', go:'ww', goLabel:'💧 폐수 모듈 →' },
     air: { name:'🌬 대기 · UT', en:'AIR · UT', tone:'#7fd0ff', val:'대기방지시설 5기 정상 · 방-3·4 12h · 방-5~7 24h · UT CDA·PCW·냉동기·진공',
-      tiny:'대기방지 카드 57대 · UT 카드·SPEC · UT 인입 · 이력 638건 · 🛡 안전밸브 ' + ((typeof psvCounts === 'function') ? psvCounts().total : 20) + '개소(가스 11·폐수 6·UT 3)', go:'utility', goLabel:'🌬 대기·UT 모듈 →' },
+      tiny:'대기방지 카드 57대 · UT 카드·SPEC · UT 인입 · 이력 638건 · 🛡 안전밸브 ' + ((typeof psvLine === 'function') ? psvLine() : '18개소(가스 11·폐수 4·UT 3)'), go:'utility', goLabel:'🌬 대기·UT 모듈 →' },
     gas: { name:'🧪 가스 · 질소', en:'GAS & N2', tone:'#ff8a96', val:'봄베 ' + t.cylN + '(감지 ' + t.cylDet + ') · 캐비닛 ' + t.cabN + '(감지 ' + t.cabDet + ') · ' + t.floors + '개 층',
       tiny:'W1동 ' + t.w1 + '개 층 · SLC동 ' + t.slc + '개 층 · 단독용기 감지기 0 — 질식·누출 관리 포인트', go:'gas', goLabel:'🧪 가스 모듈 →' },
     chem: { name:'⚗ 수질 약품탱크 4기', en:'TANK', tone:'#ffd76a', val:(D.chem || []).map(function(c){ return (__UI.CHEM_SHORT[c.id] || c.name) + ' ' + c.level_pct + '%'; }).join(' · '),
@@ -1767,7 +1767,7 @@ function homeView(){
     + wizStep(1, 'work', '🧩 ONE WORK', fmt(myWorks.length) + '건', '작업 등록 · 상태 흐름 (' + EE.WORK_STATUS[0] + '→' + EE.WORK_STATUS[EE.WORK_STATUS.length - 1] + ') · 진행 ' + fmt(myWorks.length - wsCount('완료')) + '건')
     + wizStep(2, 'tbm', '📋 SMART TBM', fmt(tbmRecs.length) + '건', '작업별 위험요인·체크리스트 기록 · 10분 안전점검')
     + wizStep(3, 'permit', '📝 WORK PERMIT', fmt(permits.length) + '건', '5대 Safety Rules 게이트 · 승인 ' + fmt(permits.filter(function(p){ return p.status === '승인'; }).length) + '건')
-    + wizStep(4, 'loto', '🔒 LOTO 7단계', fmt(lotoDone) + '건 완료', '에너지 차단 · 잠금·표지 · 잔류에너지 해제 · 무전압 확인')
+    + wizStep(4, 'loto', '🔒 LOTO 7단계', fmt(lotoDone) + '건 완료', '에너지 차단 · 잠금·표지 · 잔류에너지 해제 · 무전압 확인 · LOTO 함 ' + ((window.SE_EE_DP2 && window.SE_EE_DP2.lotoBoxList) ? window.SE_EE_DP2.lotoBoxList.length : 6) + '개소')
     + wizStep(5, 'capa', '📈 CAPA', fmt(openCapa) + '건 열림', '개선조치 추적 · 담당·기한 관리 · 전체 ' + fmt(capa.length) + '건')
     + '</div>';
 
@@ -1790,7 +1790,7 @@ function homeView(){
       ['work', '🧩', 'ONE WORK', '작업 통합 관리', 'WORK ID · 상태 흐름'],
       ['tbm', '📋', 'SMART TBM', '작업 전 10분 안전점검', '작업별 위험요인·체크리스트'],
       ['permit', '📝', 'WORK PERMIT', '안전작업허가', '5대 Safety Rules 게이트'],
-      ['loto', '🔒', 'LOTO 7단계', '에너지 차단·잠금·표지', '단계별 진행 기록'],
+      ['loto', '🔒', 'LOTO 7단계', '에너지 차단·잠금·표지', '단계별 진행 기록 · LOTO 함 ' + ((window.SE_EE_DP2 && window.SE_EE_DP2.lotoBoxList) ? window.SE_EE_DP2.lotoBoxList.length : 6) + '개소'],
       ['capa', '📈', 'CAPA', '개선조치 추적', '상태·담당·기한 관리'],
       ['labwork', '🧪', 'LAB WORK', '실험실 공사정비', 'W1~W10동·SLC동 공사·정비 현황 — 작성·수정·상태·삭제']
     ]],
@@ -2267,6 +2267,29 @@ ACTS['permit-approve-do'] = function(el, arg){
 };
 ACTS['permit-reject'] = function(el, arg){ var list = data.permitList(); var p = list.filter(function(x){ return x.id===arg; })[0]; if(!p) return; p.status='반려'; EE.lset(EE.LS.permit, list); toast(p.id+' 반려', 'bad'); EE.render(); };
 
+/* ═══════════════════ 🔐 LOTO 함(잠금함) 현황 — 총 6개소 (가스 4 · 폐수 1 · 대기 1 · UT 0) ═══════════════════ */
+function lotoBoxListData(){ var P = window.SE_EE_DP2 || null; return (P && Array.isArray(P.lotoBoxList)) ? P.lotoBoxList : []; }
+function lotoBoxCounts(list){
+  var c = { gas:0, ww:0, ut:0, air:0, total:0 };
+  (list || lotoBoxListData()).forEach(function(r){ var q = (r && r.qty != null && r.qty !== '') ? Number(r.qty) : 1; if (isNaN(q)) q = 1; c.total += q; if(c[r.key] != null) c[r.key] += q; });
+  return c;
+}
+function lotoBoxHtml(){
+  var list = lotoBoxListData(); if(!list.length) return '';
+  var m = ((window.SE_EE_DP2 || {}).lotoBoxMeta) || {}; var c = lotoBoxCounts(list);
+  var lab = { gas:'가스', ww:'폐수', air:'대기', ut:'UT' };
+  var h = '';
+  h += '<div class="sec-h jt" id="lotoBoxSec"><h2>🔐 LOTO 함 현황 (총 ' + c.total + '개소)</h2><span class="line"></span><span class="hint">가스 ' + c.gas + ' · 폐수 ' + c.ww + ' · UT ' + c.ut + ' · 대기 ' + c.air + ' — ' + esc(m.asof || '2026-12-30') + ' 현장 확정</span></div>';
+  h += '<div class="tw" data-testid="loto-box-wrap"><table data-testid="loto-box-table" style="min-width:0"><thead><tr><th>연번</th><th>파트</th><th>설치 위치</th><th>수량</th></tr></thead><tbody>'
+    + list.map(function(r){
+        return '<tr data-testid="loto-box-row" data-part="' + esc(r.key) + '"><td class="mono" style="white-space:nowrap">' + esc(r.no) + '</td>'
+          + '<td style="white-space:nowrap"><span class="chip' + (r.key === 'gas' ? ' r' : (r.key === 'ww' ? ' b' : ' y')) + '">' + esc(lab[r.key] || r.part) + '</span></td>'
+          + '<td><b>' + esc(r.loc) + '</b></td><td class="mono" style="text-align:right">' + esc(r.qty) + '</td></tr>';
+      }).join('')
+    + '</tbody><tfoot><tr><th colspan="3">합계 · 전체</th><td class="mono" style="text-align:right"><b>' + c.total + '</b></td></tr></tfoot></table></div>';
+  h += '<div class="banner b mt6" data-testid="loto-box-note"><span>🔐</span><div><b>' + esc(m.source || '') + '</b> — LOTO 함은 잠금장치·표지(Tag)·개인 자물쇠를 보관하는 잠금함(Lock Box)입니다. 에너지 차단 후 <b>본인 자물쇠</b>를 걸고 표지를 부착하세요. UT 파트는 설치된 LOTO 함이 없습니다(0개소).</div></div>';
+  return h;
+}
 /* ═══════════════════ LOTO 7단계 ═══════════════════ */
 function lotoView(){
   var ws = data.myWorks(); var st = data.lotoState();
@@ -2276,7 +2299,7 @@ function lotoView(){
   var w = ws.filter(function(x){ return x.id===wid; })[0];
   var h = '';
   h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · LOTO 7 STEP</div><h1>🔒 LOTO 7단계 — 에너지 차단·잠금·표지</h1>'
-    + '<div class="sub">설비 정비·점검 전 <b>에너지 차단 → 잠금·표지(LOTO) → 잔류에너지 해제 → 무전압 확인 → 복구·인계</b>를 7단계로 진행합니다. IRP의 2D 안전작업·LOTO 절차(작업 전·에너지 차단·잠금·표지·무전압 확인·작업·복구·확인)를 7단계로 세분화한 체크입니다.</div></div></div>';
+    + '<div class="sub">설비 정비·점검 전 <b>에너지 차단 → 잠금·표지(LOTO) → 잔류에너지 해제 → 무전압 확인 → 복구·인계</b>를 7단계로 진행합니다. IRP의 2D 안전작업·LOTO 절차(작업 전·에너지 차단·잠금·표지·무전압 확인·작업·복구·확인)를 7단계로 세분화한 체크입니다. 하단에 <b>LOTO 함 현황 ' + lotoBoxCounts().total + '개소</b>(가스 ' + lotoBoxCounts().gas + ' · 폐수 ' + lotoBoxCounts().ww + ' · 대기 ' + lotoBoxCounts().air + ')를 함께 표시합니다.</div></div></div>';
   h += '<div class="card"><div class="form-grid"><label class="wide">LOTO 대상 작업<select class="field" id="lotoSel" aria-label="LOTO 대상 작업 선택">'
     + (ws.length ? ws.slice().reverse().map(function(x){ return '<option value="'+esc(x.id)+'"'+(x.id===wid?' selected':'')+'>'+esc(x.id+' · '+x.title)+'</option>'; }).join('') : '<option value="">등록된 작업 없음</option>')
     + '</select></label></div></div>';
@@ -2293,6 +2316,7 @@ function lotoView(){
       + '<div class="row mt"><button class="btn gh" type="button" data-act="loto-reset">진행 초기화</button>'+(doneN===7?'<span class="chip g">✓ 모든 단계 확인 완료 — 작업 가능</span>':'<span class="tiny">단계를 누르면 완료 처리됩니다. 모든 단계 확인 후 작업을 시작하세요.</span>')+'</div></div>';
   }
   h += '<div class="banner y mt"><span>⚠</span><div><b>알림</b> — LOTO 잠금은 <b>본인 자물쇠</b>를 사용하고, 무전압·무유량 확인은 반드시 <b>검전기·압력계</b>로 2인 1조 확인하세요. 이 화면은 진행 체크용이며 설비를 자동으로 차단하지 않습니다(Advisory Only).</div></div>';
+  h += lotoBoxHtml();
   return h;
 }
 window.__EE_VIEWS.loto = lotoView;
@@ -2684,7 +2708,7 @@ function briefView(){
     + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="chem" data-testid="brief-bst-chem"><b>'+(D.chem || []).length+'</b><span>약품탱크</span><em>황산·가성소다·FeCl₃·CaCl₂</em></button>'
     + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="work" data-testid="brief-bst-work"><b>'+works.length+'</b><span>ONE WORK</span><em>진행 '+works.filter(function(w){ return w.status !== '완료'; }).length+'건 · CAPA 열림 '+openCapa.length+'건</em></button>'
     + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="ww" data-testid="brief-bst-log"><b>'+fmt(lg.records)+'</b><span>운영일지</span><em>'+fmt(lg.days)+'일 · 자가측정 '+fmt(wq.rows)+'건</em></button>'
-    + '<button type="button" class="bst bst-btn" data-act="psv-go" data-testid="brief-bst-psv"><b class="g">'+((typeof psvCounts === 'function') ? psvCounts().total : 20)+'</b><span>🛡 안전밸브(PSV)</span><em>가스 11 · 폐수 6 · UT 3 · 대기 0 — 대기·UT 화면 통합 현황</em></button>'
+    + '<button type="button" class="bst bst-btn" data-act="psv-go" data-testid="brief-bst-psv"><b class="g">'+((typeof psvCounts === 'function') ? psvCounts().total : 18)+'</b><span>🛡 안전밸브(PSV)</span><em>' + ((typeof psvCounts === 'function') ? ('가스 ' + psvCounts().gas + ' · 폐수 ' + psvCounts().ww + ' · UT ' + psvCounts().ut + ' · 대기 0') : '가스 11 · 폐수 4 · UT 3 · 대기 0') + ' — 대기·UT 화면 통합 현황</em></button>'
     + '</div>';
 
   h += '<div class="sec-h"><h2>상태판 — 정상 / 주의 / 위험</h2><span class="line"></span><span class="hint" data-testid="brief-status-count">8개 영역 · 정상 '+cnt.g+' · 주의 '+cnt.y+' · 위험 '+cnt.r+'</span></div>';
@@ -5672,19 +5696,22 @@ function utCardModal(id){
   h += '<div class="banner b mt6"><span>ℹ</span><div>순수·UT 설비이력카드 기준 — <b>DI(순수) 설비는 제외</b>하고 UT 전용(CDA · PCW · 냉동기·공냉식 열교환기 · Process Vacuum)만 반영했습니다. 최신 이력 기준일 2025-05-31 · 건별 이력 원문·사진(114장)은 미탑재(원본 카드 엑셀 참조).</div></div>';
   EE.openModal('UT 설비카드 · ' + c.id, h);
 }
-/* ═══════════════ 🛡 DP2 안전밸브(안전변) 통합 현황 — 총 20개소 (가스 11 · 폐수 6 · UT 3) ═══════════════ */
+/* ═══════════════ 🛡 DP2 안전밸브(안전변) 통합 현황 — 총 18개소 (가스 11 · 폐수 4 · UT 3 · NaOH 약품 순환형 수량 0 참고) ═══════════════ */
 function psvListData(){ var P = dp2Data(); return (P && Array.isArray(P.psvList)) ? P.psvList : []; }
+function psvQty(r){ var q = (r && r.qty != null && r.qty !== '') ? Number(r.qty) : 1; return isNaN(q) ? 1 : q; }
 function psvCounts(list){
   var c = { gas:0, ww:0, ut:0, total:0 };
-  (list || psvListData()).forEach(function(r){ var q = Number(r.qty || 1); c.total += q; if(c[r.key] != null) c[r.key] += q; });
+  (list || psvListData()).forEach(function(r){ var q = psvQty(r); c.total += q; if(c[r.key] != null) c[r.key] += q; });
   return c;
 }
+function psvLine(){ var c = psvCounts(); return c.total + '개소(가스 ' + c.gas + '·폐수 ' + c.ww + '·UT ' + c.ut + ')'; }
 function psvRowsHtml(part){
   var list = psvListData().filter(function(r){ return !part || r.key === part; });
   if(!list.length) return '<tr><td colspan="11" class="tiny" style="text-align:center">해당 파트의 안전밸브가 없습니다.</td></tr>';
   return list.map(function(r){
-    var rc = (r.result === '정상') ? 'g' : (r.result === '제외' ? 'y' : '');
-    return '<tr data-testid="psv-row" data-part="' + esc(r.key) + '">'
+    var zero = psvQty(r) === 0;
+    var rc = (r.result === '정상') ? 'g' : ((r.result === '제외' || r.result === '미설치') ? 'y' : '');
+    return '<tr data-testid="psv-row" data-part="' + esc(r.key) + '"' + (zero ? ' data-qty="0" style="opacity:.68"' : '') + '>'
       + '<td class="mono" style="white-space:nowrap">' + esc(r.no) + '</td>'
       + '<td style="white-space:nowrap"><span class="chip' + (r.key === 'gas' ? ' r' : (r.key === 'ww' ? ' b' : '')) + '">' + esc(r.part) + '</span></td>'
       + '<td style="white-space:nowrap"><b>' + esc(r.equip) + '</b><div class="tiny">' + esc(r.loc) + '</div></td>'
@@ -5700,9 +5727,9 @@ function psvRowsHtml(part){
 }
 function psvFootHtml(part){
   var list = psvListData().filter(function(r){ return !part || r.key === part; });
-  var q = 0; list.forEach(function(r){ q += Number(r.qty || 1); });
+  var q = 0, z = 0; list.forEach(function(r){ var v = psvQty(r); q += v; if (v === 0) z++; });
   var label = part ? ({ gas:'가스', ww:'폐수', ut:'UT' }[part] || part) : '전체';
-  return '<tr><th colspan="4">합계 · ' + esc(label) + '</th><td class="mono" style="text-align:right"><b>' + q + '</b></td><td colspan="6">' + list.length + '개 항목 · 대기 방지시설 57대 안전변 0개</td></tr>';
+  return '<tr><th colspan="4">합계 · ' + esc(label) + '</th><td class="mono" style="text-align:right"><b>' + q + '</b></td><td colspan="6">' + list.length + '개 항목' + (z ? ' (수량 0 참고 ' + z + '건 포함)' : '') + ' · 대기 방지시설 57대 안전변 0개</td></tr>';
 }
 function psvHtml(){
   var list = psvListData(); if(!list.length) return '';
@@ -5716,7 +5743,7 @@ function psvHtml(){
   h += '<div class="tw mt6"><table data-testid="psv-table"><thead><tr><th>연번</th><th>파트</th><th>설비 / 위치</th><th>구분</th><th>수량</th><th>모델 / 규격</th><th>세팅압력</th><th>테스트</th><th>결과</th><th>최근점검일</th><th>비고</th></tr></thead>'
     + '<tbody id="psvTableBody" data-testid="psv-tbody">' + psvRowsHtml(cur) + '</tbody>'
     + '<tfoot id="psvTableFoot">' + psvFootHtml(cur) + '</tfoot></table></div>';
-  h += '<div class="banner b mt6" data-testid="psv-note"><span>🛡</span><div><b>' + esc(pm.source || '') + '</b> — 가스 액화질소탱크 11개소(No.9·10은 필터 라인쪽 오염위험으로 테스트 제외) · 폐수 릴리프밸브는 천세 RV-V15A-F 5 bar(설치 2017.09) 5개소 · UT 압력탱크·흡착드라이어는 현장점검(수동점검). <b>대기 방지시설 57대는 안전변 0개</b>입니다.</div></div>';
+  h += '<div class="banner b mt6" data-testid="psv-note"><span>🛡</span><div><b>' + esc(pm.source || '') + '</b> — 가스 액화질소탱크 11개소(No.9·10은 필터 라인쪽 오염위험으로 테스트 제외) · 폐수 4개소 = 압력탱크 C-1601 1 + PSV &amp; PRV 3개소(H2SO4·FeCl3·CaCl2 — 천세 RV-V15A-F 5 bar · 설치 2017.09) · UT 3개소 = 압력탱크·흡착드라이어 #A·#B(기준 9.7 · 현장점검 수동점검). <b>NaOH(가성소다)는 약품 순환형으로 릴리프밸브 미설치(수량 0 · 합계 제외)</b> — 표에 참고행으로 표시합니다. <b>대기 방지시설 57대는 안전변 0개</b>입니다.</div></div>';
   return h;
 }
 function dp2UtilityExtHtml(){

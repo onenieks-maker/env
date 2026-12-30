@@ -59,20 +59,20 @@ try { var t0 = localStorage.getItem('iwap.v2.theme'); document.documentElement.s
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 html[data-theme="dark"]{
-  /* NEXT-GEN CONTROL CENTER — Deep Space #081321 · Panel Navy #11263B · Electric Cyan #35D9FF · Normal #23C99A · Warning #F4B74B · Critical #F05260 */
-  --bg:#081321; --bg2:#0a1a2c; --panel:#11263B; --panel2:#142b43; --panel3:#1a3350;
-  --line:rgba(120,190,235,.16); --line2:rgba(120,190,235,.34); --grid:rgba(120,190,235,.08);
-  --tx:#eaf4ff; --tx2:#a9c1da; --tx3:#7d97b3;
-  --acc:#35D9FF; --acc2:#35D9FF; --acc3:#7ee6ff; --acc-soft:rgba(53,217,255,.12); --acc-line:rgba(53,217,255,.45);
-  --grad:linear-gradient(180deg,#0e2238 0%,#0a1a2c 100%);
-  --grad-soft:linear-gradient(135deg,rgba(53,217,255,.12),rgba(53,217,255,.06));
-  --ok:#23C99A; --ok-bg:rgba(35,201,154,.14); --ok-line:rgba(35,201,154,.45); --ok-tx:#a9f2da;
-  --cau:#E8C35A; --cau-bg:rgba(232,195,90,.14); --cau-line:rgba(232,195,90,.45); --cau-tx:#f6e3a6;
-  --warn:#F4B74B; --warn-bg:rgba(244,183,75,.16); --warn-line:rgba(244,183,75,.5); --warn-tx:#ffdca0;
-  --dan:#F05260; --dan-bg:rgba(240,82,96,.16); --dan-line:rgba(240,82,96,.5); --dan-tx:#ffc0c7;
-  --unk:#7d97b3; --unk-bg:rgba(125,151,179,.16); --unk-line:rgba(125,151,179,.4); --unk-tx:#cbd5e1;
-  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -16px rgba(0,0,0,.65);
-  --shadow-lg:0 18px 42px -18px rgba(0,0,0,.7);
+  /* DEEP FOREST & TEAL — bg #071412 (55%) · panel #0D211E (25%) · forest #13302B (10%) · teal #34D399 (6%) · semantic ok #23C99A / warn #F4B74B / danger #F05260 (4%) */
+  --bg:#071412; --bg2:#0a1b17; --panel:#0D211E; --panel2:#102521; --panel3:#13302B;
+  --line:rgba(52,211,153,.16); --line2:rgba(52,211,153,.32); --grid:rgba(52,211,153,.07);
+  --tx:#E8F5F0; --tx2:#9CBDB2; --tx3:#6E8E85;
+  --acc:#34D399; --acc2:#34D399; --acc3:#6EE7C2; --acc-soft:rgba(52,211,153,.12); --acc-line:rgba(52,211,153,.42);
+  --grad:linear-gradient(180deg,#0D211E 0%,#091A17 100%);
+  --grad-soft:linear-gradient(135deg,rgba(52,211,153,.10),rgba(52,211,153,.04));
+  --ok:#23C99A; --ok-bg:rgba(35,201,154,.13); --ok-line:rgba(35,201,154,.42); --ok-tx:#9DECD5;
+  --cau:#F4B74B; --cau-bg:rgba(244,183,75,.13); --cau-line:rgba(244,183,75,.42); --cau-tx:#F7D89B;
+  --warn:#F4B74B; --warn-bg:rgba(244,183,75,.15); --warn-line:rgba(244,183,75,.46); --warn-tx:#F7D89B;
+  --dan:#F05260; --dan-bg:rgba(240,82,96,.15); --dan-line:rgba(240,82,96,.46); --dan-tx:#F6B4BB;
+  --unk:#7d97b3; --unk-bg:rgba(125,151,179,.14); --unk-line:rgba(125,151,179,.36); --unk-tx:#cbd5e1;
+  --shadow:0 1px 2px rgba(0,0,0,.28), 0 8px 20px -14px rgba(0,0,0,.55);
+  --shadow-lg:0 16px 36px -18px rgba(0,0,0,.65);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -85,15 +85,15 @@ body{
                    radial-gradient(900px 360px at -10% 0,rgba(13,115,119,.07),transparent 70%);
   background-attachment:fixed;
 }
-html[data-theme="dark"] body{background-image:radial-gradient(1100px 380px at 85% -80px,rgba(53,217,255,.08),transparent 70%),radial-gradient(900px 360px at -10% 0,rgba(53,217,255,.04),transparent 70%)}
+html[data-theme="dark"] body{background-image:radial-gradient(1100px 380px at 85% -80px,rgba(52,211,153,.055),transparent 70%),radial-gradient(900px 360px at -10% 0,rgba(52,211,153,.03),transparent 70%)}
 html[data-theme="dark"] .sidebar{box-shadow:4px 0 24px -12px rgba(0,0,0,.65)}
 html[data-theme="dark"] .sidebar::after{opacity:.3}
-html[data-theme="dark"] .sb-plant{background:rgba(53,217,255,.07);border-color:rgba(53,217,255,.28)}
-html[data-theme="dark"] .nav-item{color:#a9c1da}
-html[data-theme="dark"] .nav-item:hover{background:rgba(53,217,255,.09);color:#fff}
-html[data-theme="dark"] .nav-item.on{background:rgba(53,217,255,.16);color:#e6fbff;box-shadow:inset 0 0 0 1px rgba(53,217,255,.45)}
+html[data-theme="dark"] .sb-plant{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.22)}
+html[data-theme="dark"] .nav-item{color:#9CBDB2}
+html[data-theme="dark"] .nav-item:hover{background:rgba(52,211,153,.08);color:#fff}
+html[data-theme="dark"] .nav-item.on{background:rgba(52,211,153,.14);color:#E6FBF3;box-shadow:inset 0 0 0 1px rgba(52,211,153,.38)}
 html[data-theme="dark"] .nav-item.on .bdg{background:var(--dan);color:#fff}
-html[data-theme="dark"] .sb-mode{background:rgba(53,217,255,.1);border-color:rgba(53,217,255,.3)}
+html[data-theme="dark"] .sb-mode{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.28)}
 html[data-theme="dark"] .tw-legend i.n{background:#23C99A}
 html[data-theme="dark"] .tw-lbl i{background:#23C99A}
 html[data-theme="dark"] .st.normal{color:#04241b} html[data-theme="dark"] .st.caution{color:#2a2008}
@@ -152,7 +152,7 @@ a{color:var(--acc2)}
   padding:3px 16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
-html[data-theme="dark"] .topbar{background:rgba(17,38,59,.92)}
+html[data-theme="dark"] .topbar{background:rgba(7,20,18,.94)}
 .topbar .t-ttl{min-width:0;flex:1}
 .topbar .t-ttl[data-act]{cursor:pointer;border-radius:10px;transition:background .15s}
 .topbar .t-ttl[data-act]:hover,.topbar .t-ttl[data-act]:focus-visible{background:var(--acc-soft);outline:none}
@@ -218,7 +218,7 @@ html[data-theme="dark"] .topbar{background:rgba(17,38,59,.92)}
 .badge.core{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-line);font-size:10px;padding:0 6px}
 html[data-theme="dark"] .badge.sim{background:rgba(251,191,36,.18);color:#FDE68A;border-color:rgba(251,191,36,.45)}
 html[data-theme="dark"] .badge.measured{background:rgba(5,150,105,.2);color:#A7F3D0;border-color:rgba(52,211,153,.45)}
-html[data-theme="dark"] .badge.api{background:rgba(8,145,178,.22);color:#A5F3FC;border-color:rgba(34,211,238,.45)}
+html[data-theme="dark"] .badge.api{background:rgba(52,211,153,.16);color:#BDF3E2;border-color:rgba(52,211,153,.4)}
 html[data-theme="dark"] .badge.mixed{background:rgba(139,92,246,.22);color:#DDD6FE;border-color:rgba(167,139,250,.45)}
 .st{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;color:#fff;white-space:nowrap;line-height:1.5;letter-spacing:.01em}
 .st i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.95);display:inline-block}
@@ -519,7 +519,7 @@ details.scn .body ul{margin:0;padding-left:17px;font-size:12px;line-height:1.55}
   padding:3px 18px;background:linear-gradient(90deg,rgba(13,115,119,.06),rgba(8,145,178,.04));
   border-bottom:1px solid var(--line);backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .cmdb::-webkit-scrollbar{display:none}
-html[data-theme="dark"] .cmdb{background:linear-gradient(90deg,rgba(45,212,191,.08),rgba(34,211,238,.05))}
+html[data-theme="dark"] .cmdb{background:linear-gradient(90deg,rgba(52,211,153,.06),rgba(52,211,153,.02))}
 .cmdb .clab{font-family:var(--disp);font-size:9.5px;letter-spacing:.14em;font-weight:800;color:var(--acc);flex:0 0 auto}
 .live-btn{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:3px 10px;border-radius:99px;
   border:1px solid var(--line2);background:var(--panel);font-size:11px;font-weight:800;color:var(--tx2);flex:0 0 auto;transition:.15s}
@@ -789,7 +789,7 @@ details.qx .qxol b{color:var(--tx)}
 .tw-canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .tw-labels{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden}
 .tw-lbl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;padding:2px 6px 2px 5px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.90);color:var(--tx);font-size:10px;font-weight:700;line-height:1.3;white-space:nowrap;pointer-events:auto;cursor:pointer;box-shadow:0 2px 8px -3px rgba(15,36,51,.25);will-change:transform;min-height:0}
-html[data-theme="dark"] .tw-lbl{background:rgba(17,38,59,.88)}
+html[data-theme="dark"] .tw-lbl{background:rgba(9,26,23,.9)}
 .tw-lbl i{width:7px;height:7px;border-radius:50%;background:#0D9488;flex:0 0 auto;display:block}
 .tw-lbl.caution i{background:var(--cau)}
 .tw-lbl.warning i,.tw-lbl.danger i{background:var(--dan);animation:twblink .72s steps(1,end) infinite}
@@ -801,10 +801,10 @@ html[data-theme="dark"] .tw-lbl{background:rgba(17,38,59,.88)}
 .tw-lbl.minor{display:none}
 @media (min-width:900px){.tw-lbl.minor{display:flex}}
 .tw-badge{position:absolute;left:10px;top:10px;display:flex;gap:5px;align-items:center;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.86);border:1px solid var(--line);color:var(--tx2);pointer-events:none;letter-spacing:.01em}
-html[data-theme="dark"] .tw-badge{background:rgba(17,38,59,.84)}
+html[data-theme="dark"] .tw-badge{background:rgba(9,26,23,.86)}
 .tw-badge b{font-family:var(--mono);font-weight:700;color:var(--acc)}
 .tw-hint{position:absolute;right:10px;top:10px;font-size:10px;color:var(--tx2);background:rgba(255,255,255,.84);border:1px solid var(--line);border-radius:99px;padding:3px 9px;pointer-events:none;white-space:nowrap}
-html[data-theme="dark"] .tw-hint{background:rgba(17,38,59,.84)}
+html[data-theme="dark"] .tw-hint{background:rgba(9,26,23,.86)}
 @media (max-width:640px){.tw-hint{display:none}}
 .tw-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 2px 2px;font-size:11px;color:var(--tx2)}
 .tw-legend span{display:inline-flex;align-items:center;gap:5px}
@@ -814,7 +814,7 @@ html[data-theme="dark"] .tw-hint{background:rgba(17,38,59,.84)}
 .tw-legend i.w{background:var(--dan);animation:twblink .72s steps(1,end) infinite}
 .tw-legend i.u{background:var(--unk)}
 .tw-hud{position:absolute;left:10px;bottom:10px;width:352px;max-width:calc(100% - 20px);max-height:calc(100% - 20px);overflow:auto;background:rgba(255,255,255,.97);border:1px solid var(--acc-line);border-radius:14px;box-shadow:0 14px 34px -14px rgba(13,80,100,.45);padding:11px 12px;z-index:6;min-width:0}
-html[data-theme="dark"] .tw-hud{background:rgba(17,38,59,.97)}
+html[data-theme="dark"] .tw-hud{background:rgba(10,30,26,.97)}
 .tw-hud.empty{display:none}
 @media (max-width:760px){.tw-hud{position:static;width:auto;max-width:none;max-height:none;margin-top:10px;box-shadow:var(--shadow)}}
 .tw-hud-h{display:flex;align-items:center;gap:6px;font-size:12.5px;flex-wrap:wrap}
@@ -859,17 +859,17 @@ html[data-theme="dark"] .tw-hud{background:rgba(17,38,59,.97)}
 
 /* ===== v3.3 — SCADA 디지털 맵 HUD · 관제실 홀로그램 · IES 사고 시뮬 · 상태 카드 게더링 ===== */
 .tw-stage{position:relative;z-index:0}
-.tw-stage[data-holo="1"]{border-color:rgba(56,189,248,.42);box-shadow:inset 0 0 0 1px rgba(34,211,238,.20),inset 0 0 70px rgba(6,80,120,.35),0 18px 46px -24px rgba(2,132,199,.65);background:radial-gradient(120% 120% at 50% 0%,#0a2136 0%,#05121f 55%,#02080f 100%)}
+.tw-stage[data-holo="1"]{border-color:rgba(52,211,153,.3);box-shadow:inset 0 0 0 1px rgba(52,211,153,.14),inset 0 0 60px rgba(8,60,48,.32),0 14px 36px -24px rgba(0,0,0,.6);background:radial-gradient(120% 120% at 50% 0%,#0D2823 0%,#081A16 55%,#040D0B 100%)}
 .tw-stage[data-holo="1"]::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:
-  linear-gradient(90deg,rgba(56,189,248,.30) 0 14px,transparent 14px) 8px 8px/24px 24px no-repeat,
-  linear-gradient(180deg,rgba(56,189,248,.30) 0 14px,transparent 14px) 8px 8px/24px 24px no-repeat,
-  linear-gradient(270deg,rgba(56,189,248,.30) 0 14px,transparent 14px) calc(100% - 8px) 8px/24px 24px no-repeat,
-  linear-gradient(180deg,rgba(56,189,248,.30) 0 14px,transparent 14px) calc(100% - 8px) 8px/24px 24px no-repeat,
-  linear-gradient(90deg,rgba(56,189,248,.30) 0 14px,transparent 14px) 8px calc(100% - 8px)/24px 24px no-repeat,
-  linear-gradient(0deg,rgba(56,189,248,.30) 0 14px,transparent 14px) 8px calc(100% - 8px)/24px 24px no-repeat,
-  linear-gradient(270deg,rgba(56,189,248,.30) 0 14px,transparent 14px) calc(100% - 8px) calc(100% - 8px)/24px 24px no-repeat,
-  linear-gradient(0deg,rgba(56,189,248,.30) 0 14px,transparent 14px) calc(100% - 8px) calc(100% - 8px)/24px 24px no-repeat}
-.tw-stage[data-holo="1"]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(125,211,252,.055) 0 1px,transparent 1px 3px),radial-gradient(120% 95% at 50% 45%,transparent 52%,rgba(1,7,14,.62) 100%)}
+  linear-gradient(90deg,rgba(52,211,153,.24) 0 14px,transparent 14px) 8px 8px/24px 24px no-repeat,
+  linear-gradient(180deg,rgba(52,211,153,.24) 0 14px,transparent 14px) 8px 8px/24px 24px no-repeat,
+  linear-gradient(270deg,rgba(52,211,153,.24) 0 14px,transparent 14px) calc(100% - 8px) 8px/24px 24px no-repeat,
+  linear-gradient(180deg,rgba(52,211,153,.24) 0 14px,transparent 14px) calc(100% - 8px) 8px/24px 24px no-repeat,
+  linear-gradient(90deg,rgba(52,211,153,.24) 0 14px,transparent 14px) 8px calc(100% - 8px)/24px 24px no-repeat,
+  linear-gradient(0deg,rgba(52,211,153,.24) 0 14px,transparent 14px) 8px calc(100% - 8px)/24px 24px no-repeat,
+  linear-gradient(270deg,rgba(52,211,153,.24) 0 14px,transparent 14px) calc(100% - 8px) calc(100% - 8px)/24px 24px no-repeat,
+  linear-gradient(0deg,rgba(52,211,153,.24) 0 14px,transparent 14px) calc(100% - 8px) calc(100% - 8px)/24px 24px no-repeat}
+.tw-stage[data-holo="1"]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(110,231,194,.035) 0 1px,transparent 1px 3px),radial-gradient(120% 95% at 50% 45%,transparent 52%,rgba(1,7,14,.62) 100%)}
 .tw-labels{z-index:2}
 .tw-badge{z-index:3}
 .tw-hint{z-index:3}
@@ -894,11 +894,11 @@ html[data-theme="dark"] .tw-hud{background:rgba(17,38,59,.97)}
 .tw-oh-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:twblink 1.2s ease-in-out infinite}
 .tw-oh-live.off{color:#fbbf24}.tw-oh-live.off::before{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
 .tw-oh-tr{position:absolute;right:10px;top:38px;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px)}
-.tw-oh-kpi{display:inline-flex;align-items:baseline;gap:4px;padding:3px 7px;border-radius:8px;border:1px solid rgba(56,189,248,.30);background:rgba(4,20,36,.86);color:#d6f3ff;font-size:9.5px;line-height:1.2;white-space:nowrap}
+.tw-oh-kpi{display:inline-flex;align-items:baseline;gap:4px;padding:3px 7px;border-radius:8px;border:1px solid rgba(52,211,153,.24);background:rgba(4,20,36,.86);color:#d6f3ff;font-size:9.5px;line-height:1.2;white-space:nowrap}
 .tw-oh-kpi b{font-family:JetBrains Mono,monospace;font-size:11px;font-weight:800;color:#7dd3fc}
 .tw-oh-kpi i{font-style:normal;color:#8fc7e4}
 .tw-oh-kpi.warn b{color:#fbbf24}.tw-oh-kpi.dan b{color:#f87171}
-.tw-oh-bot{position:absolute;right:10px;bottom:10px;width:min(348px,calc(100% - 20px));display:flex;flex-direction:column;gap:4px;padding:6px 8px;border-radius:11px;border:1px solid rgba(56,189,248,.30);background:linear-gradient(180deg,rgba(4,20,36,.90),rgba(3,12,24,.82));box-shadow:0 10px 26px -16px rgba(0,0,0,.75)}
+.tw-oh-bot{position:absolute;right:10px;bottom:10px;width:min(348px,calc(100% - 20px));display:flex;flex-direction:column;gap:4px;padding:6px 8px;border-radius:11px;border:1px solid rgba(52,211,153,.24);background:linear-gradient(180deg,rgba(4,20,36,.90),rgba(3,12,24,.82));box-shadow:0 10px 26px -16px rgba(0,0,0,.75)}
 .tw-oh-trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .tw-oh-tr1{min-width:0;padding:2px 5px 3px;border-radius:7px;background:rgba(8,36,60,.55);border:1px solid rgba(56,189,248,.16)}
 .tw-oh-tr1 span{display:block;font-size:8.5px;color:#8fc7e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1037,7 +1037,7 @@ html.ies-big-open, html.ies-big-open body{overflow:hidden}
 .ies-man-t b{flex:1 1 auto;min-width:0;font-weight:800;color:var(--tx);font-size:11.5px}
 .ies-eq{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;border-radius:99px;padding:0 6px;line-height:1.65;white-space:nowrap;background:var(--warn-bg);color:var(--warn-tx);border:1px solid var(--warn-line)}
 .ies-man-wait{margin-left:auto;font-size:9.5px;font-weight:800;color:#0e7490;white-space:normal}
-html[data-theme="dark"] .ies-man-wait{color:#67e8f9}
+html[data-theme="dark"] .ies-man-wait{color:#6EE7C2}
 .ies-man .tiny{margin-top:1px;font-size:10.5px;color:var(--tx2);line-height:1.4}
 .ies-man-atl{padding:3px 0;border-bottom:1px dashed var(--line)}
 .ies-man-atl:last-child{border-bottom:none}
@@ -1173,7 +1173,7 @@ html[data-theme="light"] .ies-chip-on{background:#ecfeff;color:#0e7490;border-co
 .src-badge.temp{background:#FFE4E6;color:#9F1239;border-color:#FDA4AF}
 .src-badge.forecast{background:#FFEDD5;color:#9A3412;border-color:#FDBA74}
 .src-badge.self{background:#E0F2FE;color:#075985;border-color:#7DD3FC}
-html[data-theme="dark"] .src-badge.self{background:rgba(56,189,248,.2);color:#BAE6FD;border-color:rgba(125,211,252,.5)}
+html[data-theme="dark"] .src-badge.self{background:rgba(52,211,153,.18);color:#C9F5E6;border-color:rgba(52,211,153,.4)}
 /* IWAP P1: 모바일 IDT 과거 재생 카드 제목이 좁은 열에서 세로로 찌그러지지 않게 — 제목 nowrap + 배지·설명 줄 분리 */
 @media (max-width:760px){
   .idt-replay-head{flex-wrap:wrap;row-gap:3px}
@@ -1190,7 +1190,7 @@ body.present .sidebar,body.present .mobile-tabs,body.present .cmdb,body.present 
 body.present .main{margin-left:0!important}
 body.present .topbar{display:none!important}
 body.present{background-image:radial-gradient(1100px 420px at 86% -120px,rgba(8,145,178,.16),transparent 70%),radial-gradient(900px 380px at -10% 0,rgba(13,115,119,.09),transparent 70%),linear-gradient(180deg,#EEF4F9 0%,#F4F7FA 45%,#EDF3F8 100%)}
-html[data-theme="dark"] body.present{background-image:radial-gradient(1100px 420px at 86% -120px,rgba(34,211,238,.12),transparent 70%),linear-gradient(180deg,#0E161D 0%,#111B24 100%)}
+html[data-theme="dark"] body.present{background-image:radial-gradient(1100px 420px at 86% -120px,rgba(52,211,153,.10),transparent 70%),linear-gradient(180deg,#071412 0%,#0A1B17 100%)}
 body.present .view{flex:0 0 auto;max-width:none;width:100%;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px;height:100vh;height:100dvh;overflow:hidden}
 .present-exit{position:fixed;right:14px;bottom:calc(14px + var(--safe-b));z-index:9999;display:none;box-shadow:0 10px 26px -10px rgba(0,0,0,.4)}
 body.present .present-exit{display:none}
@@ -1198,7 +1198,7 @@ body.modal-open .present-exit{display:none!important}
 
 /* --- 상단 1줄 현황 바 --- */
 .pres-top{flex:0 0 auto;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-height:46px;padding:5px 8px 5px 12px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(246,250,253,.96));box-shadow:0 10px 30px -22px rgba(15,36,51,.45);position:relative;z-index:20}
-html[data-theme="dark"] .pres-top{background:linear-gradient(180deg,rgba(29,43,56,.98),rgba(17,38,59,.96))}
+html[data-theme="dark"] .pres-top{background:linear-gradient(180deg,rgba(13,33,30,.98),rgba(9,26,23,.96))}
 .pres-brand{display:flex;align-items:center;gap:8px;min-width:0}
 .pres-live{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:var(--grad);color:#fff;font-family:var(--disp);font-size:11px;font-weight:800;letter-spacing:.12em;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(8,145,178,.8)}
 .pres-live i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:presPulse 1.8s ease-out infinite}
@@ -1811,13 +1811,13 @@ html.iwap-lb-open,html.iwap-lb-open body{overflow:hidden;touch-action:none}
 .pov-node .pov-val{font:700 11.5px var(--mono);fill:var(--tx2)}
 .pov-node .pov-sub{font:600 10px 'Pretendard',system-ui,sans-serif;fill:var(--tx3)}
 .pov-node.st-normal .pov-box{stroke:#23C99A}
-.pov-node.st-caution .pov-box{stroke:#E8C35A}
+.pov-node.st-caution .pov-box{stroke:#F4B74B}
 .pov-node.st-warning .pov-box{stroke:#F4B74B;stroke-dasharray:6 3}
 .pov-node.st-danger .pov-box{stroke:#F05260}
 .pov-node.st-unknown .pov-box{stroke:var(--unk)}
 .pov-chip{fill:var(--panel2);stroke:var(--line2);stroke-width:1.2}
 .pov-chip.st-normal{stroke:rgba(35,201,154,.75)}
-.pov-chip.st-caution{stroke:rgba(232,195,90,.75)}
+.pov-chip.st-caution{stroke:rgba(244,183,75,.75)}
 .pov-chip.st-warning{stroke:#F4B74B}
 .pov-chip.st-danger{stroke:#F05260;stroke-width:1.8}
 .pov-chip.st-unknown{stroke:var(--line2)}
@@ -1825,25 +1825,25 @@ html.iwap-lb-open,html.iwap-lb-open body{overflow:hidden;touch-action:none}
 .pov-cs{font:600 8.5px 'Pretendard',system-ui,sans-serif;fill:var(--tx3)}
 .pov-cv{font:800 11px var(--mono);fill:var(--tx)}
 .pov-bar{fill:rgba(125,151,179,.22)}
-.pov-barf{fill:#35D9FF}
-.pov-barf.st-caution{fill:#E8C35A}.pov-barf.st-warning{fill:#F4B74B}.pov-barf.st-danger{fill:#F05260}.pov-barf.st-unknown{fill:#7d97b3}
+.pov-barf{fill:#34D399}
+.pov-barf.st-caution{fill:#F4B74B}.pov-barf.st-warning{fill:#F4B74B}.pov-barf.st-danger{fill:#F05260}.pov-barf.st-unknown{fill:#7d97b3}
 .pov-led{fill:#23C99A}
-.pov-led.st-caution{fill:#E8C35A}.pov-led.st-warning{fill:#F4B74B}.pov-led.st-danger{fill:#F05260}.pov-led.st-unknown{fill:#7d97b3}
+.pov-led.st-caution{fill:#F4B74B}.pov-led.st-warning{fill:#F4B74B}.pov-led.st-danger{fill:#F05260}.pov-led.st-unknown{fill:#7d97b3}
 .pov-pipe{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .pov-pipe.st-normal{stroke:#23C99A}
-.pov-pipe.st-caution{stroke:#E8C35A}.pov-pipe.st-warning{stroke:#F4B74B}
+.pov-pipe.st-caution{stroke:#F4B74B}.pov-pipe.st-warning{stroke:#F4B74B}
 .pov-pipe.st-danger{stroke:#F05260}.pov-pipe.st-unknown{stroke:rgba(125,151,179,.55)}
 .pov-arr.st-normal{fill:#23C99A}
-.pov-arr.st-caution{fill:#E8C35A}.pov-arr.st-warning{fill:#F4B74B}.pov-arr.st-danger{fill:#F05260}.pov-arr.st-unknown{fill:rgba(125,151,179,.75)}
-.pov-flow{fill:none;stroke:#35D9FF;stroke-width:2;stroke-dasharray:3 11;stroke-linecap:round;opacity:.9;animation:povflow 1.4s linear infinite}
+.pov-arr.st-caution{fill:#F4B74B}.pov-arr.st-warning{fill:#F4B74B}.pov-arr.st-danger{fill:#F05260}.pov-arr.st-unknown{fill:rgba(125,151,179,.75)}
+.pov-flow{fill:none;stroke:#34D399;stroke-width:2;stroke-dasharray:3 11;stroke-linecap:round;opacity:.9;animation:povflow 1.4s linear infinite}
 @keyframes povflow{to{stroke-dashoffset:-28}}
 @media (prefers-reduced-motion: reduce){.pov-flow{animation:none}}
-.pov-dose{fill:none;stroke:#35D9FF;stroke-width:2;stroke-dasharray:4 4;opacity:.75}
+.pov-dose{fill:none;stroke:#34D399;stroke-width:2;stroke-dasharray:4 4;opacity:.75}
 .pov-ret{fill:none;stroke:var(--tx3);stroke-width:2;stroke-dasharray:2 6;opacity:.7}
 .pov-legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:8px 2px 0;font-size:11px;color:var(--tx2)}
 .pov-legend span{display:inline-flex;align-items:center;gap:5px}
 .pov-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.pov-legend i.st-normal{background:#23C99A}.pov-legend i.st-caution{background:#E8C35A}
+.pov-legend i.st-normal{background:#23C99A}.pov-legend i.st-caution{background:#F4B74B}
 .pov-legend i.st-warning{background:#F4B74B}.pov-legend i.st-danger{background:#F05260}
 .pov-legend i.st-unknown{background:#7d97b3}
 .pov-legend .pov-leg-hint{margin-left:auto;color:var(--tx3)}
@@ -1872,6 +1872,275 @@ html.iwap-lb-open,html.iwap-lb-open body{overflow:hidden;touch-action:none}
   .tw-hud{left:auto;right:10px;top:52px;bottom:10px;width:330px;max-height:none}
 }
 </style>
+<style id="iwap-forest-hmi-css">
+/* ══════════════════════════════════════════════════════════════════════
+   IWAP · DEEP FOREST & TEAL — 16:9 高밀도 HMI 종합 관제 (2026-12-30)
+   좌측 레일(21%) · 중앙 스테이지(53%) · 우측 인텔리전스(26%) · 하단 스트립
+   ══════════════════════════════════════════════════════════════════════ */
+.hmi-head-left,.hmi-tabs,.hmi-mon{display:none}
+.hmi-head-left{align-items:center;gap:8px;flex:0 0 auto;min-width:0}
+.hmi-logo{width:28px;height:28px;border-radius:8px;background:var(--acc-soft);border:1px solid var(--acc-line);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.hmi-logo svg{width:16px;height:16px;display:block}
+.hmi-brandname{font-weight:900;font-size:19px;line-height:1;letter-spacing:.05em;color:var(--tx);font-family:var(--disp),'Pretendard',sans-serif}
+.hmi-sep{width:1px;height:18px;background:var(--line2);display:inline-block;flex:0 0 auto}
+.hmi-plant{font-size:11.5px;font-weight:700;color:var(--tx2);white-space:nowrap;line-height:1.2}
+.hmi-plant b{font-family:var(--mono);color:var(--tx);font-weight:800;margin-left:4px}
+.hmi-plant b small{font-size:11px;font-weight:600;color:var(--tx3)}
+.hmi-tabs{align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+.hmi-tabs::-webkit-scrollbar{display:none}
+.htab{border:none;background:transparent;color:var(--tx2);font-size:11.5px;font-weight:700;padding:5px 8px;border-radius:7px;white-space:nowrap;min-height:30px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:4px}
+.htab:hover{color:var(--tx);background:var(--acc-soft)}
+.htab.on{color:var(--acc);background:var(--acc-soft);box-shadow:inset 0 0 0 1px var(--acc-line)}
+.htab .hd{width:5px;height:5px;border-radius:50%;background:var(--dan);display:inline-block}
+.hmi-all{position:relative;flex:0 0 auto}
+.hmi-all summary{list-style:none;cursor:pointer;border:none;background:transparent;color:var(--tx2);font-size:11.5px;font-weight:700;padding:5px 8px;border-radius:7px;white-space:nowrap;min-height:30px;display:inline-flex;align-items:center;font-family:inherit}
+.hmi-all summary::-webkit-details-marker{display:none}
+.hmi-all summary:hover{color:var(--tx);background:var(--acc-soft)}
+.hmi-allmenu{position:absolute;right:0;top:34px;z-index:80;display:grid;grid-template-columns:repeat(2,minmax(132px,1fr));gap:3px;padding:8px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--shadow-lg);min-width:300px}
+.hmi-allmenu button{border:none;background:transparent;text-align:left;padding:5px 8px;border-radius:7px;font-size:11.5px;font-weight:700;color:var(--tx2);cursor:pointer;min-height:30px;font-family:inherit;white-space:nowrap}
+.hmi-allmenu button:hover{background:var(--acc-soft);color:var(--tx)}
+.hmi-allmenu button.on{color:var(--acc);background:var(--acc-soft)}
+.hmi-mon{align-items:center;gap:5px;margin-left:auto;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#93CEB8;border:1px solid var(--line2);border-radius:999px;padding:3px 9px;white-space:nowrap;background:rgba(52,211,153,.06);flex:0 0 auto}
+html[data-theme="light"] .hmi-mon{color:#0D7377;background:rgba(13,115,119,.06)}
+.hmi-mon i{width:6px;height:6px;border-radius:50%;background:var(--acc);display:inline-block;flex:0 0 auto}
+.hmi-mon.live{color:var(--ok-tx);border-color:var(--ok-line)}
+.hmi-mon.live i{animation:beat 1.6s ease-in-out infinite}
+
+/* ---------- 데이터 신뢰 4종 배지 ---------- */
+.dtb{display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;padding:1px 5px;border-radius:4px;border:1px solid var(--line2);color:var(--tx3);background:transparent;white-space:nowrap;line-height:1.45;text-transform:uppercase}
+.dtb-measured{color:#8FE3CC;border-color:rgba(35,201,154,.42);background:rgba(35,201,154,.08)}
+.dtb-snapshot{color:#B4D4C9;border-color:var(--line2);background:rgba(52,211,153,.04)}
+.dtb-schematic{color:#8FA8A2;border-color:var(--line2);border-style:dashed}
+.dtb-estimate{color:#E7C987;border-color:rgba(244,183,75,.36);background:rgba(244,183,75,.05)}
+html[data-theme="light"] .dtb-measured{color:#065F46;border-color:#6EE7B7;background:#ECFDF5}
+html[data-theme="light"] .dtb-snapshot{color:#0E7490;border-color:#A5D8E6;background:#F0FAFD}
+html[data-theme="light"] .dtb-schematic{color:#475569;border-color:#CBD5E1}
+html[data-theme="light"] .dtb-estimate{color:#92400E;border-color:#FCD34D;background:#FFF7E6}
+
+/* ---------- HMI 그리드 (PC 1280~1600 1순위 · 16:9) ---------- */
+.hmi-grid{display:grid;grid-template-columns:minmax(0,21fr) minmax(0,53fr) minmax(0,26fr);grid-template-rows:minmax(0,1fr) auto;gap:9px}
+@media (min-width:1080px){
+  .hmi-dash .hmi-grid{height:calc(100vh - var(--hdr-h) - 26px);min-height:620px}
+}
+.hmi-rail{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.hmi-center{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 9px 8px;box-shadow:0 1px 2px rgba(0,0,0,.22)}
+.hmi-center.povmode{overflow-y:auto}
+.hmi-intel{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.hmi-bottom{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;gap:7px;min-width:0}
+@media (min-width:1080px){
+  .hmi-rail,.hmi-intel{overflow-y:auto;scrollbar-width:thin;padding-right:1px}
+  .hmi-rail::-webkit-scrollbar,.hmi-intel::-webkit-scrollbar{width:4px}
+}
+.hmi-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:7px 10px 8px;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.hmi-ch{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:12px;font-weight:800;letter-spacing:.01em;color:var(--tx);line-height:1.25;white-space:nowrap;min-width:0;overflow:hidden}
+.hmi-ch .ic{font-size:11px;color:var(--acc);line-height:1}
+.hmi-ch small{margin-left:auto;font-size:11px;font-weight:600;color:var(--tx3);white-space:nowrap;display:inline-flex;align-items:center;gap:4px;min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.hmi-ch .cnt{font-family:var(--mono);font-weight:800;color:var(--tx2)}
+
+/* ---------- 좌측 레일 ---------- */
+.hmi-donut-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+.hmi-donut{width:84px;height:84px;flex:0 0 auto;display:block}
+.hmi-donut .trk{fill:none;stroke:var(--panel3);stroke-width:9}
+.hmi-donut .seg{fill:none;stroke-width:9;stroke-linecap:butt;transition:stroke-dasharray .5s}
+.hmi-donut .c-n{font-family:var(--mono);font-size:25px;font-weight:800;fill:var(--tx);letter-spacing:-.03em}
+.hmi-donut .c-l{font-size:9.5px;font-weight:700;fill:var(--tx3)}
+.hmi-dl{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.hmi-dl-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--tx2);line-height:1.25}
+.hmi-dl-row i{width:8px;height:8px;border-radius:2px;flex:0 0 auto;display:inline-block}
+.hmi-dl-row b{margin-left:auto;font-family:var(--mono);font-weight:800;color:var(--tx);white-space:nowrap}
+.hmi-dl-row b em{font-style:normal;font-weight:600;color:var(--tx3);font-size:10px;margin-left:3px}
+.hmi-extra-line{margin-top:5px;padding-top:4px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--tx3);cursor:pointer;width:100%;background:none;border-left:none;border-right:none;border-bottom:none;padding-left:0;padding-right:0;text-align:left;font-family:inherit}
+.hmi-extra-line b{font-family:var(--mono);color:var(--tx2);font-weight:800}
+.hmi-extra-line:hover b{color:var(--acc)}
+.hmi-kv{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;padding:1.5px 0;line-height:1.3}
+.hmi-kv .k{color:var(--tx3);white-space:nowrap}
+.hmi-kv .v{font-family:var(--mono);font-weight:700;color:var(--tx);text-align:right;font-size:11.5px}
+.hmi-kv .v.warn{color:var(--cau-tx)}
+.hmi-kv .v.bad{color:var(--dan-tx)}
+.hmi-kv .v small{font-weight:600;color:var(--tx3);font-family:inherit;font-size:11px}
+.hmi-coll-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.hmi-sbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:3px 9px;font-size:11px;font-weight:700;border-radius:7px;border:1px solid var(--line2);background:transparent;color:var(--tx2);cursor:pointer;font-family:inherit;white-space:nowrap}
+.hmi-sbtn:hover{border-color:var(--acc-line);color:var(--acc)}
+.hmi-sbtn.primary{border-color:var(--acc-line);color:var(--acc);background:var(--acc-soft)}
+.hmi-sbtn.on{background:var(--acc);border-color:var(--acc);color:#04241b}
+.hmi-coll-actions{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.hmi-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hmi-kpi{border:1px solid var(--line);border-radius:10px;padding:4px 7px 4px;background:var(--panel2);min-width:0;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;gap:1px}
+.hmi-kpi:hover{border-color:var(--acc-line)}
+.hmi-kpi .l{font-size:11px;color:var(--tx3);font-weight:700;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmi-dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto;display:inline-block;background:var(--ok)}
+.hmi-dot.caution{background:var(--cau)} .hmi-dot.warning{background:var(--warn)} .hmi-dot.danger{background:var(--dan)} .hmi-dot.unknown{background:var(--unk)}
+.hmi-kpi .v{display:flex;align-items:baseline;gap:3px;min-width:0}
+.hmi-kpi .v b{font-family:var(--mono);font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--tx)}
+.hmi-kpi.caution .v b{color:var(--cau-tx)} .hmi-kpi.warning .v b{color:var(--warn-tx)} .hmi-kpi.danger .v b{color:var(--dan-tx)}
+.hmi-kpi .v span{font-size:11px;color:var(--tx3);font-weight:600;white-space:nowrap}
+.hmi-kpi .s{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--tx3);line-height:1.3;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 중앙 스테이지 ---------- */
+.hmi-ctool{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.hmi-mode{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--panel2);flex:0 0 auto}
+.hmi-mode button{border:none;background:transparent;padding:4px 10px;font-size:11.5px;font-weight:800;color:var(--tx3);min-height:28px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.hmi-mode button.on{background:var(--acc-soft);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc-line)}
+.hmi-ctool .dtb{margin-left:auto}
+.hmi-zones{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:6px;min-width:0}
+.hmi-zone{border:1px solid var(--line);border-radius:999px;padding:2px 9px;min-height:26px;font-size:11px;font-weight:700;color:var(--tx2);background:transparent;white-space:nowrap;cursor:pointer;font-family:inherit;line-height:1.3}
+.hmi-zone:hover{border-color:var(--acc-line);color:var(--tx)}
+.hmi-zone.on{border-color:var(--acc-line);background:var(--acc-soft);color:var(--acc)}
+.hmi-zone-sep{flex:1}
+.hmi-stagebox{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;min-width:0}
+.hmi-stagebox .tw-stagewrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;min-width:0}
+.hmi-stagebox .tw-stage{flex:1;height:auto;min-height:240px;border-radius:11px;border:1px solid var(--line)}
+.hmi-stagebox .tw-lbl{font-size:10px}
+.hmi-stagebox .tw-oshud{display:none!important}
+.hmi-stagebox .tw-badge{font-size:10px}
+@media (min-width:1080px){
+  .hmi-stagebox .tw-hud{left:auto;right:8px;top:44px;bottom:8px;width:272px;max-height:none}
+}
+.hmi-center .pov-card{border:none;box-shadow:none;background:transparent;padding:0}
+.hmi-center .pov-head b{font-size:13px}
+.hmi-center .pov-svg{background:var(--panel2)}
+.hmi-pov-empty{color:var(--tx3);font-size:12px;padding:30px 10px;text-align:center}
+
+/* ---------- 우측 인텔리전스 ---------- */
+.hmi-alarm{display:flex;align-items:flex-start;gap:7px;padding:4px 0;border:none;border-bottom:1px dashed var(--line);cursor:pointer;width:100%;text-align:left;background:none;font-family:inherit;color:inherit}
+.hmi-alarm:last-child{border-bottom:none;padding-bottom:0}
+.hmi-alarm:hover .tx{color:var(--acc)}
+.hmi-alarm .ico{flex:0 0 auto;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:800;line-height:1}
+.hmi-alarm.warning .ico,.hmi-alarm.danger .ico{background:var(--dan-bg);color:var(--dan-tx);border:1px solid var(--dan-line)}
+.hmi-alarm.caution .ico{background:var(--cau-bg);color:var(--cau-tx);border:1px solid var(--cau-line)}
+.hmi-alarm.info .ico{background:var(--acc-soft);color:var(--acc);border:1px solid var(--acc-line)}
+.hmi-alarm.normal .ico{background:var(--ok-bg);color:var(--ok-tx);border:1px solid var(--ok-line)}
+.hmi-alarm .tx{flex:1;min-width:0;font-size:11.5px;font-weight:700;color:var(--tx);line-height:1.35}
+.hmi-alarm .tx small{display:block;font-weight:500;font-size:11px;color:var(--tx3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmi-alarm .lv{flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;margin-top:1px}
+.hmi-alarm.warning .lv,.hmi-alarm.danger .lv{color:var(--dan-tx);background:var(--dan-bg)}
+.hmi-alarm.caution .lv{color:var(--cau-tx);background:var(--cau-bg)}
+.hmi-alarm.info .lv{color:var(--acc);background:var(--acc-soft)}
+.hmi-alarm.normal .lv{color:var(--ok-tx);background:var(--ok-bg)}
+.hmi-ai-sum{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px}
+.hmi-ai-stat{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:0 4px;border-radius:5px;border:1px solid var(--line);color:var(--tx2);white-space:nowrap}
+.hmi-ai-stat b{font-family:var(--mono);font-weight:800;color:var(--tx)}
+.hmi-mod{border:1px solid var(--line);border-left:3px solid var(--unk);border-radius:8px;padding:4px 7px;margin-bottom:3px;background:var(--panel2);min-width:0}
+.hmi-mod:last-child{margin-bottom:0}
+.hmi-mod.over{border-left-color:var(--dan)}
+.hmi-mod.near{border-left-color:var(--cau)}
+.hmi-mod.ok{border-left-color:var(--ok)}
+.hmi-mod.na{border-left-color:var(--unk)}
+.hmi-mod .t{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--tx);line-height:1.3;min-width:0}
+.hmi-mod .t span.nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hmi-mod .tag{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px}
+.hmi-mod.over .tag{color:var(--dan-tx);background:var(--dan-bg)}
+.hmi-mod.near .tag{color:var(--cau-tx);background:var(--cau-bg)}
+.hmi-mod.ok .tag{color:var(--ok-tx);background:var(--ok-bg)}
+.hmi-mod.na .tag{color:var(--unk-tx);background:var(--unk-bg)}
+.hmi-mod .m{font-size:11px;color:var(--tx3);line-height:1.4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hmi-mod .m b{color:var(--tx2);font-weight:700}
+.hmi-mod .m .rec{color:var(--tx2)}
+.hmi-ai-foot{display:flex;justify-content:flex-end;margin-top:4px}
+.hmi-chem{display:flex;flex-direction:column;gap:4px}
+.hmi-chem-item{min-width:0}
+.hmi-chem-h{display:flex;align-items:baseline;gap:5px}
+.hmi-chem-h .nm{font-family:var(--mono);font-size:11.5px;font-weight:800;color:var(--tx2)}
+.hmi-chem-h .sub{font-size:11px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmi-chem-h .pct{margin-left:auto;font-family:var(--mono);font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--tx)}
+.hmi-chem-h .pct small{font-size:10.5px;font-weight:600;color:var(--tx3);margin-left:1px}
+.hmi-chem-item.caution .pct{color:var(--cau-tx)}
+.hmi-chem-item.warning .pct{color:var(--warn-tx)} .hmi-chem-item.danger .pct{color:var(--dan-tx)}
+.hmi-chem-bar{height:4px;border-radius:99px;background:var(--panel3);overflow:hidden;margin:2px 0 1px}
+.hmi-chem-bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .5s}
+.hmi-chem-item.caution .hmi-chem-bar i{background:var(--cau)}
+.hmi-chem-item.warning .hmi-chem-bar i{background:var(--warn)} .hmi-chem-item.danger .hmi-chem-bar i{background:var(--dan)}
+.hmi-chem-m{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--tx3);line-height:1.3}
+.hmi-chem-m b{font-family:var(--mono);color:var(--tx2);font-weight:700}
+
+/* ---------- 하단 스트립 ---------- */
+.hmi-trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.hmi-tcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hmi-tcard .th{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--tx);line-height:1.3;margin-bottom:1px}
+.hmi-tcard .th small{margin-left:auto;font-size:11px;font-weight:600;color:var(--tx3);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.hmi-sp-row{display:flex;align-items:center;gap:7px;min-width:0}
+.hmi-sp-row .nm{width:92px;flex:0 0 auto;font-size:11px;color:var(--tx2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmi-sp-row .sp{flex:1;min-width:0;height:25px}
+.hmi-sp-row .sp svg{width:100%;height:25px;display:block}
+.hmi-sp-row .vv{flex:0 0 auto;font-family:var(--mono);font-size:12.5px;font-weight:800;color:var(--tx);white-space:nowrap}
+.hmi-sp-row .vv small{font-size:10.5px;font-weight:600;color:var(--tx3);margin-left:2px}
+.hmi-sp-row .vv em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--tx3);margin-left:4px}
+.hmi-sp-row .vv em.up{color:var(--cau-tx)} .hmi-sp-row .vv em.dn{color:var(--acc)}
+.hmi-nodata{font-size:11px;color:var(--tx3);border:1px dashed var(--line2);border-radius:7px;padding:3px 7px;line-height:1.4;min-width:0}
+.hmi-nodata b{font-family:var(--mono);color:var(--tx2)}
+.hmi-nodata .nd-l{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.hmi-nodata .nd-l .nm{font-weight:700;color:var(--tx2);font-family:inherit}
+.hmi-tl-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px 10px 6px;min-width:0}
+.hmi-trust-legend{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:11px;color:var(--tx3);font-weight:600;white-space:nowrap}
+@media (max-width:1079px){.hmi-trust-legend{display:none!important}}
+.hmi-tl{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:0;scrollbar-width:none}
+.hmi-tl::-webkit-scrollbar{display:none}
+.hmi-tl-item{flex:1 1 0;min-width:150px;position:relative;padding:0 8px 0 12px;border-left:1px solid var(--line)}
+.hmi-tl-item:first-child{border-left:none;padding-left:6px}
+.hmi-tl-item::before{content:"";position:absolute;left:-3.5px;top:4px;width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--panel)}
+.hmi-tl-item:first-child::before{left:-1px}
+.hmi-tl-item.warning::before,.hmi-tl-item.danger::before{background:var(--dan)}
+.hmi-tl-item.caution::before{background:var(--cau)}
+.hmi-tl-item.info::before{background:var(--acc)}
+.hmi-tl-item .tm{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--tx2);line-height:1.25}
+.hmi-tl-item .tt{font-size:11px;font-weight:700;color:var(--tx);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmi-tl-item .sr{font-size:11px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 상세 관제(기존 대시보드 접기) ---------- */
+details.hmi-more{margin-top:10px;background:var(--panel);border:1px dashed var(--line2);border-radius:12px;padding:7px 12px}
+details.hmi-more>summary{cursor:pointer;list-style:none;font-size:12px;font-weight:800;color:var(--acc);display:flex;align-items:center;gap:6px}
+details.hmi-more>summary::-webkit-details-marker{display:none}
+details.hmi-more>summary::before{content:"▸";font-size:11px}
+details.hmi-more[open]>summary::before{content:"▾"}
+details.hmi-more>summary small{margin-left:auto;font-weight:600;font-size:11px;color:var(--tx3)}
+.hmi-more-body{padding-top:10px}
+
+/* ---------- PC HMI 헤더(컴팩트 1줄) ---------- */
+@media (min-width:1080px){
+  body.hmi-dash .sidebar{display:none!important}
+  body.hmi-dash .main{margin-left:0}
+  body.hmi-dash .sribbon,body.hmi-dash .cmdb{display:none!important}
+  body.hmi-dash .topbar{min-height:46px;padding:4px 12px;gap:8px;background:rgba(7,20,18,.94);border-bottom:1px solid var(--line);flex-wrap:nowrap;overflow:visible}
+  html[data-theme="light"] body.hmi-dash .topbar{background:rgba(255,255,255,.95)}
+  body.hmi-dash .menu-btn,body.hmi-dash .t-ttl,body.hmi-dash #tb-mode,body.hmi-dash #tb-sync{display:none!important}
+  body.hmi-dash .hmi-head-left,body.hmi-dash .hmi-tabs{display:flex}
+  body.hmi-dash .hmi-mon{display:inline-flex}
+  body.hmi-dash .view{max-width:none;padding:8px 12px 10px}
+  body.hmi-dash .foot{max-width:none;padding:0 14px calc(10px + var(--safe-b))}
+  body.hmi-dash .tb-right{gap:4px;flex:0 0 auto}
+  body.hmi-dash .topbar .btn.sm{min-height:30px;padding:4px 8px}
+  body.hmi-dash .tw-grade{font-size:10px;padding:3px 8px}
+}
+@media (max-width:1560px){ body.hmi-dash .audio-btn .audio-lbl{display:none} body.hmi-dash .audio-btn{width:32px;padding:0;gap:0} }
+@media (max-width:1480px){ body.hmi-dash .present-lbl{display:none} body.hmi-dash .hub-top-lbl{display:none} }
+@media (max-width:1400px){ body.hmi-dash .home-pill-lbl{display:none} body.hmi-dash .home-pill{width:32px!important;padding:0!important;gap:0!important} body.hmi-dash .hmi-plant b small{display:none} body.hmi-dash .htab{padding:5px 6px} }
+@media (max-width:1180px){ body.hmi-dash .hmi-plant{display:none} }
+
+/* ---------- 모바일/태블릿(<1080px): 세로 흐름 ---------- */
+@media (max-width:1079px){
+  body.hmi-dash .sribbon,body.hmi-dash .cmdb{display:none!important}
+  .hmi-grid{display:flex;flex-direction:column;gap:8px;height:auto;min-height:0}
+  .hmi-rail,.hmi-center,.hmi-intel,.hmi-bottom{overflow:visible}
+  .hmi-center{padding:7px 8px}
+  .hmi-stagebox .tw-stage{height:min(56vh,400px);min-height:300px;flex:none}
+  .hmi-zones{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none}
+  .hmi-zones::-webkit-scrollbar{display:none}
+  .hmi-trends{grid-template-columns:1fr}
+  .hmi-donut{width:84px;height:84px}
+  .hmi-kpi .v b{font-size:20px}
+  .hmi-center.povmode{overflow-x:hidden}
+  .hmi-allmenu{right:auto;left:0}
+  .hmi-tl-item{min-width:160px}
+}
+@media (max-width:560px){
+  .hmi-card{padding:9px 10px}
+  .hmi-sp-row .nm{width:72px}
+  .hmi-ctool{gap:4px}
+  .hmi-mode button{padding:4px 7px;font-size:11px}
+  .hmi-ctool .dtb{margin-left:0;order:3}
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -1897,6 +2166,16 @@ html.iwap-lb-open,html.iwap-lb-open body{overflow:hidden;touch-action:none}
   <div class="sb-backdrop" id="sb-backdrop" data-act="toggle-nav" aria-hidden="true"></div>
   <div class="main">
     <header class="topbar">
+      <div class="hmi-head-left">
+        <span class="hmi-logo" data-act="go-dash-top" role="button" tabindex="0" aria-label="IWAP — 종합 관제 최상단으로 이동" title="종합 관제 최상단으로">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5c6.5 8.2 12.5 15.4 12.5 23.2A12.5 12.5 0 0 1 24 40.7 12.5 12.5 0 0 1 11.5 28.2C11.5 20.4 17.5 13.2 24 5Z" fill="currentColor" style="color:var(--acc)"/><path d="M16.5 29.5c2.4 0 3.2-3.2 5.5-3.2 2.2 0 3 2.2 5 2.2 1.7 0 2.6-1.4 4.5-1.4" stroke="#071412" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </span>
+        <b class="hmi-brandname">IWAP</b>
+        <span class="hmi-sep" aria-hidden="true"></span>
+        <span class="hmi-plant" id="hmi-plant">HF 폐수처리장 <b>200 <small>m³/day</small></b></span>
+      </div>
+      <nav class="hmi-tabs" id="hmi-tabs" aria-label="주요 뷰 탭"></nav>
+      <span class="hmi-mon" id="hmi-mon" title="현재 수신 상태 — 실시간 SCADA 연동 여부를 표시합니다"><i></i><span id="hmi-mon-tx">MONITORING · SNAPSHOT DATA</span></span>
       <button class="menu-btn" data-act="toggle-nav" aria-label="메뉴 열기">☰</button>
       <div class="t-ttl" data-act="go-dash-top" role="button" tabindex="0" title="종합 관제 최상단으로" aria-label="IWAP — 종합 관제 최상단으로 이동">
         <span class="eyebrow" id="page-eyebrow">IWAP · Intelligent Wastewater AI Prediction</span>
@@ -4218,7 +4497,7 @@ var TABS = [
   {k: 'guide', n: '안내', i: '?', en: 'GUIDE', desc: '산식·기준·데이터 출처·한계'}
 ];
 var S = {
-  tab: 'dash', theme: 'dark', twinMode: 'twin', povSel: null, selTag: null, dashChart: null, liveModule: 'all',
+  tab: 'dash', theme: 'dark', twinMode: 'twin', povSel: null, selTag: null, dashChart: null, liveModule: 'all', hmiMode: 'twin', hmiZone: 'all', hmiMoreOpen: false,
   dataTab: 'status', period: 'daily', date: '', report: null, alertFilter: 'all',
   navOpen: false, diagOpen: {}, modalAction: null, engineMode: true, lastSaved: null,
   up: {preview: null, file: null, msg: null, busy: false, replace: 'sim', sel: {}, ovr: {}, local: null},
@@ -4527,7 +4806,7 @@ function initData() {
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', S.theme);
   var m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute('content', S.theme === 'dark' ? '#081321' : '#0D7377');
+  if (m) m.setAttribute('content', S.theme === 'dark' ? '#071412' : '#0D7377');
 }
 function toggleTheme() {
   S.theme = S.theme === 'dark' ? 'light' : 'dark';
@@ -5740,8 +6019,539 @@ function exitPresent() {
   return true;
 }
 
-/* ---------------------------------------------------------------- 종합 관제 */
+/* ══════════════════════════════════════════════════════════════════════════
+   DEEP FOREST & TEAL · 16:9 고밀도 HMI 종합 관제 (2026-12-30)
+   좌측 레일(21%) · 중앙 3D/Process 스테이지(53%) · 우측 인텔리전스(26%) · 하단 트렌드/타임라인
+   모든 수치는 A(분석 결과) · EQUIP(설비이력) · commsInfo() · EMBED 스냅샷의 실제 값만 사용.
+   ══════════════════════════════════════════════════════════════════════════ */
+var HMI_MAIN_TABS = ['dash', 'pfd', 'twin', 'diag', 'fore', 'equip', 'input'];
+var HMI_ZONES = [
+  {k: 'all', n: '전체'},
+  {k: 'inlet', n: '유입·집수'},
+  {k: 'react', n: '1·2차 반응'},
+  {k: 'settle', n: '응집·침전'},
+  {k: 'outlet', n: '여과·방류'},
+  {k: 'aux', n: '약품·슬러지'}
+];
+var HMI_MOD_DEF = [
+  {code: 'INSTRUMENT_COMMS_FAULT', nm: '계측기/통신 이상', tags: [], eq: '전체 계측 태그 · PLC/수집 경로', rec: '정체·미수신 태그 현장 지시계 대조 및 통신 로그 확인', alt: 'DATA'},
+  {code: 'CHEM_DEPLETION', nm: '약품 고갈', tags: ['LT-1701', 'LT-1702', 'LT-1703', 'LT-1704'], eq: 'D-1701~D-1704 약품 탱크', rec: '황산·가성소다 실제 액위 확인 후 보충·발주 일정 확인', alt: 'D-1701'},
+  {code: 'NEUTRALIZATION_FAILURE', nm: 'pH 조정공정 이상', tags: ['AT-1101A', 'AT-1101B', 'AT-1101C', 'AT-1402'], eq: 'S-1102~S-1105 pH 조정·반응조', rec: 'pH계 3점과 방류 pH 추세·중화 주입 상태 확인', alt: 'S-1105'},
+  {code: 'NEUTRALIZATION_LAG', nm: '중화 반응 지연·pH 회복 불량', tags: ['AT-1101C', 'AT-1402'], eq: 'S-1105 2차 pH 조정조 · S-1401 방류수조', rec: '교반기 AG-1104·약품 주입펌프 응답 확인', alt: 'S-1105'},
+  {code: 'HYDRAULIC_OVERLOAD', nm: '수리학적 과부하', tags: ['FT-1101', 'FT-1401'], eq: 'FT-1101 유입 · FT-1401 방류', rec: '유입·방류 유량 추세와 집수조 수위 여유 확인', alt: 'INLET'},
+  {code: 'OVERFLOW_LOW_LEVEL', nm: '월류/저수위 위험', tags: ['LT-1101', 'LT-1501'], eq: 'S-1101 집수조 · S-1501 슬러지 저류조', rec: '수위계 LT-1101·LT-1501 실측과 펌프 운전 상태 대조', alt: 'S-1101'},
+  {code: 'ABNORMAL_INFLUENT', nm: '비정상 유입', tags: ['AT-1101A', 'FT-1101'], eq: 'INLET 유입 스크린 · S-1101 집수조', rec: '유입 pH·유량과 TOC 수질 데이터 확보 후 판정', alt: 'INLET'},
+  {code: 'CHEM_OVERCONSUMPTION', nm: '약품 과다소비', tags: ['LT-1701', 'LT-1702', 'LT-1703', 'LT-1704'], eq: 'D-1701~D-1704 약품 주입 계통', rec: '목표 주입량 설정 후 주입펌프 스트로크·희석 농도 확인', alt: 'D-1702'},
+  {code: 'CHEM_DOSING_FAILURE', nm: '약품 주입불량', tags: ['LT-1701', 'LT-1702'], eq: 'PU-1701~PU-1704 주입펌프', rec: '주입펌프 토출압·흡입 배관 에어 확인', alt: 'D-1702'},
+  {code: 'DISCHARGE_PUMP_FAULT', nm: '배출펌프 이상', tags: ['FT-1401', 'G-1401A-RUN'], eq: 'G-1401A/B 방류펌프 · OUTLET', rec: '방류펌프 운전신호·토출 유량 대조', alt: 'OUTLET'},
+  {code: 'PIPE_BLOCK_LEAK', nm: '배관 막힘/누수', tags: ['FT-1101', 'FT-1401'], eq: '유입→방류 메인 배관', rec: '유입·방류 유량 차와 구간 압력·누설 육안 확인', alt: 'S-1107'},
+  {code: 'INFLUENT_SHOCK', nm: '유입 충격부하·급변 전조', tags: ['AT-1101A', 'FT-1101'], eq: 'INLET · S-1101', rec: '고해상도(1분) 수집 시 급변 전조 판정 — 현재 표본(12시간) 기준', alt: 'INLET'},
+  {code: 'BLOWER_PERFORMANCE', nm: '송풍기 성능 저하·과부하', tags: ['BL-1601A_FLOW', 'BL-1601A_TEMP', 'BL-1601A_POWER'], eq: 'BL-1601A/B 송풍기', rec: 'CIMON 확장 태그(cimon_ext) 수집 후 풍량·온도·전력 판정', alt: 'BL-1601'},
+  {code: 'TMS_QUALITY', nm: '방류 수질 기준 초과(TMS)', tags: ['AT-1401-COD', 'AT-1401-TOC', 'AT-1402'], eq: 'S-1401 방류수조 · TMS', rec: '방류 COD·TOC 자가측정 결과 입고 후 기준 대비 확인', alt: 'S-1401'}
+];
+var HMI_REC_FALLBACK = {
+  ABNORMAL_INFLUENT: '유입 pH·유량과 TOC 수질 데이터 확보 후 판정',
+  CHEM_OVERCONSUMPTION: '목표 주입량 설정 후 주입펌프 스트로크·희석 농도 확인',
+  CHEM_DOSING_FAILURE: '주입펌프 토출압·흡입 배관 에어 확인',
+  DISCHARGE_PUMP_FAULT: '방류펌프 운전신호·토출 유량 대조',
+  PIPE_BLOCK_LEAK: '최근 1시간 유량 표본 확보 후 배관 압력·누설 확인',
+  INFLUENT_SHOCK: '1분 해상도 수집 시 급변 전조 판정(현재 12시간 표본)',
+  BLOWER_PERFORMANCE: 'CIMON 확장 태그(cimon_ext) 수집 후 풍량·온도·전력 판정',
+  TMS_QUALITY: '방류 COD·TOC 자가측정 결과 입고 후 기준 대비 확인'
+};
+
+function hmiTrust(kind, txt) {
+  var M = {
+    measured: ['MEASURED', '실측 — 현장 계측·수집기에서 받은 값'],
+    snapshot: ['SNAPSHOT', '업로드 스냅샷 — 저장된 실측 데이터의 최신값'],
+    schematic: ['SCHEMATIC · 도식 모델(비실측)', '도식 모델 — 설비 배치·형상·배관 경로는 개략 표현이며 실측 도면이 아님'],
+    estimate: ['AI ESTIMATE', 'AI·통계 추정(EWMA·추세) — 실측값이 아님']
+  };
+  var m = M[kind] || M.snapshot;
+  return '<span class="dtb dtb-' + kind + '" title="' + esc(m[1]) + '">' + esc(txt || m[0]) + '</span>';
+}
+function hmiNum(v, d) {
+  if (v == null || v === '' || isNaN(v)) return '—';
+  var s = Number(v).toFixed(d == null ? 1 : d);
+  if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function hmiVal(sen) { return sen && sen.value != null ? hmiNum(sen.value, sen.decimals) : '—'; }
+function hmiShortTs(ts) { return String(ts || '—').replace('T', ' ').slice(5, 16); }
+function hmiIsLiveCollect() { try { var c = commsInfo(); return !!(c && c.on && c.st === 'ok'); } catch (e) { return false; } }
+function hmiDataTrust() { return hmiIsLiveCollect() ? hmiTrust('measured') : hmiTrust('snapshot'); }
+
+/* ---------- 헤더(컴팩트 1줄) ---------- */
+function renderHmiHead() {
+  var nav = document.getElementById('hmi-tabs'); if (!nav) return;
+  var vis = visibleTabs(), byK = {};
+  vis.forEach(function (t) { byK[t.k] = t; });
+  var h = '';
+  HMI_MAIN_TABS.forEach(function (k) {
+    var t = byK[k]; if (!t) return;
+    h += '<button type="button" class="htab' + (S.tab === k ? ' on' : '') + '" data-act="go" data-arg="' + t.k + '" data-testid="hmi-tab-' + t.k + '"' + (S.tab === k ? ' aria-current="page"' : '') + '>' + esc(t.n) +
+      (k === 'diag' && A && A.findings && A.findings.length ? '<span class="hd" aria-label="이상 감지"></span>' : '') + '</button>';
+  });
+  var rest = vis.filter(function (t) { return HMI_MAIN_TABS.indexOf(t.k) < 0; });
+  if (rest.length) {
+    h += '<details class="hmi-all" id="hmi-all"><summary data-testid="hmi-all-menu" aria-label="전체 메뉴" title="전체 메뉴">전체 ▾</summary><div class="hmi-allmenu">' +
+      rest.map(function (t) { return '<button type="button" class="' + (S.tab === t.k ? 'on' : '') + '" data-act="go" data-arg="' + t.k + '" data-testid="hmi-all-' + t.k + '">' + esc(t.i + ' ' + t.n) + '</button>'; }).join('') + '</div></details>';
+  }
+  if (nav.innerHTML !== h) nav.innerHTML = h;
+  var live = hmiIsLiveCollect();
+  var mon = document.getElementById('hmi-mon'), mtx = document.getElementById('hmi-mon-tx');
+  if (mon && mtx) {
+    var txt = live ? 'MONITORING · LIVE COLLECTOR' : 'MONITORING · SNAPSHOT DATA';
+    if (mtx.textContent !== txt) mtx.textContent = txt;
+    mon.classList.toggle('live', live);
+    mon.title = live ? '현장 수집기(CIMON) 수신 중 — 실시간 수집 값' : '업로드 스냅샷 기준 — 실시간 SCADA 연동 아님';
+  }
+  var pl = document.getElementById('hmi-plant');
+  if (pl && A && A.facility) {
+    var nm = String(A.facility.name || 'HF 폐수처리장').replace(/\s*\(.*$/, '');
+    var cap = A.facility.design_capacity_m3d || 200;
+    var ph = esc(nm) + ' <b>' + fmtInt(cap) + ' <small>m³/day</small></b>';
+    if (pl.getAttribute('data-v') !== ph) { pl.innerHTML = ph; pl.setAttribute('data-v', ph); }
+  }
+}
+
+/* ---------- 설비 운영 현황 (기본 37대 · 확장 별도) ---------- */
+function hmiEqStats() {
+  var o = {masterN: (typeof EQUIP_MASTER !== 'undefined') ? EQUIP_MASTER.length : 0, extraN: 0, zero: 0, stale: 0, ok: 0, ref: '—', recs: 0, zeroTags: [], staleList: []};
+  try {
+    var ref = (typeof _eqRefDate === 'function') ? _eqRefDate() : '2026-12-15';
+    o.ref = ref;
+    o.recs = (EQUIP.records || []).length;
+    o.extraN = (EQUIP.extra || []).length;
+    EQUIP_MASTER.forEach(function (d) {
+      var rs = _eqRecords(d.tag);
+      if (!rs.length) { o.zeroTags.push(d.tag); return; }
+      var gap = _exDays(rs[0].date, ref);
+      if (gap > 365) o.staleList.push({tag: d.tag, name: d.name, last: rs[0].date, mon: Math.round(gap / 30.44)});
+    });
+    o.zero = o.zeroTags.length; o.stale = o.staleList.length;
+    o.ok = Math.max(0, o.masterN - o.zero - o.stale);
+  } catch (e) {}
+  return o;
+}
+function hmiDonutHtml() {
+  var st = hmiEqStats(), total = Math.max(1, st.masterN);
+  var r = 34, C = 2 * Math.PI * r, acc = 0;
+  var segs = [
+    {n: st.ok, c: '#23C99A', nm: '정상 점검', cls: 'ok'},
+    {n: st.stale, c: '#F4B74B', nm: '12개월↑ 미점검', cls: 'warn'},
+    {n: st.zero, c: '#6E8E85', nm: '점검 공백', cls: 'zero'}
+  ];
+  var arcs = '<circle class="trk" cx="40" cy="40" r="' + r + '"/>';
+  segs.forEach(function (s) {
+    if (!s.n) return;
+    var len = C * s.n / total;
+    var gap = s.n === total ? 0 : 1.4;
+    arcs += '<circle class="seg" cx="40" cy="40" r="' + r + '" stroke="' + s.c + '" stroke-dasharray="' + Math.max(0.5, len - gap).toFixed(2) + ' ' + (C - Math.max(0.5, len - gap)).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 40 40)"/>';
+    acc += len;
+  });
+  var h = '<div class="hmi-card" data-testid="hmi-eq-card">' +
+    '<div class="hmi-ch"><span class="ic">◔</span>설비 운영 현황<small>기본 회전설비 · 실측 이력</small></div>' +
+    '<div class="hmi-donut-wrap">' +
+      '<svg class="hmi-donut" viewBox="0 0 80 80" role="img" aria-label="기본 설비 ' + st.masterN + '대 — 정상 점검 ' + st.ok + ', 12개월 이상 미점검 ' + st.stale + ', 점검 공백 ' + st.zero + '">' + arcs +
+        '<text class="c-n" x="40" y="42" text-anchor="middle">' + st.masterN + '</text>' +
+        '<text class="c-l" x="40" y="55" text-anchor="middle">기본 설비</text></svg>' +
+      '<div class="hmi-dl">' +
+        segs.map(function (s) {
+          var p = total ? (s.n / total * 100) : 0;
+          return '<div class="hmi-dl-row" title="' + esc(s.nm + ' ' + s.n + '대 (' + fmt(p, 1) + '%)') + '"><i style="background:' + s.c + '"></i>' + esc(s.nm) + '<b>' + s.n + '대</b></div>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+    '<button type="button" class="hmi-extra-line" data-act="go" data-arg="equip" title="설비이력 탭으로 이동 — 확장 카드는 기본 37대와 합산하지 않습니다">확장 카드 <b>' + st.extraN + '대</b> · 별도 집계(합산 안 함) <span aria-hidden="true">→</span></button>' +
+    '<div class="tiny" style="margin-top:4px;color:var(--tx3);font-size:11px;line-height:1.35">기준일 ' + esc(st.ref) + ' · 설비이력 ' + fmtInt(st.recs) + '건 · 12개월 이상 미점검은 최근 이력 ' + esc(st.ref) + ' 대비</div>' +
+  '</div>';
+  return h;
+}
+
+/* ---------- 데이터 수집 상태 ---------- */
+function hmiCollectHtml() {
+  var c; try { c = commsInfo(); } catch (e) { c = {on: false, st: 'off', label: '대기', cls: 'st-wait', tagN: 0, totalTags: 14, lastTs: A.latest_ts, ab: 0}; }
+  var live = !!(c.on && c.st === 'ok');
+  var ds = A.data_status || {};
+  var missing = ds.missing_tags || [];
+  var age = c.lastTs ? ageStr(c.lastTs) : '—';
+  var statusTxt = live ? '수신 중 · ' + c.period + '초 갱신' : (c.on ? (c.st === 'fail' ? '연결 실패 — 스냅샷 유지' : '연결 확인 중') : '대기 — 스냅샷 모드');
+  var btn;
+  if (!c.on) btn = '<button type="button" class="hmi-sbtn primary" data-act="collector-toggle" id="hmi-collector-btn" title="현장 수집기(CIMON) 실시간 수신 연결">수집기 연결</button>';
+  else if (c.st === 'ok') btn = '<button type="button" class="hmi-sbtn" data-act="collector-toggle" title="수신 중 — 누르면 연결 끊기">■ 연결 끊기</button>';
+  else if (c.st === 'fail') btn = '<button type="button" class="hmi-sbtn primary" data-act="collector-retry">↻ 재연결</button><button type="button" class="hmi-sbtn" data-act="collector-toggle">■ 끊기</button>';
+  else btn = '<button type="button" class="hmi-sbtn" data-act="collector-toggle">■ 취소</button>';
+  return '<div class="hmi-card" data-testid="hmi-collect-card">' +
+    '<div class="hmi-ch"><span class="ic">◉</span>데이터 수집 상태<small>' + (live ? hmiTrust('measured') : hmiTrust('snapshot', '실측·업로드 스냅샷')) + '</small></div>' +
+    '<div class="hmi-kv"><span class="k">연결 상태</span><span class="v ' + (live ? '' : (c.st === 'fail' ? 'bad' : 'warn')) + '">' + esc(statusTxt) + '</span></div>' +
+    '<div class="hmi-kv"><span class="k">마지막 수신</span><span class="v">' + esc(String(c.lastTs || '—').slice(0, 16)) + ' <small>' + esc(age) + '</small></span></div>' +
+    '<div class="hmi-kv"><span class="k">수신 태그</span><span class="v">' + c.tagN + ' / ' + c.totalTags + '</span></div>' +
+    '<div class="hmi-kv"><span class="k">이상 태그 수</span><span class="v ' + (c.ab ? 'warn' : '') + '" title="주의 ' + (A.counts && A.counts.caution || 0) + ' · 경고 ' + (A.counts && A.counts.warning || 0) + ' · 위험 ' + (A.counts && A.counts.danger || 0) + '">' + (c.ab || 0) + ' <small>주의 ' + (A.counts && A.counts.caution || 0) + ' · 경고 ' + (A.counts && A.counts.warning || 0) + '</small></span></div>' +
+    (missing.length ? '<div class="hmi-kv"><span class="k">미수신 태그</span><span class="v bad" style="font-family:inherit;font-size:11px">' + esc(missing.join(' · ')) + '</span></div>' : '') +
+    '<div class="hmi-coll-actions">' + btn + '<button type="button" class="hmi-sbtn" data-act="comms-open" title="통신 연결 상세 — 수집기 주소·마지막 수신·태그 수">상세</button></div>' +
+  '</div>';
+}
+
+/* ---------- 수질·유량 핵심 KPI ---------- */
+function hmiKpiHtml() {
+  var s = A.sensors;
+  function get(role) { var t = A.roles ? A.roles[role] : null; return t && s[t] ? s[t] : null; }
+  var inq = get('in_q'), outq = get('out_q'), outph = get('out_ph');
+  var sump = (A.tanks || []).filter(function (t) { return t.id === 'S-1101'; })[0] || null;
+  var items = [];
+  if (inq) items.push({lb: '유입유량', sen: inq, val: hmiNum(inq.value, 1), unit: inq.unit, st: inq.status, sub: inq.tag + ' · 정상 0~' + fmt(inq.limits.normal[1], 0), dec: 1});
+  if (outq) items.push({lb: '방류유량', sen: outq, val: hmiNum(outq.value, 1), unit: outq.unit, st: outq.status, sub: outq.tag + ' · 정상 0~' + fmt(outq.limits.normal[1], 0), dec: 1});
+  if (outph) items.push({lb: '방류 pH', sen: outph, val: fmt(outph.value, 2), unit: 'pH', st: outph.status, sub: outph.tag + ' · 기준 5.8~8.6'});
+  if (sump) items.push({lb: '집수조 수위', sen: null, tag: sump.level_tag, val: fmt(sump.level, 1), unit: '%', st: sump.status, sub: 'S-1101 · 정상 25~80%'});
+  return '<div class="hmi-card" data-testid="hmi-kpi-card">' +
+    '<div class="hmi-ch"><span class="ic">▤</span>수질·유량 핵심 KPI<small>' + (hmiIsLiveCollect() ? hmiTrust('measured') : hmiTrust('snapshot')) + '</small></div>' +
+    '<div class="hmi-kpis">' + items.map(function (it) {
+      var tag = it.sen ? it.sen.tag : it.tag;
+      var dec = (it.dec != null) ? it.dec : (it.sen ? it.sen.decimals : 1);
+      return '<button type="button" class="hmi-kpi ' + esc(it.st || 'unknown') + '" data-act="pick-tag" data-arg="' + esc(tag) + '" title="' + esc(it.lb + ' — ' + tag + ' · 누르면 ' + (it.sen ? it.sen.name : '수조') + ' 예측/추세로 이동') + '">' +
+        '<span class="l"><i class="hmi-dot ' + esc(it.st || 'unknown') + '"></i>' + esc(it.lb) + '</span>' +
+        '<span class="v"><b data-lv="' + esc(tag) + '" data-lv-dec="' + dec + '">' + esc(it.val) + '</b><span>' + esc(it.unit || '') + '</span></span>' +
+        '<span class="s">' + esc(it.sub) + '</span></button>';
+    }).join('') + '</div></div>';
+}
+
+/* ---------- 중앙 스테이지 ---------- */
+function hmiStage3dHtml() {
+  return '<div class="tw-stagewrap">' +
+    '<div class="tw-stage" id="tw-stage" data-engine="" data-holo="1" data-ies="none">' +
+      '<canvas id="tw-canvas" class="tw-canvas"></canvas>' +
+      '<div class="tw-labels" id="tw-labels"></div>' +
+      '<div class="tw-oshud" id="tw-oshud" aria-hidden="true"></div>' +
+      '<div class="tw-badge" id="tw-badge"><b>3D</b><span>초기화 중…</span></div>' +
+      '<div class="tw-hint">드래그 회전 · 휠/핀치 확대 · 설비 탭 → 인스펙터</div>' +
+      '<div class="tw-grade" data-testid="iwap-3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L3</b> 사진·자료 기반 개략 배치 모델</div>' +
+    '</div>' +
+    '<div class="tw-ieshud" id="tw-ieshud" aria-live="polite"></div>' +
+    '<div class="tw-hud empty" id="tw-hud"></div>' +
+  '</div>';
+}
+function hmiCenterHtml() {
+  var mode = (S.hmiMode === 'overview') ? 'overview' : 'twin';
+  var h = '<section class="hmi-center' + (mode === 'overview' ? ' povmode' : '') + '" data-testid="hmi-center" aria-label="HF 폐수처리장 공정 스테이지">';
+  h += '<div class="hmi-ctool">' +
+    '<div class="hmi-mode" role="tablist" aria-label="스테이지 모드">' +
+      '<button type="button" role="tab" class="' + (mode === 'twin' ? 'on' : '') + '" data-act="hmi-mode" data-arg="twin" data-testid="hmi-mode-twin" aria-pressed="' + (mode === 'twin') + '">3D Digital Twin</button>' +
+      '<button type="button" role="tab" class="' + (mode === 'overview' ? 'on' : '') + '" data-act="hmi-mode" data-arg="overview" data-testid="hmi-mode-overview" aria-pressed="' + (mode === 'overview') + '">Process Overview</button>' +
+    '</div>' + hmiTrust('schematic') + '</div>';
+  if (mode === 'overview') {
+    h += procOverviewHtml();
+  } else {
+    h += '<div class="hmi-zones" role="group" aria-label="공정 구역 필터">' + HMI_ZONES.map(function (z) {
+      var on = (S.hmiZone || 'all') === z.k;
+      return '<button type="button" class="hmi-zone' + (on ? ' on' : '') + '" data-act="hmi-zone" data-arg="' + z.k + '" data-testid="hmi-zone-' + z.k + '" aria-pressed="' + on + '">' + esc(z.n) + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="hmi-stagebox" data-testid="hmi-stagebox">' + hmiStage3dHtml() + '</div>';
+  }
+  h += '</section>';
+  return h;
+}
+function hmiSyncZone() {
+  if (!window.TW || !TW.isActive || !TW.isActive()) return;
+  var want = (S.hmiZone && S.hmiZone !== 'all') ? ('zone:' + S.hmiZone) : 'overview';
+  var cur = null;
+  try { var st = TW.state(); cur = (st && st.proc) ? st.proc : ((st && st.view === 'overview') ? 'overview' : null); } catch (e) {}
+  if (cur !== want) { try { TW.setProc(want); } catch (e2) {} }
+}
+
+/* ---------- 우측: 통합 알람 ---------- */
+var HMI_LV_ORDER = {danger: 0, warning: 1, caution: 2, info: 3};
+function hmiAlarmItems() {
+  var out = [], ts = A.data_status.last_ts || '';
+  (A.findings || []).forEach(function (f) {
+    out.push({lv: (f.level === 'danger' ? 'danger' : 'warning'), tx: f.name, sub: (f.evidence || [])[0] || '', ts: ts, act: 'diag', src: '진단 엔진'});
+  });
+  (A.watch || []).forEach(function (f) {
+    out.push({lv: (f.level === 'danger' ? 'danger' : (f.level === 'warning' ? 'warning' : 'caution')), tx: f.name, sub: (f.evidence || [])[0] || '', ts: ts, act: 'diag', src: '진단 엔진 · 관찰'});
+  });
+  (ALERTS || []).slice(-4).reverse().forEach(function (a) {
+    if (a.verdict) return;
+    out.push({lv: (a.level === 'danger' ? 'danger' : (a.level === 'warning' ? 'warning' : 'caution')), tx: (a.msg || a.message || ('경보 ' + (a.tag || ''))).slice(0, 60), sub: '경보 이력 · ' + (a.tag || '—'), ts: a.ts || '', act: 'alerts', src: '경보 이력'});
+  });
+  out.sort(function (a, b) { return HMI_LV_ORDER[a.lv] - HMI_LV_ORDER[b.lv]; });
+  return out;
+}
+function hmiAlarmsHtml() {
+  var items = hmiAlarmItems();
+  var realN = (A.findings || []).length + (A.watch || []).length;
+  var h = '<div class="hmi-card hmi-alarms-card" data-testid="hmi-alarms-card">' +
+    '<div class="hmi-ch"><span class="ic">⚠</span>통합 알람<small>실시간·진단 이벤트 <b class="cnt">' + realN + '건</b></small></div>';
+  if (!items.length) {
+    h += '<div class="hmi-alarm normal" style="cursor:default"><span class="ico">✓</span><span class="tx">감지된 알람 없음<small>13+1 모듈 모두 정상 범위</small></span></div>';
+  } else {
+    h += items.map(function (it) {
+      var ico = it.lv === 'info' ? 'ℹ' : (it.lv === 'caution' ? '▲' : '⚠');
+      var lvTxt = {danger: '위험', warning: '경고', caution: '주의', info: '정보'}[it.lv] || it.lv;
+      return '<button type="button" class="hmi-alarm ' + it.lv + '" data-act="go" data-arg="' + esc(it.act) + '" data-testid="hmi-alarm-' + esc(it.act) + '" title="' + esc(it.tx + ' — ' + it.sub + ' · 눌러서 ' + (it.act === 'diag' ? '진단' : (it.act === 'input' ? '데이터' : '이력')) + ' 이동') + '">' +
+        '<span class="ico" aria-hidden="true">' + ico + '</span>' +
+        '<span class="tx">' + esc(it.tx) + '<small>' + esc(it.sub) + ' · ' + esc(hmiShortTs(it.ts)) + '</small></span>' +
+        '<span class="lv">' + lvTxt + '</span></button>';
+    }).join('');
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---------- 우측: AI 예지분석 (13+1 모듈 · 실제 EWMA 상태) ---------- */
+function hmiEwmaForTags(tags) {
+  var o = {n: 0, maxZ: 0, maxZTag: null, lastOut: false, outTags: [], worstSt: 'normal', okTags: [], naTags: [], pack: {}};
+  (tags || []).forEach(function (t) {
+    var s = A.sensors && A.sensors[t]; if (!s) return;
+    var arr = (s.series || []).map(function (p) { return p[1]; }).filter(function (v) { return v != null && isFinite(v); });
+    if (arr.length >= MIN_TREND) {
+      o.n++;
+      var pk = ewmaCompat(arr, EWMA_ALPHA);
+      var last = arr[arr.length - 1];
+      var z = (pk.sigma && pk.sigma > 1e-9) ? Math.abs((last - pk.lastEw) / pk.sigma) : 0;
+      if (z > o.maxZ) { o.maxZ = z; o.maxZTag = t; }
+      if (pk.outIdx.indexOf(arr.length - 1) >= 0) { o.lastOut = true; o.outTags.push(t); }
+      o.okTags.push(t);
+      o.pack[t] = {last: last, ewma: pk.lastEw, z: z, sigma: pk.sigma, n: arr.length};
+    } else {
+      o.naTags.push(t);
+      var st0 = s.status === 'unknown' ? 'normal' : s.status;
+      o.worstSt = worse(o.worstSt, st0);
+      return;
+    }
+    var st = s.status === 'unknown' ? 'normal' : s.status;
+    o.worstSt = worse(o.worstSt, st);
+  });
+  return o;
+}
+function hmiAiModules() {
+  var scMap = {};
+  (A.scenarios || []).forEach(function (sc) { scMap[sc.code] = sc; });
+  (A.findings || []).forEach(function (f) { if (!scMap[f.code]) scMap[f.code] = f; });
+  return HMI_MOD_DEF.map(function (d) {
+    var sc = scMap[d.code] || null;
+    var lv = sc ? (sc.level || 'unknown') : 'unknown';
+    var ew = hmiEwmaForTags(d.tags);
+    var st = 'na', tagTxt = '데이터 부족';
+    if (lv === 'warning' || lv === 'danger' || ew.lastOut || ew.worstSt === 'warning' || ew.worstSt === 'danger') { st = 'over'; tagTxt = '관리한계 초과'; }
+    else if (lv === 'caution' || ew.maxZ >= 1.5 || (lv === 'normal' && ew.worstSt === 'caution')) { st = 'near'; tagTxt = '관리한계 접근'; }
+    else if (lv === 'normal' && ew.n > 0) { st = 'ok'; tagTxt = '정상 추세'; }
+    else { st = 'na'; tagTxt = '데이터 부족'; }
+    var ev = '';
+    if (sc && sc.evidence && sc.evidence.length) ev = sc.evidence[0];
+    else if (sc && sc.note) ev = sc.note;
+    if (!ev) ev = (ew.n ? 'EWMA α ' + EWMA_ALPHA + ' 밴드 내 — 추세 정상' : '해당 태그 시계열 없음(표본 ' + MIN_TREND + '점 미만)');
+    if (st === 'near' && ew.maxZTag && ew.maxZ >= 1.5 && !(sc && (sc.level === 'caution'))) {
+      ev = 'EWMA z=' + fmt(ew.maxZ, 2) + ' (' + ew.maxZTag + ') — 95% 밴드 ±1.96σ 근접 · ' + ev;
+    }
+    var rec = d.rec;
+    if (sc && sc.field_checks && sc.field_checks.length) rec = sc.field_checks[0];
+    else if (sc && sc.actions && sc.actions.length) rec = sc.actions[0];
+    else if (HMI_REC_FALLBACK[d.code]) rec = HMI_REC_FALLBACK[d.code];
+    return {code: d.code, nm: (sc && sc.name) || d.nm, st: st, tagTxt: tagTxt, eq: d.eq, ev: ev, rec: rec, alt: d.alt, z: ew.maxZ, zTag: ew.maxZTag, n: ew.n};
+  });
+}
+function hmiAiHtml() {
+  var mods = hmiAiModules();
+  var cnt = {over: 0, near: 0, ok: 0, na: 0};
+  mods.forEach(function (m) { cnt[m.st]++; });
+  var order = {over: 0, near: 1, ok: 2, na: 3};
+  var list = mods.slice().sort(function (a, b) {
+    if (order[a.st] !== order[b.st]) return order[a.st] - order[b.st];
+    return (b.z || 0) - (a.z || 0);
+  });
+  var h = '<div class="hmi-card hmi-ai-card" data-testid="hmi-ai-card" style="display:flex;flex-direction:column;min-height:0;flex:1">' +
+    '<div class="hmi-ch"><span class="ic">✦</span>AI 예지분석<small>13+1 모듈 · α ' + EWMA_ALPHA + ' ' + hmiTrust('estimate') + '</small></div>' +
+    '<div class="hmi-ai-sum">' +
+      '<span class="hmi-ai-stat"><i class="hmi-dot danger"></i>관리한계 초과 <b>' + cnt.over + '</b></span>' +
+      '<span class="hmi-ai-stat"><i class="hmi-dot caution"></i>관리한계 접근 <b>' + cnt.near + '</b></span>' +
+      '<span class="hmi-ai-stat"><i class="hmi-dot"></i>정상 추세 <b>' + cnt.ok + '</b></span>' +
+      '<span class="hmi-ai-stat"><i class="hmi-dot unknown"></i>데이터 부족 <b>' + cnt.na + '</b></span>' +
+    '</div>' +
+    '<div class="hmi-ai-list" style="flex:1;min-height:60px;overflow-y:auto;scrollbar-width:thin">' + list.map(function (m) {
+      return '<div class="hmi-mod ' + m.st + '" data-testid="hmi-mod-' + m.code + '" data-state="' + m.st + '">' +
+        '<div class="t"><span class="nm">' + esc(m.nm) + '</span><span class="tag">' + m.tagTxt + '</span></div>' +
+        '<div class="m" title="' + esc(m.ev) + '"><b>대상</b> ' + esc(m.eq) + ' · <b>근거</b> ' + esc(m.ev) + '</div>' +
+        '<div class="m" title="' + esc(m.rec) + '"><b>권고</b> <span class="rec">' + esc(m.rec) + '</span></div>' +
+      '</div>';
+    }).join('') + '</div>' +
+    '<div class="hmi-ai-foot"><button type="button" class="hmi-sbtn" data-act="go" data-arg="diag">진단 13+1 상세 →</button></div>' +
+  '</div>';
+  return h;
+}
+
+/* ---------- 우측: 약품 4기 게이지 ---------- */
+function hmiChemHtml() {
+  var chems = A.chemicals || [];
+  var h = '<div class="hmi-card hmi-chem-card" data-testid="hmi-chem-card">' +
+    '<div class="hmi-ch"><span class="ic">🧪</span>약품 4기 게이지<small>D-1701~D-1704 · ' + (hmiIsLiveCollect() ? hmiTrust('measured') : hmiTrust('snapshot')) + '</small></div>' +
+    '<div class="hmi-chem">' + chems.map(function (c) {
+      var pct = c.level_pct == null ? null : Number(c.level_pct);
+      var w = pct == null ? 0 : Math.max(0, Math.min(100, pct));
+      var st = c.status || 'unknown';
+      return '<div class="hmi-chem-item ' + esc(st) + '" data-testid="hmi-chem-' + esc(c.id) + '">' +
+        '<div class="hmi-chem-h"><span class="nm">' + esc(c.chem || c.id) + '</span><span class="sub">' + esc(c.id) + ' ' + esc(c.name || '') + '</span><span class="pct">' + (pct == null ? '—' : fmt(pct, 1)) + '<small>%</small></span></div>' +
+        '<div class="hmi-chem-bar" role="img" aria-label="' + esc((c.chem || c.id) + ' 탱크 잔량 ' + (pct == null ? '없음' : fmt(pct, 1) + '%')) + '"><i style="width:' + w.toFixed(1) + '%"></i></div>' +
+        '<div class="hmi-chem-m"><span>탱크 잔량 <b>' + fmtInt(c.current_L) + '</b> / ' + fmtInt(c.capacity_L) + ' L</span><span>충전율 <b>' + (pct == null ? '—' : fmt(pct, 1) + '%') + '</b> · ' + esc(SK[st] || st) + '</span></div>' +
+      '</div>';
+    }).join('') + '</div></div>';
+  return h;
+}
+
+/* ---------- 하단: 실측 공정 트렌드 ---------- */
+function hmiThinSpark(vals, color) {
+  if (!vals || vals.length < 2) return '';
+  var w = 220, h = 25;
+  var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+  if (mx - mn < 1e-9) { mx += 1; mn -= 1; }
+  var pad = (mx - mn) * 0.12; mn -= pad; mx += pad;
+  var n = vals.length, pts = [];
+  for (var i = 0; i < n; i++) {
+    var x = 2 + (w - 4) * i / (n - 1);
+    var y = h - 3 - (h - 6) * (vals[i] - mn) / (mx - mn);
+    pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+  }
+  var last = pts[n - 1].split(',');
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+    '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
+    '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="2" fill="' + color + '"/></svg>';
+}
+function hmiSparkRow(tag, label, color, decOv) {
+  var s = A.sensors && A.sensors[tag]; if (!s) return '';
+  var vals = (s.series || []).map(function (p) { return p[1]; });
+  var dec = decOv != null ? decOv : (s.decimals == null ? 1 : s.decimals);
+  if (vals.length < 2) {
+    return '<div class="hmi-nodata" data-testid="hmi-trend-nodata-' + esc(tag) + '"><span class="nd-l"><span class="nm">' + esc(label) + ' · ' + esc(tag) + '</span><span>최신값 <b>—</b> · 측정 시각 <b>—</b> · 데이터 출처 <b>없음(미수신)</b></span></span></div>';
+  }
+  var sp = hmiThinSpark(vals, color);
+  return '<div class="hmi-sp-row" data-testid="hmi-trend-row-' + esc(tag) + '" title="' + esc(s.name + ' · ' + tag + ' · 최신 ' + fmt(s.value, dec) + ' ' + (s.unit || '') + ' · 측정 시각 ' + (s.ts || '—') + ' · 표본 ' + vals.length + '점') + '">' +
+    '<span class="nm" title="' + esc(label + ' · ' + tag) + '">' + esc(label) + '</span>' +
+    '<span class="sp">' + sp + '</span>' +
+    '<span class="vv">' + esc(fmt(s.value, dec)) + '<small>' + esc(s.unit || '') + '</small><em>' + esc(hmiShortTs(s.ts)) + '</em></span></div>';
+}
+function hmiEwmaRow(tag) {
+  var s = A.sensors && A.sensors[tag]; if (!s) return '';
+  var vals = (s.series || []).map(function (p) { return p[1]; });
+  var dec = s.decimals == null ? 1 : s.decimals;
+  if (vals.length < 2) return '';
+  var pk = ewmaCompat(vals, EWMA_ALPHA);
+  var dev = pk.lastDev == null ? 0 : pk.lastDev;
+  var sd = pk.sigma ? 1.96 * pk.sigma : 0;
+  var ratio = sd > 1e-9 ? Math.abs(dev) / sd : 0;
+  var cls = ratio >= 1 ? 'up' : (dev < 0 ? 'dn' : '');
+  var sp = svgSparkEwma(vals, '#34D399', 220, 25);
+  return '<div class="hmi-sp-row" data-testid="hmi-ewma-row-' + esc(tag) + '" title="' + esc(s.name + ' · ' + tag + ' · EWMA α ' + EWMA_ALPHA + ' ' + fmt(pk.lastEw, dec + 1) + ' ±95% ' + fmt(sd, dec + 1) + ' · 최근값−EWMA ' + (dev >= 0 ? '+' : '') + fmt(dev, dec + 1)) + '">' +
+    '<span class="nm" title="' + esc(tag + ' · EWMA α ' + EWMA_ALPHA + ' ' + fmt(pk.lastEw, dec)) + '">' + esc(tag) + ' <span style="color:var(--tx3);font-weight:600">' + esc(fmt(pk.lastEw, dec)) + '</span></span>' +
+    '<span class="sp">' + sp + '</span>' +
+    '<span class="vv">' + esc(fmt(s.value, dec)) + '<small>' + esc(s.unit || '') + '</small><em class="' + cls + '" title="최근값 − EWMA">' + (dev >= 0 ? '+' : '−') + esc(fmt(Math.abs(dev), dec)) + '</em></span></div>';
+}
+function hmiTrendsHtml() {
+  var ds = A.data_status || {};
+  var ts = ds.last_ts ? hmiShortTs(ds.last_ts) : '—';
+  var trust = hmiIsLiveCollect() ? hmiTrust('measured') : hmiTrust('snapshot');
+  var h = '<div class="hmi-trends">';
+  h += '<div class="hmi-tcard" data-testid="hmi-trend-flow"><div class="th">유입·방류 유량<small>' + trust + '<span style="font-family:var(--mono)">' + esc(ts) + '</span></small></div>' +
+    hmiSparkRow('FT-1101', '유입유량', '#34D399', 1) + hmiSparkRow('FT-1401', '방류유량', '#6EE7C2', 1) + '</div>';
+  h += '<div class="hmi-tcard" data-testid="hmi-trend-ph-toc"><div class="th">방류 pH / TOC<small>' + trust + '</small></div>' +
+    hmiSparkRow('AT-1402', '방류 pH', '#34D399') +
+    (function () {
+      var s = A.sensors && A.sensors['AT-1401-TOC'];
+      if (!s || !s.series || s.series.length < 2) {
+        return '<div class="hmi-nodata" data-testid="hmi-trend-nodata-TOC"><span class="nd-l"><span class="nm">방류 TOC · AT-1401-TOC</span><span>최신값 <b>—</b> · 측정 시각 <b>—</b> · 데이터 출처 <b>없음(미수신)</b></span></span></div>';
+      }
+      return hmiSparkRow('AT-1401-TOC', '방류 TOC', '#6EE7C2');
+    })() + '</div>';
+  h += '<div class="hmi-tcard" data-testid="hmi-trend-ewma"><div class="th">EWMA / 주요 계측<small>' + hmiTrust('estimate') + '</small></div>' +
+    hmiEwmaRow('FT-1101') + hmiEwmaRow('LT-1101') + '</div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- 하단: 이벤트 타임라인 (실제 알람·점검·업로드·진단 이력) ---------- */
+function hmiTimelineItems() {
+  var out = [], ds = A.data_status || {}, ts = ds.last_ts || '';
+  (A.findings || []).forEach(function (f) {
+    out.push({ts: ts, lv: (f.level === 'warning' || f.level === 'danger') ? 'warning' : 'caution', tt: '진단 ' + f.name + (f.evidence && f.evidence[0] ? ' — ' + f.evidence[0] : ''), sr: '출처 진단 엔진 13+1'});
+  });
+  (A.watch || []).forEach(function (f) {
+    out.push({ts: ts, lv: 'caution', tt: '관찰 ' + f.name + (f.evidence && f.evidence[0] ? ' — ' + f.evidence[0] : ''), sr: '출처 진단 엔진 13+1'});
+  });
+  (ALERTS || []).slice(-4).forEach(function (a) {
+    out.push({ts: a.ts || '', lv: (a.level === 'warning' || a.level === 'danger') ? 'warning' : 'caution', tt: '경보 ' + (a.msg || a.message || a.tag || ''), sr: '출처 경보 이력'});
+  });
+  if (ts) out.push({ts: ts, lv: 'info', tt: '실측·업로드 스냅샷 반영 — ' + fmtInt(ds.count) + '값 · ' + ds.tags + '태그 (' + String(ds.first_ts || '').slice(0, 10) + '~)', sr: '출처 업로드 스냅샷'});
+  try {
+    var wq = JSON.parse(localStorage.getItem('iwap.wq.dataset') || 'null');
+    if (wq && wq.ingested_at) out.push({ts: wq.ingested_at, lv: 'info', tt: '외주수질 자가측정 입고 — ' + (wq.rows || []).length + '행', sr: '출처 외주수질 입고'});
+  } catch (eW) {}
+  try {
+    var recs = EQUIP.records || [];
+    if (recs.length) {
+      var latest = '', created = '';
+      recs.forEach(function (r) { if (r && r.date && r.date > latest) latest = r.date; if (r && r.created_at && r.created_at > created) created = r.created_at; });
+      var cntL = recs.filter(function (r) { return r && r.date === latest; }).length;
+      if (latest) out.push({ts: latest + ' 00:00', lv: 'info', tt: '설비이력 최신 점검 반영 — ' + cntL + '건 (' + latest + ')', sr: '출처 설비이력 ' + fmtInt(recs.length) + '건'});
+      if (created) out.push({ts: String(created).slice(0, 16), lv: 'info', tt: '설비이력 카드 적재 — 기본 37대 · 이력 ' + fmtInt(recs.length) + '건', sr: '출처 설비이력'});
+    }
+  } catch (eE) {}
+  out.forEach(function (o) { o.ts = String(o.ts || '').replace('T', ' ').slice(0, 16); if (o.ts.length === 10) o.ts += ' 00:00'; });
+  out = out.filter(function (o) { return o.ts; });
+  out.sort(function (a, b) { return a.ts < b.ts ? 1 : (a.ts > b.ts ? -1 : 0); });
+  var seen = {}, uniq = [];
+  out.forEach(function (o) { var k = o.ts + '|' + o.tt; if (seen[k]) return; seen[k] = 1; uniq.push(o); });
+  return uniq.slice(0, 6).reverse();
+}
+function hmiTimelineHtml() {
+  var items = hmiTimelineItems();
+  var h = '<div class="hmi-tl-card" data-testid="hmi-timeline"><div class="hmi-ch" style="margin-bottom:2px"><span class="ic">⏱</span>이벤트 타임라인' +
+    '<span class="hmi-trust-legend" data-testid="hmi-trust-legend" title="데이터 신뢰 4종 표기 — MEASURED 실측 · SNAPSHOT 업로드 스냅샷 · SCHEMATIC 3D 도식 · AI ESTIMATE AI 추정">데이터 신뢰 표기 ' +
+    hmiTrust('measured') + hmiTrust('snapshot') + hmiTrust('schematic', 'SCHEMATIC') + hmiTrust('estimate') + '</span>' +
+    '<small>실제 알람·점검·업로드·진단 이력 · 시간순(과거→최신)</small></div><div class="hmi-tl">';
+  if (!items.length) h += '<div class="hmi-tl-item info"><div class="tt">기록된 이벤트가 없습니다</div></div>';
+  else h += items.map(function (it) {
+    return '<div class="hmi-tl-item ' + it.lv + '"><div class="tm">' + esc(it.ts) + '</div><div class="tt" title="' + esc(it.tt) + '">' + esc(it.tt) + '</div><div class="sr">' + esc(it.sr) + '</div></div>';
+  }).join('');
+  h += '</div></div>';
+  return h;
+}
+
+function renderHmi() {
+  var h = '';
+  if (A && !A.data_status.count) {
+    h += '<div class="card acc mb" id="empty-data-banner"><div class="ch"><span>🗂 데이터 없음 — 0값</span><small>기존 데이터 삭제됨</small></div><div class="small mb">현재 분석할 측정값이 없습니다. <b>📥 통합 업로드</b>에서 법적일지·CSV를 올리면 자동 판별해 바로 적용됩니다.</div><button class="btn primary" data-act="hub-open">📥 통합 업로드 열기 →</button></div>';
+  }
+  h += '<div class="hmi-grid" data-testid="iwap-hmi">' +
+    '<div class="hmi-rail" data-testid="hmi-rail">' + hmiDonutHtml() + hmiCollectHtml() + hmiKpiHtml() + '</div>' +
+    hmiCenterHtml() +
+    '<div class="hmi-intel" data-testid="hmi-intel">' + hmiAlarmsHtml() + hmiAiHtml() + hmiChemHtml() + '</div>' +
+    '<div class="hmi-bottom" data-testid="hmi-bottom">' + hmiTrendsHtml() + hmiTimelineHtml() + '</div>' +
+  '</div>';
+  return h;
+}
 function renderDash() {
+  return renderHmi() +
+    '<details class="hmi-more" id="hmi-more"' + (S.hmiMoreOpen ? ' open' : '') + ' ontoggle="try{window.S&&(S.hmiMoreOpen=this.open)}catch(e){}"><summary>상세 관제 — 공정별 요약 · 실측 vs AI 예측 · EWMA 정합성 · 수조·약품 · AI 리포트 · Gemini AI<small>기존 종합 관제 전체 보기</small></summary><div class="hmi-more-body">' + renderDashLegacyBody() + '</div></details>';
+}
+ACTIONS['hmi-mode'] = function (k) {
+  var m = (k === 'overview') ? 'overview' : 'twin';
+  if (S.hmiMode === m) return;
+  S.hmiMode = m;
+  render();
+  try { if (window.scrollTo && S.tab === 'dash') window.scrollTo({top: 0, behavior: 'auto'}); } catch (e) {}
+};
+ACTIONS['hmi-zone'] = function (k) {
+  S.hmiZone = k || 'all';
+  if (S.hmiMode === 'overview') { S.hmiMode = 'twin'; render(); return; }
+  try { if (window.TW && TW.setProc) TW.setProc(S.hmiZone === 'all' ? 'overview' : ('zone:' + S.hmiZone)); } catch (e) {}
+  try {
+    Array.prototype.forEach.call(document.querySelectorAll('.hmi-zone'), function (b) {
+      var on = b.getAttribute('data-arg') === S.hmiZone;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  } catch (e2) {}
+};
+
+/* ---------------------------------------------------------------- 종합 관제 (기존 상세 — HMI 하단 접기 내부) */
+function renderDashLegacyBody() {
   var s = A.sensors, tanks = A.tanks, chems = A.chemicals, ds = A.data_status, f = A.findings, w = A.watch, c = A.counts;
   var inq = A.roles.in_q ? s[A.roles.in_q] : null, outq = A.roles.out_q ? s[A.roles.out_q] : null;
   var outph = A.roles.out_ph ? s[A.roles.out_ph] : null, cod = A.roles.cod ? s[A.roles.cod] : null, toc = A.roles.toc ? s[A.roles.toc] : null;
@@ -7078,6 +7888,8 @@ function render() {
   renderHomeLink();
   document.body.classList.toggle('present', !!S.present);
   if (!visibleTabs().some(function (t) { return t.k === S.tab; })) S.tab = 'dash';
+  try { document.body.classList.toggle('hmi-dash', S.tab === 'dash' && !S.present); } catch (eHD) {}
+  try { renderHmiHead(); } catch (eHH) {}
   var tab = TABS.find(function (t) { return t.k === S.tab; }) || TABS[0];
   var pt = document.getElementById('page-title'); if (pt) pt.textContent = S.present ? '폐수처리시설 현황' : tab.n;
   var pe = document.getElementById('page-eyebrow'); if (pe) pe.innerHTML = S.present ? 'IWAP LIVE · 폐수처리시설 현황' : ('IWAP · Intelligent Wastewater AI Prediction<span class="tab-en"> · ' + esc(tab.en) + '</span>');
@@ -7098,7 +7910,11 @@ function render() {
   try { if (S.tab === 'live' && !S.present) drawScope(); } catch (eRS0) {}
   try { enhanceStepperIw(); } catch (eRS) {}
   if (S.tab === 'dev' && !S.present) bindTuneInputs();
-  if (window.TW) { try { var _twOn = S.present || (S.tab === 'twin' && S.twinMode !== 'overview'); if (_twOn) TW.mount(); else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
+  if (window.TW) { try { var _twOn = S.present || (S.tab === 'twin' && S.twinMode !== 'overview') || (S.tab === 'dash' && S.hmiMode !== 'overview'); if (_twOn) TW.mount(); else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
+  if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') {
+    try { hmiSyncZone(); } catch (eZ1) {}
+    setTimeout(function () { try { if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') hmiSyncZone(); } catch (eZ2) {} }, 800);
+  }
   iwHistSync();
 }
 
@@ -9874,6 +10690,13 @@ ACTIONS['pov-select'] = function (id, el) {
   } catch (e) {}
 };
 ACTIONS['pov-to3d'] = function (uid, el) {
+  if (S.tab === 'dash' && !S.present) {
+    S.hmiMode = 'twin';
+    render();
+    setTimeout(function () { try { if (window.TW && TW.select) TW.select(uid); } catch (e) {} }, 600);
+    setTimeout(function () { try { if (window.TW && TW.select) TW.select(uid); } catch (e) {} }, 1600);
+    return;
+  }
   S.twinMode = 'twin';
   render();
   setTimeout(function () { try { if (window.TW && TW.select) TW.select(uid); } catch (e) {} }, 500);

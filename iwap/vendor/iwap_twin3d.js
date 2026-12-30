@@ -46,17 +46,17 @@ var TW = (function () {
   /* ------------------------------------------------------------ 스타일 팔레트 */
   function HOLO_PAL() {
     return { dark: true, holo: true,
-      bg: [3, 11, 22], bgTop: [7, 24, 42], ground: [5, 20, 36], pad: [12, 38, 60],
-      grid: [26, 108, 146], gridMinor: [12, 48, 74], edge: 'rgba(90,210,255,.32)',
-      tank: [28, 74, 106], tankIn: [12, 40, 62], tankTop: [70, 156, 204],
-      concrete: [26, 62, 90], concreteDark: [14, 36, 56], concreteMid: [20, 50, 74],
-      metal: [92, 162, 208], metalDark: [36, 74, 104], deck: [26, 66, 98],
-      pipe: [72, 158, 210], water: [10, 110, 168], waterTop: [92, 226, 255], waterDeep: [4, 40, 72],
-      chem: [36, 98, 132], chemLiq: [252, 170, 44], chemTop: [255, 214, 130],
-      sludge: [74, 66, 58], sludgeLiq: [132, 102, 68], air: [96, 198, 248], dark: [8, 26, 44],
-      sand: [122, 106, 80], carbon: [34, 44, 58],
-      shadow: [0, 6, 14], shadowA: 0.64,
-      ambSky: [0.30, 0.50, 0.70], ambGnd: [0.10, 0.18, 0.30], key: [0.44, 0.72, 0.95] };
+      bg: [7, 20, 18], bgTop: [13, 40, 36], ground: [10, 29, 25], pad: [19, 48, 43],
+      grid: [31, 92, 79], gridMinor: [18, 54, 47], edge: 'rgba(52,211,153,.24)',
+      tank: [38, 74, 66], tankIn: [16, 42, 37], tankTop: [70, 130, 112],
+      concrete: [44, 70, 64], concreteDark: [22, 42, 37], concreteMid: [30, 56, 50],
+      metal: [96, 130, 120], metalDark: [44, 68, 62], deck: [34, 62, 56],
+      pipe: [58, 128, 114], water: [22, 95, 84], waterTop: [70, 190, 160], waterDeep: [10, 45, 40],
+      chem: [40, 90, 76], chemLiq: [220, 168, 60], chemTop: [246, 214, 140],
+      sludge: [74, 68, 58], sludgeLiq: [120, 100, 72], air: [80, 160, 150], dark: [12, 32, 28],
+      sand: [110, 100, 80], carbon: [36, 46, 44],
+      shadow: [0, 8, 6], shadowA: 0.62,
+      ambSky: [0.26, 0.42, 0.38], ambGnd: [0.08, 0.15, 0.13], key: [0.40, 0.66, 0.56] };
   }
   function palette() {
     if (X.style !== 'cad') return HOLO_PAL();
@@ -91,11 +91,11 @@ var TW = (function () {
     };
   }
   function sevRGB(sev) {
-    if (sev === 'caution') return [217, 119, 6];
-    if (sev === 'warning') return [234, 88, 12];
-    if (sev === 'danger') return [220, 38, 38];
-    if (sev === 'unknown') return [100, 116, 139];
-    return [13, 148, 136];
+    if (sev === 'caution') return [244, 183, 75];
+    if (sev === 'warning') return [230, 140, 60];
+    if (sev === 'danger') return [240, 82, 96];
+    if (sev === 'unknown') return [125, 151, 179];
+    return [35, 201, 154];
   }
 
   /* ------------------------------------------------------------ 공정 설비 정의 */
@@ -2190,7 +2190,15 @@ var TW = (function () {
     {key: 'outlet', nm: '방류시설', units: ['S-1401', 'OUTLET'], cx: 26.4, cz: 0, span: 13.5, yaw: 1.02, pitch: 0.50, desc: '방류수조(재이용수) S-1401 · 방류펌프 G-1401A/B · TMS(AT-1401/AT-1402/FT-1401)'},
     {key: 'aux', nm: '보조설비', units: ['D-1701', 'D-1702', 'D-1703', 'D-1704', 'BL-1601', 'S-1501', 'DH-1501'], cx: -4.8, cz: 8.8, span: 20, yaw: 0.34, pitch: 0.50, desc: '약품 탱크(D-1701~1704) · 송풍기(BL-1601) · 슬러지 저류조(S-1501) → 탈수기(DH-1501)'}
   ];
-  function procDef(k) { if (k === 'machines') k = 'aux'; for (var i = 0; i < TW_PROC.length; i++) if (TW_PROC[i].key === k) return TW_PROC[i]; return null; }
+  /* DEEP FOREST HMI — 종합 관제 6개 공정 구역 필터(1클릭)용 구역 정의: procDef('zone:*') 로 카메라 포커스 */
+  var ZONE_PROC = [
+    {key: 'zone:inlet', nm: '유입·집수', units: ['INLET', 'S-1101'], cx: -22.0, cz: 0, span: 13.5, yaw: 0.34, pitch: 0.52, desc: 'HF 폐수 유입 → 스크린 SC-1101 → 집수조 S-1101'},
+    {key: 'zone:react', nm: '1·2차 반응', units: ['S-1102', 'S-1103', 'S-1104', 'S-1105'], cx: -5.2, cz: 0, span: 20.0, yaw: 0.42, pitch: 0.52, desc: '1차 pH 조정 S-1102 → 1차 반응 S-1103 → 2차 반응 S-1104 → 2차 pH 조정 S-1105'},
+    {key: 'zone:settle', nm: '응집·침전', units: ['S-1106', 'S-1107'], cx: 9.6, cz: 0, span: 15.0, yaw: 0.62, pitch: 0.56, desc: '응집조 S-1106 → 최종침전조 S-1107'},
+    {key: 'zone:outlet', nm: '여과·방류', units: ['C-1401', 'C-1402', 'S-1401', 'OUTLET'], cx: 23.6, cz: 0, span: 18.0, yaw: 0.92, pitch: 0.54, desc: '샌드필터 C-1401 · 활성탄필터 C-1402 → 방류수조 S-1401 → 재이용수 OUTLET'},
+    {key: 'zone:aux', nm: '약품·슬러지', units: ['D-1701', 'D-1702', 'D-1703', 'D-1704', 'BL-1601', 'S-1501', 'DH-1501'], cx: 2.6, cz: 6.2, span: 30.0, yaw: 0.40, pitch: 0.62, desc: '약품 탱크 D-1701~D-1704 · 송풍기 BL-1601 · 슬러지 저류조 S-1501 → 탈수기 DH-1501'}
+  ];
+  function procDef(k) { if (k === 'machines') k = 'aux'; for (var i = 0; i < TW_PROC.length; i++) if (TW_PROC[i].key === k) return TW_PROC[i]; for (var z = 0; z < ZONE_PROC.length; z++) if (ZONE_PROC[z].key === k) return ZONE_PROC[z]; return null; }
   var PROC_UNITS = (function () { var o = {}; TW_PROC.forEach(function (p) { p.units.forEach(function (id) { o[id] = p.key; }); }); return o; })();
   function unitProc(id) { return PROC_UNITS[id] || 'aux'; }
   var T3_VIEW_LIST = [['overview', '전체 공정'], ['inlet', '유입·집수조'], ['equal', 'HF 집수조'], ['react', '1·2차 반응·중화'], ['clarify', '침전조'], ['filter', '여과시설'], ['outlet', '방류시설'], ['aux', '보조설비']];
@@ -2205,33 +2213,33 @@ var TW = (function () {
     power: {overview: true}, flow: {cx: 14.6, cz: 0, span: 13}, chemuse: {cx: -9.95, cz: 8.8, span: 12}, pump: {unit: 'OUTLET'},
     influent_shock: {unit: 'S-1101'}, neutralization_lag: {unit: 'S-1105'}, blower_perf: {unit: 'BL-1601'}
   };
-  var T3_SEV = { normal: 0x2dd4bf, caution: 0xf59e0b, warning: 0xf97316, danger: 0xef4444, unknown: 0x94a3b8 };
+  var T3_SEV = { normal: 0x23C99A, caution: 0xF4B74B, warning: 0xF4B74B, danger: 0xF05260, unknown: 0x7d97b3 };
   function t3SevColor(sev) { return T3_SEV[sev] != null ? T3_SEV[sev] : T3_SEV.normal; }
 
   function t3Palette() {
     var holo = X.style !== 'cad';
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     if (holo) return {
-      bg: 0x04101d, bgTop: 0x0c2c48, ground: 0x06192b, pad: 0x0d2c45, grid: 0x1d6388, grid2: 0x0f3550,
-      concrete: 0x2f5d7c, metal: 0x5fa0cc, accent: 0x38bdf8, rail: 0xf5b72b, dark: 0x143349,
-      water: 0x2e9fe0, waterEm: 0x22d3ee, chem: 0xf59e0b,
-      pipe: 0x2c6ea8, pipeW: 0x5fd8ff, pipeC: 0xffb020, pipeS: 0xc49058, pipeA: 0xa8ecff,
-      hemi: 0x9fdcff, hemiG: 0x0a1c2c, hemiI: 0.85, dirC: 0xfff6e8, dirI: 2.8, dir2C: 0x7dd3fc, dir2I: 0.9,
-      rimC: 0x66e0ff, rimI: 1.65, glow: 1
+      bg: 0x071412, bgTop: 0x0d2823, ground: 0x0a1d19, pad: 0x132f29, grid: 0x1f5c4f, grid2: 0x123a32,
+      concrete: 0x2c463f, metal: 0x607f75, accent: 0x34D399, rail: 0xd9a441, dark: 0x0f2722,
+      water: 0x17604f, waterEm: 0x23C99A, chem: 0xd9a441,
+      pipe: 0x2f6b60, pipeW: 0x4fae96, pipeC: 0xc98f3a, pipeS: 0x8f7654, pipeA: 0x6fd0b4,
+      hemi: 0x9fd8c6, hemiG: 0x081a16, hemiI: 0.9, dirC: 0xfff2df, dirI: 2.55, dir2C: 0x7fd8bf, dir2I: 0.75,
+      rimC: 0x5FBF9F, rimI: 1.15, glow: 0.55
     };
     if (dark) return {
-      bg: 0x0b1622, bgTop: 0x1a2c3e, ground: 0x101d2b, pad: 0x16293a, grid: 0x2a5470, grid2: 0x1a3448,
-      concrete: 0x4a6a84, metal: 0x8fb0ca, accent: 0x22d3ee, rail: 0xf5b72b, dark: 0x1e3244,
-      water: 0x1f88c4, waterEm: 0x22d3ee, chem: 0xf59e0b,
-      pipe: 0x3f74a0, pipeW: 0x67e8f9, pipeC: 0xffb020, pipeS: 0xb08a5c, pipeA: 0xa8ecff,
-      hemi: 0xb0d8f5, hemiG: 0x1a2c3c, hemiI: 0.9, dirC: 0xfff6e8, dirI: 2.7, dir2C: 0x7dd3fc, dir2I: 0.85,
-      rimC: 0x8ad8ff, rimI: 1.35, glow: 0.6
+      bg: 0x0b1a17, bgTop: 0x142e28, ground: 0x102420, pad: 0x17322b, grid: 0x28564b, grid2: 0x1a3a33,
+      concrete: 0x4a665e, metal: 0x84a398, accent: 0x34D399, rail: 0xd9a441, dark: 0x1a332d,
+      water: 0x1a6b5b, waterEm: 0x23C99A, chem: 0xd9a441,
+      pipe: 0x3b6e64, pipeW: 0x5fb59e, pipeC: 0xd9a441, pipeS: 0xa88a5e, pipeA: 0x7fd8bf,
+      hemi: 0xa8d4c6, hemiG: 0x18302a, hemiI: 0.85, dirC: 0xfff2df, dirI: 2.45, dir2C: 0x7fd8bf, dir2I: 0.72,
+      rimC: 0x5FBF9F, rimI: 1.0, glow: 0.5
     };
     return {
       bg: 0xdbe8f3, bgTop: 0xf7fbff, ground: 0xc6d8e8, pad: 0xd8e6f1, grid: 0x93b4d0, grid2: 0xbdd3e5,
       concrete: 0xb6c9dd, metal: 0x88a4be, accent: 0x0b86c9, rail: 0xd97706, dark: 0x4f6a80,
       water: 0x2389c4, waterEm: 0x0b8fd8, chem: 0xf59e0b,
-      pipe: 0x6f94b4, pipeW: 0x22b8f0, pipeC: 0xf59e0b, pipeS: 0x9a7a58, pipeA: 0x38bdf8,
+      pipe: 0x6f94b4, pipeW: 0x22b8f0, pipeC: 0xf59e0b, pipeS: 0x9a7a58, pipeA: 0x34D399,
       hemi: 0xffffff, hemiG: 0x7f97ad, hemiI: 0.8, dirC: 0xfff7e8, dirI: 2.75, dir2C: 0xcfe6f7, dir2I: 0.65,
       rimC: 0xffffff, rimI: 0.9, glow: 0.35
     };
@@ -2337,7 +2345,7 @@ var TW = (function () {
     caution: { o: 0.44, i: 0.46, d: 0.52, t: 0.75, sp: 3.0, amin: 0.42 },
     safe:    { o: 0.30, i: 0.26, d: 0.34, t: 0.55, sp: 1.7, amin: 0.55 }
   };
-  var BEAM_COL = { danger: 0xff3b30, ies: 0xff3b30, warn: 0xff8a22, caution: 0xffc63a, safe: 0x22d3ee };
+  var BEAM_COL = { danger: 0xF05260, ies: 0xF05260, warn: 0xF4B74B, caution: 0xF4B74B, safe: 0x2BB894 };
 
   function t3BuildMaterials(ctx) {
     var T = window.THREE, pal = ctx.pal;
@@ -2348,7 +2356,7 @@ var TW = (function () {
       accent: std(pal.accent, { metalness: 0.4, roughness: 0.32, envMapIntensity: 0.9, emissive: pal.accent, emissiveIntensity: 0.24 }),
       rail: std(pal.rail, { metalness: 0.25, roughness: 0.5, envMapIntensity: 0.6 }),
       dark: std(pal.dark, { metalness: 0.3, roughness: 0.58, envMapIntensity: 0.55 }),
-      beacon: std(0x2dd4bf, { metalness: 0.0, roughness: 0.3, emissive: 0x2dd4bf, emissiveIntensity: 1.25 }),
+      beacon: std(0x23C99A, { metalness: 0.0, roughness: 0.3, emissive: 0x23C99A, emissiveIntensity: 1.25 }),
       /* [P0 2026-12-30] 상세부 암부 메탈(0x64788e) 공용 재질 — 기존 t3AddDetail 의 md 클론과 동일 값 */
       dmetal: std(0x64788e, { metalness: 0.6, roughness: 0.42, envMapIntensity: 1.15 })
     };
@@ -2452,7 +2460,7 @@ var TW = (function () {
   }
   function t3TwClassColor(ctx, cls) {
     if (cls === 'dmetal') return t3Linear(0x64788e);
-    if (cls === 'beacon') return t3Linear(0x2dd4bf);
+    if (cls === 'beacon') return t3Linear(0x23C99A);
     var m = ctx.mats[cls];
     return m ? [m.color.r, m.color.g, m.color.b] : [1, 1, 1];
   }
@@ -2705,11 +2713,11 @@ var TW = (function () {
       pad.rotation.x = -Math.PI / 2; pad.position.y = 0.012; pad.userData.unitId = id; pad.userData.twPad = true; pad.renderOrder = 0; g.add(pad);
       // alert / selection ring
       var ringR = Math.max(hw, hd) + 0.6;
-      var ring = new T.Mesh(t3RingGeo(), new T.MeshBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.85, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }));
+      var ring = new T.Mesh(t3RingGeo(), new T.MeshBasicMaterial({ color: 0x23C99A, transparent: true, opacity: 0.85, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }));
       ring.rotation.x = -Math.PI / 2; ring.position.y = 0.07; ring.scale.set(ringR, ringR, 1); ring.visible = false; ring.renderOrder = 1;
       ring.userData.unitId = id; g.add(ring);
       /* 가동 펌프·송풍기 발광 링 (INLET / OUTLET / BL-1601) */
-      var runRing = new T.Mesh(t3RingGeo(), new T.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }));
+      var runRing = new T.Mesh(t3RingGeo(), new T.MeshBasicMaterial({ color: 0x2BB894, transparent: true, opacity: 0, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }));
       runRing.rotation.x = -Math.PI / 2; runRing.position.y = 0.05; runRing.scale.set(ringR * 1.1, ringR * 1.1, 1); runRing.visible = false; runRing.renderOrder = 1;
       runRing.userData.unitId = id; g.add(runRing);
       // placeholder geometry until GLB arrives
@@ -3106,7 +3114,7 @@ var TW = (function () {
   function t3UnitAlertFx(ctx, unit, tt, i) {
     var T = window.THREE;
     var lv = unit.alarmLv;
-    var acol = lv === 'safe' ? 0x22d3ee : (lv === 'caution' ? 0xf5be18 : (lv === 'ies' ? 0xfb923c : 0xff3b30));
+    var acol = lv === 'safe' ? 0x2BB894 : (lv === 'caution' ? 0xf5be18 : (lv === 'ies' ? 0xfb923c : 0xff3b30));
     if (!unit.waveRing) {
       var wgeo = t3RingGeo();
       var wmat = new T.MeshBasicMaterial({ color: acol, transparent: true, opacity: 0, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false, fog: false });
@@ -3273,7 +3281,7 @@ var TW = (function () {
     var iesHit = !!(ies && ies.units && ies.units.indexOf(unit.id) >= 0);
     var iesSrc = !!(ies && ies.src && String(ies.src).indexOf(unit.id) >= 0);
     unit.iesHit = iesHit; unit.iesSrc = iesSrc;
-    var iesCol = (ies && ies.applied) ? 0x22d3ee : 0xfb923c;
+    var iesCol = (ies && ies.applied) ? 0x2BB894 : 0xfb923c;
     if (unit.mats) {
       var names = ['concrete', 'metal', 'accent', 'rail', 'dark'];
       for (var k = 0; k < names.length; k++) {
@@ -3334,7 +3342,7 @@ var TW = (function () {
       unit.ring.material.color.setHex(rc);
       unit.ring.material.opacity = alarm ? 0.85 : (iesHit ? 0.9 : 0.8);
     }
-    if (unit.runRing && unit.runRing.material) unit.runRing.material.color.setHex((iesHit && (sev === 'normal' || sev === 'unknown')) ? iesCol : 0x22d3ee);
+    if (unit.runRing && unit.runRing.material) unit.runRing.material.color.setHex((iesHit && (sev === 'normal' || sev === 'unknown')) ? iesCol : 0x2BB894);
   }
 
   function t3Sync(m) {
@@ -3401,7 +3409,7 @@ var TW = (function () {
       else if (fws === 'caution') fal = 'caution';
       else if (fIesHit) fal = iesFAp ? 'safe' : 'ies';
       if (fal) {
-        var facol = fal === 'safe' ? 0x22d3ee : (fal === 'caution' ? 0xf5be18 : (fal === 'ies' ? 0xfb923c : 0xff3b30));
+        var facol = fal === 'safe' ? 0x2BB894 : (fal === 'caution' ? 0xf5be18 : (fal === 'ies' ? 0xfb923c : 0xff3b30));
         f.alert = fal; f.alertCol = facol;
         if (f.mat) f.mat.color.setHex(facol);
         if (f.mrg) { _twCol.setHex(facol); t3WriteEmis(f.mrg, _twCol, fal === 'caution' ? 0.55 : 0.9, 0); }

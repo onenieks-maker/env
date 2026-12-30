@@ -1836,7 +1836,8 @@ button.hmi-kpi:hover{border-color:var(--hmi-acc)}
 .hmi-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 340px;gap:10px;align-items:start}
 .hmi-panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--hmi-line);border-radius:14px;overflow:hidden}
 html[data-theme="light"] .hmi-panel{background:var(--panel)}
-.hmi-ph{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700}
+.hmi-ph{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;word-break:keep-all}
+.hmi-ph .t{word-break:keep-all;white-space:nowrap}
 .hmi-ph .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--hmi-acc);font-weight:600}
 .hmi-ph .hint{margin-left:auto;font-size:10px;color:var(--dim2);font-weight:500}
 .hmi-side-body{padding:9px 10px 12px;max-height:640px;overflow:auto}
@@ -1860,16 +1861,16 @@ html[data-theme="light"] .hmi-stage{background:radial-gradient(120% 90% at 50% 0
 .hmi-legend span{display:inline-flex;align-items:center;gap:5px;font-size:10px;padding:3px 8px;border-radius:99px;background:rgba(7,20,18,.72);border:1px solid var(--hmi-line);color:var(--ink);backdrop-filter:blur(4px)}
 html[data-theme="light"] .hmi-legend span{background:rgba(255,255,255,.86)}
 .hmi-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.hmi-ctl{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:5px;z-index:2;justify-content:flex-end;max-width:62%}
-.hmi-ctl button{font:inherit;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:8px;border:1px solid var(--hmi-line);background:rgba(7,20,18,.72);color:var(--ink);cursor:pointer;backdrop-filter:blur(4px)}
+/* 2026-12-31 — 3D 조작 버튼·안내·핀 캡션을 캔버스 바깥 하단 컴팩트 바로 분리 (캔버스 가림·겹침 0) */
+.hmi-stagebar{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin-top:8px;padding:0 2px;min-width:0}
+.hmi-ctl{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0}
+.hmi-ctl button{font:inherit;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:8px;border:1px solid var(--hmi-line);background:rgba(7,20,18,.72);color:var(--ink);cursor:pointer;backdrop-filter:blur(4px);white-space:nowrap}
 html[data-theme="light"] .hmi-ctl button{background:rgba(255,255,255,.9)}
 .hmi-ctl button:hover{border-color:var(--hmi-acc);color:var(--hmi-acc)}
 .hmi-ctl button.on{background:rgba(52,211,153,.18);border-color:var(--hmi-acc);color:var(--hmi-acc)}
-.hmi-hint{position:absolute;left:10px;bottom:8px;font-size:10px;color:var(--dim);z-index:2;background:rgba(7,20,18,.6);padding:3px 8px;border-radius:8px;pointer-events:none}
-html[data-theme="light"] .hmi-hint{background:rgba(255,255,255,.82)}
-.hmi-pincount{position:absolute;right:10px;bottom:8px;font-size:10px;color:var(--dim);z-index:2;background:rgba(7,20,18,.6);padding:3px 8px;border-radius:8px;pointer-events:none}
-html[data-theme="light"] .hmi-pincount{background:rgba(255,255,255,.82)}
-.hmi-fallback{position:absolute;inset:0;z-index:1;padding:46px 10px 34px;overflow:auto;display:none}
+.hmi-hint{flex:1 1 100%;order:9;font-size:10.5px;color:var(--dim);line-height:1.45;word-break:keep-all;min-width:0}
+.hmi-pincount{margin-left:auto;font-size:10.5px;color:var(--dim);line-height:1.45;word-break:keep-all;min-width:0}
+.hmi-fallback{position:absolute;inset:0;z-index:1;padding:44px 10px 12px;overflow:auto;display:none}
 .hmi-fallback.on{display:block}
 .hmi-fallback-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .hmi-fb-z{border:1px solid var(--hmi-line);border-left-width:4px;border-radius:9px;padding:6px 7px;background:var(--panel2);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -1884,6 +1885,10 @@ html[data-theme="light"] .hmi-pincount{background:rgba(255,255,255,.82)}
 .hmi-zb .r b{color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hmi-zb .t{height:4px;border-radius:2px;background:var(--panel3);overflow:hidden}
 .hmi-zb .t i{display:block;height:100%;border-radius:2px}
+.hmi-dash-more{margin-top:16px;padding-top:8px;border-top:1px dashed var(--hmi-line)}
+.hmi-dash-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 2px 8px;font-size:12px;font-weight:700;word-break:keep-all}
+.hmi-dash-h .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--hmi-acc);font-weight:600}
+.hmi-dash-h .hint{margin-left:auto;font-size:10px;color:var(--dim2);font-weight:500;word-break:keep-all}
 
 .hmi-detail{max-height:718px;overflow:auto;padding:0}
 .hmi-dbody{padding:10px 12px 14px}
@@ -2065,6 +2070,8 @@ html[data-theme="light"] .hmi-pincount{background:rgba(255,255,255,.82)}
   .hmi-stage{height:470px}
   .hmi-f{font-size:11px;padding:5px 6px}
   .hmi-legend span:nth-child(4){display:none}
+  .hmi-ctl button{font-size:10px;padding:4px 7px}
+  .hmi-pincount{font-size:10px}
   .bt-layout{grid-template-columns:1fr}
   .bt-list{max-height:230px}
 }
@@ -2094,9 +2101,13 @@ html[data-theme="light"] .hmi-pincount{background:rgba(255,255,255,.82)}
   .hmi-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .hmi-kpi .vl{font-size:23px}
   .hmi-stage{height:330px}
-  .hmi-ctl{max-width:78%;top:auto;bottom:34px;right:6px}
+  .hmi-stagebar{gap:5px 8px;margin-top:6px}
+  .hmi-ctl{width:100%;flex-wrap:nowrap}
+  .hmi-ctl button{flex:1 1 0;min-width:0;padding:7px 4px;font-size:11px;text-align:center;min-height:34px}
+  .hmi-pincount{margin-left:0;flex:1 1 100%}
+  .hmi-hint{flex:1 1 100%}
   .hmi-legend{left:6px;top:6px}
-  .hmi-fallback{padding:40px 6px 30px}
+  .hmi-fallback{padding:40px 6px 12px}
   .hmi-fallback-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bt-summary{grid-template-columns:1fr}
   .ax-five{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -7874,8 +7885,9 @@ Views.dashboard = function(){
     /* 단일 HTML 파일 모드 고지 */
     +soloBanner()
 
-    /* 3D 공정 구역 위험 히트맵 통합 (5대 위험 분류 · 3D/2D/표 · 구역 클릭 상세) */
-    +heatSectionHtml({embedded:true})
+    /* 3D 공정 구역 위험 히트맵 통합 (5대 위험 분류 · 3D/2D/표 · 구역 클릭 상세)
+       — 2026-12-31: 통합 대시보드 최상단에 입체 설비 3D 디지털 트윈(HMI)이 대신하므로 중복 3D는 생략 */
+    +(window.__HMI_UNIFIED_3D?'' : heatSectionHtml({embedded:true}))
 
     /* 관제판 (상단 1화면 비주얼 요약) */
     +deck
@@ -18559,7 +18571,7 @@ if(typeof document!=='undefined'){
   function ctlStageFoot(list){
     var agg=zoneAgg(list.filter(function(h){ return zoneOfH(h)!==''; }));
     var maxN=Math.max(1, Math.max.apply(null, agg.map(function(z){ return z.n; })));
-    var h='<div class="hmi-ph"><span class="k">ZONE DISTRIBUTION</span> 구역별 위험 분포 요약 <span class="hint">현재 필터 '+list.length.toLocaleString()+'건 · 막대=항목 수 · 색=구역 등급</span></div><div style="padding:8px 10px 10px" class="hmi-zbars">';
+    var h='<div class="hmi-ph"><span class="k">ZONE DISTRIBUTION</span><span class="t">구역별 위험 분포 요약</span> <span class="hint">현재 필터 '+list.length.toLocaleString()+'건 · 막대=항목 수 · 색=구역 등급</span></div><div style="padding:8px 10px 10px" class="hmi-zbars">';
     agg.forEach(function(e){
       var col=e.n?LVC[e.lv]:DIM;
       h+='<button type="button" class="hmi-zb" data-act="hmiZone" data-z="'+e.z.id+'" style="border:0;background:none;padding:0;text-align:left;cursor:pointer">'
@@ -18654,7 +18666,7 @@ if(typeof document!=='undefined'){
   }
   function LVC_NAME(l){ return l===2?'고위험':(l===1?'주의':'정상'); }
 
-  Views.control = function(){
+  function ctlHtml(){
     prep();
     var d=db();
     var k=ctlKpis();
@@ -18680,8 +18692,11 @@ if(typeof document!=='undefined'){
     html+='<aside class="hmi-panel"><div class="hmi-ph"><span class="k">FILTER</span> 구역·공정·등급 <span class="hint">클릭 필터</span></div><div class="hmi-side-body" id="hmiSide">'+ctlSideHtml()+'</div></aside>';
     html+='<section style="min-width:0">'
       +'<div class="hmi-stage" id="hmiStage">'
-        +'<canvas id="hmiCanvas" tabindex="0" role="img" aria-label="3D 사업장 조감도 — 위험 핀(고위험 빨강·주의 주황·정상 초록)과 구역 선택. 드래그 회전, 휠 확대"></canvas>'
+        +'<canvas id="hmiCanvas" tabindex="0" role="img" aria-label="3D 사업장 입체 설비 디지털 트윈 — 위험 핀(고위험 빨강·주의 주황·정상 초록)과 구역 선택. 드래그 회전, 휠 확대"></canvas>'
         +'<div class="hmi-legend"><span><i style="background:'+RED+'"></i>고위험 10↑</span><span><i style="background:'+AMBER+'"></i>주의 5–9</span><span><i style="background:'+TEAL+'"></i>정상 1–4</span><span>구역 색 = 구역 위험등급</span></div>'
+        +'<div class="hmi-fallback" id="hmiFallback">'+ctlFallbackHtml(list)+'</div>'
+      +'</div>'
+      +'<div class="hmi-stagebar" id="hmiStageBar">'
         +'<div class="hmi-ctl">'
           +'<button type="button" data-act="hmiSpin" id="hmiSpinBtn" aria-pressed="false" title="자동 회전">↻ 회전</button>'
           +'<button type="button" data-act="hmiZoom" data-d="1" title="확대">＋</button>'
@@ -18689,18 +18704,18 @@ if(typeof document!=='undefined'){
           +'<button type="button" data-act="hmiReset" title="시점 초기화">⟲ 초기화</button>'
           +'<button type="button" data-act="hmiFocusLv" data-l="2" title="고위험 핀(70건)만 보기">고위험 핀</button>'
         +'</div>'
-        +'<div class="hmi-hint">드래그 회전 · 휠/핀치 확대 · 핀 클릭 → 상세 · 구역 클릭 → 필터</div>'
         +'<div class="hmi-pincount" id="hmiPinCount"></div>'
-        +'<div class="hmi-fallback" id="hmiFallback">'+ctlFallbackHtml(list)+'</div>'
+        +'<div class="hmi-hint">드래그 회전 · 휠/핀치 확대 · 핀 클릭 → 상세 · 구역 클릭 → 필터</div>'
       +'</div>'
       +'<div class="hmi-panel" id="hmiStageFoot" style="margin-top:8px">'+ctlStageFoot(list)+'</div>'
     +'</section>';
     html+='<aside class="hmi-panel hmi-detail" id="hmiDetail">'+ctlDetailHtml()+'</aside>';
     html+='</div>';
-    html+='<div class="hmi-note" style="margin-top:8px">※ 3D 조감도는 기존 IRP 3D 히트맵과 동일한 13개 공정 구역 좌표·로컬 Three.js r160을 재사용한 개략 배치 모델입니다. 핀은 실제 위험성평가 항목(빈도×강도)을 구역에 배치한 것이며, 표시 상한 '+MAXPINS+'건을 넘으면 고위험 우선으로 표시하고 상단 캡션에 실제 표시 수를 적습니다.</div>';
+    html+='<div class="hmi-note" style="margin-top:8px">※ 3D 디지털 트윈은 IRP 13개 공정 구역의 실제 배치 좌표에 구역별 설비(케미컬 탱크·수조·스크러버·가스캐비닛·LN2 탱크·대기방지시설·유틸리티 등)를 입체 모델링한 개략 트윈입니다(로컬 Three.js r160 · 외부 요청 0). 핀은 실제 위험성평가 항목(빈도×강도)을 설비 위에 띄운 것이며, 표시 상한 '+MAXPINS+'건을 넘으면 고위험 우선으로 표시하고 상단 캡션에 실제 표시 수를 적습니다.</div>';
     html+='</div>';
     return html;
-  };
+  }
+  Views.control = ctlHtml;
 
   function ctlPinCountText(list){
     var pins=ctlPinList(list);
@@ -18713,7 +18728,7 @@ if(typeof document!=='undefined'){
     }catch(e){}
   }
   function ctlRefresh(){
-    if(S.view!=='control') return;
+    if(S.view!=='control' && S.view!=='dashboard') return;
     var side=document.getElementById('hmiSide'); if(side) side.innerHTML=ctlSideHtml();
     var det=document.getElementById('hmiDetail'); if(det) det.innerHTML=ctlDetailHtml();
     var list=ctlList();
@@ -18734,9 +18749,491 @@ if(typeof document!=='undefined'){
   /* =====================================================================
      1-b) 3D 사업장 조감도 (Three.js r160 로컬)
      ===================================================================== */
-  var M3={ r:null, scene:null, cam:null, canvas:null, raf:0, yaw:0.64, pitch:0.78, dist:48, target:{x:0,y:1.0,z:3.4},
+  /* =====================================================================
+     1-b) 3D 사업장 조감도 (Three.js r160 로컬) — 13개 구역 입체 설비 디지털 트윈
+     ===================================================================== */
+  var M3={ r:null, scene:null, cam:null, canvas:null, raf:0, yaw:0.66, pitch:0.72, dist:44, target:{x:0,y:1.4,z:3.6},
     drag:null, ptrs:new Map(), moved:0, pins:null, pinIds:[], pinPos:null, slabs:[], zoneMats:{}, labels:[],
-    ring:null, tt:0, last:0, loadP:null, unavailable:false, boundResize:false };
+    ring:null, tt:0, last:0, loadP:null, unavailable:false, boundResize:false,
+    equip:[], water:[], edgeLines:[], site:null, fitD:0 };
+
+  /* 구역별 설비 최고 높이(슬래브 상면 y=0.30 기준) — 핀·라벨을 설비 위로 띄우는 기준 */
+  var M3_ZTOP={ INLET:1.8, AER:2.25, CLAR:2.0, FILT:2.4, DEW:2.4, PUMP:1.95, TANKS:2.8, CHEM:2.8, AIR:4.2, GASCAB:2.7, LN2:4.15, SCRUB:4.95, UTIL:2.3 };
+
+  /* 딥 포레스트 & 틸 HMI 팔레트 (정점 색상) */
+  var MC={ conc:0x213a33, conc2:0x2a463d, steelD:0x1c3630, steel:0x2c544b, steelL:0x3f776a,
+    metal:0x9dc8ba, metalD:0x6d9a8c, pipe:0x2f8f7c, tank:0x35786b, tankL:0x4b9c8a,
+    water:0x1fa290, teal:0x34d399, tealD:0x1f8a6e, amber:0xf4b74b, amberD:0xa9781f,
+    red:0xf05260, orange:0xd9822f, blue:0x6fd3f7, silver:0xc2dde2, glass:0x8fe6d2, brown:0x8a6a2a };
+
+  /* ---------- 지오메트리 병합 빌더 (구역당 1 메시 → 드로우콜 경량) ---------- */
+  function M3B(){ this.p=[]; }
+  M3B.prototype.add=function(g,x,y,z,color,rx,ry,rz){
+    var q=new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0));
+    var m=new THREE.Matrix4(); m.compose(new THREE.Vector3(x||0,y||0,z||0), q, new THREE.Vector3(1,1,1));
+    this.p.push({ g:g, m:m, c:new THREE.Color(color) });
+    return this;
+  };
+  M3B.prototype.box=function(w,h,d,x,y,z,color,rx,ry,rz){ return this.add(new THREE.BoxGeometry(w,h,d),x,y,z,color,rx,ry,rz); };
+  M3B.prototype.cyl=function(rt,rb,h,seg,x,y,z,color,rx,rz){ return this.add(new THREE.CylinderGeometry(rt,rb,h,seg||12),x,y,z,color,rx||0,0,rz||0); };
+  M3B.prototype.dome=function(r,x,y,z,color,sy){
+    var g=new THREE.SphereGeometry(r,16,8,0,Math.PI*2,0,Math.PI/2);
+    var q=new THREE.Quaternion(); var m=new THREE.Matrix4();
+    m.compose(new THREE.Vector3(x,y,z), q, new THREE.Vector3(1, sy==null?0.5:sy, 1));
+    this.p.push({ g:g, m:m, c:new THREE.Color(color) }); return this;
+  };
+  M3B.prototype.torus=function(r,tube,seg,x,y,z,color){ return this.add(new THREE.TorusGeometry(r,tube,6,seg||26),x,y,z,color,Math.PI/2,0,0); };
+  M3B.prototype.build=function(){
+    var pos=[], nrm=[], col=[], v=new THREE.Vector3(), nv=new THREE.Vector3(), nm=new THREE.Matrix3();
+    for(var i=0;i<this.p.length;i++){
+      var p=this.p[i], g=p.g, src=g.index?g.toNonIndexed():g;
+      var pa=src.attributes.position, na=src.attributes.normal;
+      nm.getNormalMatrix(p.m);
+      for(var k=0;k<pa.count;k++){
+        v.fromBufferAttribute(pa,k).applyMatrix4(p.m); pos.push(v.x,v.y,v.z);
+        if(na){ nv.fromBufferAttribute(na,k).applyMatrix3(nm).normalize(); nrm.push(nv.x,nv.y,nv.z); } else nrm.push(0,1,0);
+        col.push(p.c.r,p.c.g,p.c.b);
+      }
+      if(src!==g && src.dispose) src.dispose();
+      if(g.dispose) g.dispose();
+    }
+    var geo=new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(nrm,3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+    geo.computeBoundingSphere(); geo.computeBoundingBox();
+    return geo;
+  };
+
+  /* 구역 등급 색 모서리 트림 — 슬래브 위에 등급 색을 한 번 더 각인 */
+  function m3Ac(B, W, D, ac){
+    var hw=W/2-0.05, hd=D/2-0.05, l=0.46, t=0.06;
+    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c){
+      B.box(l,t,t, c[0]*(hw-l/2), 0.035, c[1]*hd, ac);
+      B.box(t,t,l, c[0]*hw, 0.035, c[1]*(hd-l/2), ac);
+    });
+  }
+  function m3Ladder(B, x, z, y0, y1, w){
+    w=w||0.34;
+    B.box(0.045,y1-y0,0.045, x-w/2,(y0+y1)/2,z, MC.metal);
+    B.box(0.045,y1-y0,0.045, x+w/2,(y0+y1)/2,z, MC.metal);
+    for(var y=y0+0.24;y<y1;y+=0.24) B.box(w,0.035,0.035, x,y,z, MC.metal);
+  }
+  function m3Basin(B, WT, bw, bd, h, t, hasWater){
+    B.box(bw*2, 0.2, bd*2, 0, 0.1, 0, MC.conc);
+    B.box(bw*2-0.2, h, t, 0, 0.14+h/2, -bd+0.1, MC.conc2);
+    B.box(bw*2-0.2, h, t, 0, 0.14+h/2,  bd-0.1, MC.conc2);
+    B.box(t, h, bd*2-0.2, -bw+0.1, 0.14+h/2, 0, MC.conc2);
+    B.box(t, h, bd*2-0.2,  bw-0.1, 0.14+h/2, 0, MC.conc2);
+    if(hasWater && WT) WT.box(bw*2-2*t-0.14, 0.05, bd*2-2*t-0.14, 0, 0.14+h-0.16, 0, MC.water);
+  }
+
+  var M3_BUILDERS={};
+
+  /* 1) 유입수조 — 개방형 콘크리트 수조 + 유입 스크린 + 핸드레일 + 유입관 */
+  M3_BUILDERS.INLET=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    var bw=1.58, bd=1.78, h=1.05, t=0.16;
+    m3Basin(B, WT, bw, bd, h, t, true);
+    B.box(0.66,0.86,0.12, -bw+0.64, 0.14+h+0.16, -bd+0.44, MC.steelD);
+    for(var i=0;i<5;i++) B.box(0.05,0.8,0.05, -bw+0.42+i*0.11, 0.14+h+0.2, -bd+0.44, MC.metal);
+    B.cyl(0.16,0.16,1.5,12, -bw-0.25, 0.9, -1.0, MC.pipe, 0, Math.PI/2);
+    B.cyl(0.16,0.16,0.95,12, -bw+0.45, 0.52, -1.0, MC.pipe);
+    var ry=0.14+h+0.54;
+    for(var k=0;k<=4;k++) B.box(0.045,0.52,0.045, -bw+0.12+k*(bw*2-0.24)/4, 0.14+h+0.26, bd-0.1, MC.metal);
+    B.box(bw*2-0.1,0.05,0.05, 0, ry, bd-0.1, MC.metal);
+    B.box(bw*2-0.1,0.03,0.03, 0, 0.14+h+0.3, bd-0.1, MC.metal);
+    for(var k2=0;k2<=3;k2++) B.box(0.045,0.52,0.045, bw-0.1, 0.14+h+0.26, -bd+0.12+k2*(bd*2-0.24)/3, MC.metal);
+    B.box(0.05,0.05,bd*2-0.1, bw-0.1, ry, 0, MC.metal);
+    B.box(0.05,0.36,0.05, 0.35, 0.14+h+0.62, -bd+0.2, MC.teal);
+    B.box(0.14,0.12,0.14, 0.35, 0.14+h+0.42, -bd+0.2, MC.teal);
+    B.cyl(0.05,0.05,0.36,8, 0.62, 0.46, bd-0.02, MC.teal);
+  };
+
+  /* 2) 반응조 — 개방형 폭기조 + 교반 브리지 + 교반기 2기 + 폭기 헤더 */
+  M3_BUILDERS.AER=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    var bw=1.58, bd=1.78, h=1.2, t=0.16;
+    m3Basin(B, WT, bw, bd, h, t, true);
+    var by=0.14+h+0.30;
+    B.box(bw*2+0.26, 0.08, 0.5, 0, by, 0, MC.steel);
+    B.box(bw*2+0.26, 0.04, 0.04, 0, by+0.56, 0.25, MC.metal);
+    B.box(bw*2+0.26, 0.04, 0.04, 0, by+0.56,-0.25, MC.metal);
+    [-bw-0.08,-0.55,0.55,bw+0.08].forEach(function(x){
+      B.box(0.045,0.56,0.045, x, by+0.28, 0.25, MC.metal);
+      B.box(0.045,0.56,0.045, x, by+0.28,-0.25, MC.metal);
+    });
+    [-0.8, 0.8].forEach(function(x){
+      B.cyl(0.25,0.25,0.44,14, x, by+0.30, 0, MC.steelL);
+      B.cyl(0.3,0.3,0.07,14, x, by+0.55, 0, MC.tealD);
+      B.cyl(0.05,0.05,0.95,8, x, 0.14+h-0.15, 0, MC.metal);
+      B.box(0.52,0.05,0.09, x, 0.14+h-0.55, 0, MC.metal);
+      B.box(0.09,0.05,0.52, x, 0.14+h-0.55, 0, MC.metal);
+    });
+    B.cyl(0.09,0.09,bw*2-0.3,10, 0, 0.14+h+0.14, -bd+0.02, MC.pipe, 0, Math.PI/2);
+    B.cyl(0.07,0.07,0.6,8, -0.8, 0.14+h+0.05, -bd+0.4, MC.pipe, Math.PI/2, 0);
+    B.cyl(0.07,0.07,0.6,8,  0.8, 0.14+h+0.05, -bd+0.4, MC.pipe, Math.PI/2, 0);
+    B.box(0.05,0.7,0.05, 1.1, 0.14+h+0.35, -bd+0.14, MC.metalD);
+    B.box(0.22,0.26,0.1, 1.1, 0.14+h+0.7, -bd+0.14, MC.teal);
+  };
+
+  /* 3) 침전조 — 원형 침전조 + 회전 브리지 + 월류 위어 링 + 중심 기둥 */
+  M3_BUILDERS.CLAR=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    var r=1.62, h=1.0;
+    B.cyl(r+0.12, r+0.18, 0.2, 30, 0, 0.1, 0, MC.conc);
+    B.cyl(r, r, h, 30, 0, 0.14+h/2, 0, MC.conc2);
+    B.cyl(r+0.05, r+0.05, 0.08, 30, 0, 0.14+h, 0, MC.conc);
+    if(WT) WT.cyl(r-0.16, r-0.16, 0.05, 28, 0, 0.14+h-0.12, 0, MC.water);
+    B.cyl(0.18, 0.24, h+0.62, 14, 0, 0.14+(h+0.62)/2, 0, MC.steelL);
+    B.dome(0.2, 0, 0.14+h+0.62, 0, MC.metal, 0.5);
+    var by=0.14+h+0.26;
+    B.box(r*2+0.15, 0.1, 0.36, 0, by, 0, MC.steel);
+    B.box(0.4, 0.16, 0.4, 0, by+0.06, 0, MC.tealD);
+    [-0.19, 0.19].forEach(function(zz){
+      B.box(r*2+0.1, 0.04, 0.04, 0, by+0.56, zz, MC.metal);
+      for(var x=-r+0.15; x<=r-0.15; x+=0.48) B.box(0.035,0.46,0.035, x, by+0.33, zz, MC.metal);
+    });
+    B.box(0.26,0.3,0.26, 1.2, by+0.2, 0, MC.steelD);
+    B.torus(r-0.12, 0.05, 30, 0, 0.14+h+0.03, 0, MC.teal);
+  };
+
+  /* 4) 여과기 — 압력식 여과기 3기 + 상부 헤더 배관 + 역세척 펌프·제어 패널 */
+  M3_BUILDERS.FILT=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(3.3, 0.14, 2.5, 0, 0.07, -0.25, MC.conc);
+    [-1.05, 0, 1.05].forEach(function(x){
+      B.cyl(0.5, 0.5, 1.72, 18, x, 0.14+0.86, -0.55, MC.tank);
+      B.dome(0.5, x, 0.14+1.72, -0.55, MC.tankL, 0.5);
+      B.cyl(0.56, 0.56, 0.1, 18, x, 0.2, -0.55, MC.steelD);
+      B.cyl(0.55, 0.55, 0.07, 18, x, 1.12, -0.55, MC.teal);
+      B.cyl(0.55, 0.55, 0.07, 18, x, 1.62, -0.55, MC.tealD);
+      B.cyl(0.09, 0.09, 0.24, 8, x, 0.14+1.72+0.32, -0.55, MC.metal);
+    });
+    B.cyl(0.11, 0.11, 2.7, 12, 0, 2.26, -0.55, MC.pipe, 0, Math.PI/2);
+    B.box(1.5, 0.16, 0.72, -0.65, 0.2, 0.95, MC.steelD);
+    B.cyl(0.22, 0.22, 0.5, 12, -1.0, 0.46, 0.95, MC.steelL, 0, Math.PI/2);
+    B.cyl(0.3, 0.3, 0.18, 14, -0.4, 0.44, 0.95, MC.tealD, 0, Math.PI/2);
+    B.cyl(0.085, 0.085, 0.62, 8, 0.28, 0.4, 0.95, MC.pipe, 0, Math.PI/2);
+    B.cyl(0.085, 0.085, 0.95, 8, 0.55, 0.75, 0.95, MC.pipe);
+    B.box(0.55, 0.78, 0.26, 1.3, 0.53, 0.95, MC.steel);
+    B.box(0.38, 0.22, 0.03, 1.3, 0.68, 1.09, MC.glass);
+    B.box(0.1, 0.1, 0.03, 1.3, 0.4, 1.09, MC.teal);
+    B.box(3.0, 0.07, 0.5, 0, 0.17, 1.55, MC.steelD);
+  };
+
+  /* 5) 탈수기 — 벨트프레스 하우징·호퍼·경사 컨베이어·케이크 호퍼·폴리머 용해조 */
+  M3_BUILDERS.DEW=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(3.3, 0.14, 3.4, 0, 0.07, 0.1, MC.conc);
+    B.box(2.0, 1.25, 1.15, -0.45, 0.14+0.625, -1.0, MC.steel);
+    B.box(2.06, 0.12, 1.2, -0.45, 1.45, -1.0, MC.steelL);
+    B.box(1.5, 0.2, 0.05, -0.45, 1.02, -0.41, MC.glass);
+    B.box(1.7, 0.05, 0.05, -0.45, 0.52, -0.41, MC.teal);
+    B.add(new THREE.CylinderGeometry(0.82,0.26,0.78,4), -0.45, 1.86, -1.0, MC.steelL, 0, Math.PI/4, 0);
+    B.box(0.62,0.1,0.62, -0.45, 2.29, -1.0, MC.tealD);
+    B.box(0.46, 0.1, 2.2, 0.6, 0.58, 0.55, MC.steelD, -0.5, 0, 0);
+    B.box(0.06, 0.14, 2.2, 0.36, 0.67, 0.55, MC.metalD, -0.5, 0, 0);
+    B.box(0.06, 0.14, 2.2, 0.84, 0.67, 0.55, MC.metalD, -0.5, 0, 0);
+    B.box(0.24, 0.24, 0.24, 0.6, 1.2, 1.45, MC.tealD, -0.5, 0, 0);
+    B.box(0.9, 0.62, 0.7, 0.6, 0.45, 1.55, MC.steel);
+    B.box(0.98, 0.08, 0.78, 0.6, 0.8, 1.55, MC.steelL);
+    B.box(0.07, 0.62, 0.07, 0.6, 0.45, 0.2, MC.metalD);
+    B.cyl(0.38, 0.38, 1.1, 16, -1.5, 0.14+0.55, 0.85, MC.steelL);
+    B.dome(0.38, -1.5, 1.24, 0.85, MC.steelL, 0.4);
+    B.cyl(0.08, 0.08, 0.3, 8, -1.5, 1.5, 0.85, MC.metal);
+    B.box(0.6, 1.0, 0.3, 1.35, 0.14+0.5, -1.35, MC.steel);
+    B.box(0.4, 0.28, 0.03, 1.35, 1.05, -1.19, MC.glass);
+  };
+
+  /* 6) 방류펌프(재이용) — 원심 펌프 2기·토출 헤더·재이용수 탱크·제어반 */
+  M3_BUILDERS.PUMP=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(3.3, 0.14, 2.3, 0, 0.07, 0.55, MC.conc);
+    [-0.75, 0.25].forEach(function(x){
+      B.box(0.95, 0.15, 0.62, x, 0.21, 1.25, MC.steelD);
+      B.cyl(0.24, 0.24, 0.52, 12, x-0.3, 0.47, 1.25, MC.steelL, 0, Math.PI/2);
+      B.cyl(0.31, 0.31, 0.2, 14, x+0.18, 0.45, 1.25, MC.tealD, 0, Math.PI/2);
+      B.cyl(0.09, 0.09, 0.82, 8, x+0.18, 0.86, 1.25, MC.pipe);
+      B.cyl(0.07, 0.07, 0.5, 8, x-0.62, 0.5, 1.25, MC.pipe, 0, Math.PI/2);
+    });
+    B.cyl(0.13, 0.13, 3.1, 12, 0, 1.34, 0.0, MC.pipe, 0, Math.PI/2);
+    B.cyl(0.09, 0.09, 1.3, 8, 0.18, 1.0, 0.62, MC.pipe, Math.PI/2, 0);
+    [-1.35, 0, 1.35].forEach(function(x){ B.box(0.07, 1.28, 0.07, x, 0.7, 0.0, MC.metalD); });
+    B.cyl(0.55, 0.55, 1.5, 18, -1.15, 0.14+0.75, -1.05, MC.tank);
+    B.dome(0.55, -1.15, 1.64, -1.05, MC.tankL, 0.5);
+    B.cyl(0.6, 0.6, 0.08, 18, -1.15, 0.2, -1.05, MC.steelD);
+    B.box(0.06, 1.1, 0.05, -1.15+0.58, 0.9, -1.05, MC.glass);
+    B.box(0.72, 1.15, 0.34, 1.15, 0.14+0.58, -1.0, MC.steel);
+    B.box(0.5, 0.3, 0.03, 1.15, 0.95, -0.82, MC.glass);
+    B.box(0.14,0.14,0.03, 0.95, 1.25, -0.82, MC.teal);
+  };
+
+  /* 7) 폐수 약품탱크 — 방유제 다이크 + 케미컬 탱크 4기 + 상부 캣워크·레일·사다리 */
+  M3_BUILDERS.TANKS=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(3.2, 0.1, 4.0, 0, 0.05, 0, MC.conc);
+    B.box(3.2, 0.3, 0.1, 0, 0.15, -1.95, MC.conc2);
+    B.box(3.2, 0.3, 0.1, 0, 0.15,  1.95, MC.conc2);
+    B.box(0.1, 0.3, 4.0, -1.55, 0.15, 0, MC.conc2);
+    B.box(0.1, 0.3, 4.0,  1.55, 0.15, 0, MC.conc2);
+    var cols=[MC.amber, MC.blue, MC.orange, MC.metalD], k=0;
+    [-0.72, 0.72].forEach(function(x){
+      [-0.78, 0.78].forEach(function(z){
+        var col=cols[k++];
+        B.cyl(0.56, 0.56, 2.2, 18, x, 0.1+1.1, z, col);
+        B.dome(0.56, x, 2.3, z, col, 0.45);
+        B.cyl(0.62, 0.62, 0.08, 18, x, 0.16, z, MC.steelD);
+        B.cyl(0.6, 0.6, 0.06, 18, x, 1.55, z, MC.steelD);
+        B.cyl(0.11, 0.11, 0.2, 8, x, 2.3+0.33, z, MC.metal);
+        B.box(0.06, 1.5, 0.05, x+0.6, 1.1, z, MC.glass);
+        B.box(0.1, 1.0, 0.06, x+0.6, 1.0, z, col);
+      });
+    });
+    B.box(3.1, 0.07, 0.4, 0, 2.06, 0, MC.steel);
+    [-0.2, 0.2].forEach(function(zz2){
+      B.box(3.1, 0.04, 0.04, 0, 2.58, zz2, MC.metal);
+      for(var x2=-1.35; x2<=1.35; x2+=0.45) B.box(0.035, 0.5, 0.035, x2, 2.32, zz2, MC.metal);
+    });
+    m3Ladder(B, -1.25, 1.55, 0.1, 2.06);
+    B.box(0.42, 0.14, 0.42, 1.15, 0.15, 1.68, MC.steelD);
+    B.cyl(0.08, 0.08, 1.2, 8, 1.4, 0.9, -1.78, MC.pipe);
+  };
+
+  /* 8) 화학물질 저장소 — 캐비닛형 창고 + 경고 띠·GHS 표지 + 드럼 랙 + 배기 스택 */
+  M3_BUILDERS.CHEM=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(2.4, 0.1, 4.0, 0, 0.05, 0, MC.conc);
+    B.box(1.9, 2.0, 2.1, 0, 0.1+1.0, -0.9, MC.steel);
+    B.box(2.06, 0.12, 2.26, 0, 2.16, -0.9, MC.steelL);
+    B.box(1.95, 0.14, 2.15, 0, 1.74, -0.9, MC.amber);
+    B.box(0.8, 1.05, 0.05, -0.45, 0.95, 0.2, MC.glass);
+    B.box(0.8, 1.05, 0.05,  0.45, 0.95, 0.2, MC.glass);
+    B.box(0.05, 1.05, 0.06, 0, 0.95, 0.21, MC.metalD);
+    B.box(0.3, 0.3, 0.04, 0.62, 1.9, 0.2, MC.red);
+    B.box(0.3, 0.3, 0.04, 0.62, 1.52, 0.2, MC.amber);
+    B.cyl(0.13, 0.13, 0.55, 10, 0.6, 2.45, -1.5, MC.metal);
+    B.cyl(0.19, 0.19, 0.08, 10, 0.6, 2.75, -1.5, MC.steelD);
+    B.box(1.9, 0.1, 0.86, 0, 0.15, 1.25, MC.steelD);
+    [-0.55, 0, 0.55].forEach(function(x, i){
+      B.cyl(0.24, 0.24, 0.82, 14, x, 0.2+0.41, 1.25, i===1?MC.orange:(i===0?MC.blue:MC.amber));
+      B.cyl(0.26, 0.26, 0.05, 14, x, 0.65, 1.25, MC.steelD);
+      B.cyl(0.07, 0.07, 0.08, 8, x, 1.06, 1.25, MC.metalD);
+    });
+    [-0.88, 0.88].forEach(function(x){ B.box(0.06, 1.05, 0.06, x, 0.62, 0.88, MC.metalD); B.box(0.06, 1.05, 0.06, x, 0.62, 1.62, MC.metalD); });
+    B.box(1.8, 0.05, 0.05, 0, 1.12, 0.88, MC.amber);
+    B.box(1.8, 0.05, 0.05, 0, 1.12, 1.62, MC.amber);
+  };
+
+  /* 9) 대기방지시설 — 흡착탑 2기 + 배기 스택 + 백필터 + 덕트 라인 + 송풍기 */
+  M3_BUILDERS.AIR=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(3.3, 0.14, 3.5, 0, 0.07, 0, MC.conc);
+    [-1.12, -0.1].forEach(function(x){
+      B.cyl(0.55, 0.55, 2.3, 18, x, 0.14+1.15, -1.05, MC.tank);
+      B.dome(0.55, x, 2.44, -1.05, MC.tankL, 0.45);
+      B.cyl(0.61, 0.61, 0.09, 18, x, 0.2, -1.05, MC.steelD);
+      B.cyl(0.6, 0.6, 0.07, 18, x, 1.35, -1.05, MC.teal);
+      B.cyl(0.6, 0.6, 0.07, 18, x, 2.05, -1.05, MC.tealD);
+    });
+    B.cyl(0.24, 0.27, 3.85, 14, 1.18, 0.14+1.925, -1.2, MC.metalD);
+    B.cyl(0.3, 0.3, 0.08, 14, 1.18, 2.55, -1.2, MC.teal);
+    B.cyl(0.3, 0.3, 0.08, 14, 1.18, 3.2, -1.2, MC.teal);
+    B.cyl(0.32, 0.2, 0.14, 14, 1.18, 4.06, -1.2, MC.steelD);
+    B.box(1.7, 1.25, 1.05, -0.7, 0.14+0.625, 0.72, MC.steel);
+    B.box(1.78, 0.1, 1.1, -0.7, 1.36, 0.72, MC.steelL);
+    B.box(1.3, 0.68, 0.05, -0.7, 0.82, 1.26, MC.glass);
+    B.box(1.42, 0.06, 0.05, -0.7, 1.16, 1.26, MC.amber);
+    B.cyl(0.19, 0.19, 2.1, 12, 0.28, 1.8, 0.72, MC.pipe, 0, Math.PI/2);
+    B.cyl(0.19, 0.19, 1.95, 12, 1.18, 1.8, -0.25, MC.pipe, Math.PI/2, 0);
+    B.cyl(0.16, 0.16, 1.05, 12, -0.6, 2.48, -1.05, MC.pipe, 0, Math.PI/2);
+    B.box(0.85, 0.16, 0.62, 1.0, 0.2, 1.35, MC.steelD);
+    B.cyl(0.38, 0.38, 0.46, 16, 1.0, 0.58, 1.35, MC.steelL, 0, Math.PI/2);
+    B.cyl(0.2, 0.2, 0.3, 10, 1.44, 0.58, 1.35, MC.steelD, 0, Math.PI/2);
+  };
+
+  /* 10) 가스저장소 — 가스캐비닛 2기 + 실린더 번들 랙 + 안전 펜스 + 감지기 */
+  M3_BUILDERS.GASCAB=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(3.3, 0.14, 3.5, 0, 0.07, 0, MC.conc);
+    [-0.82, 0.82].forEach(function(x){
+      B.box(1.32, 1.95, 0.85, x, 0.14+0.975, -1.2, MC.steel);
+      B.box(1.38, 0.1, 0.9, x, 2.16, -1.2, MC.steelL);
+      B.box(1.04, 1.15, 0.05, x, 1.32, -0.76, MC.glass);
+      B.box(0.15, 0.15, 0.05, x-0.36, 1.94, -0.76, MC.red);
+      B.box(0.15, 0.15, 0.05, x,      1.94, -0.76, MC.amber);
+      B.box(0.15, 0.15, 0.05, x+0.36, 1.94, -0.76, MC.teal);
+      B.box(1.1, 0.07, 0.05, x, 0.52, -0.76, MC.amber);
+      B.cyl(0.09, 0.09, 0.45, 8, x, 2.42, -1.2, MC.metalD);
+    });
+    for(var r=0; r<2; r++) for(var c=0; c<4; c++){
+      var bx=-1.05+c*0.7, bz=0.35+r*0.72;
+      B.cyl(0.17, 0.17, 1.45, 10, bx, 0.14+0.725, bz, MC.amber);
+      B.dome(0.17, bx, 1.59, bz, MC.amber, 0.5);
+      B.cyl(0.07, 0.07, 0.18, 6, bx, 1.78, bz, MC.metal);
+    }
+    [-1.35, 1.35].forEach(function(x){ B.box(0.07, 1.85, 0.07, x, 1.06, 0.05, MC.steelD); B.box(0.07, 1.85, 0.07, x, 1.06, 1.48, MC.steelD); });
+    B.box(2.77, 0.07, 0.07, 0, 1.95, 0.05, MC.steelD);
+    B.box(2.77, 0.07, 0.07, 0, 1.95, 1.48, MC.steelD);
+    B.box(0.07, 0.07, 1.5, -1.35, 1.95, 0.77, MC.steelD);
+    B.box(0.07, 0.07, 1.5, 1.35, 1.95, 0.77, MC.steelD);
+    for(var fx=-1.68; fx<=1.69; fx+=0.56) B.box(0.05, 1.15, 0.05, fx, 0.14+0.575, 1.86, MC.amber);
+    B.box(3.4, 0.05, 0.05, 0, 0.14+1.12, 1.86, MC.amber);
+    B.box(3.4, 0.04, 0.04, 0, 0.14+0.62, 1.86, MC.amber);
+    B.box(0.05, 1.7, 0.05, 1.55, 0.99, -1.7, MC.metalD);
+    B.box(0.2, 0.24, 0.12, 1.55, 1.88, -1.7, MC.teal);
+  };
+
+  /* 11) LN2탱크 — 대형 수직 초저온 탱크 + 상부 배관 + 기화기 핀 어레이 + 사다리 */
+  M3_BUILDERS.LN2=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(3.3, 0.14, 3.5, 0, 0.07, 0, MC.conc);
+    B.cyl(1.08, 1.08, 3.2, 24, -0.4, 0.14+1.6, -0.35, MC.silver);
+    B.dome(1.08, -0.4, 3.34, -0.35, MC.silver, 0.5);
+    B.cyl(1.16, 1.16, 0.14, 24, -0.4, 0.21, -0.35, MC.steelD);
+    B.cyl(1.11, 1.11, 0.08, 24, -0.4, 1.5, -0.35, MC.steelD);
+    B.cyl(1.11, 1.11, 0.08, 24, -0.4, 2.5, -0.35, MC.steelD);
+    B.cyl(0.09, 0.09, 0.8, 8, -0.4, 3.34+0.4, -0.35, MC.pipe);
+    B.cyl(0.09, 0.09, 1.85, 8, 0.5, 4.0, -0.35, MC.pipe, 0, Math.PI/2);
+    for(var i=0;i<5;i++) B.box(0.07, 1.6, 0.85, 0.42+i*0.18, 0.14+0.8, 1.32, MC.tealD);
+    B.box(1.0, 0.1, 0.95, 0.78, 0.19, 1.32, MC.steelD);
+    B.box(1.0, 0.07, 0.07, 0.78, 1.78, 1.32, MC.metalD);
+    B.cyl(0.07, 0.07, 1.85, 8, 1.35, 3.07, -0.35, MC.pipe);
+    B.cyl(0.07, 0.07, 1.3, 8, 1.35, 2.1, 0.5, MC.pipe, Math.PI/2, 0);
+    m3Ladder(B, -1.55, 0.25, 0.14, 3.4);
+    B.box(0.6, 0.9, 0.28, 1.45, 0.59, -1.45, MC.steel);
+    B.box(0.4, 0.24, 0.03, 1.45, 0.75, -1.3, MC.glass);
+  };
+
+  /* 12) 스크러버·진공펌프 — 세정탑 2기 + 상단 덕트 + 진공펌프 skid + 순환펌프 + 약액탱크 + 송풍기 */
+  M3_BUILDERS.SCRUB=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(3.3, 0.14, 3.5, 0, 0.07, 0, MC.conc);
+    [-0.98, 0.32].forEach(function(x){
+      B.cyl(0.52, 0.52, 4.0, 20, x, 0.14+2.0, -0.9, MC.tank);
+      B.dome(0.52, x, 4.14, -0.9, MC.tankL, 0.45);
+      B.cyl(0.58, 0.58, 0.1, 20, x, 0.22, -0.9, MC.steelD);
+      B.cyl(0.56, 0.56, 0.07, 20, x, 1.35, -0.9, MC.teal);
+      B.cyl(0.56, 0.56, 0.07, 20, x, 2.45, -0.9, MC.teal);
+      B.cyl(0.56, 0.56, 0.07, 20, x, 3.55, -0.9, MC.teal);
+      B.cyl(0.17, 0.17, 0.55, 10, x, 4.6, -0.9, MC.metalD);
+    });
+    B.cyl(0.17, 0.17, 1.3, 12, -0.33, 4.72, -0.9, MC.pipe, 0, Math.PI/2);
+    B.box(1.3, 0.16, 0.75, -0.85, 0.2, 0.95, MC.steelD);
+    B.cyl(0.28, 0.28, 0.62, 14, -1.3, 0.52, 0.95, MC.steelL, 0, Math.PI/2);
+    B.cyl(0.34, 0.34, 0.26, 14, -0.68, 0.5, 0.95, MC.tealD, 0, Math.PI/2);
+    B.cyl(0.09, 0.09, 0.7, 8, -0.22, 0.88, 0.95, MC.pipe);
+    B.cyl(0.09, 0.09, 0.5, 8, -0.9, 1.55, -0.2, MC.pipe, Math.PI/2, 0);
+    [-0.15, 0.3].forEach(function(x){
+      B.cyl(0.2, 0.2, 0.72, 12, x, 0.14+0.36, 1.5, MC.steelL);
+      B.cyl(0.26, 0.26, 0.06, 12, x, 0.55, 1.5, MC.steelD);
+    });
+    B.cyl(0.4, 0.4, 1.15, 16, 1.25, 0.14+0.575, 0.65, MC.steelL);
+    B.dome(0.4, 1.25, 1.3, 0.65, MC.steelL, 0.4);
+    B.cyl(0.09, 0.09, 0.24, 8, 1.25, 1.5, 0.65, MC.metal);
+    B.box(0.8, 0.16, 0.6, 1.15, 0.2, 1.5, MC.steelD);
+    B.cyl(0.36, 0.36, 0.45, 16, 1.15, 0.58, 1.5, MC.steelL, 0, Math.PI/2);
+    B.cyl(0.2, 0.2, 0.3, 10, 1.6, 0.58, 1.5, MC.steelD, 0, Math.PI/2);
+  };
+
+  /* 13) 유틸리티 — 콤프레셔·칠러·에어리시버·배관 헤더 랙·제어반 */
+  M3_BUILDERS.UTIL=function(B, WT, W, D, ac){
+    m3Ac(B, W, D, ac);
+    B.box(3.3, 0.14, 3.4, 0, 0.07, 0, MC.conc);
+    B.box(1.55, 1.15, 0.95, -0.85, 0.14+0.575, -1.1, MC.steel);
+    for(var i=0;i<4;i++) B.box(1.3, 0.05, 0.04, -0.85, 0.42+i*0.15, -0.61, MC.steelD);
+    B.box(0.42, 0.26, 0.03, -0.4, 1.05, -0.61, MC.glass);
+    B.cyl(0.1, 0.1, 0.35, 8, -1.25, 1.4, -1.1, MC.metalD);
+    B.box(1.35, 1.2, 1.0, 0.95, 0.14+0.6, -1.1, MC.steel);
+    B.box(1.42, 0.1, 1.06, 0.95, 1.36, -1.1, MC.steelL);
+    [0.72, 1.18].forEach(function(x){ B.cyl(0.17, 0.17, 0.05, 14, x, 1.43, -1.1, MC.metalD); });
+    B.box(1.05, 0.48, 0.04, 0.95, 0.82, -0.58, MC.glass);
+    B.cyl(0.46, 0.46, 1.7, 18, -1.15, 0.14+0.85, 0.65, MC.tank);
+    B.dome(0.46, -1.15, 1.82, 0.65, MC.tankL, 0.5);
+    B.cyl(0.5, 0.5, 0.07, 18, -1.15, 0.2, 0.65, MC.steelD);
+    B.cyl(0.07, 0.07, 0.45, 8, -1.15, 2.06, 0.65, MC.pipe);
+    [-0.15, 0.52].forEach(function(zz){ B.cyl(0.09, 0.09, 2.1, 10, 0.6, 1.28, zz, MC.pipe, 0, Math.PI/2); });
+    [-0.4, 0.6, 1.6].forEach(function(x){ B.box(0.05, 1.22, 0.05, x, 0.71, 0.2, MC.metalD); B.box(0.05, 0.04, 0.85, x, 1.32, 0.2, MC.metalD); });
+    B.box(2.15, 0.05, 0.05, 0.6, 1.32, 0.2, MC.metalD);
+    B.cyl(0.07, 0.07, 0.8, 8, 1.45, 0.7, 0.2, MC.teal);
+    B.box(0.52, 1.05, 0.3, -0.5, 0.14+0.52, 1.45, MC.steel);
+    B.box(0.36, 0.26, 0.03, -0.5, 0.95, 1.61, MC.glass);
+    B.box(0.1, 0.1, 0.03, -0.62, 0.62, 1.61, MC.teal);
+  };
+
+  /* ---------- 사업장 환경: 지면·부지 패드·순환 도로·차선·그리드·경계선 ---------- */
+  function m3BuildSite(scene){
+    var S=new M3B();
+    var padX=-0.9, padZ=4.2, padW=35.6, padD=24.2;
+    S.box(padW,0.3,padD, padX,-0.15,padZ, 0x0c1c18);
+    S.box(padW-0.5,0.04,padD-0.5, padX,0.0,padZ, 0x102520);
+    var rw=2.2;
+    S.box(padW+rw*2,0.05,rw, padX,-0.035,padZ-padD/2-rw/2, 0x152823);
+    S.box(padW+rw*2,0.05,rw, padX,-0.035,padZ+padD/2+rw/2, 0x152823);
+    S.box(rw,0.05,padD, padX-padW/2-rw/2,-0.035,padZ, 0x152823);
+    S.box(rw,0.05,padD, padX+padW/2+rw/2,-0.035,padZ, 0x152823);
+    for(var x=padX-padW/2+0.6; x<=padX+padW/2; x+=2.2){
+      S.box(0.9,0.04,0.09, x, -0.006, padZ-padD/2-rw/2, 0x2c6f5f);
+      S.box(0.9,0.04,0.09, x, -0.006, padZ+padD/2+rw/2, 0x2c6f5f);
+    }
+    for(var zz=padZ-padD/2+0.6; zz<=padZ+padD/2; zz+=2.2){
+      S.box(0.09,0.04,0.9, padX-padW/2-rw/2, -0.006, zz, 0x2c6f5f);
+      S.box(0.09,0.04,0.9, padX+padW/2+rw/2, -0.006, zz, 0x2c6f5f);
+    }
+    /* 설비 앞줄↔뒷줄 사이 통로 스트립 */
+    S.box(padW-2.0,0.03,0.55, padX, 0.03, 0.75, 0x16302a);
+    /* 구역 사이 안전 통로 점선 */
+    for(var x2=padX-padW/2+1.2; x2<=padX+padW/2; x2+=1.8) S.box(0.6,0.02,0.07, x2, 0.052, 0.75, 0x2f8f7c);
+    var g=S.build();
+    var mesh=new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.95, metalness:0.04 }));
+    mesh.receiveShadow=true; scene.add(mesh); M3.site=mesh;
+    try{
+      var ground=new THREE.Mesh(new THREE.PlaneGeometry(150,120), new THREE.MeshStandardMaterial({ color:0x04120f, roughness:1, metalness:0 }));
+      ground.rotation.x=-Math.PI/2; ground.position.set(0,-0.06,4); ground.receiveShadow=true; scene.add(ground);
+    }catch(eG){}
+    try{
+      var grid=new THREE.GridHelper(96,48,0x1f5a4d,0x0f332b); grid.position.set(0,-0.02,4);
+      grid.material.transparent=true; grid.material.opacity=0.5; scene.add(grid);
+    }catch(eGr){}
+    try{
+      var bx0=padX-padW/2-rw, bx1=padX+padW/2+rw, bz0=padZ-padD/2-rw, bz1=padZ+padD/2+rw;
+      var pts=[[bx0,0.06,bz0],[bx1,0.06,bz0],[bx1,0.06,bz1],[bx0,0.06,bz1],[bx0,0.06,bz0]].map(function(p){ return new THREE.Vector3(p[0],p[1],p[2]); });
+      var bl=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:0x2fbf9a, transparent:true, opacity:0.75 }));
+      scene.add(bl);
+    }catch(eB){}
+  }
+
+  /* ---------- 13개 구역 입체 설비 메시(구역당 1 메시 + 외곽선) + 수면 메시 ---------- */
+  function m3BuildEquip(scene, amap){
+    M3.equip=[]; M3.water=[]; M3.edgeLines=[];
+    var mat, wmat, emat;
+    try{ mat=new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.58, metalness:0.3 }); }catch(e0){ return; }
+    wmat=new THREE.MeshStandardMaterial({ vertexColors:true, roughness:0.16, metalness:0.05, transparent:true, opacity:0.86, emissive:0x0a3a32, emissiveIntensity:0.5 });
+    emat=new THREE.LineBasicMaterial({ color:0xa9e8d8, transparent:true, opacity:0.4 });
+    HEAT_ZONES.forEach(function(z){
+      var e=amap[z.id]||{ n:0, lv:0, idx:0 };
+      var lvcol=e.n?LVC[e.lv]:DIM;
+      var ac=new THREE.Color(lvcol).getHex();
+      var W=z.w-0.45, D=z.d-0.45;
+      var B=new M3B(), WT=new M3B();
+      var fn=M3_BUILDERS[z.id];
+      if(fn){ try{ fn(B, WT, W, D, ac); }catch(e1){} }
+      if(!B.p.length) return;
+      var geo=B.build(); geo.translate(z.x, 0.30, z.z);
+      var mesh=new THREE.Mesh(geo, mat);
+      mesh.userData.zoneId=z.id; mesh.castShadow=true; mesh.receiveShadow=true;
+      scene.add(mesh); M3.equip.push(mesh);
+      try{
+        var eg=new THREE.EdgesGeometry(geo, 32);
+        var ln=new THREE.LineSegments(eg, emat);
+        scene.add(ln); M3.edgeLines.push(ln);
+      }catch(e2){}
+      if(WT.p.length){
+        var wg=WT.build(); wg.translate(z.x, 0.30, z.z);
+        var wm=new THREE.Mesh(wg, wmat); scene.add(wm); M3.water.push(wm);
+      }
+    });
+  }
 
   function m3LoadThree(cb){
     if(typeof THREE!=='undefined' && THREE.WebGLRenderer){ cb(); return; }
@@ -18760,7 +19257,8 @@ if(typeof document!=='undefined'){
     if(M3.raf) try{ cancelAnimationFrame(M3.raf); }catch(e){}
     M3.raf=0;
     try{ if(M3.r){ M3.r.dispose(); } }catch(e2){}
-    M3.r=null; M3.scene=null; M3.cam=null; M3.canvas=null; M3.pins=null; M3.pinIds=[]; M3.slabs=[]; M3.zoneMats={}; M3.labels=[]; M3.ring=null; M3.drag=null; M3.ptrs=new Map();
+    M3.r=null; M3.scene=null; M3.cam=null; M3.canvas=null; M3.pins=null; M3.pinIds=[]; M3.pinPos={}; M3.slabs=[]; M3.zoneMats={}; M3.labels=[]; M3.ring=null; M3.drag=null; M3.ptrs=new Map();
+    M3.equip=[]; M3.water=[]; M3.edgeLines=[]; M3.site=null; M3.fitD=0;
   }
   function m3LabelSprite(text, sub, color){
     try{
@@ -18773,63 +19271,85 @@ if(typeof document!=='undefined'){
       g.fillStyle=color; g.font='600 24px Pretendard, sans-serif'; g.fillText(sub, 256, 94);
       var tex=new THREE.CanvasTexture(c); tex.needsUpdate=true;
       var mat=new THREE.SpriteMaterial({ map:tex, transparent:true, depthTest:false, depthWrite:false });
-      var sp=new THREE.Sprite(mat); sp.scale.set(4.3, 1.08, 1); sp.renderOrder=20;
+      var sp=new THREE.Sprite(mat); sp.scale.set(4.9, 1.23, 1); sp.renderOrder=20;
       return sp;
     }catch(e){ return null; }
   }
   function roundRect(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
 
+  function m3OnView(){ return typeof S!=='undefined' && (S.view==='control' || S.view==='dashboard'); }
   function m3Init(){
     var stage=document.getElementById('hmiStage'), canvas=document.getElementById('hmiCanvas');
-    if(!stage || !canvas || S.view!=='control') return;
+    if(!stage || !canvas || !m3OnView()) return;
     if(M3.r && M3.canvas===canvas) return;
     m3Dispose();
     m3LoadThree(m3Start);
   }
+  function m3Home(){
+    var asp=1.6; try{ if(M3.cam && M3.cam.aspect) asp=M3.cam.aspect; }catch(e){}
+    var m=Math.max(1, 1.32/asp);
+    return { yaw:0.66, pitch:0.72, dist:44*m, x:0, y:1.4, z:3.6 };
+  }
+  function m3ApplyHome(){ var hh=m3Home(); M3.yaw=hh.yaw; M3.pitch=hh.pitch; M3.dist=hh.dist; M3.target={x:hh.x,y:hh.y,z:hh.z}; M3.fitD=hh.dist; }
   function m3Start(){
-    if(S.view!=='control') return;
+    if(!m3OnView()) return;
     var stage=document.getElementById('hmiStage'), canvas=document.getElementById('hmiCanvas');
     if(!stage || !canvas) return;
     if(typeof THREE==='undefined' || !THREE.WebGLRenderer){ m3Fallback(); return; }
     var renderer;
-    try{ renderer=new THREE.WebGLRenderer({ canvas:canvas, antialias:true, alpha:true, powerPreference:'high-performance' }); }
+    try{ renderer=new THREE.WebGLRenderer({ canvas:canvas, antialias:true, alpha:false, powerPreference:'high-performance' }); }
     catch(e){ M3.unavailable=true; m3Fallback(); return; }
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+    try{ if(THREE.SRGBColorSpace) renderer.outputColorSpace=THREE.SRGBColorSpace; }catch(e1){}
+    try{ if(THREE.ACESFilmicToneMapping){ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.08; } }catch(e2){}
     var scene=new THREE.Scene();
-    var cam=new THREE.PerspectiveCamera(42, 16/9, 0.1, 500);
-    M3.r=renderer; M3.scene=scene; M3.cam=cam; M3.canvas=canvas; M3.tt=0; M3.last=0;
-    M3.yaw=0.64; M3.pitch=0.78; M3.dist=44; M3.target={x:0,y:1.0,z:3.8};
+    scene.background=new THREE.Color(0x04120f);
+    try{ scene.fog=new THREE.Fog(0x04120f, 80, 170); }catch(e3){}
+    var sw=Math.max(80, stage.clientWidth||440), sh=Math.max(80, stage.clientHeight||470);
+    var cam=new THREE.PerspectiveCamera(42, sw/sh, 0.1, 520);
+    M3.r=renderer; M3.scene=scene; M3.cam=cam; M3.canvas=canvas; M3.tt=0; M3.last=0; M3.unavailable=false;
+    try{ renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false; }catch(e4){}
 
-    /* 바닥 사업장 슬래브 + 그리드 */
-    var ground=new THREE.Mesh(new THREE.BoxGeometry(43, 0.35, 31), new THREE.MeshBasicMaterial({ color:0x0a201c }));
-    ground.position.set(0, -0.18, 3.6); scene.add(ground);
-    var ge=new THREE.LineSegments(new THREE.EdgesGeometry(ground.geometry), new THREE.LineBasicMaterial({ color:0x1f5f52 }));
-    ge.position.copy(ground.position); scene.add(ge);
+    /* 조명 — 키 라이트(그림자) + 하늘/바닥 헤미스피어 + 림 필 + 은은한 틸 포인트 */
+    scene.add(new THREE.HemisphereLight(0xa8e6d6, 0x06140f, 1.0));
+    var key=new THREE.DirectionalLight(0xeafff7, 2.25); key.position.set(18, 34, 20);
     try{
-      var grid=new THREE.GridHelper(42, 14, 0x1d5a4d, 0x123128); grid.position.set(0, 0.01, 3.6);
-      grid.material.transparent=true; grid.material.opacity=0.55; scene.add(grid);
-    }catch(eG){}
+      key.castShadow=true; key.shadow.mapSize.width=1024; key.shadow.mapSize.height=1024;
+      key.shadow.camera.left=-26; key.shadow.camera.right=26; key.shadow.camera.top=22; key.shadow.camera.bottom=-22;
+      key.shadow.camera.near=2; key.shadow.camera.far=110; key.shadow.bias=-0.0008; key.shadow.normalBias=0.03;
+    }catch(e5){}
+    scene.add(key); scene.add(key.target); try{ key.target.position.set(0,0,3.6); }catch(e5b){}
+    var rim=new THREE.DirectionalLight(0x7fdcff, 0.55); rim.position.set(-22, 14, -16); scene.add(rim);
+    try{ var warm=new THREE.PointLight(0x34d399, 60, 60, 2); warm.position.set(-2, 12, 7); scene.add(warm); }catch(e5c){}
 
-    /* 구역 슬래브 13개 (색 = 전체 데이터 기준 구역 위험등급) */
+    m3ApplyHome();
+
+    /* 사업장 환경 + 구역별 입체 설비 */
+    m3BuildSite(scene);
     var aggAll=zoneAgg(HAZ().filter(function(h){ return zoneOfH(h)!==''; }));
     var amap={}; aggAll.forEach(function(e){ amap[e.z.id]=e; });
+    m3BuildEquip(scene, amap);
+
+    /* 구역 슬래브 13개 (색 = 전체 데이터 기준 구역 위험등급) — 클릭 필터 타깃 */
     HEAT_ZONES.forEach(function(z){
       var e=amap[z.id]||{ n:0, lv:0, idx:0 };
       var col=e.n?LVC[e.lv]:DIM;
-      var mat=new THREE.MeshBasicMaterial({ color:new THREE.Color(col), transparent:true, opacity:0.42, depthWrite:true });
+      var mat=new THREE.MeshBasicMaterial({ color:new THREE.Color(col), transparent:true, opacity:0.34, depthWrite:false });
       var slab=new THREE.Mesh(new THREE.BoxGeometry(z.w-0.35, 0.3, z.d-0.35), mat);
       slab.position.set(z.x, 0.15, z.z); slab.userData.zoneId=z.id;
-      scene.add(slab); M3.slabs.push(slab); M3.zoneMats[z.id]={ mat:mat, base:0.42, lv:e.lv, n:e.n };
-      var ed=new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry), new THREE.LineBasicMaterial({ color:new THREE.Color(col), transparent:true, opacity:0.85 }));
+      scene.add(slab); M3.slabs.push(slab); M3.zoneMats[z.id]={ mat:mat, base:0.34, lv:e.lv, n:e.n };
+      var ed=new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry), new THREE.LineBasicMaterial({ color:new THREE.Color(col), transparent:true, opacity:0.9 }));
       ed.position.copy(slab.position); scene.add(ed);
       var sp=m3LabelSprite(zshort(z.id), (e.n?(LVC_NAME(e.lv)+' · '+e.n+'건 · #'+e.idx):'해당 없음'), col);
-      if(sp){ sp.position.set(z.x, 3.15, z.z); scene.add(sp); M3.labels.push(sp); }
+      if(sp){ sp.position.set(z.x, 0.30 + (M3_ZTOP[z.id]||2.4) + 1.95, z.z); scene.add(sp); M3.labels.push(sp); }
     });
 
-    /* 선택 하이라이트 링 */
+    try{ renderer.shadowMap.needsUpdate=true; }catch(e6){}
+
+    /* 선택 하이라이트 링 (설비 위 핀에 맞춰 표시) */
     try{
-      var ring=new THREE.Mesh(new THREE.RingGeometry(0.42, 0.62, 36), new THREE.MeshBasicMaterial({ color:0x34d399, transparent:true, opacity:0.95, side:THREE.DoubleSide, depthWrite:false }));
-      ring.rotation.x=-Math.PI/2; ring.position.set(0, 0.42, 0); ring.visible=false; scene.add(ring); M3.ring=ring;
+      var ring=new THREE.Mesh(new THREE.RingGeometry(0.34, 0.52, 36), new THREE.MeshBasicMaterial({ color:0x34d399, transparent:true, opacity:0.95, side:THREE.DoubleSide, depthWrite:false, depthTest:false }));
+      ring.rotation.x=-Math.PI/2; ring.position.set(0, 0.42, 0); ring.visible=false; ring.renderOrder=22; scene.add(ring); M3.ring=ring;
     }catch(eR){ M3.ring=null; }
 
     m3BuildPins();
@@ -18846,9 +19366,12 @@ if(typeof document!=='undefined'){
     var z=zdef(zid); if(!z) return null;
     var hx=(heatHashIdx(String(h.id)+'x', 1000)/1000-0.5);
     var hz=(heatHashIdx(String(h.id)+'z', 1000)/1000-0.5);
-    var px=z.x + hx * Math.max(0.6,(z.w-1.4)) + (z.dx||0)*0.5;
+    var hy=(heatHashIdx(String(h.id)+'y', 1000)/1000);
+    var px=z.x + hx * Math.max(0.6,(z.w-1.4));
     var pz=z.z + hz * Math.max(0.6,(z.d-1.4));
-    return { x:px, y:0.72, z:pz };
+    /* 핀은 구역 설비 최고부 위에 떠서 설비에 가리지 않는다 (팁 y = 슬래브 상면 0.30 + 설비 높이 + 여유) */
+    var py=0.30 + (M3_ZTOP[zid]||2.4) + 0.28 + hy*0.5;
+    return { x:px, y:py, z:pz };
   }
   function m3BuildPins(){
     if(!M3.scene) return;
@@ -18863,7 +19386,7 @@ if(typeof document!=='undefined'){
     var valid=0; var mapIdx=[];
     pins.forEach(function(h){
       var zid=zoneOfH(h); var p=m3PinPosition(h, zid); if(!p) return;
-      dummy.position.set(p.x, p.y + 0.55, p.z); dummy.rotation.set(0,0,0); dummy.scale.set(1,1,1); dummy.updateMatrix();
+      dummy.position.set(p.x, p.y + 0.31, p.z); dummy.rotation.set(0,0,0); dummy.scale.set(1,1,1); dummy.updateMatrix();
       inst.setMatrixAt(valid, dummy.matrix);
       col.set(lvColor(risk(h))); inst.setColorAt(valid, col);
       mapIdx[valid]=h.id; M3.pinPos[h.id]=p; valid++;
@@ -18898,7 +19421,13 @@ if(typeof document!=='undefined'){
     var w=st.clientWidth||0, h=st.clientHeight||0;
     if(w<40 || h<40) return;
     M3.r.setSize(w, h, false);
-    if(M3.cam){ M3.cam.aspect=w/h; M3.cam.updateProjectionMatrix(); }
+    if(M3.cam){
+      M3.cam.aspect=w/h; M3.cam.updateProjectionMatrix();
+      var wasFit=Math.abs(M3.dist-(M3.fitD||0))<0.01;
+      var hh=m3Home();
+      M3.fitD=hh.dist;
+      if(wasFit) M3.dist=hh.dist;   /* 사용자가 확대/축소하지 않았으면 화면 비율에 맞춰 자동 피트 */
+    }
   }
   function m3Loop(ts){
     if(!M3.r || !M3.scene || !M3.cam){ M3.raf=0; return; }
@@ -18965,16 +19494,20 @@ if(typeof document!=='undefined'){
       var ph=ray.intersectObject(M3.pins, false);
       if(ph && ph.length && ph[0].instanceId!=null){ var id=M3.pinIds[ph[0].instanceId]; if(id){ ctlSel(id); return; } }
     }
+    if(M3.equip && M3.equip.length){
+      var eh=ray.intersectObjects(M3.equip, false);
+      if(eh && eh.length){ var ez=eh[0].object.userData.zoneId; if(ez){ hmiSetZone(HMI.control.zone===ez?'':ez); return; } }
+    }
     var sh=ray.intersectObjects(M3.slabs, false);
     if(sh && sh.length){ var zid=sh[0].object.userData.zoneId; if(zid){ hmiSetZone(HMI.control.zone===zid?'':zid); return; } }
   }
-  function m3Reset(){ M3.yaw=0.64; M3.pitch=0.78; M3.dist=44; M3.target={x:0,y:1.0,z:3.8}; HMI.control.spin=false; hmiSpinUI(); }
+  function m3Reset(){ m3ApplyHome(); HMI.control.spin=false; hmiSpinUI(); }
   function hmiSpinUI(){ var b=document.getElementById('hmiSpinBtn'); if(b){ b.classList.toggle('on', !!HMI.control.spin); b.setAttribute('aria-pressed', HMI.control.spin?'true':'false'); } }
   function m3Zoom(dir){ if(!M3.r) return; M3.dist=Math.max(14, Math.min(88, M3.dist*(dir>0?0.84:1.19))); }
 
-  function hmiSetZone(z){ HMI.control.zone=z||''; if(S.view==='control') ctlRefresh(); }
-  function hmiSetProc(p){ HMI.control.proc=p||''; if(S.view==='control') ctlRefresh(); }
-  function hmiSetLv(l){ HMI.control.lv=(l==null?'':String(l)); if(S.view==='control') ctlRefresh(); }
+  function hmiSetZone(z){ HMI.control.zone=z||''; if(S.view==='control'||S.view==='dashboard') ctlRefresh(); }
+  function hmiSetProc(p){ HMI.control.proc=p||''; if(S.view==='control'||S.view==='dashboard') ctlRefresh(); }
+  function hmiSetLv(l){ HMI.control.lv=(l==null?'':String(l)); if(S.view==='control'||S.view==='dashboard') ctlRefresh(); }
 
   /* =====================================================================
      2) BowTie 위험 시각화 (bowtie)
@@ -19687,7 +20220,7 @@ if(typeof document!=='undefined'){
     hmiProc:(el)=>hmiSetProc(el.dataset.p||''),
     hmiLv:(el)=>hmiSetLv(el.dataset.l),
     hmiLvGo:(el)=>{ hmiSetLv(el.dataset.l); var det=document.getElementById('hmiDetail'); if(det) det.scrollIntoView({block:'nearest'}); },
-    hmiFocusLv:(el)=>{ HMI.control.lv='2'; HMI.control.zone=''; HMI.control.proc=''; if(S.view==='control') ctlRefresh(); },
+    hmiFocusLv:(el)=>{ HMI.control.lv='2'; HMI.control.zone=''; HMI.control.proc=''; if(S.view==='control'||S.view==='dashboard') ctlRefresh(); },
     hmiSel:(el)=>ctlSel(el.dataset.id||''),
     hmiSpin:()=>{ HMI.control.spin=!HMI.control.spin; hmiSpinUI(); },
     hmiZoom:(el)=>m3Zoom(Number(el.dataset.d)||1),
@@ -19784,19 +20317,51 @@ if(typeof document!=='undefined'){
   /* after-render 훅: render() 끝에서 호출 */
   window.hmiAfterRender = function(){
     if(typeof S==='undefined') return;
-    if(S.view==='control'){
+    if(S.view==='control' || S.view==='dashboard'){
       ctlSyncKpiActive();
       var pc=document.getElementById('hmiPinCount'); if(pc) pc.textContent=ctlPinCountText(ctlList());
       hmiSpinUI();
-      if(!M3.r && !M3.unavailable){ setTimeout(function(){ try{ m3Init(); }catch(e){ console.error(e); } }, 0); }
+      var cv=document.getElementById('hmiCanvas');
+      if(cv){
+        if(M3.unavailable){ m3Fallback(); }
+        else if(!M3.r || M3.canvas!==cv){ setTimeout(function(){ try{ m3Init(); }catch(e){ console.error(e); } }, 0); }
+      }
     } else {
       if(M3.r) m3Dispose();
     }
   };
 
+  /* ===== 통합 대시보드에도 같은 입체 3D 디지털 트윈을 최상단에 — 기존 KPI·차트·검증은 아래에 유지 ===== */
+  var _hmiLegacyDash=(typeof Views!=='undefined' && Views.dashboard) ? Views.dashboard : null;
+  if(_hmiLegacyDash){
+    Views.dashboard=function(){
+      window.__HMI_UNIFIED_3D=true;
+      var legacy='';
+      try{ legacy=_hmiLegacyDash(); }catch(e){ console.error(e); }
+      window.__HMI_UNIFIED_3D=false;
+      var h=ctlHtml();
+      if(legacy){
+        h+='<div class="hmi-dash-more">'
+          +'<div class="hmi-dash-h"><span class="k">DASHBOARD</span><b>통합 대시보드 · 운영 현황</b><span class="hint">핵심 지표 · 차트 · 조치 · 자동 검증</span></div>'
+          +legacy+'</div>';
+      }
+      return h;
+    };
+  }
+  /* PC 상단 「3D 위험성 히트맵」 버튼 — 같은 입체 3D 트윈이 첫 화면에 바로 뜨는 통합 대시보드로 연결 */
+  try{
+    window.openFocus3d=function(){
+      try{ if(typeof S!=='undefined' && S.focus3d && typeof closeFocus3dRaw==='function') closeFocus3dRaw(); }catch(e){}
+      var cv=document.getElementById('hmiCanvas');
+      if(typeof S!=='undefined' && S.view==='dashboard' && cv){ try{ render(); }catch(e){} }
+      else { try{ go('dashboard'); }catch(e){} }
+      try{ window.scrollTo(0,0); }catch(e2){}
+    };
+  }catch(eF){}
+
   /* 실시간 시계 (1초) */
   setInterval(function(){
-    if(typeof S==='undefined' || S.view!=='control') return;
+    if(typeof S==='undefined' || (S.view!=='control' && S.view!=='dashboard')) return;
     try{
       var s=nowStr(); var els=document.querySelectorAll('[data-hmi-clock]'); for(var i=0;i<els.length;i++) els[i].textContent=todayStr()+' '+s.slice(11);
       var big=document.getElementById('hmiClockBig'); if(big) big.textContent=s.slice(11);
@@ -19809,11 +20374,13 @@ if(typeof document!=='undefined'){
     sel:(id)=>ctlSel(id),
     zone:(z)=>hmiSetZone(z),
     lv:(l)=>hmiSetLv(l),
-    metrics:()=>M3.r?{ calls:M3.r.info&&M3.r.info.render?M3.r.info.render.calls:null, tris:M3.r.info&&M3.r.info.render?M3.r.info.render.triangles:null, pins:M3.pinIds.length, is3d:true }:({ is3d:false, pins:0 }),
+    metrics:()=>M3.r?{ calls:M3.r.info&&M3.r.info.render?M3.r.info.render.calls:null, tris:M3.r.info&&M3.r.info.render?M3.r.info.render.triangles:null, pins:M3.pinIds.length, is3d:true, equip:M3.equip.length, edges:M3.edgeLines.length, water:M3.water.length, zones:HEAT_ZONES.length, dist:Math.round(M3.dist*10)/10, view:(typeof S!=='undefined'?S.view:'') }:({ is3d:false, pins:0 }),
+    fallback:()=>{ try{ M3.unavailable=true; m3Fallback(); return true; }catch(e){ return false; } },
+    cam:(o)=>{ try{ if(!o) return { yaw:M3.yaw, pitch:M3.pitch, dist:M3.dist, target:M3.target }; if(o.yaw!=null) M3.yaw=o.yaw; if(o.pitch!=null) M3.pitch=o.pitch; if(o.dist!=null) M3.dist=o.dist; if(o.tx!=null) M3.target.x=o.tx; if(o.ty!=null) M3.target.y=o.ty; if(o.tz!=null) M3.target.z=o.tz; return { yaw:M3.yaw, pitch:M3.pitch, dist:M3.dist, target:M3.target }; }catch(e){ return null; } },
     search:(q)=>axSearch(q, 10).map(function(x){ return { no:x.h.no, task:x.h.taskName, hist:x.hit, sc:Math.round(x.sc*100)/100 }; }),
     tasks:()=>tasks27().length,
     five:fiveCoverage, gaps:axGaps,
-    pinScreen:(idx)=>{ try{ if(!M3.r || !M3.canvas || !M3.cam) return null; var ids=M3.pinIds||[]; if(!ids.length) return null; var i=(idx==null?0:idx); var id=ids[i]; var p=M3.pinPos&&M3.pinPos[id]; if(!p) return null; var v=new THREE.Vector3(p.x, p.y+0.55, p.z); v.project(M3.cam); var r=M3.canvas.getBoundingClientRect(); return { id:id, x:r.left+(v.x*0.5+0.5)*r.width, y:r.top+(-v.y*0.5+0.5)*r.height, w:r.width, h:r.height }; }catch(e){ return null; } }
+    pinScreen:(idx)=>{ try{ if(!M3.r || !M3.canvas || !M3.cam) return null; var ids=M3.pinIds||[]; if(!ids.length) return null; var i=(idx==null?0:idx); var id=ids[i]; var p=M3.pinPos&&M3.pinPos[id]; if(!p) return null; var v=new THREE.Vector3(p.x, p.y+0.31, p.z); v.project(M3.cam); var r=M3.canvas.getBoundingClientRect(); return { id:id, x:r.left+(v.x*0.5+0.5)*r.width, y:r.top+(-v.y*0.5+0.5)*r.height, w:r.width, h:r.height }; }catch(e){ return null; } }
   };
 })();
 

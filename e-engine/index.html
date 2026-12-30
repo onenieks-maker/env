@@ -966,6 +966,7 @@ a{color:var(--cyan)}
 <script src="./vendor/xlsx.full.min.js"></script>
 <script src="./assets/data.js"></script>
 <script src="./assets/dp2_data.js"></script>
+<script src="./assets/dp2_live.js"></script>
 <script src="./assets/mini3d-runtime.js"></script>
 <script src="./assets/ee-control-audio.js"></script>
 <script src="./vendor/three.min.js"></script>
@@ -2762,6 +2763,7 @@ function wwView(){
       + '<td>'+(vc?'<span class="chip '+vc+'">'+verdict+'</span>':esc(verdict))+'</td></tr>';
   });
   h += '</tbody></table></div><div class="tiny mt6">※ 최신 측정일 '+esc(wq.lastDate)+' 자가측정 실측값 그대로 · 기준은 IWAP 법적 기준(자가측정 한도). 상세 분석은 <a href="../iwap/">IWAP</a>에서.</div>';
+  h += dp2LiveWwHtml();
 
   h += '<div class="sec-h jt" id="wwSeriesSec"><h2>📒 운영일지 — 12개 시계열 최신값</h2><span class="line"></span><span class="hint">'+esc(lg.first)+' ~ '+esc(lg.snapshot)+' · '+fmt(lg.days)+'일 · '+fmt(lg.records)+'건</span></div>';
   h += '<div class="tw"><table data-testid="series-table"><thead><tr><th>태그</th><th>최신 시각</th><th>최신값</th><th>기록</th></tr></thead><tbody>';
@@ -2837,6 +2839,7 @@ function gasView(){
     + (D.gas||[]).map(function(r){ var ws = data.gasWarns(r); return ws.length ? ws.map(function(w){ return '<tr><td>'+esc(r.bldg)+'</td><td>'+esc(r.floor)+'</td><td><span class="chip '+(w.lv==='red'?'r':'y')+'">'+esc(w.t)+'</span></td><td class="tiny">'+esc(w.d)+'</td></tr>'; }).join('') : ''; }).join('')
     + '</tbody></table></div>';
   h += '<div class="banner b mt6" data-testid="gas-psv-banner"><span>🛡</span><div><b>DP2 안전밸브(안전변) 통합 현황 — 총 ' + psvCounts().total + '개소</b> (가스 ' + psvCounts().gas + ' · 폐수 ' + psvCounts().ww + ' · UT ' + psvCounts().ut + ' · 대기 0) — 가스 액화질소탱크 11개소는 ' + esc(((dp2Data() || {}).psvMeta || {}).gasCheck || '2025-11-20') + ' 점검 기준. <button class="btn xs gh" type="button" data-act="psv-go" data-testid="gas-psv-go">🛡 통합 현황 보기 →</button></div></div>';
+  h += dp2LiveGasHtml();
   h += gasDetailHtml();
   h += '<div class="banner y mt"><span>⚠️</span><div><b>백자료 안내</b> — 현장 설치 현황 표를 정제한 참고 데이터입니다. 감지기 수는 가스감지기·산소농도측정기를 포함하며, 설치 변경 시 담당자 현장 확인이 필요합니다. 상세 3D는 홈의 <b>3D 마곡 토탈 뷰 → 가스·질소</b> 구역에서 확인하세요.</div></div>';
   return h;
@@ -3003,6 +3006,7 @@ function briefView(){
     + '<button type="button" class="bst bst-btn" data-act="psv-go" data-testid="brief-bst-psv"><b class="g">'+((typeof psvCounts === 'function') ? psvCounts().total : 18)+'</b><span>🛡 안전밸브(PSV)</span><em>' + ((typeof psvCounts === 'function') ? ('가스 ' + psvCounts().gas + ' · 폐수 ' + psvCounts().ww + ' · UT ' + psvCounts().ut + ' · 대기 0') : '가스 11 · 폐수 4 · UT 3 · 대기 0') + ' — 대기·UT 화면 통합 현황</em></button>'
     + '</div>';
 
+  h += dp2LiveBriefHtml();
   h += '<div class="sec-h"><h2>상태판 — 정상 / 주의 / 위험</h2><span class="line"></span><span class="hint" data-testid="brief-status-count">8개 영역 · 정상 '+cnt.g+' · 주의 '+cnt.y+' · 위험 '+cnt.r+'</span></div>';
   h += '<div class="bdom" data-testid="brief-domains">' + sts.map(function(s){
       return '<button type="button" class="bdc st-'+s.st+'" data-act="nav" data-arg="'+s.go+'" data-testid="brief-dom-'+s.id+'"><span class="hd"><b>'+esc(s.name)+'</b><span class="bchip '+s.st+'">'+BST_LABEL[s.st]+'</span></span><span class="val">'+esc(s.val)+'</span><span class="desc">'+esc(s.desc)+'</span></button>';
@@ -4882,6 +4886,7 @@ function statusView(){
   h += '<div class="sec-h jt" id="stWasteSec"><h2>♻ 폐기물 관리 <small>도급 범위</small></h2><span class="line"></span><span class="hint">출입고 관리 · 보관장 점검 · 위탁 반출 · 올바로(Allbaro) 전자인계서/실적 관리</span></div>';
   h += '<div class="card" data-testid="status-waste-card"><div class="row" style="justify-content:space-between;align-items:center"><div style="min-width:0;flex:1 1 240px"><b>지정·사업장폐기물 출입고 관리 · 성상별 분리·보관 · 위탁 반출 · 올바로(Allbaro)</b><div class="tiny mt6">일일 점검 체크리스트 — 4개 영역 16항목 (오늘 점검 현황을 열어 확인·기록)</div></div><button class="btn pri sm" type="button" data-act="waste-open" data-testid="status-waste-open">♻ 폐기물 관리 열기</button></div></div>';
 
+  h += dp2LiveSourceHtml();
   h += '<div class="sec-h"><h2>💾 백업 · 오프라인 스냅샷</h2><span class="line"></span><span class="hint">기존 저장값(se_ee_*) + 업로드 오버라이드 포함</span></div>';
   h += '<div class="card"><div class="row">'
     + '<button class="btn pri" type="button" data-act="bk-json" data-testid="bk-json">💾 내 데이터 JSON 백업</button>'
@@ -5153,6 +5158,7 @@ function utilityView(){
     h += '<div class="tw"><table data-testid="ut-upload-table"><thead><tr><th>구분</th><th>항목</th><th>측정값</th><th>기준</th><th>상태</th></tr></thead><tbody>'
       + ut.map(function (r) { return '<tr><td>' + esc(r.group || '') + '</td><td>' + esc(r.item || '') + '</td><td style="font-family:var(--mono)">' + esc(r.value || '') + ' ' + esc(r.unit || '') + '</td><td class="tiny">' + esc(r.std || '') + '</td><td>' + esc(r.status || '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
   }
+  h += dp2LiveAirUtHtml();
   h += dp2UtilityExtHtml();
   h += '<div class="banner b mt"><span>🔗</span><div>UT·대기 현황은 <button class="btn xs gh" type="button" data-act="nav" data-arg="brief">🎯 현황 브리핑</button> · <button class="btn xs gh" type="button" data-act="nav" data-arg="upload">📤 통합 업로드</button></div></div>';
   return h;
@@ -6039,6 +6045,192 @@ function psvHtml(){
   h += '<div class="banner b mt6" data-testid="psv-note"><span>🛡</span><div><b>' + esc(pm.source || '') + '</b> — 가스 액화질소탱크 11개소(No.9·10은 필터 라인쪽 오염위험으로 테스트 제외) · 폐수 4개소 = 압력탱크 C-1601 1 + PSV &amp; PRV 3개소(H2SO4·FeCl3·CaCl2 — 천세 RV-V15A-F 5 bar · 설치 2017.09) · UT 3개소 = 압력탱크·흡착드라이어 #A·#B(기준 9.7 · 현장점검 수동점검). <b>NaOH(가성소다)는 약품 순환형으로 릴리프밸브 미설치(수량 0 · 합계 제외)</b> — 표에 참고행으로 표시합니다. <b>대기 방지시설 57대는 안전변 0개</b>입니다.</div></div>';
   return h;
 }
+/* ═══════════════ DP2 최신 실데이터 5종 (2026-12-31 반영 · 2026-12-29 / 2026-11 기준) ═══════════════
+   · window.SE_EE_DP2_LIVE (assets/dp2_live.js) — 기존 SE_EE_DP2(2026-12-25)와 별도 키로 보존
+   · 실측·기재값 그대로 · 실명/연락처/사설IP/원청 표기 비식별 · 빈 값/'-'는 미측정/미기재 */
+function dp2LiveData(){ return window.SE_EE_DP2_LIVE || null; }
+function dp2Lv(x){ return (x == null || x === '') ? '—' : esc(x); }
+function dp2LvN(x){ return (x == null || x === '' || isNaN(Number(x))) ? '—' : fmt(x); }
+function dp2LvF(x, d){ var n = Number(x); return (x == null || x === '' || isNaN(n)) ? '—' : n.toFixed(d == null ? 2 : d); }
+
+function dp2LiveWwHtml(){
+  var L = dp2LiveData(); if(!L || !L.ww) return '';
+  var w = L.ww;
+  var h = '';
+  h += '<div class="sec-h jt" id="wwLiveSec"><h2>🧾 최신 폐수 법적일지 — ' + esc(w.date) + ' 실측</h2><span class="line"></span><span class="hint">03_법적일지_마곡(폐수) DP2_rev.10 · 자가측정 스냅샷(2026-12-17)과 별개 · 실명 제외</span></div>';
+  h += '<div class="kpis">'
+    + '<div class="kpi" data-testid="ww-live-kpi-inflow"><b class="y">' + dp2Lv(w.inflow.diff) + '</b><span>폐수발생량 (m³/일)</span><em>전일 ' + dp2LvN(w.inflow.prev) + ' → 금일 ' + dp2LvN(w.inflow.cur) + '</em></div>'
+    + '<div class="kpi" data-testid="ww-live-kpi-outflow"><b class="y">' + dp2Lv(w.discharge.diff) + '</b><span>폐수배출량 (m³/일)</span><em>전일 ' + dp2LvN(w.discharge.prev) + ' → 금일 ' + dp2LvN(w.discharge.cur) + '</em></div>'
+    + '<div class="kpi" data-testid="ww-live-kpi-ph"><b class="g">' + dp2Lv(w.quality.out.pH) + '</b><span>방류수 pH (일지)</span><em>원폐수 ' + dp2Lv(w.quality.raw.pH) + ' · 계측기 ' + dp2Lv(w.quality.meter.pH) + '</em></div>'
+    + '<div class="kpi" data-testid="ww-live-kpi-water"><b>' + dp2LvN(w.water_total) + '</b><span>용수 사용량 (m³/일)</span><em>계량기 ' + (w.water || []).length + '개 합 · 가동 ' + dp2Lv(w.op_hours) + ' h</em></div>'
+    + '</div>';
+  h += '<div class="tw mt6"><table data-testid="ww-live-table"><thead><tr><th>항목</th><th>' + esc(w.date) + ' 실측·기재값</th></tr></thead><tbody>'
+    + '<tr><td><b>가동시간</b></td><td>' + dp2Lv(w.op_hours) + ' h · 날씨 ' + dp2Lv(w.weather) + ' · 온도 ' + dp2Lv(w.temp) + '℃</td></tr>'
+    + '<tr><td><b>폐수발생량</b></td><td>전일 ' + dp2LvN(w.inflow.prev) + ' → 금일 ' + dp2LvN(w.inflow.cur) + ' m³/일 (증감 ' + dp2Lv(w.inflow.diff) + ')</td></tr>'
+    + '<tr><td><b>폐수배출량</b></td><td>전일 ' + dp2LvN(w.discharge.prev) + ' → 금일 ' + dp2LvN(w.discharge.cur) + ' m³/일 (증감 ' + dp2Lv(w.discharge.diff) + ')</td></tr>'
+    + '<tr><td><b>슬러지</b></td><td>발생 ' + dp2Lv(w.sludge.gen) + ' · 처리 ' + dp2Lv(w.sludge.treat) + ' · 보관 ' + dp2Lv(w.sludge.store) + ' ㎥ · 함수율 ' + dp2Lv(w.sludge.moisture) + ' · 보관장소 ' + dp2Lv(w.sludge.place) + '</td></tr>'
+    + '<tr><td><b>전력</b></td><td>가동 ' + dp2Lv(w.power.hours) + ' h · 사용량 ' + dp2Lv(w.power.use_kw) + ' kW/d · 1㎥당 ' + dp2Lv(w.power.per_m3) + ' kWh/㎥ · 검침 ' + dp2Lv(w.power.meter_time) + ' · 적산지침 ' + dp2LvN(w.power.meter) + '</td></tr>'
+    + '<tr><td><b>특이사항</b></td><td>' + dp2Lv(w.etc) + '</td></tr>'
+    + '<tr><td><b>수질자동측정기기</b></td><td>청소상태 pH ' + dp2Lv(w.auto.clean.pH) + ' · COD ' + dp2Lv(w.auto.clean.COD) + ' · 유량계 ' + dp2Lv(w.auto.clean.flow) + ' · 스크린 ' + dp2Lv(w.auto.clean.screen)
+      + ' / 센서 pH ' + dp2Lv(w.auto.sensor.pH) + ' · COD ' + dp2Lv(w.auto.sensor.COD) + ' · 유량계 ' + dp2Lv(w.auto.sensor.flow) + ' · 스크린 ' + dp2Lv(w.auto.sensor.screen)
+      + ' / 시료도입 ' + dp2Lv(w.auto.sampling) + ' · 시약류 ' + dp2Lv(w.auto.reagent) + ' · 소모품 교체 ' + dp2Lv(w.auto.consumable) + '</td></tr>'
+    + '<tr><td><b>지도·점검 사항</b></td><td>' + dp2Lv(w.auto.guide) + '</td></tr>'
+    + '</tbody></table></div>';
+
+  h += '<div class="card mt6"><div class="card-title">💊 약품 사용량·재고 <small>' + esc(w.date) + ' · kg</small></div><div class="tw mt6"><table data-testid="ww-live-chem"><thead><tr><th>약품</th><th>구입량</th><th>소모량</th><th>잔고량</th></tr></thead><tbody>'
+    + (w.chem || []).map(function(c){ return '<tr><td><b>' + esc(c.name) + '</b></td><td>' + dp2LvN(c.buy) + '</td><td>' + dp2LvN(c.use) + '</td><td style="font-family:var(--mono)"><b>' + dp2LvN(c.stock) + '</b></td></tr>'; }).join('')
+    + '</tbody></table></div></div>';
+
+  h += '<div class="card mt6"><div class="card-title">🧪 수질오염물질 측정내용 <small>일지 기재값 · pH 외 0은 기재값 그대로</small></div><div class="tw mt6"><table data-testid="ww-live-quality"><thead><tr><th>구분</th><th>pH</th><th>COD</th><th>T-N</th><th>T-P</th><th>SS</th><th>F</th></tr></thead><tbody>'
+    + [['원폐수','raw'],['방류수','out'],['방류수(계측기)','meter']].map(function(p){
+        var q = w.quality[p[1]] || {};
+        return '<tr><td><b>' + p[0] + '</b></td><td>' + dp2Lv(q.pH) + '</td><td>' + dp2Lv(q.COD) + '</td><td>' + dp2Lv(q['T-N']) + '</td><td>' + dp2Lv(q['T-P']) + '</td><td>' + dp2Lv(q.SS) + '</td><td>' + dp2Lv(q.F) + '</td></tr>';
+      }).join('')
+    + '</tbody></table></div></div>';
+
+  var tr = w.trend || [];
+  if (tr.length){
+    h += '<details class="card mt6" data-testid="ww-live-trend-details"><summary style="cursor:pointer;font-weight:750;font-size:13px">📈 최근 ' + tr.length + '일 추이 (' + esc(tr[0].date.slice(5)) + ' ~ ' + esc(tr[tr.length-1].date.slice(5)) + ') — 폐수발생·배출·pH·약품 잔고</summary>'
+      + '<div class="tw mt6"><table data-testid="ww-live-trend"><thead><tr><th>날짜</th><th>발생(m³)</th><th>배출(m³)</th><th>원폐수 pH</th><th>방류수 pH</th><th>계측기 pH</th><th>가동(h)</th><th>H2SO4</th><th>NaOH</th><th>CaCl2</th><th>FeCl3</th></tr></thead><tbody>'
+      + tr.map(function(t){
+          return '<tr><td>' + esc(t.date.slice(5)) + '</td><td>' + dp2LvN(t.inflow) + '</td><td>' + dp2LvN(t.discharge) + '</td><td>' + dp2Lv(t.raw_ph) + '</td><td>' + dp2Lv(t.out_ph) + '</td><td>' + dp2Lv(t.meter_ph) + '</td><td>' + dp2Lv(t.hours) + '</td><td>' + dp2LvN(t.H2SO4) + '</td><td>' + dp2LvN(t.NaOH) + '</td><td>' + dp2LvN(t.CaCl2) + '</td><td>' + dp2LvN(t.FeCl3) + '</td></tr>';
+        }).join('')
+      + '</tbody></table></div><div class="tiny mt6">※ 입력 시트 일별 기록(2026-12-16 ~ 2026-12-29) · 결측일 없음 · 전 일자 특이사항 없음 · 최근 7일 평균 발생 ' + dp2Lv(w.avg7.inflow) + ' m³/일 · 배출 ' + dp2Lv(w.avg7.discharge) + ' m³/일 · 원폐수 pH ' + dp2Lv(w.avg7.raw_ph) + ' · 방류수 pH ' + dp2Lv(w.avg7.out_ph) + '</div></details>';
+  }
+  var wt = w.water || [];
+  if (wt.length){
+    h += '<details class="card mt6" data-testid="ww-live-water-details"><summary style="cursor:pointer;font-weight:750;font-size:13px">🚰 용수 공급원별 사용량 (' + wt.length + '개 계량기 · 합계 ' + dp2LvN(w.water_total) + ' m³/일)</summary>'
+      + '<div class="tw mt6"><table data-testid="ww-live-water"><thead><tr><th>계량기</th><th>전일지침</th><th>금일지침</th><th>사용량</th></tr></thead><tbody>'
+      + wt.map(function(x){ return '<tr><td>' + esc(x.name) + '</td><td>' + dp2LvN(x.prev) + '</td><td>' + dp2LvN(x.cur) + '</td><td>' + dp2LvN(x.use) + '</td></tr>'; }).join('')
+      + '</tbody></table></div></details>';
+  }
+  return h;
+}
+
+function dp2LiveAirUtHtml(){
+  var L = dp2LiveData(); if(!L) return '';
+  var h = '';
+  var a = L.air;
+  if (a){
+    var lv = a.live || {};
+    h += '<div class="sec-h jt" id="airLiveSec"><h2>🧾 최신 대기 법적일지 — ' + esc(a.date) + ' 운영기록</h2><span class="line"></span><span class="hint">02_법적일지_마곡(대기) DP2_rev.10 · 방지시설 5기 · 배출구 가동 · 실시간 계측</span></div>';
+    h += '<div class="kpis">'
+      + '<div class="kpi" data-testid="air-live-kpi-units"><b class="g">' + (a.units || []).length + '기</b><span>방지시설 정상 가동</span><em>SC-002 ' + dp2Lv((lv.hours||{})['LGE-SC-002']) + 'h · CF-001 ' + dp2Lv((lv.hours||{})['LGE-CF-001']) + 'h · SC-001 ' + dp2Lv((lv.hours||{})['LGE-SC-001']) + 'h</em></div>'
+      + '<div class="kpi" data-testid="air-live-kpi-koh"><b>' + dp2LvN(lv.koh_stock) + '</b><span>KOH 잔고 (kg)</span><em>구입 0 · 소모 0 · SC-002/SC-001 약품</em></div>'
+      + '<div class="kpi" data-testid="air-live-kpi-ph"><b class="g">' + dp2Lv((lv.wash_ph||[])[0]) + ' / ' + dp2Lv((lv.wash_ph||[])[1]) + '</b><span>세정수 pH (A / B)</span><em>탱크 수위 ' + dp2Lv((lv.wash_tank_level||[])[0]) + ' / ' + dp2Lv((lv.wash_tank_level||[])[1]) + ' %</em></div>'
+      + '<div class="kpi" data-testid="air-live-kpi-press"><b class="y">' + dp2Lv((lv.pressure||[])[0]) + ' / ' + dp2Lv((lv.pressure||[])[1]) + '</b><span>WWT-PT-001 압력 (mmAq)</span><em>1호기(A) / 2호기(B) · 검침 22:00</em></div>'
+      + '</div>';
+    h += '<div class="tw mt6"><table data-testid="air-live-units"><thead><tr><th>시설명</th><th>위치</th><th>구분</th><th>전력(kW/h)</th><th>가동(h)</th><th>처리용량(㎥/min)</th><th>약품</th><th>사용(kg)</th><th>배출기준</th></tr></thead><tbody>'
+      + (a.units || []).map(function(u){ return '<tr><td><b style="font-family:var(--mono)">' + esc(u.id) + '</b></td><td>' + esc(u.loc) + '</td><td>' + esc(u.name) + '</td><td>' + dp2Lv(u.power) + '</td><td>' + dp2Lv(u.hours) + '</td><td>' + dp2Lv(u.cap) + '</td><td>' + dp2Lv(u.chem) + '</td><td>' + dp2Lv(u.chem_use) + '</td><td class="tiny">' + esc(u.std) + '</td></tr>'; }).join('')
+      + '</tbody></table></div>';
+    h += '<div class="tw mt6"><table data-testid="air-live-stacks"><thead><tr><th>배출구</th><th>주요 배출시설</th><th>가동시간</th><th>비고</th></tr></thead><tbody>'
+      + (a.stacks || []).map(function(s){ return '<tr><td><b>' + esc(s.range) + '</b></td><td class="tiny">' + esc(s.src) + '</td><td>' + esc(s.time) + '</td><td><span class="chip g">' + esc(s.state) + '</span></td></tr>'; }).join('')
+      + '</tbody></table></div>';
+    h += '<div class="tiny mt6">※ 별첨 배출시설 목록(' + esc(a.stack_list.asof) + ') ' + a.stack_list.count + '행 · 방지시설 보수사항 ' + dp2Lv(a.repair) + ' · 자가측정 ' + esc(a.self_measure) + ' · 실명·원청 표기 제외</div>';
+    var tr = a.trend || [];
+    if (tr.length){
+      h += '<details class="card mt6" data-testid="air-live-trend-details"><summary style="cursor:pointer;font-weight:750;font-size:13px">📈 최근 ' + tr.length + '일 대기 운영 추이 (' + esc(tr[0].date.slice(5)) + ' ~ ' + esc(tr[tr.length-1].date.slice(5)) + ')</summary>'
+        + '<div class="tw mt6"><table data-testid="air-live-trend"><thead><tr><th>날짜</th><th>SC-002(h)</th><th>CF-001(h)</th><th>SC-001(h)</th><th>KOH(kg)</th><th>전력 SC-002</th><th>CF-001</th><th>SC-001</th><th>탱크수위 A/B(%)</th><th>세정수 pH A/B</th><th>압력 A/B(mmAq)</th></tr></thead><tbody>'
+        + tr.map(function(t){ return '<tr><td>' + esc(t.date.slice(5)) + '</td><td>' + dp2Lv(t.sc002_h) + '</td><td>' + dp2Lv(t.cf001_h) + '</td><td>' + dp2Lv(t.sc001_h) + '</td><td>' + dp2LvN(t.koh) + '</td><td>' + dp2LvN(t.power_sc002) + '</td><td>' + dp2LvN(t.power_cf001) + '</td><td>' + dp2LvN(t.power_sc001) + '</td><td>' + dp2Lv(t.tank_level_a) + ' / ' + dp2Lv(t.tank_level_b) + '</td><td>' + dp2Lv(t.wash_ph_a) + ' / ' + dp2Lv(t.wash_ph_b) + '</td><td>' + dp2Lv(t.press_a) + ' / ' + dp2Lv(t.press_b) + '</td></tr>'; }).join('')
+        + '</tbody></table></div></details>';
+    }
+  }
+  var u = L.ut;
+  if (u){
+    var pw = {};
+    (u.power || []).forEach(function(p){ pw[p.name] = p; });
+    h += '<div class="sec-h jt" id="utLiveSec"><h2>⚙ 최신 UT 일일 점검일지 — ' + esc(u.date) + ' 실측</h2><span class="line"></span><span class="hint">05_점검일지_마곡(UT) DP2_rev · CDA · PCW · 냉동기 System · Process Vacuum · 근무자 실명 제외</span></div>';
+    h += '<div class="kpis">'
+      + '<div class="kpi" data-testid="ut-live-kpi-chiller"><b>' + dp2LvN((pw['냉동기 설비']||{}).use) + '</b><span>냉동기 전력 (kWh)</span><em>어제 지침 → 오늘 지침 ' + dp2LvN((pw['냉동기 설비']||{}).prev) + ' → ' + dp2LvN((pw['냉동기 설비']||{}).cur) + '</em></div>'
+      + '<div class="kpi" data-testid="ut-live-kpi-pcw"><b>' + dp2LvN((pw['PCW 설비']||{}).use) + '</b><span>PCW 전력 (kWh)</span><em>냉수 ' + esc((u.items.filter(function(x){ return x.item === '냉수 온도'; })[0] || {}).day || '—') + '℃ · 공급수 ' + esc((u.items.filter(function(x){ return x.item === '공급수 온도'; })[0] || {}).day || '—') + '℃</em></div>'
+      + '<div class="kpi" data-testid="ut-live-kpi-cda"><b>' + dp2LvN((pw['CDA 설비']||{}).use) + '</b><span>CDA 전력 (kWh)</span><em>Compressor 오일 온도 80℃ 기재(기준 35±5) · Dew Point -91℃</em></div>'
+      + '<div class="kpi" data-testid="ut-live-kpi-di"><b>' + dp2LvN((pw['DI 설비']||{}).use) + '</b><span>DI 전력 (kWh)</span><em>DI 점검항목·생산수 품질은 전 항목 "-" 미기재</em></div>'
+      + '</div>';
+    h += '<div class="card mt6"><div class="card-title">🧰 UT system 점검 실측 <small>' + esc(u.date) + ' · 주간(A/B) · 야간(A/B) · ' + (u.items || []).length + '항목</small></div>'
+      + '<div class="tw mt6"><table data-testid="ut-live-table"><thead><tr><th>구분</th><th>점검 항목</th><th>단위</th><th>기준</th><th>주간 A / B</th><th>야간 A / B</th><th>비고</th></tr></thead><tbody>'
+      + (u.items || []).map(function(it){ return '<tr><td><span class="chip b">' + esc(it.group) + '</span></td><td>' + esc(it.item) + '</td><td>' + dp2Lv(it.unit) + '</td><td class="tiny">' + esc(it.std) + '</td><td style="font-family:var(--mono)">' + dp2Lv(it.day) + '</td><td style="font-family:var(--mono)">' + dp2Lv(it.night) + '</td><td class="tiny">' + (it.flag ? '<span class="chip y">' + esc(it.flag) + '</span>' : '') + '</td></tr>'; }).join('')
+      + '</tbody></table></div><div class="tiny mt6">※ ' + esc(u.di_note) + ' · 특이사항: <b>' + esc(u.etc) + '</b> · 실측·기재값 그대로(빈 값은 —)</div></div>';
+  }
+  return h;
+}
+
+function dp2LiveGasHtml(){
+  var L = dp2LiveData(); if(!L) return '';
+  var gd = L.gasDet, gc = L.gasCyl;
+  var h = '';
+  if (gd){
+    h += '<div class="sec-h jt" id="gasLiveSec"><h2>🧾 최신 가스감지기 4분기 점검 — ' + esc(gd.date) + ' (2026년 4분기)</h2><span class="line"></span><span class="hint">파일명 81개소 = SLC 통합관제 연계 81개소 · 시트 전체 SLC 97 + W1 16 = ' + gd.total + '개소</span></div>';
+    h += '<div class="kpis">'
+      + '<div class="kpi" data-testid="gas-live-kpi-total"><b class="g">' + dp2LvN(gd.normal) + ' / ' + dp2LvN(gd.total) + '</b><span>정상 / 전체 감지기</span><em>이상 ' + dp2LvN(gd.abnormal) + ' · SLC ' + gd.slc_total + ' · W1 ' + gd.w1_total + '</em></div>'
+      + '<div class="kpi" data-testid="gas-live-kpi-linked"><b>' + dp2LvN(gd.slc_linked) + '</b><span>SLC 통합관제 연계</span><em>DP3관제실/SLC 방재실 · Local ' + gd.slc_local + ' · W1 DP2 연결 ' + gd.w1_linked + '</em></div>'
+      + '<div class="kpi" data-testid="gas-live-kpi-kind"><b class="y">' + dp2LvN(gd.by_kind['가연성(LEL)']) + ' / ' + dp2LvN(gd.by_kind['독성(ppm)']) + '</b><span>가연성(LEL) / 독성(ppm)</span><em>알람 단위 기준 분류</em></div>'
+      + '<div class="kpi" data-testid="gas-live-kpi-hist"><b>5/5</b><span>최근 5분기 정상</span><em>2025 4Q ~ 2026 4Q · ' + gd.total + '개소 전부 정상</em></div>'
+      + '</div>';
+    h += '<div class="grid" style="grid-template-columns:repeat(1,minmax(0,1fr));gap:10px">';
+    h += '<div class="card"><div class="card-title">📍 설치 장소별 <small>' + gd.total + '개소</small></div><div class="tw mt6"><table data-testid="gas-live-loc"><thead><tr><th>설치 장소</th><th>개소</th></tr></thead><tbody>'
+      + Object.keys(gd.by_loc).map(function(k){ return '<tr><td>' + esc(k) + '</td><td style="font-family:var(--mono)">' + gd.by_loc[k] + '</td></tr>'; }).join('')
+      + '</tbody></table></div></div>';
+    h += '<div class="card"><div class="card-title">🧪 가스별 <small>SLC동 ' + gd.slc_total + ' · W1동 ' + gd.w1_total + '</small></div>'
+      + '<div class="row mt6">' + Object.keys(gd.by_gas_slc).map(function(k){ return '<span class="chip b">' + esc(k) + ' ' + gd.by_gas_slc[k] + '</span>'; }).join('') + '</div>'
+      + '<div class="row mt6">' + Object.keys(gd.by_gas_w1).map(function(k){ return '<span class="chip">' + esc(k) + ' ' + gd.by_gas_w1[k] + '</span>'; }).join('') + '</div>'
+      + '<div class="tiny mt6">※ 괄호 안 숫자는 개소 수 · 개별 IP·알람값·점검자 실명은 비식별로 미탑재</div></div>';
+    h += '</div>';
+    h += '<div class="tw mt6"><table data-testid="gas-live-history"><thead><tr><th>분기</th><th>점검일</th><th>SLC</th><th>W1</th><th>합계</th><th>정상</th><th>이상</th></tr></thead><tbody>'
+      + (gd.history || []).map(function(x){ return '<tr><td>' + esc(x.q) + '</td><td>' + esc(x.date) + '</td><td>' + x.slc + '</td><td>' + x.w1 + '</td><td>' + (x.slc + x.w1) + '</td><td>' + x.normal + '</td><td>' + x.abnormal + '</td></tr>'; }).join('')
+      + '</tbody></table></div>';
+  }
+  if (gc){
+    h += '<div class="sec-h jt" id="gasCylLiveSec"><h2>🧱 가스용기 사용상태 월간 점검 — ' + esc(gc.date) + '</h2><span class="line"></span><span class="hint">5.★월간_2026년 가스용기 사용상태 점검시트 · 점검자 실명 제외</span></div>';
+    h += '<div class="kpis">'
+      + '<div class="kpi" data-testid="gascyl-kpi-total"><b>' + gc.total + '</b><span>점검 행 (SLC ' + gc.slc.total + ' · W1 ' + gc.w1.total + ')</span><em>설치 사용 ○+X ' + gc.installed + '기 · 미설치 ' + gc.none + ' · 기타 ' + gc.etc + '</em></div>'
+      + '<div class="kpi" data-testid="gascyl-kpi-ok"><b class="g">' + gc.ok + '</b><span>양호 (○)</span><em>전월 ' + gc.prev.ok + ' → ' + gc.ok + '</em></div>'
+      + '<div class="kpi" data-testid="gascyl-kpi-bad"><b class="r">' + gc.bad + '</b><span>불량·충전기한초과 (X)</span><em>SLC ' + gc.slc.bad + ' · W1 ' + gc.w1.bad + ' · 전월 ' + gc.prev.bad + ' → ' + gc.bad + '</em></div>'
+      + '<div class="kpi" data-testid="gascyl-kpi-none"><b>' + gc.none + '</b><span>미설치 (.)</span><em>전월 ' + gc.prev.none + ' → ' + gc.none + ' · 기타(-) ' + gc.etc + '</em></div>'
+      + '</div>';
+    h += '<div class="tw mt6"><table data-testid="gascyl-bad-table"><thead><tr><th>구역</th><th>설치 위치·장비</th><th>가스</th><th>충전기한</th><th>비고</th></tr></thead><tbody>'
+      + (gc.bad_list || []).map(function(b){ return '<tr><td>' + esc(b.area) + '</td><td>' + esc(b.equip) + '</td><td><b>' + esc(b.gas) + '</b></td><td>' + esc(b.exp) + '</td><td>' + esc(b.note) + '</td></tr>'; }).join('')
+      + '</tbody></table></div>';
+    h += '<div class="tw mt6"><table data-testid="gascyl-loc-table"><thead><tr><th>구역</th><th>양호 ○</th><th>불량 X</th><th>미설치 .</th><th>기타 -</th></tr></thead><tbody>'
+      + Object.keys(gc.by_loc || {}).map(function(k){ var v = gc.by_loc[k]; return '<tr><td>' + esc(k) + '</td><td>' + v.ok + '</td><td>' + v.bad + '</td><td>' + v.none + '</td><td>' + v.etc + '</td></tr>'; }).join('')
+      + '</tbody></table></div>';
+    h += '<div class="banner y mt6" data-testid="gascyl-note"><span>⚠️</span><div><b>SLC</b> — ' + esc(gc.note_slc) + ' · <b>W1</b> — ' + esc(gc.note_w1) + '</div></div>';
+  }
+  return h;
+}
+
+function dp2LiveBriefHtml(){
+  var L = dp2LiveData(); if(!L) return '';
+  var w = L.ww, a = L.air, u = L.ut, gd = L.gasDet, gc = L.gasCyl;
+  var h = '';
+  h += '<div class="sec-h jt" id="briefLiveSec" data-testid="brief-live-sec"><h2>🆕 최신 실데이터 5종 — 2026-12-29 법적일지·점검</h2><span class="line"></span><span class="hint">2026-12-31 반영 · 폐수·대기 법적일지(12-29) · UT 점검일지(12-29) · 가스감지기 4분기(11-27) · 가스용기 월간(12-29)</span></div>';
+  var av = (u.power || []).filter(function(p){ return p.name === '냉동기 설비'; })[0] || {};
+  h += '<div class="brief-stat" data-testid="brief-live-stat">'
+    + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="ww" data-testid="brief-live-ww"><b>' + dp2Lv(w.inflow.diff) + ' / ' + dp2Lv(w.discharge.diff) + '</b><span>폐수 발생 / 배출 (m³/일)</span><em>방류 pH ' + dp2Lv(w.quality.out.pH) + ' · 원폐수 ' + dp2Lv(w.quality.raw.pH) + ' · 특이사항 ' + dp2Lv(w.etc) + '</em></button>'
+    + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="utility" data-testid="brief-live-air"><b>' + (a.units || []).length + '기</b><span>대기 방지시설 가동</span><em>세정수 pH ' + dp2Lv((a.live.wash_ph||[])[0]) + ' / ' + dp2Lv((a.live.wash_ph||[])[1]) + ' · KOH ' + dp2LvN(a.live.koh_stock) + ' kg</em></button>'
+    + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="utility" data-testid="brief-live-ut"><b>' + dp2LvN(av.use) + '</b><span>UT 냉동기 전력 (kWh)</span><em>PCW 300 · 특이사항 ' + dp2Lv(u.etc) + '</em></button>'
+    + '<button type="button" class="bst bst-btn" data-act="nav" data-arg="gas" data-testid="brief-live-det"><b class="g">' + gd.normal + ' / ' + gd.total + '</b><span>가스감지기 정상 (4분기)</span><em>연계 ' + gd.slc_linked + ' · 가연성 ' + dp2Lv(gd.by_kind['가연성(LEL)']) + ' / 독성 ' + dp2Lv(gd.by_kind['독성(ppm)']) + '</em></button>'
+    + '<button type="button" class="bst bst-btn r" data-act="nav" data-arg="gas" data-testid="brief-live-cyl"><b>' + gc.bad + '</b><span>가스용기 충전기한초과</span><em>설치 ' + gc.installed + ' · 양호 ' + gc.ok + ' · 미설치 ' + gc.none + '</em></button>'
+    + '</div>';
+  return h;
+}
+
+function dp2LiveSourceHtml(){
+  var L = dp2LiveData(); if(!L) return '';
+  var m = L.meta || {};
+  var h = '<div class="sec-h jt" id="liveSourceSec"><h2>🗂 참고자료 — 최신 실데이터 5종 (기준일 2026-12-29)</h2><span class="line"></span><span class="hint">2026-12-31 파싱 · 기존 SE_EE_DP2(2026-12-25 스냅샷)와 별도 키 · 실명/연락처/사설IP/원청 표기 비식별</span></div>';
+  h += '<div class="tw"><table data-testid="live-source-table"><thead><tr><th>#</th><th>원본 자료</th><th>기준일</th><th>반영 위치</th></tr></thead><tbody>'
+    + '<tr><td>1</td><td>03_법적일지_마곡(폐수) DP2_rev.10</td><td>' + esc(m.asof.ww) + '</td><td><button type="button" class="btn xs gh" data-act="nav" data-arg="ww">💧 폐수 탭 — 최신 폐수 법적일지</button></td></tr>'
+    + '<tr><td>2</td><td>02_법적일지_마곡(대기) DP2_rev.10</td><td>' + esc(m.asof.air) + '</td><td><button type="button" class="btn xs gh" data-act="nav" data-arg="utility">🌬 대기·UT 탭 — 최신 대기 법적일지</button></td></tr>'
+    + '<tr><td>3</td><td>05_점검일지_마곡(UT) DP2_rev</td><td>' + esc(m.asof.ut) + '</td><td><button type="button" class="btn xs gh" data-act="nav" data-arg="utility">🌬 대기·UT 탭 — 최신 UT 일일 점검일지</button></td></tr>'
+    + '<tr><td>4</td><td>11.★분기 가스감지기 4분기 점검표 (SLC · W1)</td><td>' + esc(m.asof.gasDet) + '</td><td><button type="button" class="btn xs gh" data-act="nav" data-arg="gas">🧪 가스 탭 — 가스감지기 4분기</button></td></tr>'
+    + '<tr><td>5</td><td>5.★월간 가스용기 사용상태 점검시트</td><td>' + esc(m.asof.gasCyl) + '</td><td><button type="button" class="btn xs gh" data-act="nav" data-arg="gas">🧪 가스 탭 — 가스용기 월간 점검</button></td></tr>'
+    + '</tbody></table></div>';
+  h += '<div class="tiny mt6">※ ' + esc(m.note || '') + '</div>';
+  return h;
+}
+window.dp2LiveWwHtml = dp2LiveWwHtml; window.dp2LiveAirUtHtml = dp2LiveAirUtHtml; window.dp2LiveGasHtml = dp2LiveGasHtml; window.dp2LiveBriefHtml = dp2LiveBriefHtml; window.dp2LiveSourceHtml = dp2LiveSourceHtml;
+
+
 function dp2UtilityExtHtml(){
   var P = dp2Data(); if(!P) return '';
   var ac = P.airCards || [], uc = P.utCards || [];

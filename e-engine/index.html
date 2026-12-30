@@ -1467,7 +1467,7 @@ function envOpCardData(){
     water: { name:'💧 수질 · 폐수', en:'WATER', tone:'#6cabff', val:'폐수처리장 200 m³/day · 설비 ' + (D.equip37 || []).length + '/' + (D.equipExt74 || []).length + '대 · 점검공백 ' + (es.gap8 || []).length + ' · 미점검 ' + (es.stale || []).length,
       tiny:'자가측정 ' + fmt(wq.rows) + '건(최신 ' + esc(wq.lastDate || '') + ' · TOC ' + esc(lastTOC.v || '—') + '/75) · 운영일지 ' + fmt(lg.records) + '건/' + fmt(lg.days) + '일', go:'ww', goLabel:'💧 폐수 모듈 →' },
     air: { name:'🌬 대기 · UT', en:'AIR · UT', tone:'#7fd0ff', val:'대기방지시설 5기 정상 · 방-3·4 12h · 방-5~7 24h · UT CDA·PCW·냉동기·진공',
-      tiny:'대기방지 카드 57대 · UT 카드·SPEC · UT 인입 · 이력 638건', go:'utility', goLabel:'🌬 대기·UT 모듈 →' },
+      tiny:'대기방지 카드 57대 · UT 카드·SPEC · UT 인입 · 이력 638건 · 🛡 안전밸브 ' + ((typeof psvCounts === 'function') ? psvCounts().total : 20) + '개소(가스 11·폐수 6·UT 3)', go:'utility', goLabel:'🌬 대기·UT 모듈 →' },
     gas: { name:'🧪 가스 · 질소', en:'GAS & N2', tone:'#ff8a96', val:'봄베 ' + t.cylN + '(감지 ' + t.cylDet + ') · 캐비닛 ' + t.cabN + '(감지 ' + t.cabDet + ') · ' + t.floors + '개 층',
       tiny:'W1동 ' + t.w1 + '개 층 · SLC동 ' + t.slc + '개 층 · 단독용기 감지기 0 — 질식·누출 관리 포인트', go:'gas', goLabel:'🧪 가스 모듈 →' },
     chem: { name:'⚗ 수질 약품탱크 4기', en:'TANK', tone:'#ffd76a', val:(D.chem || []).map(function(c){ return (__UI.CHEM_SHORT[c.id] || c.name) + ' ' + c.level_pct + '%'; }).join(' · '),
@@ -1492,6 +1492,7 @@ ACTS['envop-open'] = function(el, arg){
   if (part && part.items && part.items.length) body += '<div class="sec-h"><h2>주요 업무</h2><span class="line"></span></div><ul class="tiny" style="line-height:1.8;margin:0;padding-left:18px">' + part.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   if (area && area.items && area.items.length) body += '<div class="sec-h"><h2>현장 관리 항목</h2><span class="line"></span></div><div class="row">' + area.items.map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join('') + '</div>';
   body += '<div class="row mt6"><span class="chip">' + esc(d.val) + '</span></div><div class="tiny mt6">' + esc(d.tiny) + '</div>';
+  if (arg === 'air') body += '<div class="row mt6"><button type="button" class="btn sm pri" data-act="psv-go" data-testid="envop-psv-go">🛡 DP2 안전밸브 통합 현황 (' + psvCounts().total + '개소) →</button></div>';
   body += '<div class="row mt6"><button type="button" class="btn sm pri" data-act="nav" data-arg="' + esc(d.go) + '" data-testid="envop-go">' + esc(d.goLabel) + '</button></div></div>';
   EE.openModal(d.name, body);
 };
@@ -2514,6 +2515,7 @@ function gasView(){
   h += '<div class="tw"><table data-testid="gas-warn-table"><thead><tr><th>건물</th><th>층</th><th>경고</th><th>조치</th></tr></thead><tbody>'
     + (D.gas||[]).map(function(r){ var ws = data.gasWarns(r); return ws.length ? ws.map(function(w){ return '<tr><td>'+esc(r.bldg)+'</td><td>'+esc(r.floor)+'</td><td><span class="chip '+(w.lv==='red'?'r':'y')+'">'+esc(w.t)+'</span></td><td class="tiny">'+esc(w.d)+'</td></tr>'; }).join('') : ''; }).join('')
     + '</tbody></table></div>';
+  h += '<div class="banner b mt6" data-testid="gas-psv-banner"><span>🛡</span><div><b>DP2 안전밸브(안전변) 통합 현황 — 총 ' + psvCounts().total + '개소</b> (가스 ' + psvCounts().gas + ' · 폐수 ' + psvCounts().ww + ' · UT ' + psvCounts().ut + ' · 대기 0) — 가스 액화질소탱크 11개소는 ' + esc(((dp2Data() || {}).psvMeta || {}).gasCheck || '2025-11-20') + ' 점검 기준. <button class="btn xs gh" type="button" data-act="psv-go" data-testid="gas-psv-go">🛡 통합 현황 보기 →</button></div></div>';
   h += gasDetailHtml();
   h += '<div class="banner y mt"><span>⚠️</span><div><b>백자료 안내</b> — 현장 설치 현황 표를 정제한 참고 데이터입니다. 감지기 수는 가스감지기·산소농도측정기를 포함하며, 설치 변경 시 담당자 현장 확인이 필요합니다. 상세 3D는 홈의 <b>3D 마곡 토탈 뷰 → 가스·질소</b> 구역에서 확인하세요.</div></div>';
   return h;
@@ -4809,6 +4811,7 @@ function utilityView(){
         ? '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="airUnitsSec" data-testid="air-kpi-status"><b class="r">' + stops.length + '기</b><span>가동정지</span><em>' + stops.map(function (u) { return esc(u.no || u.id); }).join(' · ') + ' · 정상 ' + running + '기</em></button>'
         : '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="airUnitsSec" data-testid="air-kpi-status"><b class="g">' + running + '기</b><span>정상 가동</span><em>' + esc(hrs || '전 기 정상 가동') + '</em></button>')
     + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="utSec" data-testid="air-kpi-ut"><b class="g">4계통</b><span>UT (CDA / PCW)</span><em>CDA · PCW · 냉동기 · Process Vacuum</em></button>'
+    + '<button type="button" class="kpi kpi-btn" data-act="jump" data-arg="psvSec" data-testid="air-kpi-psv"><b class="g">' + psvCounts().total + '개소</b><span>🛡 안전밸브(PSV)</span><em>가스 ' + psvCounts().gas + ' · 폐수 ' + psvCounts().ww + ' · UT ' + psvCounts().ut + ' · 대기 0 — 통합 현황</em></button>'
     + '</div>';
   h += '<div class="sec-h jt" id="airUnitsSec"><h2>🏭 대기방지시설 ' + units.length + '기</h2><span class="line"></span><span class="hint">' + (OVR_EXTRA.air ? '업로드 반영' : '현장 운영기록부 기준 정상 가동') + '</span></div>';
   h += '<div class="tw"><table data-testid="air-units-table"><thead><tr><th>시설명</th><th>호기</th><th>위치</th><th>구분</th><th>약품</th><th>배출기준</th><th>가동상태</th></tr></thead><tbody>';
@@ -5668,12 +5671,59 @@ function utCardModal(id){
   h += '<div class="banner b mt6"><span>ℹ</span><div>순수·UT 설비이력카드 기준 — <b>DI(순수) 설비는 제외</b>하고 UT 전용(CDA · PCW · 냉동기·공냉식 열교환기 · Process Vacuum)만 반영했습니다. 최신 이력 기준일 2025-05-31 · 건별 이력 원문·사진(114장)은 미탑재(원본 카드 엑셀 참조).</div></div>';
   EE.openModal('UT 설비카드 · ' + c.id, h);
 }
+/* ═══════════════ 🛡 DP2 안전밸브(안전변) 통합 현황 — 총 20개소 (가스 11 · 폐수 6 · UT 3) ═══════════════ */
+function psvListData(){ var P = dp2Data(); return (P && Array.isArray(P.psvList)) ? P.psvList : []; }
+function psvCounts(list){
+  var c = { gas:0, ww:0, ut:0, total:0 };
+  (list || psvListData()).forEach(function(r){ var q = Number(r.qty || 1); c.total += q; if(c[r.key] != null) c[r.key] += q; });
+  return c;
+}
+function psvRowsHtml(part){
+  var list = psvListData().filter(function(r){ return !part || r.key === part; });
+  if(!list.length) return '<tr><td colspan="11" class="tiny" style="text-align:center">해당 파트의 안전밸브가 없습니다.</td></tr>';
+  return list.map(function(r){
+    var rc = (r.result === '정상') ? 'g' : (r.result === '제외' ? 'y' : '');
+    return '<tr data-testid="psv-row" data-part="' + esc(r.key) + '">'
+      + '<td class="mono" style="white-space:nowrap">' + esc(r.no) + '</td>'
+      + '<td style="white-space:nowrap"><span class="chip' + (r.key === 'gas' ? ' r' : (r.key === 'ww' ? ' b' : '')) + '">' + esc(r.part) + '</span></td>'
+      + '<td style="white-space:nowrap"><b>' + esc(r.equip) + '</b><div class="tiny">' + esc(r.loc) + '</div></td>'
+      + '<td style="white-space:nowrap">' + esc(r.kind) + '</td>'
+      + '<td class="mono" style="text-align:right">' + esc(r.qty) + '</td>'
+      + '<td style="white-space:nowrap">' + esc(r.model) + '</td>'
+      + '<td class="mono" style="white-space:nowrap">' + esc(r.set) + '</td>'
+      + '<td class="mono" style="white-space:nowrap">' + esc(r.test) + '</td>'
+      + '<td style="white-space:nowrap">' + (rc ? '<span class="chip ' + rc + '">' + esc(r.result) + '</span>' : esc(r.result)) + '</td>'
+      + '<td class="mono" style="white-space:nowrap">' + esc(r.lastCheck) + '</td>'
+      + '<td class="tiny" style="min-width:150px">' + esc(r.note || '—') + '</td></tr>';
+  }).join('');
+}
+function psvFootHtml(part){
+  var list = psvListData().filter(function(r){ return !part || r.key === part; });
+  var q = 0; list.forEach(function(r){ q += Number(r.qty || 1); });
+  var label = part ? ({ gas:'가스', ww:'폐수', ut:'UT' }[part] || part) : '전체';
+  return '<tr><th colspan="4">합계 · ' + esc(label) + '</th><td class="mono" style="text-align:right"><b>' + q + '</b></td><td colspan="6">' + list.length + '개 항목 · 대기 방지시설 57대 안전변 0개</td></tr>';
+}
+function psvHtml(){
+  var list = psvListData(); if(!list.length) return '';
+  var pm = (dp2Data() || {}).psvMeta || {};
+  var c = psvCounts(list); var cur = S.psvPart || '';
+  function chip(key, lab, n, tid){ return '<button type="button" class="chip' + (cur === key ? ' y' : '') + '" role="tab" aria-selected="' + (cur === key ? 'true' : 'false') + '" data-act="psv-part" data-arg="' + key + '" data-testid="' + tid + '">' + lab + ' ' + n + '</button>'; }
+  var h = '';
+  h += '<div class="sec-h jt" id="psvSec"><h2>🛡 DP2 안전밸브(안전변) 통합 현황 (총 ' + c.total + '개소)</h2><span class="line"></span><span class="hint">가스 ' + c.gas + ' · 폐수 ' + c.ww + ' · UT ' + c.ut + ' · 대기 0 — 가스 점검 ' + esc(pm.gasCheck || '2025-11-20') + ' · 폐수·UT 점검 ' + esc(pm.wwUtCheck || '2024-06-28') + '</span></div>';
+  h += '<div class="row" role="tablist" aria-label="안전밸브 파트 필터" data-testid="psv-filters">'
+    + chip('', '전체', c.total, 'psv-filter-all') + chip('gas', '가스', c.gas, 'psv-filter-gas') + chip('ww', '폐수', c.ww, 'psv-filter-ww') + chip('ut', 'UT', c.ut, 'psv-filter-ut') + '</div>';
+  h += '<div class="tw mt6"><table data-testid="psv-table"><thead><tr><th>연번</th><th>파트</th><th>설비 / 위치</th><th>구분</th><th>수량</th><th>모델 / 규격</th><th>세팅압력</th><th>테스트</th><th>결과</th><th>최근점검일</th><th>비고</th></tr></thead>'
+    + '<tbody id="psvTableBody" data-testid="psv-tbody">' + psvRowsHtml(cur) + '</tbody>'
+    + '<tfoot id="psvTableFoot">' + psvFootHtml(cur) + '</tfoot></table></div>';
+  h += '<div class="banner b mt6" data-testid="psv-note"><span>🛡</span><div><b>' + esc(pm.source || '') + '</b> — 가스 액화질소탱크 11개소(No.9·10은 필터 라인쪽 오염위험으로 테스트 제외) · 폐수 릴리프밸브는 천세 RV-V15A-F 5 bar(설치 2017.09) 5개소 · UT 압력탱크·흡착드라이어는 현장점검(수동점검). <b>대기 방지시설 57대는 안전변 0개</b>입니다.</div></div>';
+  return h;
+}
 function dp2UtilityExtHtml(){
   var P = dp2Data(); if(!P) return '';
   var ac = P.airCards || [], uc = P.utCards || [];
   var cats = []; ac.forEach(function(c){ if(cats.indexOf(c.cat) < 0) cats.push(c.cat); });
   var ucats = []; uc.forEach(function(c){ if(ucats.indexOf(c.cat) < 0) ucats.push(c.cat); });
-  var h = '';
+  var h = psvHtml();
   h += '<div class="sec-h jt" id="airCardSec"><h2>🗂 대기방지 설비이력카드 ' + ac.length + '대</h2><span class="line"></span><span class="hint">원본 60시트 → 중복 3쌍 병합 57대 · 이력 ' + P.meta.totals.airHist + '건 · 2018-02-27~2026-06-20</span></div>';
   h += '<div class="row"><button type="button" class="chip' + (!S.acat ? ' y' : '') + '" data-act="acat" data-arg="" data-testid="acat-all">전체 ' + ac.length + '</button>' + cats.map(function(c){ var n = ac.filter(function(x){ return x.cat === c; }).length; return '<button type="button" class="chip' + (S.acat === c ? ' y' : '') + '" data-act="acat" data-arg="' + esc(c) + '" data-testid="acat-' + esc(c) + '">' + esc(c) + ' ' + n + '</button>'; }).join('') + '</div>';
   h += '<div class="mt" id="airCardList" data-testid="airCardList">' + airCardListHtml() + '</div>';
@@ -5789,6 +5839,8 @@ function sifDp2Html(){
   return h;
 }
 
+ACTS['psv-part'] = function(el, arg){ S.psvPart = arg || ''; var b = document.getElementById('psvTableBody'); if(b) b.innerHTML = psvRowsHtml(S.psvPart); var f = document.getElementById('psvTableFoot'); if(f) f.innerHTML = psvFootHtml(S.psvPart); dp2ChipToggle('psv-part', S.psvPart); };
+ACTS['psv-go'] = function(){ S.view = 'utility'; EE.render(); setTimeout(function(){ if(window.__EE_JUMP) window.__EE_JUMP('psvSec'); }, 80); };
 ACTS['acat'] = function(el, arg){ S.acat = arg || ''; var l = document.getElementById('airCardList'); if(l) l.innerHTML = airCardListHtml(); dp2ChipToggle('acat', S.acat); };
 ACTS['ucat'] = function(el, arg){ S.ucat = arg || ''; var l = document.getElementById('utCardList'); if(l) l.innerHTML = utCardListHtml(); dp2ChipToggle('ucat', S.ucat); };
 ACTS['aircard-open'] = function(el, arg){ airCardModal(arg); };

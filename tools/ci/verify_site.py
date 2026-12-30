@@ -396,6 +396,29 @@ def main():
     ok('id="link-scrubber"' in portal and './briefing/scrubber-chemical/' in portal and '<i>1 Slide</i>' in portal and '1장 요약' in portal,
        '포털: BRIEFING 스크러버 1장 요약 카드(1 Slide·PPTX·3D 시연)')
 
+    # BRIEFING 공용 편집·저장 모듈 (briefing-editor.js · 2026-12-30)
+    _edjs = H('briefing/assets/briefing-editor.js')
+    ok(os.path.exists(os.path.join(ROOT, 'briefing/assets/vendor/jszip.min.js'))
+       and os.path.getsize(os.path.join(ROOT, 'briefing/assets/vendor/jszip.min.js')) > 50000
+       and 'JSZip' in H('briefing/assets/vendor/jszip.min.js'),
+       'BRIEFING 편집기: JSZip 로컬 벤더 포함(외부 CDN 미사용 · 오프라인/CSP 안전)')
+    ok(all(_k in _edjs for _k in ("var APP = 'briefing'", 'env_app_state', 'suviol.env.auth.v1', "'deck_'",
+                                  '이 기기에 저장됨 (전체 동기화는 포털 로그인 필요)', '＋ 텍스트', '＋ 덮어쓰기', '수정본 PPTX',
+                                  '9906000', '6858000', 'bge-btn-edit', 'bge-btn-save', 'bge-btn-pptx', 'admin@suviol.local', 'dp2@suviol.local')),
+       'BRIEFING 편집기: 편집(텍스트/덮어쓰기 박스)·저장(env_app_state app=briefing · localStorage 폴백 · ADMIN/DP2)·수정본 PPTX(A4 가로 27.5×19.05cm)')
+    for _ep, _es in (('briefing/index.html', './assets/briefing-editor.js'),
+                     ('briefing/e-engine-7p/index.html', '../assets/briefing-editor.js'),
+                     ('briefing/loto/index.html', '../assets/briefing-editor.js'),
+                     ('briefing/risk-2027/index.html', '../assets/briefing-editor.js'),
+                     ('briefing/scrubber/index.html', '../assets/briefing-editor.js'),
+                     ('briefing/scrubber-chemical/index.html', '../assets/briefing-editor.js')):
+        ok(('<script src="%s"></script>' % _es) in H(_ep), 'BRIEFING 편집기: %s 공용 모듈 1줄 연결' % _ep)
+    _ecjs = H('e-engine/modules/ee-cloud.js'); _edvjs = H('e-engine/modules/ee-dev.js')
+    ok('eeCloudSaveBtn' in _ecjs and "ACTS['cloud-save-now']" in _ecjs and '클라우드 저장 완료 (' in _ecjs
+       and '이 기기에 저장됨 (전체 동기화는 포털 로그인 필요)' in _ecjs and 'saveNow: saveNow' in _ecjs
+       and 'ee-dev-cloud-save' in _edvjs and '💾 클라우드 저장' in _edvjs,
+       'E-ENGINE: 상단 💾 저장 버튼(☁ 칩 옆 · 전체 SYNC 키 강제 upsert · 클라우드 저장 완료 (HH:MM)) + DEV MODE 💾 클라우드 저장 버튼')
+
     # 결과 출력
     print('PASS %d · FAIL %d · WARN %d' % (len(passes), len(fails), len(warns)))
     for w in warns: print('  WARN', w)

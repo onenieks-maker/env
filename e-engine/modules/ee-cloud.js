@@ -98,7 +98,12 @@ function injectStyle(){
     + '.ee-cloud-chip[data-cloud-status="syncing"],.ee-cloud-chip[data-cloud-status="connecting"]{border-color:var(--yellow-line);background:var(--yellow-bg);color:#ffe9a3}'
     + '.ee-cloud-chip[data-cloud-status="error"]{border-color:var(--red-line);background:var(--red-bg);color:#ffc0c7}'
     + '.ee-cloud-chip[data-cloud-status="local"]{border-color:var(--line-2);background:rgba(16,38,66,.7);color:var(--dim)}'
-    + '@media(max-width:640px){.ee-cloud-chip{min-height:32px;font-size:11px;padding:0 9px}}';
+    + '.ee-cloud-save{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--green-line);background:var(--green-bg);color:#a9f5cf;font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer}'
+    + '.ee-cloud-save:hover{filter:brightness(1.15)}'
+    + '.ee-cloud-save[data-save-state="saving"]{border-color:var(--yellow-line);background:var(--yellow-bg);color:#ffe9a3;opacity:.85}'
+    + '.ee-cloud-save[data-save-state="saved"]{border-color:var(--green-line);background:var(--green-bg);color:#a9f5cf}'
+    + '.ee-cloud-save[data-save-state="local"]{border-color:var(--line-2);background:rgba(16,38,66,.7);color:var(--dim)}'
+    + '@media(max-width:640px){.ee-cloud-chip{min-height:32px;font-size:11px;padding:0 9px}.ee-cloud-save{min-height:32px;font-size:11px;padding:0 9px}}';
   (document.head || document.documentElement).appendChild(st);
 }
 function ensureChip(){
@@ -113,6 +118,27 @@ function ensureChip(){
   var sys = document.getElementById('btnSysCenter');
   if (sys && sys.parentNode === right) right.insertBefore(b, sys); else right.appendChild(b);
   paintChip();
+  ensureSaveBtn();
+}
+/* ───────── 상단 바 💾 저장 버튼 (2026-12-30 신규) — 클릭 즉시 클라우드 강제 저장 ───────── */
+function ensureSaveBtn(){
+  injectStyle();
+  if (document.getElementById('eeCloudSaveBtn')) return;
+  var right = document.querySelector('.topbar .tb-right'); if (!right) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.id = 'eeCloudSaveBtn'; b.className = 'tb-pill ee-cloud-save';
+  b.setAttribute('data-act', 'cloud-save-now'); b.setAttribute('data-testid', 'ee-cloud-save-btn');
+  b.setAttribute('data-save-state', 'idle');
+  b.title = '지금 바로 Supabase 클라우드에 전체 저장 (env_app_state · app=e-engine) — 세션이 없으면 이 기기에만 저장';
+  b.innerHTML = '<span aria-hidden="true">💾</span><span id="eeCloudSaveTxt">저장</span>';
+  var chip = document.getElementById('eeCloudChip');
+  if (chip && chip.parentNode === right) right.insertBefore(b, chip.nextSibling); else right.appendChild(b);
+  paintSaveBtn();
+}
+function paintSaveBtn(stLabel){
+  var b = document.getElementById('eeCloudSaveBtn'); if (!b) return;
+  var t = document.getElementById('eeCloudSaveTxt');
+  if (t) t.textContent = stLabel || (C.enabled ? (C.pushing ? '저장 중…' : '저장') : '저장(로컬)');
 }
 var CHIP_TEXT = { local: '로컬 저장', connecting: '연결 중…', syncing: '동기화 중…', synced: '클라우드 동기화됨', error: '오프라인 · 로컬 저장' };
 var CHIP_TITLE = {
@@ -127,6 +153,7 @@ function paintChip(){
   el.setAttribute('data-cloud-status', C.status);
   var t = document.getElementById('eeCloudTxt'); if (t) t.textContent = CHIP_TEXT[C.status] || C.status;
   el.setAttribute('title', (CHIP_TITLE[C.status] || '') + (C.lastSyncAt ? ' · 마지막 ' + hms(C.lastSyncAt) : ''));
+  paintSaveBtn();
   try { if (window.__EE_DEV_REFRESH) window.__EE_DEV_REFRESH(); } catch (e) {}
 }
 function setStatus(s){ if (C.status !== s) { C.status = s; paintChip(); } }
@@ -379,6 +406,7 @@ function cloudModalHtml(){
 }
 if (ACTS){
   ACTS['cloud-open'] = function(){ EE.openModal('☁ 클라우드 동기화 상태', cloudModalHtml()); };
+  ACTS['cloud-save-now'] = function(){ saveNow(); };
   ACTS['cloud-now'] = function(){
     if (!C.enabled){ EE.toast('로그인 세션이 없어 로컬 저장 모드입니다.', 'bad'); return; }
     EE.closeModal(); periodicNow(true); EE.toast('클라우드 동기화를 실행합니다…', 'ok');
@@ -392,12 +420,82 @@ if (ACTS){
   };
 }
 
+/* ───────── 💾 저장 — 전체 SYNC 키를 지금 즉시 클라우드로 강제 업서트 ───────── */
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function hhmm(ts){ try { var d = new Date(ts || Date.now()); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); } catch (e) { return ''; } }
+function setSaveBtns(state, hm){
+  var b = document.getElementById('eeCloudSaveBtn');
+  if (b){
+    b.setAttribute('data-save-state', state);
+    var t = document.getElementById('eeCloudSaveTxt');
+    if (t) t.textContent = state === 'saving' ? '저장 중…' : (state === 'saved' ? '저장됨' : (C.enabled ? '저장' : '저장(로컬)'));
+    b.title = (state === 'saved' && hm ? '마지막 저장 ' + hm : '지금 바로 Supabase 클라우드에 전체 저장 (env_app_state · app=e-engine)');
+  }
+  var devs = document.querySelectorAll('[data-testid="ee-dev-cloud-save"]');
+  Array.prototype.forEach.call(devs, function(d){
+    if (state === 'saving'){ d.disabled = true; d.textContent = '⏳ 저장 중…'; }
+    else if (state === 'saved'){ d.disabled = false; d.textContent = '✅ 저장됨 (' + (hm || hhmm(Date.now())) + ')'; }
+    else { d.disabled = false; d.textContent = '💾 클라우드 저장'; }
+  });
+}
+function waitPushed(tries){
+  tries = tries || 0;
+  if (!C.pushing && !pendingKeys().length) return Promise.resolve(true);
+  if (tries > 100) return Promise.resolve(false);
+  return new Promise(function(res){ setTimeout(function(){ res(waitPushed(tries + 1)); }, 100); });
+}
+function saveNow(){
+  /* 세션 없음: 이 기기 localStorage에는 이미 저장되어 있음 — 안내만 표시 */
+  if (!C.enabled || !C.sb){
+    setSaveBtns('local');
+    try { toastMsg('이 기기에 저장됨 (전체 동기화는 포털 로그인 필요)', 'ok'); } catch (e) {}
+    return Promise.resolve(false);
+  }
+  /* 전체 dirty 키 + 로컬 값이 있는 모든 SYNC 키를 강제로 대기열에 올린다 */
+  var m = loadMeta(), now = Date.now(), n = 0;
+  SYNC_KEYS.forEach(function(k){
+    var raw = nativeGet.call(localStorage, k);
+    if (raw == null) return;
+    m.pending[k] = now; m.localTs[k] = now; n++;
+  });
+  saveMeta(m);
+  setSaveBtns('saving');
+  paintChip();
+  if (!C.enabled || !C.sb){ return Promise.resolve(false); }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false){
+    C.lastErr = '오프라인'; setStatus('error');
+    setSaveBtns('idle');
+    try { toastMsg('이 기기에 저장됨 (오프라인 — 연결되면 자동 재전송)', 'bad'); } catch (e) {}
+    return Promise.resolve(false);
+  }
+  var fire = C.ready ? flushPending() : Promise.resolve();
+  return Promise.resolve(fire).then(function(){
+    if (C.pushing) { C.pushAgain = true; }
+    return waitPushed(0);
+  }).then(function(ok){
+    if (ok && !pendingKeys().length){
+      var hm = hhmm(C.lastSyncAt || Date.now());
+      setSaveBtns('saved', hm);
+      try { toastMsg('클라우드 저장 완료 (' + hm + ')', 'ok'); } catch (e) {}
+      setTimeout(function(){ if (document.getElementById('eeCloudSaveBtn') && document.getElementById('eeCloudSaveBtn').getAttribute('data-save-state') === 'saved') setSaveBtns('idle'); }, 3500);
+      return true;
+    }
+    setSaveBtns('idle');
+    try { toastMsg('클라우드 저장 실패 — ' + (C.lastErr || '네트워크 확인') + ' (이 기기에는 저장됨)', 'bad'); } catch (e) {}
+    return false;
+  });
+}
+function toastMsg(msg, kind){
+  try { if (EE && EE.toast) EE.toast(msg, kind); } catch (e) {}
+}
+
 /* ───────── 시작 ───────── */
 function boot(){
   ensureChip();
+  ensureSaveBtn();
   try { connect(); } catch (e) { C.ready = true; setStatus('local'); }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
-window.__EE_CLOUD = { state: C, pull: doPull, push: flushPending, refreshUI: refreshUI, pendingKeys: pendingKeys, loadMeta: loadMeta, SYNC_KEYS: SYNC_KEYS, periodicNow: periodicNow };
+window.__EE_CLOUD = { state: C, pull: doPull, push: flushPending, saveNow: saveNow, refreshUI: refreshUI, pendingKeys: pendingKeys, loadMeta: loadMeta, SYNC_KEYS: SYNC_KEYS, periodicNow: periodicNow };
 })();

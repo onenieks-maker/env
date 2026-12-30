@@ -388,7 +388,9 @@ function devView(){
   var h = '<div id="devView" data-testid="ee-dev-view">';
   h += '<div class="page-h"><div><div class="kicker">SUVIOL E-ENGINE · DEVELOPER MODE · ENGINEER ONLY</div><h1>🛠 개발자 편집 — DEV MODE</h1>'
     + '<div class="sub">마스터 데이터(위험성평가 · 설비 목록 · 가스 · 폐수/자가측정 주요 수치 · 마스터 오버라이드)를 화면에서 <b>직접 수정·추가·삭제</b>합니다. 저장 즉시 로컬(<code>se_ee_override_v1</code>)과 클라우드에 반영되며, <b>🔒 잠금</b>을 누르면 이 화면은 숨겨집니다.</div></div>'
-    + '<button class="btn red" type="button" data-act="dev-lock" data-testid="ee-dev-lock-inline">🔒 잠금</button></div>';
+    + '<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">'
+    + '<button class="btn pri" type="button" data-act="cloud-save-now" data-testid="ee-dev-cloud-save" title="지금 바로 Supabase 클라우드에 전체 저장 (env_app_state · app=e-engine)">💾 클라우드 저장</button>'
+    + '<button class="btn red" type="button" data-act="dev-lock" data-testid="ee-dev-lock-inline">🔒 잠금</button></div></div>';
   h += '<div class="banner r" data-testid="ee-dev-active"><span>🔓</span><div><b>DEV MODE 활성</b> — 직접 편집한 값은 마스터 오버라이드로 저장되어 원본 스냅샷(<code>assets/data.js</code>)은 바뀌지 않습니다. [↩ 오버라이드 전체 초기화]로 언제든 원본으로 되돌릴 수 있습니다.</div></div>';
   h += ovrSection();
   h += riskSection();

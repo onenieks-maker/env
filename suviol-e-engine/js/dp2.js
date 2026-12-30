@@ -130,7 +130,7 @@
         '</div>' +
         '<div class="domain-chart"><h3>일별 유입유량 추세 (m³/d · FT-1101 10:00 실측 × 24h 환산)</h3>' +
         SE.Charts.line({ width: 760, height: 220, labels: s.dates.map(function (x) { return x.slice(5); }),
-          series: [{ name: '유입유량 (m³/d)', values: s.inflow, color: '#19C7D8', area: true }], ariaLabel: '일별 유입유량 추세 (IWAP 실측)' }) + '</div>' +
+          series: [{ name: '유입유량 (m³/d)', values: s.inflow, color: '#35D9FF', area: true }], ariaLabel: '일별 유입유량 추세 (IWAP 실측)' }) + '</div>' +
         '<div class="domain-note">IWAP HF 폐수처리장 실측 시계열(법적일지·SCADA, 7,744값 · 352일 · 2025-12-31~2026-12-17 22:00)입니다. 유량계는 간헐 운전(0=대기)이라 0인 날이 많고, 일 환산값은 10:00 실측(m³/h) × 24h 기준입니다.</div>';
     }
     if (group === 'water') {

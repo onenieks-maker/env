@@ -62,10 +62,10 @@
       var chart1 = SE.Charts.line({
         theme: 'light', width: 760, height: 230, labels: labels,
         series: [
-          { name: '방류 COD (mg/L)', values: months.map(function (x) { return x.codOut; }), color: '#E53945' },
+          { name: '방류 COD (mg/L)', values: months.map(function (x) { return x.codOut; }), color: '#F05260' },
           { name: '방류 TOC (mg/L)', values: months.map(function (x) { return x.tocOut; }), color: '#0e8ea0' }
         ],
-        limit: { value: A.limits.codOut, label: 'COD 관리기준 ' + A.limits.codOut, color: '#A9152A' }
+        limit: { value: A.limits.codOut, label: 'COD 관리기준 ' + A.limits.codOut, color: '#a8323f' }
       });
       var chart2 = SE.Charts.line({
         theme: 'light', width: 760, height: 210, labels: labels,
@@ -156,7 +156,7 @@
     var labels = comparisons.map(function (c) { return c.site.name.replace('사업장', ''); });
     html += '<h2 class="rp-h2">2. 처리효율·원단위 비교</h2><div class="rp-charts rp-charts-2">' +
       SE.Charts.bars({ theme: 'light', width: 420, height: 210, labels: labels, showValues: true, valueDec: 1, yMin: 80, series: [{ name: 'COD 처리효율 (%)', values: comparisons.map(function (c) { return c.analysis.eff.cod.pct; }), color: '#183B5B' }] }) +
-      SE.Charts.bars({ theme: 'light', width: 420, height: 210, labels: labels, showValues: true, valueDec: 3, series: [{ name: '전력 원단위 (kWh/m³)', values: comparisons.map(function (c) { return c.analysis.domain.energy.unit; }), color: '#E53945' }] }) +
+      SE.Charts.bars({ theme: 'light', width: 420, height: 210, labels: labels, showValues: true, valueDec: 3, series: [{ name: '전력 원단위 (kWh/m³)', values: comparisons.map(function (c) { return c.analysis.domain.energy.unit; }), color: '#F05260' }] }) +
       '</div>';
 
     html += '<h2 class="rp-h2">3. 현장별 요약 의견</h2><ul class="ai-list">';

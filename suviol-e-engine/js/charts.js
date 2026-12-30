@@ -76,7 +76,7 @@
     }
     // 기준선 (데이터 범위 밖이면 플롯 상/하단에 안내선으로 표시)
     if (limitVal !== null) {
-      var limColor = o.limit.color || '#FF304F';
+      var limColor = o.limit.color || '#F05260';
       var limLabel = o.limit.label || ('기준 ' + limitVal);
       if (includeLimit) {
         var ly = Y(limitVal);
@@ -115,8 +115,8 @@
       var seenIdx = {};
       o.markers.forEach(function (m) {
         var mi = m.index; if (mi < 0 || mi >= n || seenIdx[mi]) return; seenIdx[mi] = true;
-        out += '<line x1="' + X(mi).toFixed(1) + '" y1="' + padT + '" x2="' + X(mi).toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="' + (m.color || '#FF304F') + '" stroke-width="1.2" opacity=".55"/>';
-        out += '<circle cx="' + X(mi).toFixed(1) + '" cy="' + padT + '" r="2.6" fill="' + (m.color || '#FF304F') + '"/>';
+        out += '<line x1="' + X(mi).toFixed(1) + '" y1="' + padT + '" x2="' + X(mi).toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="' + (m.color || '#F05260') + '" stroke-width="1.2" opacity=".55"/>';
+        out += '<circle cx="' + X(mi).toFixed(1) + '" cy="' + padT + '" r="2.6" fill="' + (m.color || '#F05260') + '"/>';
       });
     }
     out += '</svg>';
@@ -180,7 +180,7 @@
     var val = (o.value === null || o.value === undefined || isNaN(o.value)) ? 0 : o.value;
     var max = o.max || 100, min = o.min || 0;
     var ratio = SE.clamp((val - min) / (max - min), 0, 1);
-    var color = o.color || '#19C7D8';
+    var color = o.color || '#35D9FF';
     var cx = size / 2, cy = size / 2, r = size / 2 - 14;
     var start = Math.PI * 0.75, sweep = Math.PI * 1.5;
     function pt(a) { return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }

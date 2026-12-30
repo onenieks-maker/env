@@ -11,7 +11,7 @@
   var SE = global.SE = global.SE || {};
 
   var DEFAULT_STATE = {
-    siteName: '마곡사업소 DP2파트 · 실측 매핑', date: '', status: 'normal', statusLabel: '정상', color: '#19C7D8',
+    siteName: '마곡사업소 DP2파트 · 실측 매핑', date: '', status: 'normal', statusLabel: '정상', color: '#35D9FF',
     levels: { inlet: 0.6, bio: 0.72, clarifier: 0.62, out: 0.5 },
     chemLevels: { pac: 0.7, naoh: 0.6, polymer: 0.6 },
     flowSpeed: 1, bubbleRate: 1, values: {}
@@ -120,8 +120,8 @@
       try { renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = !low; } catch (eSm) {}
 
       var scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x071426);
-      scene.fog = low ? null : new THREE.Fog(0x071426, 26, 48);
+      scene.background = new THREE.Color(0x081321);
+      scene.fog = low ? null : new THREE.Fog(0x081321, 26, 48);
 
       var camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 120);
 
@@ -141,13 +141,13 @@
       scene.add(dir);
       var redLight = null, cyanLight = null, redLight2 = null;
       if (!low) {
-        redLight = new THREE.PointLight(0xFF304F, 190, 30, 2);
+        redLight = new THREE.PointLight(0xF05260, 190, 30, 2);
         redLight.position.set(-9, 5.2, 7);
         scene.add(redLight);
-        cyanLight = new THREE.PointLight(0x19C7D8, 180, 30, 2);
+        cyanLight = new THREE.PointLight(0x35D9FF, 180, 30, 2);
         cyanLight.position.set(8, 4.6, -6);
         scene.add(cyanLight);
-        redLight2 = new THREE.PointLight(0xE53945, 90, 20, 2);
+        redLight2 = new THREE.PointLight(0xF05260, 90, 20, 2);
         redLight2.position.set(9, 3.2, 6.5);
         scene.add(redLight2);
       }
@@ -163,7 +163,7 @@
       grid.material.transparent = true; grid.material.opacity = 0.55;
       scene.add(grid);
       // 상태 링
-      var ringMat = new THREE.MeshStandardMaterial({ color: 0x19C7D8, emissive: 0x19C7D8, emissiveIntensity: 1.2, metalness: 0.4, roughness: 0.3 });
+      var ringMat = new THREE.MeshStandardMaterial({ color: 0x35D9FF, emissive: 0x35D9FF, emissiveIntensity: 1.2, metalness: 0.4, roughness: 0.3 });
       var ring = new THREE.Mesh(new THREE.TorusGeometry(12.6, 0.08, 8, 96), ringMat);
       ring.rotation.x = Math.PI / 2; ring.position.y = 0.06;
       scene.add(ring);
@@ -232,13 +232,13 @@
         rimL.position.set(-(cfg.w / 2 - 0.04), h + 0.15, 0); g.add(rimL);
         var rimR = rimL.clone(); rimR.position.x = cfg.w / 2 - 0.04; g.add(rimR);
         // 물
-        var waterMat = new THREE.MeshStandardMaterial({ color: 0x19C7D8, emissive: 0x19C7D8, emissiveIntensity: 0.32, transparent: true, opacity: 0.82, roughness: 0.15, metalness: 0.08 });
+        var waterMat = new THREE.MeshStandardMaterial({ color: 0x35D9FF, emissive: 0x35D9FF, emissiveIntensity: 0.32, transparent: true, opacity: 0.82, roughness: 0.15, metalness: 0.08 });
         var water = new THREE.Mesh(new THREE.BoxGeometry(cfg.w - 0.3, 1, cfg.d - 0.3), waterMat);
         water.position.set(0, 0, 0);
         water.renderOrder = 2;
         g.add(water);
         // 상태 스트립 (앞벽)
-        var stripMat = new THREE.MeshStandardMaterial({ color: 0x19C7D8, emissive: 0x19C7D8, emissiveIntensity: 1.4 });
+        var stripMat = new THREE.MeshStandardMaterial({ color: 0x35D9FF, emissive: 0x35D9FF, emissiveIntensity: 1.4 });
         var strip = new THREE.Mesh(new THREE.BoxGeometry(cfg.w * 0.62, 0.09, 0.05), stripMat);
         strip.position.set(0, h * 0.62, cfg.d / 2 + 0.03);
         g.add(strip);
@@ -246,7 +246,7 @@
         // 경고등
         var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.7, 8), rimMat);
         pole.position.set(-cfg.w / 2 + 0.22, h + 0.55, -cfg.d / 2 + 0.22); g.add(pole);
-        var lampMat = new THREE.MeshStandardMaterial({ color: 0x19C7D8, emissive: 0x19C7D8, emissiveIntensity: 0.6 });
+        var lampMat = new THREE.MeshStandardMaterial({ color: 0x35D9FF, emissive: 0x35D9FF, emissiveIntensity: 0.6 });
         var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 12), lampMat);
         lamp.position.set(-cfg.w / 2 + 0.22, h + 0.98, -cfg.d / 2 + 0.22); g.add(lamp);
         beacons.push(lampMat);
@@ -274,7 +274,7 @@
         var topRing = new THREE.Mesh(new THREE.TorusGeometry(r, 0.075, 8, 64), rimMat);
         topRing.rotation.x = Math.PI / 2; topRing.position.y = h + 0.14; g.add(topRing);
         // 물
-        var waterMat = new THREE.MeshStandardMaterial({ color: 0x19C7D8, emissive: 0x19C7D8, emissiveIntensity: 0.32, transparent: true, opacity: 0.8, roughness: 0.15, metalness: 0.08 });
+        var waterMat = new THREE.MeshStandardMaterial({ color: 0x35D9FF, emissive: 0x35D9FF, emissiveIntensity: 0.32, transparent: true, opacity: 0.8, roughness: 0.15, metalness: 0.08 });
         var water = new THREE.Mesh(new THREE.CylinderGeometry(r - 0.14, r - 0.14, 1, 40), waterMat);
         water.renderOrder = 2;
         g.add(water);
@@ -290,14 +290,14 @@
         g.add(bridge);
         updaters.push(function (t, dt) { bridge.rotation.y += dt * 0.25; });
         // 상태 스트립
-        var stripMat = new THREE.MeshStandardMaterial({ color: 0x19C7D8, emissive: 0x19C7D8, emissiveIntensity: 1.4 });
+        var stripMat = new THREE.MeshStandardMaterial({ color: 0x35D9FF, emissive: 0x35D9FF, emissiveIntensity: 1.4 });
         var strip = new THREE.Mesh(new THREE.TorusGeometry(r + 0.02, 0.045, 6, 64, Math.PI * 0.9), stripMat);
         strip.rotation.x = Math.PI / 2; strip.rotation.z = Math.PI * 0.05; strip.position.y = h * 0.62; g.add(strip);
         strips.push(stripMat);
         // 경고등
         var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.75, 8), rimMat);
         pole.position.set(-r * 0.7, h + 0.55, -r * 0.7); g.add(pole);
-        var lampMat = new THREE.MeshStandardMaterial({ color: 0x19C7D8, emissive: 0x19C7D8, emissiveIntensity: 0.6 });
+        var lampMat = new THREE.MeshStandardMaterial({ color: 0x35D9FF, emissive: 0x35D9FF, emissiveIntensity: 0.6 });
         var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 12), lampMat);
         lamp.position.set(-r * 0.7, h + 0.98, -r * 0.7); g.add(lamp);
         beacons.push(lampMat);
@@ -344,7 +344,7 @@
         base.position.y = 0.24; base.castShadow = true; base.receiveShadow = true; g.add(base);
         var motor = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.62, 18), rimMat);
         motor.rotation.z = Math.PI / 2; motor.position.set(0.0, 0.62, 0); motor.castShadow = true; g.add(motor);
-        var wheel = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.06, 8, 22), new THREE.MeshStandardMaterial({ color: 0x19C7D8, emissive: 0x19C7D8, emissiveIntensity: 0.9, metalness: 0.4, roughness: 0.3 }));
+        var wheel = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.06, 8, 22), new THREE.MeshStandardMaterial({ color: 0x35D9FF, emissive: 0x35D9FF, emissiveIntensity: 0.9, metalness: 0.4, roughness: 0.3 }));
         wheel.position.set(-0.48, 0.55, 0.38); g.add(wheel);
         var spoke = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.05, 0.05), rimMat);
         spoke.position.copy(wheel.position); g.add(spoke);
@@ -372,7 +372,7 @@
           fl.position.copy(p); fl.rotation.x = Math.PI / 2; scene.add(fl);
         });
         if (particleCount > 0) {
-          var flowMat = new THREE.MeshBasicMaterial({ color: 0x19C7D8 });
+          var flowMat = new THREE.MeshBasicMaterial({ color: 0x35D9FF });
           flowMats.push(flowMat);
           var inst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.085, 8, 8), flowMat, particleCount);
           inst.frustumCulled = false;
@@ -577,8 +577,8 @@
       /* 상태 보간용 */
       var curLevels = { inlet: state.levels.inlet, bio: state.levels.bio, clarifier: state.levels.clarifier, out: state.levels.out };
       var curChem = { pac: state.chemLevels.pac, naoh: state.chemLevels.naoh, polymer: state.chemLevels.polymer };
-      var curColor = new THREE.Color(0x19C7D8);
-      var targetColor = new THREE.Color(0x19C7D8);
+      var curColor = new THREE.Color(0x35D9FF);
+      var targetColor = new THREE.Color(0x35D9FF);
       var curStatus = 'normal';
       var dummy2 = new THREE.Object3D();
       var lastT = performance.now();
@@ -624,7 +624,7 @@
         ['pac', 'naoh', 'polymer'].forEach(function (key) {
           curChem[key] += ((tc[key] !== undefined ? tc[key] : 0.5) - curChem[key]) * k;
         });
-        targetColor.set(state.color || '#19C7D8');
+        targetColor.set(state.color || '#35D9FF');
         curColor.lerp(targetColor, k);
         curStatus = state.status;
 
@@ -719,6 +719,7 @@
           if (raf) global.cancelAnimationFrame(raf);
           if (ro) ro.disconnect();
           global.removeEventListener('resize', resize);
+          try { if (renderer && renderer.forceContextLoss) renderer.forceContextLoss(); } catch (eL) {}
           try { renderer.dispose(); } catch (e) {}
         },
         teardown: function () {
@@ -734,6 +735,7 @@
 
       canvas.addEventListener('webglcontextlost', function (e) {
         e.preventDefault();
+        if (destroyed) return; /* dispose() 의 forceContextLoss 로 인한 이벤트 — 폐기된 뷰는 2D 폴백을 부르지 않는다 */
         var old = T; T = null;
         try { if (old && old.teardown) old.teardown(); } catch (e2) {}
         /* 손실된 WebGL 컨텍스트의 캔버스는 재사용할 수 없어 새 캔버스로 교체 —
@@ -787,7 +789,7 @@
        ============================================================ */
     function render2D() {
       var s = state;
-      var col = s.color || '#19C7D8';
+      var col = s.color || '#35D9FF';
       var lv = s.levels, cl = s.chemLevels;
       function tankWater(x, y, w, h, level, id) {
         var innerH = h - 8, wh = Math.max(3, innerH * SE.clamp(level, 0.05, 1));
@@ -798,7 +800,7 @@
       var svg = '';
       svg += '<svg class="fac-svg" viewBox="0 0 920 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="2D 환경처리시설 도식">';
       svg += '<defs>' +
-        '<linearGradient id="fg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1930"/><stop offset="1" stop-color="#071426"/></linearGradient>' +
+        '<linearGradient id="fg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a2c"/><stop offset="1" stop-color="#081321"/></linearGradient>' +
         '<pattern id="fg-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#14324f" stroke-width="1"/></pattern>' +
         '<clipPath id="fg-clip-clar"><circle cx="655" cy="200" r="60"/></clipPath>' +
         '</defs>';
@@ -818,7 +820,7 @@
       ];
       pipes.forEach(function (d) {
         svg += '<path d="' + d + '" fill="none" stroke="#4f6a83" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
-        svg += '<path d="' + d + '" fill="none" stroke="#0b1930" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+        svg += '<path d="' + d + '" fill="none" stroke="#0a1a2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
         svg += '<path class="se-flow" d="' + d + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 14"/>';
       });
 
@@ -923,8 +925,16 @@
     self.getMode = function () { return mode; };
     self.setQuality = function (q) { quality = q; if (T) T.setQuality(q); };
     self.setAutoRotate = function (b) { autoRotate = !!b; };
-    self.resetView = function () { if (T) T.resetView(); else applyPreset('overview', false); };
-    self.setPreset = function (name) { if (T) T.setPreset(name); else applyPreset(name, false); };
+    self.resetView = function () {
+      if (T) { T.resetView(); return; }
+      curPreset = 'overview';
+      if (typeof opts.onPresetChange === 'function') { try { opts.onPresetChange(curPreset); } catch (eP) {} }
+    };
+    self.setPreset = function (name) {
+      if (T) { T.setPreset(name); return; }
+      curPreset = VIEW_PRESETS[name] ? name : 'overview';
+      if (typeof opts.onPresetChange === 'function') { try { opts.onPresetChange(curPreset); } catch (eP2) {} }
+    };
     self.getPreset = function () { return curPreset; };
     self.getPresets = function () { return Object.keys(VIEW_PRESETS).map(function (k) { return { id: k, label: VIEW_PRESETS[k].label }; }); };
     self.selectUnit = function (uid) { selectedUnit = uid || ''; if (T) T.selectUnit(uid); if (uid) { try { onSelect(uid, UNIT_INFO[uid] || null); } catch (eS) {} } };

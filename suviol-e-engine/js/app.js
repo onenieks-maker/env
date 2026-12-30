@@ -466,11 +466,11 @@
   function renderFacilityInspector() {
     var el = document.getElementById('facInspector'); if (!el) return;
     var uid = S.facSel || '';
-    if (!uid || !S.facilityState) { el.classList.remove('is-on'); el.innerHTML = ''; return; }
+    if (!uid || !S.facilityState) { el.classList.remove('is-on'); el.innerHTML = ''; try { var sc0 = el.closest('.cc-intel-scroll'); if (sc0) sc0.scrollTop = 0; } catch (eS0) {} return; }
     /* 마곡 3D(A·E) — E-ENGINE DP2 · IWAP 최신 스냅샷 인스펙터 */
     if (S.facility && typeof S.facility.getInspectorHtml === 'function') {
       var mh = S.facility.getInspectorHtml(uid);
-      if (mh) { el.innerHTML = mh; el.classList.add('is-on'); return; }
+      if (mh) { el.innerHTML = mh; el.classList.add('is-on'); try { ccRevealInspector(el); } catch (eR) {} return; }
     }
     var info = {
       inlet: { name: '유입조', sub: 'INLET' }, bio: { name: '생물반응조', sub: 'BIOREACTOR' },
@@ -488,7 +488,7 @@
     var snapAt = (SE.DP2 && SE.DP2.meta && SE.DP2.meta.iwapSnapshot) || (A.lastDate || '—');
     var srcTxt = (A.site && A.site.real) ? '실데이터 매핑(IWAP·IRP·E-ENGINE DP2)' : (A.source ? (A.source.type === 'upload' ? '업로드 데이터' : '전국 통합 관제 데모(가상)') : '—');
     var cls = st.status === 'danger' ? 'is-danger' : st.status === 'caution' ? 'is-caution' : 'is-normal';
-    var col = st.status === 'danger' ? '#FF5A68' : st.status === 'caution' ? '#FF9F2E' : '#19C7D8';
+    var col = st.status === 'danger' ? '#F05260' : st.status === 'caution' ? '#F4B74B' : '#23C99A';
     el.innerHTML = '<div class="fi-h"><b data-testid="fi-name">' + e(info.name) + '</b><span class="fi-sub">' + e(info.sub) + ' · 설비 핫스팟</span>'
       + '<span class="hud-chip is-status ' + cls + '" data-testid="fi-status" style="color:' + col + '">● ' + e(st.label || '정상') + '</span>'
       + '<button type="button" class="tool-btn fi-close" data-fi-close="1" data-testid="fi-close">✕ 닫기</button></div>'
@@ -500,6 +500,7 @@
       + '</div>'
       + '<div class="fi-basis">근거: ' + e(srcTxt) + ' · ' + e(A.range ? A.range.label : '—') + ' · 현재값=최신 스냅샷, 누적·추이는 대시보드 기간 분석 참고 · Advisory Only</div>';
     el.classList.add('is-on');
+    try { ccRevealInspector(el); } catch (eR2) {}
   }
 
   function updateFacilityChrome() {
@@ -970,7 +971,7 @@
     el.innerHTML =
       '<h2><span aria-hidden="true">◆</span> 자가측정 추이 · 3D 데이터 시각화</h2>' +
       '<div class="viz-grid">' +
-        '<div class="viz-gauges is-click" role="button" tabindex="0" data-viz-detail="toc" aria-label="방류 TOC 허용 여유율 게이지 — 누르면 자가측정 추이 상세">' + SE.Charts.gauge({ value: margin, min: 0, max: 100, size: 128, dec: 1, display: f(margin, 1), label: '방류 TOC 허용 여유율 %', color: margin >= 50 ? '#19C7D8' : '#FF9F2E' }) +
+        '<div class="viz-gauges is-click" role="button" tabindex="0" data-viz-detail="toc" aria-label="방류 TOC 허용 여유율 게이지 — 누르면 자가측정 추이 상세">' + SE.Charts.gauge({ value: margin, min: 0, max: 100, size: 128, dec: 1, display: f(margin, 1), label: '방류 TOC 허용 여유율 %', color: margin >= 50 ? '#35D9FF' : '#F4B74B' }) +
         '<div class="viz-unit">' + (margin >= 50 ? '여유' : '점검 필요') + '</div></div>' +
         '<div><div class="bars3d-title"><span>최근 ' + months.length + '개월 방류 TOC (자가측정)</span><span>허용 ' + limit + ' mg/L</span></div>' +
         '<div class="bars3d is-click" role="button" tabindex="0" data-viz-detail="toc" aria-label="월별 방류 TOC 자가측정 입체 막대그래프 — 누르면 추이 상세">' + bars + '</div></div>' +
@@ -1058,6 +1059,66 @@
     updateFacilityView();
   }
 
+  /* ── 2026-12-30 · Command Center: 상태 아이콘 · 우선 알람 레벨 · 상단 상태/경보 바 ── */
+  function stIcoOf(status) { return status === 'danger' ? '⛔' : (status === 'caution' ? '▲' : '✓'); }
+  function ccReasonLevel(t) {
+    t = String(t || '');
+    if (/경고|위험|고장|초과|누출|화재/.test(t)) return 'crit';
+    if (/주의|점검|미점검|공백|미수신|확인 필요|자가측정|기준/.test(t)) return 'warn';
+    return 'info';
+  }
+  function ccReasonTag(t) {
+    var lv = ccReasonLevel(t);
+    return '<em class="lv ' + lv + '" aria-hidden="true">' + (lv === 'crit' ? '경고' : lv === 'warn' ? '주의' : '정보') + '</em>';
+  }
+  function ccReasonHead(t) {
+    t = String(t || '');
+    var m = t.split(/\s+—\s+/);
+    return (m[0] || t).trim();
+  }
+  function renderCcTop() {
+    var el = document.getElementById('ccTopState'); if (!el || !S.analysis) return;
+    var A = S.analysis, st = S.status || {};
+    var stInfo = SE.STATUS[st.status] || { label: st.status || '—' };
+    var srcTxt = A.source.type === 'upload' ? '업로드' : (A.source.type === 'real' ? '실측 매핑' : '데모(가상)');
+    var openEq = (A.domain && A.domain.equipment) ? A.domain.equipment.open : 0;
+    el.innerHTML =
+      '<span class="cc-st-pill st-' + e(st.status || 'normal') + '" title="사업장 상태 — 하단 운영 현황에서 상세 확인"><i aria-hidden="true">' + stIcoOf(st.status) + '</i>' + e(stInfo.label) + '</span>' +
+      '<span class="cc-st-meta"><b>' + e(A.site.name) + '</b> · ' + e(srcTxt) + '</span>' +
+      '<span class="cc-st-sep" aria-hidden="true"></span>' +
+      '<span class="cc-st-meta">기준일 <b>' + e(A.lastDate || '—') + '</b></span>' +
+      '<span class="cc-st-meta">최근 7일 이상 <b>' + (st.recentCount || 0) + '</b>건' + (openEq ? ' · 설비 점검중 <b>' + openEq + '</b>건' : '') + '</span>' +
+      '<span class="cc-st-sep" aria-hidden="true"></span>' +
+      '<span class="cc-st-meta">분석 기간 <b>' + e(A.range.label) + '</b> · ' + A.n + '일</span>';
+    var al = document.getElementById('ccTopAlerts'); if (!al) return;
+    var reasons = st.reasons || [], anoms = (st.recentAnomalies || []).slice(0, 2), h = '';
+    h += '<span class="cc-alert-k" aria-hidden="true">⚠ PRIORITY ALERTS</span>';
+    h += '<span class="cc-alert-count">우선 알람 <b>' + (reasons.length + (st.recentAnomalies || []).length) + '</b>건</span>';
+    if (reasons.length) {
+      reasons.slice(0, 4).forEach(function (r, i) {
+        var lv = ccReasonLevel(r);
+        h += '<button type="button" class="cc-alert-chip lv-' + lv + '" data-cc-reason="' + i + '" data-testid="cc-alert-' + i + '" title="' + e(r) + ' — 눌러서 상세 보기">' + ccReasonTag(r) + '<b>' + e(ccReasonHead(r)) + '</b><span class="go" aria-hidden="true">›</span></button>';
+      });
+    }
+    anoms.forEach(function (an, i) {
+      var cl = an.severity === '위험' ? 'crit' : 'warn';
+      h += '<button type="button" class="cc-alert-chip lv-' + cl + '" data-cc-anom="' + i + '" data-testid="cc-alert-anom-' + i + '" title="' + e(an.date + ' · ' + an.label) + ' — 눌러서 상세 보기"><em class="lv ' + cl + '" aria-hidden="true">이상</em><b>' + e(an.date + ' · ' + an.label) + '</b><span class="go" aria-hidden="true">›</span></button>';
+    });
+    if (!reasons.length && !anoms.length) {
+      h += '<span class="cc-alert-chip lv-ok"><em class="lv ok" aria-hidden="true">정상</em><b>관리기준 초과 및 최근 7일 이상 징후 없음 · 안정 운전 중</b></span>';
+    }
+    al.innerHTML = h;
+  }
+  function ccRevealInspector(el) {
+    try {
+      if (!el || !el.closest) return;
+      var sc = el.closest('.cc-intel-scroll');
+      if (!sc || sc.scrollHeight <= sc.clientHeight + 4) return;
+      var top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 6;
+      sc.scrollTop = Math.max(0, Math.round(top));
+    } catch (eR) {}
+  }
+
   function renderStatusPanel() {
     var el = document.getElementById('statusPanel');
     if (!el || !S.analysis) return;
@@ -1065,21 +1126,24 @@
     var reasonsHtml = '';
     if (st.reasons.length) {
       reasonsHtml = st.reasons.map(function (r, i) {
-        return '<li><button type="button" class="stat-reason" data-reason-idx="' + i + '" data-testid="status-reason-' + i + '" title="눌러서 사유 상세 보기"><span>' + e(r) + '</span><i aria-hidden="true">›</i></button></li>';
+        return '<li class="cc-reason lv-' + ccReasonLevel(r) + '"><button type="button" class="stat-reason" data-reason-idx="' + i + '" data-testid="status-reason-' + i + '" title="눌러서 사유 상세 보기">' + ccReasonTag(r) + '<span>' + e(r) + '</span><i aria-hidden="true">›</i></button></li>';
       }).join('');
     } else {
-      reasonsHtml = '<li class="is-ok"><button type="button" class="stat-reason" data-reason-idx="-1" data-testid="status-reason-ok" title="눌러서 상태 상세 보기"><span>관리기준 초과 및 최근 7일 이상 징후 없음 · 안정 운전 중</span><i aria-hidden="true">›</i></button></li>';
+      reasonsHtml = '<li class="is-ok"><button type="button" class="stat-reason" data-reason-idx="-1" data-testid="status-reason-ok" title="눌러서 상태 상세 보기"><em class="lv ok" aria-hidden="true">정상</em><span>관리기준 초과 및 최근 7일 이상 징후 없음 · 안정 운전 중</span><i aria-hidden="true">›</i></button></li>';
     }
     var anoms = st.recentAnomalies.slice(0, 4).map(function (an, i) {
       return '<button type="button" class="status-anom is-click" data-anom-idx="' + i + '" data-testid="status-anom-' + i + '" title="눌러서 이상 징후 상세 보기"><span class="sev ' + (an.severity === '위험' ? 'sev-danger' : 'sev-caution') + '">' + e(an.severity) + '</span><span>' + e(an.date) + ' · ' + e(an.label) + '</span><i aria-hidden="true">›</i></button>';
     }).join('');
     var openEq = A.domain.equipment.open;
+    var aCount = (st.reasons ? st.reasons.length : 0) + (st.recentAnomalies ? st.recentAnomalies.length : 0);
     el.innerHTML =
       '<div class="panel-head"><div class="ph-title"><h2>사업장 운영 현황</h2></div><span class="status-date">기준일 ' + e(A.lastDate || '—') + '</span></div>' +
-      '<div class="status-top"><button type="button" class="status-pill is-click st-' + st.status + '" data-testid="status-pill" data-status-detail="1" title="눌러서 사업장 상태 상세 보기">' + SE.STATUS[st.status].label + '</button>' +
+      '<div class="status-top"><button type="button" class="status-pill is-click st-' + st.status + '" data-testid="status-pill" data-status-detail="1" title="눌러서 사업장 상태 상세 보기"><span class="st-ico" aria-hidden="true">' + stIcoOf(st.status) + '</span>' + SE.STATUS[st.status].label + '</button>' +
       '<span class="status-date">최근 7일 이상 ' + st.recentCount + '건' + (openEq ? ' · 설비 점검중 ' + openEq + '건' : '') + '</span></div>' +
+      '<div class="cc-alerts-h"><span class="cc-k">PRIORITY ALERTS</span><b>우선 알람</b><em>' + aCount + '건</em></div>' +
       '<ul class="status-reasons">' + reasonsHtml + '</ul>' +
       (anoms ? '<div class="status-anoms"><div class="status-date" style="margin-top:8px">최근 이상 징후</div>' + anoms + '</div>' : '');
+    renderCcTop();
   }
 
   function renderVizPanel() {
@@ -1087,7 +1151,7 @@
     if (!el || !S.analysis) return;
     var A = S.analysis, dom = A.domain;
     var eff = A.eff.cod.pct;
-    var gaugeColor = eff === null ? '#8199b7' : (eff >= 90 ? '#19C7D8' : eff >= 80 ? '#FF9F2E' : '#FF304F');
+    var gaugeColor = eff === null ? '#8199b7' : (eff >= 90 ? '#35D9FF' : eff >= 80 ? '#F4B74B' : '#F05260');
     var months = A.monthly.slice(-6);
     var vals = months.map(function (m) { return m.codOut; }).filter(function (v) { return v !== null && v !== undefined; });
     var maxV = Math.max.apply(null, [A.limits.codOut || 40].concat(vals)) || 1;
@@ -1132,7 +1196,7 @@
         mini('가동일수', fi(w.operatingDays), '일') +
         '</div>';
       var days = A.daily.map(function (d) { return d.date.slice(5); });
-      html += '<div class="domain-chart"><h3>일별 유입유량 추세 (m³/d)</h3>' + SE.Charts.line({ width: 760, height: 220, labels: days, series: [{ name: '유입유량', values: A.daily.map(function (d) { return d.inflow; }), color: '#19C7D8', area: true }], ariaLabel: '일별 유입유량 추세' }) + '</div>';
+      html += '<div class="domain-chart"><h3>일별 유입유량 추세 (m³/d)</h3>' + SE.Charts.line({ width: 760, height: 220, labels: days, series: [{ name: '유입유량', values: A.daily.map(function (d) { return d.inflow; }), color: '#35D9FF', area: true }], ariaLabel: '일별 유입유량 추세' }) + '</div>';
       html += '<div class="domain-note">유입유량은 설계용량 대비 ' + f(w.capacityPct, 1) + '%로 운전되고 있습니다. ' + (w.capacityPct > 90 ? '설계용량에 근접하므로 고유량 시 저류 여유와 펌프 예비기를 확인하세요.' : '설계 범위 내에서 안정적으로 운영 중입니다.') + '</div>';
     } else if (group === 'water') {
       html = '<div class="mini-grid">';
@@ -1146,7 +1210,7 @@
       html += '</div>';
       var dl = A.daily.map(function (d) { return d.date.slice(5); });
       html += '<div class="domain-chart"><h3>일별 방류 COD (mg/L) · 관리기준 ' + lim.codOut + '</h3>' +
-        SE.Charts.line({ width: 760, height: 220, labels: dl, series: [{ name: '방류 COD', values: A.daily.map(function (d) { return d.codOut; }), color: '#FF304F', area: true }], limit: { value: lim.codOut, label: '관리기준 ' + lim.codOut, color: '#FF9F2E' }, ariaLabel: '일별 방류 COD' }) + '</div>';
+        SE.Charts.line({ width: 760, height: 220, labels: dl, series: [{ name: '방류 COD', values: A.daily.map(function (d) { return d.codOut; }), color: '#F05260', area: true }], limit: { value: lim.codOut, label: '관리기준 ' + lim.codOut, color: '#F4B74B' }, ariaLabel: '일별 방류 COD' }) + '</div>';
       html += '<div class="table-wrap"><table class="data-table"><thead><tr><th>항목</th><th class="num">평균</th><th class="num">최대</th><th class="num">관리기준</th><th class="num">기준대비</th><th class="num">처리효율</th><th class="num">초과일수</th></tr></thead><tbody>';
       dom.water.params.forEach(function (p) {
         html += '<tr><td>' + e(p.label) + '</td><td class="num">' + f(p.avg, p.dec) + '</td><td class="num">' + f(p.max, p.dec) + '</td><td class="num">' + p.limit + '</td><td class="num">' + f(p.avgRatio, 1) + '%</td><td class="num">' + f(p.eff, 1) + '%</td><td class="num">' + p.exceedDays + '</td></tr>';
@@ -1164,9 +1228,9 @@
         mini('추정 약품비', fi(c.cost), '원', '', '기간 합계 (가상 단가)') +
         '</div>';
       html += '<div class="domain-chart"><h3>월별 약품 사용량 (kg)</h3>' + SE.Charts.bars({ width: 760, height: 240, labels: monthlyLabels(A.monthly), series: [
-        { name: 'PAC', values: A.monthly.map(function (m) { return m.pac; }), color: '#FF9F2E' },
-        { name: 'NaOH', values: A.monthly.map(function (m) { return m.naoh; }), color: '#19C7D8' },
-        { name: '고분자', values: A.monthly.map(function (m) { return m.polymer; }), color: '#FF304F' }
+        { name: 'PAC', values: A.monthly.map(function (m) { return m.pac; }), color: '#F4B74B' },
+        { name: 'NaOH', values: A.monthly.map(function (m) { return m.naoh; }), color: '#35D9FF' },
+        { name: '고분자', values: A.monthly.map(function (m) { return m.polymer; }), color: '#F05260' }
       ], ariaLabel: '월별 약품 사용량' }) + '</div>';
       html += '<div class="table-wrap"><table class="data-table"><thead><tr><th>월</th><th class="num">PAC (kg)</th><th class="num">NaOH (kg)</th><th class="num">고분자 (kg)</th><th class="num">합계 (kg)</th><th class="num">원단위 (kg/m³)</th><th class="num">약품비 (원)</th></tr></thead><tbody>';
       A.monthly.slice(-12).forEach(function (m) {
@@ -1183,9 +1247,9 @@
         mini('추정 처리비', fi(s.cost), '원', '', fi(A.prices.sludge) + '원/kg (가상)') +
         '</div>';
       html += '<div class="domain-chart"><h3>월별 슬러지 발생량 (kg) · 함수율 (%)</h3>' +
-        SE.Charts.bars({ width: 760, height: 200, labels: monthlyLabels(A.monthly), series: [{ name: '슬러지 발생량', values: A.monthly.map(function (m) { return m.sludge; }), color: '#A9152A' }], ariaLabel: '월별 슬러지 발생량' }) +
+        SE.Charts.bars({ width: 760, height: 200, labels: monthlyLabels(A.monthly), series: [{ name: '슬러지 발생량', values: A.monthly.map(function (m) { return m.sludge; }), color: '#a8323f' }], ariaLabel: '월별 슬러지 발생량' }) +
         '<div style="height:8px"></div>' +
-        SE.Charts.line({ width: 760, height: 180, labels: monthlyLabels(A.monthly), series: [{ name: '평균 함수율 (%)', values: A.monthly.map(function (m) { return m.sludgeMoisture; }), color: '#19C7D8' }], ariaLabel: '월별 슬러지 함수율' }) +
+        SE.Charts.line({ width: 760, height: 180, labels: monthlyLabels(A.monthly), series: [{ name: '평균 함수율 (%)', values: A.monthly.map(function (m) { return m.sludgeMoisture; }), color: '#35D9FF' }], ariaLabel: '월별 슬러지 함수율' }) +
         '</div>';
     } else if (group === 'air') {
       var a = dom.air;
@@ -1197,9 +1261,9 @@
         mini('탈취제 사용량', f(a.deodorSum, 1), 'kg', '', '원단위 ' + f(a.deodorUnit, 4) + ' kg/m³') +
         '</div>';
       html += '<div class="domain-chart"><h3>월별 악취농도 (ppm) · 관리기준 ' + a.odorLimit + '</h3>' + SE.Charts.line({ width: 760, height: 210, labels: monthlyLabels(A.monthly), series: [
-        { name: '평균', values: A.monthly.map(function (m) { return m.odor; }), color: '#FF9F2E', area: true },
-        { name: '최대', values: A.monthly.map(function (m) { return m.odorMax; }), color: '#FF304F' }
-      ], limit: { value: a.odorLimit, label: '기준 ' + a.odorLimit + ' ppm', color: '#FF304F' }, ariaLabel: '월별 악취농도' }) + '</div>';
+        { name: '평균', values: A.monthly.map(function (m) { return m.odor; }), color: '#F4B74B', area: true },
+        { name: '최대', values: A.monthly.map(function (m) { return m.odorMax; }), color: '#F05260' }
+      ], limit: { value: a.odorLimit, label: '기준 ' + a.odorLimit + ' ppm', color: '#F05260' }, ariaLabel: '월별 악취농도' }) + '</div>';
       html += '<div class="domain-note">대기방지 모듈은 악취농도(ppm)와 탈취제 사용량을 추적합니다. 기준 초과가 발생하면 포집 덕트·탈취 설비와 탈취제 주입량을 확인하세요.</div>';
     } else if (group === 'equipment') {
       var eq = dom.equipment;
@@ -1230,8 +1294,8 @@
         mini('전력 원단위', f(en.unit, 3), 'kWh/m³', '', '전월비 ' + (en.momUnit === null ? '—' : ((en.momUnit > 0 ? '+' : '') + en.momUnit.toFixed(1) + '%'))) +
         mini('추정 전력비', fi(en.cost), '원', '', e(String(A.prices.power)) + '원/kWh (가상)') +
         '</div>';
-      html += '<div class="domain-chart"><h3>월별 전력 사용량 (kWh)</h3>' + SE.Charts.bars({ width: 760, height: 200, labels: monthlyLabels(A.monthly), series: [{ name: '전력 사용량', values: A.monthly.map(function (m) { return m.power; }), color: '#19C7D8' }], ariaLabel: '월별 전력 사용량' }) +
-        '<div style="height:8px"></div>' + SE.Charts.line({ width: 760, height: 180, labels: monthlyLabels(A.monthly), series: [{ name: '전력 원단위 (kWh/m³)', values: A.monthly.map(function (m) { return m.powerUnit; }), color: '#FF304F' }], ariaLabel: '월별 전력 원단위' }) + '</div>';
+      html += '<div class="domain-chart"><h3>월별 전력 사용량 (kWh)</h3>' + SE.Charts.bars({ width: 760, height: 200, labels: monthlyLabels(A.monthly), series: [{ name: '전력 사용량', values: A.monthly.map(function (m) { return m.power; }), color: '#35D9FF' }], ariaLabel: '월별 전력 사용량' }) +
+        '<div style="height:8px"></div>' + SE.Charts.line({ width: 760, height: 180, labels: monthlyLabels(A.monthly), series: [{ name: '전력 원단위 (kWh/m³)', values: A.monthly.map(function (m) { return m.powerUnit; }), color: '#F05260' }], ariaLabel: '월별 전력 원단위' }) + '</div>';
       html += '<div class="domain-note">전력 원단위(kWh/m³) = 전력 사용량(kWh) ÷ 유입유량(m³). 송풍기·펌프가 주요 소비원이며, 원단위 상승 시 DO 연동 제어와 비피크 시간대 운전을 검토하세요.</div>';
     }
     return html;
@@ -2109,6 +2173,14 @@
     var dashBadgeBox = document.getElementById('dashBadges');
     if (dashBadgeBox) dashBadgeBox.addEventListener('click', function (ev) {
       if (ev.target.closest('[data-dash-info]')) openSourceModal();
+    });
+    var ccTopBox = document.getElementById('ccTop');
+    if (ccTopBox) ccTopBox.addEventListener('click', function (ev) {
+      var crb = ev.target.closest('[data-cc-reason]');
+      if (crb) { openReasonModal(parseInt(crb.getAttribute('data-cc-reason'), 10)); return; }
+      var cab = ev.target.closest('[data-cc-anom]');
+      if (cab) { openAnomalyModal(parseInt(cab.getAttribute('data-cc-anom'), 10)); return; }
+      if (ev.target.closest('[data-cc-status]')) openStatusModal();
     });
     var statusPanelBox = document.getElementById('statusPanel');
     if (statusPanelBox) statusPanelBox.addEventListener('click', function (ev) {

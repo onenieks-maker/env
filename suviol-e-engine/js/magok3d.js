@@ -9,8 +9,8 @@
   'use strict';
   var SE = global.SE = global.SE || {};
 
-  var STATUS_COL = { ok: '#19C7D8', caution: '#FF9F2E', warn: '#FF304F' };
-  var STATUS_HEX = { ok: 0x19C7D8, caution: 0xFF9F2E, warn: 0xFF304F };
+  var STATUS_COL = { ok: '#35D9FF', caution: '#F4B74B', warn: '#F05260' };
+  var STATUS_HEX = { ok: 0x35D9FF, caution: 0xF4B74B, warn: 0xF05260 };
   var STATUS_LABEL = { ok: '정상', caution: '주의', warn: '미점검·주의' };
   var STATUS_CLS = { ok: 'is-normal', caution: 'is-caution', warn: 'is-danger' };
   var ZONE_LABEL = { w1: 'W1동 6F~B2F', slc: 'SLC동 B2F~4F', ww: '폐수·WWT', gas: '가스저장소·LN2·스크러버', air: '대기방지시설', ut: 'UT' };
@@ -387,7 +387,7 @@
   SE.MagokFacilityView = function (container, opts) {
     opts = opts || {};
     var self = {};
-    var state = { siteId: opts.siteId || 'E', status: 'caution', statusLabel: '주의', color: '#FF9F2E', mode: '3d' };
+    var state = { siteId: opts.siteId || 'E', status: 'caution', statusLabel: '주의', color: '#F4B74B', mode: '3d' };
     var mode = '2d';
     var quality = opts.quality || 'high';
     function isMobileFx() {
@@ -462,8 +462,8 @@
       try { renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = !low; } catch (eSm) {}
 
       var scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x071426);
-      scene.fog = low ? null : new THREE.Fog(0x071426, 70, 135);
+      scene.background = new THREE.Color(0x081321);
+      scene.fog = low ? null : new THREE.Fog(0x081321, 70, 135);
 
       var camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 260);
 
@@ -481,7 +481,7 @@
       }
       scene.add(dir);
       var warm = null;
-      if (!low) { warm = new THREE.PointLight(0xFF304F, 120, 60, 2); warm.position.set(-18, 8, 8); scene.add(warm); }
+      if (!low) { warm = new THREE.PointLight(0xF05260, 120, 60, 2); warm.position.set(-18, 8, 8); scene.add(warm); }
 
       /* 지반 */
       var groundMat = new THREE.MeshStandardMaterial({ color: 0x0a1b33, metalness: 0.5, roughness: 0.6 });
@@ -709,7 +709,7 @@
           B.box(2.0, 1.5, 2.3, x, 0.28 + 0.75, -2.5, 0x1d3b6d);
           B.box(2.1, 0.12, 2.4, x, 0.28 + 1.52, -2.5, 0x8ea9c4);
           B.cyl(0.24, 0.28, 1.7, 10, x, 0.28 + 1.5 + 0.85, -2.5, 0x8ea7c9);
-          B.box(1.4, 0.14, 0.06, x, 0.28 + 0.9, -1.32, 0x19C7D8);
+          B.box(1.4, 0.14, 0.06, x, 0.28 + 0.9, -1.32, 0x35D9FF);
         };
       }
       function buildUt(B) {
@@ -785,7 +785,7 @@
         ctx.lineTo(r, 122); ctx.quadraticCurveTo(6, 122, 6, 122 - r);
         ctx.lineTo(6, 6 + r); ctx.quadraticCurveTo(6, 6, r, 6); ctx.closePath();
         ctx.fillStyle = 'rgba(6,17,34,0.9)'; ctx.fill();
-        ctx.lineWidth = 4; ctx.strokeStyle = color || '#19C7D8'; ctx.stroke();
+        ctx.lineWidth = 4; ctx.strokeStyle = color || '#35D9FF'; ctx.stroke();
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillStyle = '#F4F7FB'; ctx.font = '800 38px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
         ctx.fillText(String(text || ''), 256, sub ? 50 : 64);
@@ -1055,6 +1055,7 @@
           if (raf) global.cancelAnimationFrame(raf);
           if (ro) ro.disconnect();
           global.removeEventListener('resize', resize);
+          try { if (renderer && renderer.forceContextLoss) renderer.forceContextLoss(); } catch (eL) {}
           try { renderer.dispose(); } catch (e) {}
         },
         teardown: function () {
@@ -1094,6 +1095,7 @@
 
       canvas.addEventListener('webglcontextlost', function (e) {
         e.preventDefault();
+        if (destroyed) return; /* dispose() 의 forceContextLoss 로 인한 이벤트 — 폐기된 뷰는 2D 폴백을 부르지 않는다 */
         var old = T; T = null;
         try { if (old && old.teardown) old.teardown(); } catch (e2) {}
         try {
@@ -1151,7 +1153,7 @@
       var w1 = { cyl: 17, cab: 16, det: 16 };
       var svg = '';
       svg += '<svg class="fac-svg" viewBox="0 0 980 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="2D 마곡사업소 DP2파트 디지털 트윈 도식 — E-ENGINE DP2 · IWAP 최신 데이터 매핑">';
-      svg += '<defs><linearGradient id="m3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1930"/><stop offset="1" stop-color="#071426"/></linearGradient></defs>';
+      svg += '<defs><linearGradient id="m3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a2c"/><stop offset="1" stop-color="#081321"/></linearGradient></defs>';
       svg += '<rect x="0" y="0" width="980" height="640" rx="14" fill="url(#m3-bg)"/>';
       svg += '<g transform="translate(0,40)">';
       svg += '<text x="20" y="64" fill="#F4F7FB" style="font:800 17px sans-serif">마곡사업소 DP2파트 3D 디지털 트윈 — 2D 대체 화면</text>';

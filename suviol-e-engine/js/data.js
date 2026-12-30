@@ -9,8 +9,8 @@
 
   /* ---------- 브랜드 색 ---------- */
   SE.BRAND = {
-    navy: '#071426', navy2: '#0B1930', steel: '#183B5B', white: '#F4F7FB',
-    red: '#E53945', redDeep: '#A9152A', crimson: '#FF304F', cyan: '#19C7D8', amber: '#FF9F2E'
+    navy: '#081321', navy2: '#0a1a2c', steel: '#173250', white: '#F4F7FB',
+    red: '#F05260', redDeep: '#9a2530', crimson: '#F05260', cyan: '#35D9FF', amber: '#F4B74B'
   };
 
   /* ---------- 표준 항목(스마트 매핑 대상) ---------- */

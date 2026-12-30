@@ -327,9 +327,9 @@
 
   /* ---------- 상태 색상 ---------- */
   SE.STATUS = {
-    normal: { label: '정상', color: '#19C7D8', css: 'var(--cyan)' },
-    caution: { label: '주의', color: '#FF9F2E', css: 'var(--amber)' },
-    danger: { label: '위험', color: '#FF304F', css: 'var(--red)' }
+    normal: { label: '정상', color: '#23C99A', css: 'var(--st-normal)' },
+    caution: { label: '주의', color: '#F4B74B', css: 'var(--st-warn)' },
+    danger: { label: '위험', color: '#F05260', css: 'var(--st-crit)' }
   };
   SE.hexToInt = function (hex) { return parseInt(String(hex).replace('#', ''), 16); };
 

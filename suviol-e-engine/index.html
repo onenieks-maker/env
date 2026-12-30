@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#071426">
+<meta name="theme-color" content="#081321">
 <meta name="description" content="SUVIOL E-SUPERVISION — SUVIOL E-ENGINE > 전국 통합 관제. WWT · AIR · UTILITY Monitoring · AI Prediction · Digital Twin · Integrated Control. 엑셀 환경 데이터를 3D 환경처리시설 관제와 지능형 분석으로.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23071426'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' fill='%23E53945'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23081321'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' fill='%23F05260'%3ES%3C/text%3E%3C/svg%3E">
 <title>SUVIOL E-SUPERVISION — 전국 통합 관제 | SUVIOL E-ENGINE</title>
 <link rel="stylesheet" href="./css/style.css">
 <style>
@@ -16,29 +16,29 @@ html.se-locked, html.se-locked body { overflow: hidden; }
 html.se-locked #app { visibility: hidden; }
 .lock-screen { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
   padding: calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
-  overflow-y: auto; background: radial-gradient(900px 520px at 12% -10%, rgba(25,199,216,.20), transparent 62%), radial-gradient(760px 460px at 106% 108%, rgba(169,21,42,.34), transparent 60%), linear-gradient(180deg, #071426 0%, #0B1930 55%, #050e1c 100%); }
+  overflow-y: auto; background: radial-gradient(900px 520px at 12% -10%, rgba(53,217,255,.20), transparent 62%), radial-gradient(760px 460px at 106% 108%, rgba(240,82,96,.34), transparent 60%), linear-gradient(180deg, #081321 0%, #0d2137 55%, #050e1b 100%); }
 .lock-screen[hidden] { display: none !important; }
-.lock-card { width: 100%; max-width: 400px; background: linear-gradient(180deg, rgba(19,38,66,.96), rgba(8,22,40,.98)); border: 1px solid var(--line2); border-radius: 20px; padding: 30px 22px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.55); display: flex; flex-direction: column; align-items: center; text-align: center; font-family: var(--sans); }
+.lock-card { width: 100%; max-width: 400px; background: linear-gradient(180deg, rgba(17,38,59,.96), rgba(8,19,33,.98)); border: 1px solid var(--line2); border-radius: 20px; padding: 30px 22px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.55); display: flex; flex-direction: column; align-items: center; text-align: center; font-family: var(--sans); }
 .lock-logo { background: #fff; border-radius: 14px; padding: 12px 18px; box-shadow: 0 8px 22px rgba(0,0,0,.4); line-height: 0; max-width: 100%; min-height: 58px; min-width: 150px; display: inline-flex; align-items: center; justify-content: center; }
 .lock-logo .suviol-svg { display: block; height: 34px; width: auto; max-width: 100%; color: #282d65; }
-.lock-glyph { margin-top: 14px; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(25,199,216,.5); background: rgba(25,199,216,.14); font-size: 19px; line-height: 1; }
+.lock-glyph { margin-top: 14px; width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(53,217,255,.5); background: rgba(53,217,255,.14); font-size: 19px; line-height: 1; }
 .lock-title { margin-top: 14px; font-family: var(--sans); font-size: 21px; letter-spacing: .04em; color: #fff; overflow-wrap: anywhere; }
 .lock-sub { margin-top: 6px; color: var(--dim); font-size: 13.5px; font-weight: 600; }
 .lock-form { width: 100%; margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
-.lock-input { width: 100%; min-height: 52px; text-align: center; font-size: 22px; letter-spacing: .34em; font-family: var(--mono); font-weight: 800; padding: 8px 12px; background: #0e2340; border: 1px solid var(--line2); border-radius: 12px; color: var(--ink); }
+.lock-input { width: 100%; min-height: 52px; text-align: center; font-size: 22px; letter-spacing: .34em; font-family: var(--mono); font-weight: 800; padding: 8px 12px; background: #0c1d30; border: 1px solid var(--line2); border-radius: 12px; color: var(--ink); }
 .lock-input::placeholder { letter-spacing: 0; font-size: 13.5px; font-family: var(--sans); font-weight: 600; color: var(--dim2); }
-.lock-input:focus { border-color: var(--cyan); outline: none; box-shadow: 0 0 0 3px rgba(25,199,216,.22); }
-.lock-input.bad { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(255,48,79,.24); }
+.lock-input:focus { border-color: var(--cyan); outline: none; box-shadow: 0 0 0 3px rgba(53,217,255,.22); }
+.lock-input.bad { border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(240,82,96,.24); }
 .lock-submit { min-height: 50px; width: 100%; font-size: 15px; font-weight: 800; border-radius: 12px; }
-.lock-err { margin-top: 10px; width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,48,79,.6); background: rgba(255,48,79,.15); color: #ffc0c7; font-size: 13px; font-weight: 700; line-height: 1.45; }
+.lock-err { margin-top: 10px; width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(240,82,96,.6); background: rgba(240,82,96,.15); color: #ffc0c7; font-size: 13px; font-weight: 700; line-height: 1.45; }
 .lock-err[hidden] { display: none; }
-.lock-home { margin-top: 14px; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(6,14,38,.5); color: var(--dim); font-size: 12.5px; font-weight: 700; }
-.lock-home:hover { color: #fff; border-color: rgba(25,199,216,.55); background: rgba(25,199,216,.12); }
+.lock-home { margin-top: 14px; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(8,19,33,.5); color: var(--dim); font-size: 12.5px; font-weight: 700; }
+.lock-home:hover { color: #fff; border-color: rgba(53,217,255,.55); background: rgba(53,217,255,.12); }
 .lock-foot { margin-top: 12px; font-size: 11.5px; color: var(--dim2); line-height: 1.5; }
 @keyframes lockShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 .lock-card.shake { animation: lockShake .32s ease; }
-.tb-home { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(16,38,66,.7); color: var(--dim); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.tb-home:hover { color: #fff; border-color: var(--cyan); background: rgba(25,199,216,.12); }
+.tb-home { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(17,38,59,.7); color: var(--dim); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.tb-home:hover { color: #fff; border-color: var(--cyan); background: rgba(53,217,255,.12); }
 @media (max-width: 640px) { .tb-home { min-height: 34px; padding: 0 9px; font-size: 11.5px; } }
 
 /* ── SUVIOL E-ENGINE > SUVIOL E-SUPERVISION 브랜드 체계 ── */
@@ -46,16 +46,26 @@ html.se-locked #app { visibility: hidden; }
 .tb-crumb i { font-style: normal; color: var(--cyan); margin: 0 4px; }
 .suviol-sym { height: 26px; width: auto; display: block; flex: none; }
 .lock-logo .suviol-sym { height: 34px; }
-.super-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; padding: 9px 13px; border-radius: 12px; border: 1px solid rgba(25,199,216,.32); background: linear-gradient(100deg, rgba(12,34,64,.92), rgba(8,22,42,.9)); font-size: 12px; }
+.super-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; padding: 9px 13px; border-radius: 12px; border: 1px solid rgba(53,217,255,.32); background: linear-gradient(100deg, rgba(17,38,59,.92), rgba(8,19,33,.9)); font-size: 12px; }
 .super-strip b { color: #eaf6ff; letter-spacing: .05em; }
 .super-strip .sep { color: var(--cyan); font-weight: 800; }
 .super-strip em { font-style: normal; color: #9fc4e2; font-size: 11.5px; line-height: 1.45; }
-.super-strip .pill { margin-left: auto; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(25,199,216,.4); background: rgba(25,199,216,.10); color: #9fe8f3; font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+.super-strip .pill { margin-left: auto; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(53,217,255,.4); background: rgba(53,217,255,.10); color: #9fe8f3; font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
 @media (max-width: 640px) { .super-strip .pill { margin-left: 0; } .tb-crumb { display: none; } }
 @media (max-width: 1100px) { .tb-sub { max-width: 460px; } }
 .lock-crumb { margin-top: 10px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: #8fb6d9; }
 .lock-crumb i { font-style: normal; color: var(--cyan); margin: 0 5px; }
 .lock-sub2 { margin-top: 6px; color: #a9c2dd; font-size: 11.5px; font-weight: 600; line-height: 1.5; }
+/* ── 2026-12-30 · NEXT-GEN CONTROL CENTER 토큰 — 잠금화면(0011) 정비 ── */
+.lock-card { position: relative; overflow: hidden; border-color: rgba(120,190,235,.32); }
+.lock-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; opacity: .9;
+  background: linear-gradient(90deg, var(--st-crit) 0, var(--st-crit) 14%, var(--st-warn) 14%, var(--st-warn) 28%, var(--cyan) 28%, var(--cyan) 100%); }
+.lock-glyph { border-color: rgba(53,217,255,.5); background: rgba(53,217,255,.12); color: #bfefff; }
+.lock-title { letter-spacing: .05em; }
+.lock-submit { box-shadow: 0 8px 22px rgba(240,82,96,.34), inset 0 1px 0 rgba(255,255,255,.22); }
+.lock-input { background: #0c1d30; }
+.lock-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(53,217,255,.22); }
+.lock-foot { font-family: var(--sans); }
 </style>
 <script>
 (function () {
@@ -152,18 +162,26 @@ html.se-locked #app { visibility: hidden; }
     <nav class="sidenav" id="sidenav" aria-label="모듈 메뉴"></nav>
 
     <main id="main" class="main">
-      <!-- ============ MODULE 04. DASHBOARD ============ -->
+      <!-- ============ MODULE 04. DASHBOARD — NEXT-GEN COMMAND CENTER ============ -->
       <section class="module" id="mod-dashboard" data-module="dashboard">
-        <div class="super-strip" id="superStrip"><b>SUVIOL E-ENGINE</b><span class="sep">›</span><b>SUVIOL E-SUPERVISION</b><em>전국 통합 관제 — WWT · AIR · UTILITY Monitoring · AI Prediction · Digital Twin · Integrated Control</em><span class="pill">INTEGRATED CONTROL</span></div>
-        <div class="mod-head">
-          <div class="mod-title-row">
-            <span class="mod-no">MODULE 04</span>
-            <h1 class="mod-title">ENVIRONMENT DASHBOARD <small>환경 대시보드</small></h1>
+        <!-- ── 상단 컴팩트 상태 · 우선 경보 바 ── -->
+        <div class="cc-top" id="ccTop" data-testid="cc-top">
+          <div class="cc-top-head">
+            <div class="mod-title-row">
+              <span class="mod-no">MODULE 04</span>
+              <h1 class="mod-title">ENVIRONMENT DASHBOARD <small>환경 대시보드</small></h1>
+            </div>
+            <div class="super-strip" id="superStrip"><b>SUVIOL E-ENGINE</b><span class="sep">›</span><b>SUVIOL E-SUPERVISION</b><em>전국 통합 관제 — WWT · AIR · UTILITY Monitoring · AI Prediction · Digital Twin · Integrated Control</em><span class="pill">INTEGRATED CONTROL</span></div>
+            <div id="dashBadges" class="mod-badges cc-badges"></div>
           </div>
-          <div id="dashBadges" class="mod-badges"></div>
+          <div class="cc-top-bar">
+            <div class="cc-top-state" id="ccTopState" data-testid="cc-top-state" aria-live="polite"></div>
+          </div>
+          <div class="cc-top-alerts" id="ccTopAlerts" data-testid="cc-top-alerts" aria-label="우선 알람"></div>
         </div>
-        <div id="dashKpis" class="kpi-grid"></div>
-        <div class="dash-hero">
+
+        <!-- ── 메인 스테이지(3D/2D) + 우측 고정 Intelligence(운영 현황 · 우선 알람 · 설비 인스펙터) ── -->
+        <div class="dash-hero cc-main">
           <div class="panel fac-panel">
             <div class="panel-head">
               <div class="ph-title"><span class="live-dot" aria-hidden="true"></span><h2>3D 환경처리시설 관제</h2><span class="ph-sub" id="facSiteSub"></span></div>
@@ -183,7 +201,6 @@ html.se-locked #app { visibility: hidden; }
               <button type="button" class="tool-btn" data-fac-preset="out" data-testid="fac-preset-out" aria-pressed="false">방류조</button>
               <button type="button" class="tool-btn" data-fac-preset="chem" data-testid="fac-preset-chem" aria-pressed="false">약품탱크</button>
             </div>
-            <div class="fac-inspector" id="facInspector" data-testid="fac-inspector" aria-live="polite"></div>
             <div class="fac-stage">
               <div id="facilityMount" class="fac-mount"></div>
               <div class="fac-hud" id="facHud"></div>
@@ -192,11 +209,26 @@ html.se-locked #app { visibility: hidden; }
             </div>
             <div class="fac-grade-note" data-testid="esup-3d-notice">본 화면은 운영정보 이해를 위한 시각화 모델입니다. 별도 표기된 실측 자료가 없는 형상과 배치는 개략 표현이며, 실제 치수·시공 위치·배관 경로를 보증하지 않습니다.</div>
           </div>
-          <div class="dash-side">
-            <div class="panel status-panel" id="statusPanel"></div>
-            <div class="panel viz-panel" id="vizPanel"></div>
-          </div>
+          <aside class="cc-intel" id="ccIntel" data-testid="cc-intel" aria-label="Intelligence — 사업장 운영 현황 · 우선 알람 · 설비 인스펙터">
+            <div class="cc-intel-head"><span class="cc-k">INTELLIGENCE</span><b>운영 현황 · 우선 알람 · 설비 인스펙터</b></div>
+            <div class="cc-intel-scroll">
+              <div class="panel status-panel" id="statusPanel"></div>
+              <section class="cc-insp-slot" aria-label="설비 인스펙터">
+                <div class="cc-insp-h"><span class="cc-k">INSPECTOR</span><b>3D · 2D 설비 인스펙터</b><small>설비 클릭 시 우측에서 즉시 갱신</small></div>
+                <div class="fac-inspector" id="facInspector" data-testid="fac-inspector" aria-live="polite"></div>
+                <div class="cc-insp-empty" data-testid="cc-insp-empty">3D/2D 설비(구역)를 클릭하거나 구역 프리셋을 선택하면 이 패널에 상세가 표시됩니다. 3D 화면은 밀리지 않고 이 패널만 갱신됩니다.</div>
+              </section>
+            </div>
+          </aside>
         </div>
+
+        <!-- ── 하단 스트립: 12종 KPI ── -->
+        <div class="cc-strip cc-kpi-strip" data-testid="cc-kpi-strip">
+          <div class="cc-strip-h"><span class="cc-k">BOTTOM STRIP · KPI 12</span><b>핵심 지표</b><small>현재값 스냅샷 · 카드를 누르면 해당 분야 탭·상세로 이동</small></div>
+          <div id="dashKpis" class="kpi-grid"></div>
+        </div>
+
+        <div class="panel viz-panel" id="vizPanel"></div>
 
         <div class="panel domain-panel">
           <div class="panel-head">

@@ -39,7 +39,7 @@ var TW = (function () {
     ev: [], ro: null, ptrs: {}, pinch0: 0, tap: null, selAt: 0, lastLblT: 0,
     vel: {yaw: 0, pitch: 0}, autoBlend: 0, ptrT: 0,
     sceneVer: 0, c2d: null, sprCache: {},
-    proc: null, opacity: 0, layers: {units: true, pipes: true}, lastFocus: null, focusSeq: 0,
+    proc: null, opacity: 0, layers: {units: true, pipes: true}, lastFocus: null, focusSeq: 0, hmiView: null, ewma: null,
     tour: false, tourT: 0, tourIdx: -1, q: 'high', qLock: false, m3d: null, dprCap: 2
   };
 
@@ -257,6 +257,9 @@ var TW = (function () {
       u.findings.forEach(function (f) { st = worse(st, f.level); });
       u.watch.forEach(function (f) { st = worse(st, f.level); });
       if (!u.hasData && !u.findings.length && !u.watch.length) st = 'unknown';
+      /* HMI 1단계 — EWMA(α 0.3, ±1.96σ) 모듈 결과: 설비별 'over'(관리한계 초과) / 'near'(접근) */
+      var elv = (X.ewma && X.ewma[id]) ? X.ewma[id] : '';
+      u.ewma = (elv === 'over' || elv === 'near') ? elv : '';
       u.sev = st;
       u.blink = (st === 'warning' || st === 'danger' || u.etaSoon);
     });
@@ -2733,7 +2736,8 @@ var TW = (function () {
       ctx.unitGroup.add(g);
       var unit = { id: id, def: d, group: g, model: ph, mats: phMats, spin: null, spinName: '', ring: ring, ringR: ringR, runRing: runRing, running: false,
         water: null, waterMat: null, waterTex: null, pad: pad, sx: sx, sy: sy, sz: sz, url: url, sev: 'normal', selected: false, blink: false, etaSoon: false,
-        waterTargetY: null, _wy: null, iesHit: false, iesSrc: false, gritAdded: false, grit: null, gritWaterMat: null };
+        waterTargetY: null, _wy: null, iesHit: false, iesSrc: false, gritAdded: false, grit: null, gritWaterMat: null,
+        ewmaLv: '', ewmaRing: null, ewmaMark: null };
       ctx.units[id] = unit; ctx.order.push(id);
       if (!ctx.forceLow && (d.kind === 'dehyd' || d.mix || d.kind === 'blower' || d.kind === 'chem')) { try { t3AddDetail(ctx, unit); } catch (ed) {} }
       if (d.tank || d.chem) unit.water = t3AddWater(ctx, unit);
@@ -3343,6 +3347,56 @@ var TW = (function () {
       unit.ring.material.opacity = alarm ? 0.85 : (iesHit ? 0.9 : 0.8);
     }
     if (unit.runRing && unit.runRing.material) unit.runRing.material.color.setHex((iesHit && (sev === 'normal' || sev === 'unknown')) ? iesCol : 0x2BB894);
+    try { t3EwmaFx(ctx, unit, u); } catch (ee) {}
+  }
+
+  /* ---- HMI 1단계: EWMA(α 0.3, ±1.96σ) 이상 설비 3D 마커·외곽 하이라이트 (2026-12-31) ----
+     · over(관리한계 초과) = Red, near(관리한계 접근) = Amber — 상태색 마커 스프라이트 + 바닥 외곽 링만 절제해 표시
+     · 정상 설비·배관에는 상시 발광 없음(이상 위치를 3초 안에 식별하기 위한 표시 레이어) */
+  var EWMA_COL = {near: 0xF4B74B, over: 0xF05260};
+  function t3EwmaMarkTex(ctx, lv) {
+    var k = lv === 'over' ? 'ewmaTexOver' : 'ewmaTexNear';
+    if (ctx[k]) return ctx[k];
+    if (!window.THREE) return null;
+    var col = lv === 'over' ? '#F05260' : '#F4B74B';
+    var c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    var g = c.getContext('2d');
+    g.clearRect(0, 0, 64, 64);
+    g.beginPath(); g.moveTo(32, 50); g.lineTo(22, 38); g.lineTo(42, 38); g.closePath(); g.fillStyle = col; g.fill();
+    g.beginPath(); g.arc(32, 28, 21, 0, Math.PI * 2); g.fillStyle = col; g.fill();
+    g.lineWidth = 4; g.strokeStyle = 'rgba(6,20,17,.85)'; g.stroke();
+    g.fillStyle = '#061411'; g.font = '800 30px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('!', 32, 29);
+    var t = new window.THREE.CanvasTexture(c); t.colorSpace = window.THREE.SRGBColorSpace;
+    ctx[k] = t; return t;
+  }
+  function t3EwmaFx(ctx, unit, u) {
+    var lv = (u && u.ewma) ? u.ewma : '';
+    if (!lv) {
+      if (unit.ewmaRing) unit.ewmaRing.visible = false;
+      if (unit.ewmaMark) unit.ewmaMark.visible = false;
+      unit.ewmaLv = '';
+      return;
+    }
+    var T = window.THREE; if (!T) return;
+    var col = EWMA_COL[lv] || EWMA_COL.near;
+    if (!unit.ewmaRing) {
+      var rm = new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.45, side: T.DoubleSide, depthWrite: false, fog: false });
+      var rg = new T.Mesh(t3RingGeo(), rm);
+      rg.name = 'EWMA_RING_' + unit.id; rg.rotation.x = -Math.PI / 2; rg.position.y = 0.085;
+      rg.scale.set(unit.ringR * 1.26, unit.ringR * 1.26, 1); rg.renderOrder = 3; rg.visible = false;
+      unit.group.add(rg); unit.ewmaRing = rg;
+    }
+    if (!unit.ewmaMark) {
+      var sm = new T.SpriteMaterial({ map: t3EwmaMarkTex(ctx, lv), transparent: true, depthWrite: false, depthTest: false, fog: false, sizeAttenuation: false });
+      var sp = new T.Sprite(sm);
+      sp.name = 'EWMA_MARK_' + unit.id; sp.renderOrder = 9; sp.scale.set(0.06, 0.06, 1);
+      sp.position.set(0, unit.def.h + 2.2, 0); sp.visible = false;
+      unit.group.add(sp); unit.ewmaMark = sp;
+    }
+    unit.ewmaLv = lv;
+    unit.ewmaRing.material.color.setHex(col); unit.ewmaRing.visible = true;
+    unit.ewmaMark.material.map = t3EwmaMarkTex(ctx, lv); unit.ewmaMark.material.needsUpdate = true; unit.ewmaMark.visible = true;
   }
 
   function t3Sync(m) {
@@ -3531,6 +3585,14 @@ var TW = (function () {
           for (j = 0; j < arr.length; j++) arr[j].emissiveIntensity = names[k] === 'accent' ? eAcc : eInt;
         }
         if (unit.mats.beacon) for (j = 0; j < unit.mats.beacon.length; j++) unit.mats.beacon[j].emissiveIntensity = 0.85 + 2.1 * pulse;
+      }
+      /* EWMA 이상 설비 마커 — 절제된 펄스(확산 빔·과도한 발광 없음) */
+      if (unit.ewmaLv && unit.ewmaRing) {
+        var ep = 0.5 + 0.5 * Math.sin(tt * 2.2 + i * 0.8);
+        var ers = unit.ringR * (1.26 + 0.03 * ep);
+        unit.ewmaRing.scale.set(ers, ers, 1);
+        unit.ewmaRing.material.opacity = (unit.ewmaLv === 'over' ? 0.66 : 0.42) + (unit.ewmaLv === 'over' ? 0.30 : 0.26) * ep;
+        if (unit.ewmaMark) unit.ewmaMark.position.y = unit.def.h + 2.2 + Math.sin(tt * 1.7 + i * 0.6) * 0.09;
       }
       /* 가동 펌프·송풍기 발광 링 — 맥동 */
       if (unit.runRing && unit.runRing.visible) {
@@ -3939,7 +4001,7 @@ var TW = (function () {
       var val = unitPrimaryValue(u);
       var showVal = (X.sel === id) || (X.style !== 'cad' && u.def.major);
       var em = el.querySelector('em'); if (em) em.textContent = (showVal && val) ? (' ' + val) : '';
-      var cls = 'tw-lbl ' + u.sev + (u.def.major ? '' : ' minor') + (X.sel === id ? ' on' : '');
+      var cls = 'tw-lbl ' + u.sev + (u.def.major ? '' : ' minor') + (X.sel === id ? ' on' : '') + (u.ewma ? ' ewma-' + u.ewma : '');
       if (iesc && iesc.units && iesc.units.indexOf(id) >= 0) cls += (IES.applied ? ' iesdone' : ' ieshit');
       if (el.className !== cls) el.className = cls;
       /* 라벨 폭 캐시 — 값이 바뀔 때만 textContent 읽기(매 프레임 레이아웃 강제 제거) */
@@ -3952,6 +4014,11 @@ var TW = (function () {
   }
   function updateLabels(cb) {
     var m = X.model; if (!m) return;
+    /* '센서 위치' 시점 — 설비 라벨은 숨기고 계측 포인트 핀만 강조 */
+    var _hide = (X.hmiView === 'sensor');
+    var _lb = document.getElementById('tw-labels');
+    if (_lb && _lb._hd !== _hide) { _lb._hd = _hide; _lb.style.display = _hide ? 'none' : ''; }
+    if (_hide) { try { updatePins(cb); } catch (ep0) {} return; }
     var p = cb.proj, narrow = window.innerWidth < 900;
     var placed = [], i, k;
     var ids = m.order.slice().sort(function (a, b) {
@@ -3986,6 +4053,72 @@ var TW = (function () {
         el._px = px; el._py = py;
         el.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0) translate(-50%,-100%)';
       }
+    }
+    try { updatePins(cb); } catch (ep) {}
+  }
+
+  /* ---- HMI 1단계: 센서 위치(계측 포인트) 3D 마커 — DOM 핀을 프레임 투영(cb.proj)으로 배치 ----
+     · '센서 위치' 시점에서만 표시(평상시 0개) · 계측값 있는 태그는 상태색, 값 없음은 점선 '미수신'으로 정직 표기 */
+  var SENSOR_PIN_UNIT = { 'FT-1101': 'INLET', 'LT-1101': 'S-1101', 'AT-1101A': 'S-1102', 'AT-1101B': 'S-1104', 'AT-1101C': 'S-1105', 'AT-1402': 'S-1401', 'FT-1401': 'OUTLET', 'LT-1501': 'S-1501', 'LT-1701': 'D-1701', 'LT-1702': 'D-1702', 'LT-1703': 'D-1703', 'LT-1704': 'D-1704', 'AT-1401-TOC': 'S-1401', 'AT-1401-COD': 'S-1401' };
+  function sensorPinList() {
+    var out = [], m = X.model || model(), seen = {};
+    Object.keys(SENSOR_PIN_UNIT).forEach(function (tag) {
+      var s = (typeof A !== 'undefined' && A && A.sensors) ? A.sensors[tag] : null; if (!s) return;
+      var uid = SENSOR_PIN_UNIT[tag], u = m.units[uid]; if (!u) return;
+      var d = u.def, k = seen[uid] || 0; seen[uid] = k + 1;
+      var noData = (s.value == null) || s.status === 'unknown' || !(s.series && s.series.length);
+      out.push({tag: tag, uid: uid, name: s.name || tag, status: noData ? 'unknown' : (s.status || 'normal'),
+        valTxt: noData ? '미수신' : (fmt(s.value, s.decimals == null ? 1 : s.decimals) + (s.unit && s.unit !== '—' ? ' ' + s.unit : '')),
+        ts: s.ts || '', x: d.x, y: d.h + 0.95 + k * 1.9, z: d.z, noData: noData});
+    });
+    return out;
+  }
+  function updatePins(cb) {
+    var stage = X.stage; if (!stage) return;
+    var box = document.getElementById('tw-pins');
+    if (X.hmiView !== 'sensor') { if (box) box.style.display = 'none'; X._pinSig = ''; return; }
+    if (!box || box.parentNode !== stage) {
+      box = document.createElement('div'); box.id = 'tw-pins'; box.className = 'tw-pins'; box.setAttribute('aria-label', '계측 포인트 3D 마커');
+      box.setAttribute('data-testid', 'tw-pins');
+      stage.appendChild(box);
+    }
+    box.style.display = '';
+    var list = sensorPinList(), sig = list.map(function (p) { return p.tag + '|' + p.status + '|' + p.valTxt; }).join(',');
+    if (X._pinSig !== sig) {
+      X._pinSig = sig;
+      box.innerHTML = list.map(function (p) {
+        return '<button type="button" class="tw-pin ' + p.status + (p.noData ? ' nodata' : '') + '" data-act="tw-sel" data-arg="' + p.uid + '" data-tw-pin="' + esc(p.tag) + '" title="' + esc(p.tag + ' · ' + p.name + ' · ' + p.valTxt + (p.ts ? ' · ' + p.ts : '') + ' — 누르면 설비 선택') + '"><i></i><b>' + esc(p.tag) + '</b><span>' + esc(p.valTxt) + '</span></button>';
+      }).join('');
+      X.pinEls = {};
+      Array.prototype.forEach.call(box.children, function (el) { X.pinEls[el.getAttribute('data-tw-pin')] = el; });
+    }
+    if (!cb || !cb.proj || !X.pinEls) return;
+    var placed = [];
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i], el = X.pinEls[p.tag]; if (!el) continue;
+      var q = cb.proj(p.x, p.y, p.z);
+      var vis = q[2] > 1 && q[0] > -120 && q[0] < X.W + 120 && q[1] > -20 && q[1] < X.H + 80;
+      if (!vis) { if (el._vis !== false) { el.style.display = 'none'; el._vis = false; } continue; }
+      if (el._vis !== true) { el.style.display = ''; el._vis = true; }
+      /* 화면 밖 잘림 방지: 핀 폭 절반 안으로 x 클램프 + 겹치면 위로 올려 쌓기 */
+      var ow = el.offsetWidth, oh = el.offsetHeight;
+      if (ow) el._w = ow; else if (!el._w) el._w = 84;
+      if (oh) el._h = oh; else if (!el._h) el._h = 18;
+      var hw = el._w / 2, hh = el._h;
+      var px = Math.min(Math.max(q[0], hw + 3), Math.max(hw + 3, X.W - hw - 3));
+      var py = q[1];
+      for (var t = 0; t < 10; t++) {
+        var hit = false;
+        for (var k = 0; k < placed.length; k++) {
+          var r = placed[k];
+          if (px - hw < r[2] + 1 && px + hw > r[0] - 1 && py - hh < r[3] + 1 && py > r[1] - 1) { hit = true; break; }
+        }
+        if (!hit) break;
+        py -= (hh + 3);
+      }
+      placed.push([px - hw, py - hh, px + hw, py]);
+      px = Math.round(px * 10) / 10; py = Math.round(py * 10) / 10;
+      if (el._px !== px || el._py !== py) { el._px = px; el._py = py; el.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0) translate(-50%,-100%)'; }
     }
   }
   function updateBadge() {
@@ -4523,8 +4656,48 @@ var TW = (function () {
     else updateFit();
     refreshBar();
   }
+  /* HMI 1단계 — 4개 관점 시점(전체 조감 · 공정 포커스 · 설비 근접 · 센서 위치) + EWMA 설비 상태 주입 (2026-12-31) */
+  function pickEquipTarget() {
+    if (X.sel) return X.sel;
+    var m = X.model || model(), ew = X.ewma || {}, i;
+    for (i = 0; i < m.order.length; i++) if (ew[m.order[i]] === 'over') return m.order[i];
+    for (i = 0; i < m.order.length; i++) if (ew[m.order[i]] === 'near') return m.order[i];
+    return worstAlarmUnit(m);
+  }
+  function setEwma(map) {
+    X.ewma = (map && typeof map === 'object') ? map : {};
+    if (X.active) { try { sync(); } catch (e) {} }
+  }
+  function setHmiView(k) {
+    if (k !== 'overall' && k !== 'process' && k !== 'equip' && k !== 'sensor') { X.hmiView = null; try { updatePins(null); } catch (e0) {} try { refreshBar(); } catch (e0b) {} return null; }
+    X.hmiView = k; X.proc = null; X.tour = false;
+    var ctx = (X.engine === 'three' && X.t3) ? X.t3 : null;
+    if (k === 'equip') {
+      var tgt = pickEquipTarget();
+      if (tgt) { try { select(tgt); } catch (es) {} try { updatePins(null); } catch (e1) {} return tgt; }
+      k = 'process'; X.hmiView = 'process';
+    }
+    if (X.sel) { try { select(null); } catch (es) {} }
+    if (ctx) {
+      if (k === 'overall') { t3SetView('overview', true); X.lastFocus = {type: 'view', key: 'hmi-overall', t: Date.now(), seq: ++X.focusSeq}; }
+      else if (k === 'process') { ctx.view = 'hmi-process'; t3TweenCam({yaw: 0.42, pitch: 0.70, zoom: 0.86, tx: 1.8, ty: 1.6, tz: 2.4}, 0.95); X.lastFocus = {type: 'proc', key: 'hmi-process', t: Date.now(), seq: ++X.focusSeq}; }
+      else if (k === 'sensor') { ctx.view = 'hmi-sensor'; t3FocusAt(ctx, 2.0, 1.0, 68, 0.50, 0.66, true); X.lastFocus = {type: 'view', key: 'hmi-sensor', t: Date.now(), seq: ++X.focusSeq}; }
+    } else {
+      if (k === 'overall') { X.sel = null; resetCam('iso', true); X.hmiView = 'overall'; }
+      else {
+        X.sel = null; X.cam.yaw = 0.55; X.cam.pitch = 0.60; X.cam.zoom = 1.18; X.cam.tx = 1.5; X.cam.ty = 1.6; X.cam.tz = 2.5; X.camInit = true;
+        updateFit(); X.lastFocus = {type: 'proc', key: 'hmi-' + k, t: Date.now(), seq: ++X.focusSeq};
+        try { sync(); } catch (e2) {}
+      }
+    }
+    try { updatePins(null); } catch (e3) {}
+    try { refreshBar(); } catch (e4) {}
+    return X.hmiView;
+  }
   /* 공정 선택(전체 공정 / 개별 공정) — 카메라 포커싱 + 투명도 스코프 */
   function setProc(k) {
+    X.hmiView = null;
+    if (X._pinSig) { try { updatePins(null); } catch (eP) {} }
     if (!k || k === 'overview' || k === 'all') {
       X.proc = null;
       if (X.t3) { T3.view = 'overview'; t3SetView('overview', true); }
@@ -4986,6 +5159,7 @@ var TW = (function () {
       proc: X.proc || null, opacity: Math.round(X.opacity || 0), layers: {units: !!X.layers.units, pipes: !!X.layers.pipes},
       focus: X.lastFocus ? {type: X.lastFocus.type, key: X.lastFocus.key || null, id: X.lastFocus.id || null, target: X.lastFocus.target || null, seq: X.lastFocus.seq || 0} : null,
       cam: {yaw: +X.cam.yaw.toFixed(3), pitch: +X.cam.pitch.toFixed(3), zoom: +X.cam.zoom.toFixed(3), tx: +X.cam.tx.toFixed(2), ty: +X.cam.ty.toFixed(2), tz: +X.cam.tz.toFixed(2), fit: +X.fitDist.toFixed(1)},
+      hmiView: X.hmiView || null, ewma: X.ewma || {}, pins: (X.hmiView === 'sensor' && X.pinEls) ? Object.keys(X.pinEls).length : 0,
       W: X.W, H: X.H, dpr: X.dpr, vel: {yaw: +(X.vel.yaw || 0).toFixed(3), pitch: +(X.vel.pitch || 0).toFixed(3)}, sev: {}, blink: [], tags: {}};
     if (X.t3 && T3) {
       try {
@@ -5005,6 +5179,8 @@ var TW = (function () {
           out.t3.opacityUnit = su;
         }
         out.t3.beams = t3BeamState(T3); out.t3.lowFx = !!T3.lowFx;
+        out.t3.ewma = {};
+        for (var ei = 0; ei < T3.order.length; ei++) { var eu = T3.units[T3.order[ei]]; if (eu && eu.ewmaLv) out.t3.ewma[T3.order[ei]] = {lv: eu.ewmaLv, ring: !!(eu.ewmaRing && eu.ewmaRing.visible), mark: !!(eu.ewmaMark && eu.ewmaMark.visible)}; }
       } catch (e0) {}
     }
     for (var i = 0; i < m.order.length; i++) {
@@ -5064,10 +5240,12 @@ var TW = (function () {
     }
     var wave = ids.filter(function (k) { return ctx.units[k] && ctx.units[k].waveRing && ctx.units[k].waveRing.visible; });
     var halo = ids.filter(function (k) { return ctx.units[k] && ctx.units[k].halo && ctx.units[k].halo.visible; });
-    return {units: u, flows: fls, wave: wave, halo: halo, flowTotal: ctx.flows.length};
+    var ewma = ids.filter(function (k) { return ctx.units[k] && ctx.units[k].ewmaLv; });
+    return {units: u, flows: fls, wave: wave, halo: halo, ewma: ewma, flowTotal: ctx.flows.length};
   }
 
   return {viewHtml: viewHtml, barHtml: barHtml, mount: function () { mount(false); }, unmount: unmount, isActive: function () { return X.active; }, unitsRaw: unitDefsRaw,
+    setEwma: setEwma, setHmiView: setHmiView, hmiView: function () { return X.hmiView; }, sensorPins: sensorPinList,
     alertState: alertState, toggleTour: toggleTour, stopTour: stopTour, metrics: function () { return (window.Mini3D && Mini3D.getMetrics) ? Mini3D.getMetrics() : null; },
     select: select, onLiveTick: onLiveTick, state: state, model: model, resetCam: resetCam, refreshBar: refreshBar,
     setView: function (k) { setProc(k); },

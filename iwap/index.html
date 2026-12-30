@@ -797,6 +797,20 @@ html[data-theme="dark"] .tw-lbl{background:rgba(9,26,23,.9)}
 .tw-lbl.warning,.tw-lbl.danger{border-color:var(--dan-line);color:var(--dan-tx)}
 @keyframes twblink{0%,49%{opacity:1}50%,100%{opacity:.2}}
 .tw-lbl.on{border-color:var(--acc2);box-shadow:0 0 0 2px var(--acc-soft),0 2px 8px -3px rgba(15,36,51,.3);z-index:4}
+/* EWMA 이상 설비 강조 라벨(1단계) — 앰버=접근, 레드=초과 */
+.tw-lbl.ewma-near{border-color:var(--cau-line);box-shadow:inset 0 0 0 1px var(--cau-line)}
+.tw-lbl.ewma-over{border-color:var(--dan-line);box-shadow:inset 0 0 0 1px var(--dan-line)}
+/* 센서 위치(계측 포인트) 3D 마커 핀 — '센서 위치' 시점에서만 표시 */
+.tw-pins{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:3}
+.tw-pin{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:3px;padding:1px 5px 1px 4px;border-radius:6px;border:1px solid var(--acc-line);background:rgba(7,22,19,.9);color:var(--tx);font-size:9.5px;font-weight:800;line-height:1.3;white-space:nowrap;pointer-events:auto;cursor:pointer;font-family:var(--mono);box-shadow:0 2px 8px -3px rgba(0,0,0,.5);will-change:transform;min-height:0}
+html[data-theme="light"] .tw-pin{background:rgba(255,255,255,.94)}
+.tw-pin i{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:0 0 auto;display:block}
+.tw-pin b{font-weight:800}
+.tw-pin span{font-weight:600;color:var(--tx2);font-family:inherit}
+.tw-pin.caution{border-color:var(--cau-line)} .tw-pin.caution i{background:var(--cau)}
+.tw-pin.warning,.tw-pin.danger{border-color:var(--dan-line)} .tw-pin.warning i,.tw-pin.danger i{background:var(--dan)}
+.tw-pin.unknown,.tw-pin.nodata{border-style:dashed;border-color:var(--line2);color:var(--tx3)}
+.tw-pin.unknown i,.tw-pin.nodata i{background:var(--unk)}
 .tw-lbl em{font-style:normal;font-family:var(--mono);font-weight:600;font-size:9.5px;color:var(--tx2)}
 .tw-lbl.minor{display:none}
 @media (min-width:900px){.tw-lbl.minor{display:flex}}
@@ -1987,6 +2001,68 @@ html[data-theme="light"] .dtb-estimate{color:#92400E;border-color:#FCD34D;backgr
 .hmi-zone:hover{border-color:var(--acc-line);color:var(--tx)}
 .hmi-zone.on{border-color:var(--acc-line);background:var(--acc-soft);color:var(--acc)}
 .hmi-zone-sep{flex:1}
+/* ---------- HMI 1단계: 4개 관점 시점 바 · WATER QUALITY 미수신 · AI 핵심 이상 ---------- */
+.hmi-views{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:6px;min-width:0}
+.hmi-views-lb{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--tx3);margin-right:2px;white-space:nowrap}
+.hmi-view{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:2px 9px;min-height:26px;font-size:11px;font-weight:700;color:var(--tx2);background:var(--panel2);white-space:nowrap;cursor:pointer;font-family:inherit;line-height:1.3}
+.hmi-view:hover{border-color:var(--acc-line);color:var(--tx)}
+.hmi-view.on{border-color:var(--acc-line);background:var(--acc-soft);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc-line)}
+.hmi-view .k{font-family:var(--mono);font-size:9.5px;font-weight:800;color:var(--tx3)}
+.hmi-view.on .k{color:var(--acc)}
+.wq-miss{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-top:5px;padding-top:4px;border-top:1px dashed var(--line);min-width:0}
+.wq-miss-h{font-size:10px;font-weight:800;color:var(--tx3);border:1px dashed var(--line2);border-radius:4px;padding:0 4px;white-space:nowrap;line-height:1.6}
+.wq-miss-item{font-size:10.5px;font-weight:700;color:var(--tx3);border:1px dashed var(--line2);border-radius:4px;padding:0 5px;white-space:nowrap;line-height:1.6}
+.wq-miss-item.got{color:var(--ok-tx);border-style:solid;border-color:var(--ok-line);background:var(--ok-bg)}
+.wq-foot{display:flex;justify-content:flex-end;margin-top:4px}
+.wq-ref{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line2);border-radius:6px;background:transparent;color:var(--tx2);font-size:10.5px;font-weight:700;padding:1px 7px;min-height:24px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.wq-ref:hover{border-color:var(--acc-line);color:var(--acc)}
+.hmi-first{border:1px solid var(--cau-line);border-radius:10px;background:var(--cau-bg);padding:5px 7px 6px;margin-bottom:5px;min-width:0}
+.hmi-first.allok{border-color:var(--ok-line);background:var(--ok-bg)}
+.hmi-first-h{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--tx);line-height:1.3;margin-bottom:3px;white-space:nowrap;min-width:0;overflow:hidden}
+.hmi-first-h small{margin-left:auto;font-size:10px;font-weight:600;color:var(--tx3);white-space:nowrap}
+.hmi-first-item{border:1px solid var(--line);border-left:3px solid var(--cau);border-radius:8px;background:var(--panel);padding:3px 6px 4px;margin-bottom:3px;cursor:pointer;min-width:0}
+.hmi-first-item:last-child{margin-bottom:0}
+.hmi-first-item.over{border-left-color:var(--dan)}
+.hmi-first-item:hover,.hmi-first-item:focus-visible{border-color:var(--acc-line);outline:none}
+.hmi-first-item .t{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--tx);line-height:1.25;min-width:0}
+.hmi-first-item .t .no{flex:0 0 auto;width:15px;height:15px;border-radius:50%;background:var(--cau);color:#1d1406;font-family:var(--mono);font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1}
+.hmi-first-item.over .t .no{background:var(--dan);color:#fff}
+.hmi-first-item .t .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hmi-first-item .t .tag{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px}
+.hmi-first-item.over .t .tag{color:var(--dan-tx);background:var(--dan-bg)}
+.hmi-first-item.near .t .tag{color:var(--cau-tx);background:var(--cau-bg)}
+.hmi-first-item .t .go{margin-left:4px;flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--acc);border:1px solid var(--acc-line);border-radius:6px;padding:0 6px;background:var(--acc-soft);white-space:nowrap;line-height:1.6}
+.hmi-first-item .m{font-size:10.5px;color:var(--tx3);line-height:1.3;margin-top:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hmi-first-item .m b{color:var(--tx2);font-weight:700}
+.hmi-first-item .m .cause{display:inline-block;font-size:9.5px;font-weight:800;color:var(--tx3);border:1px solid var(--line2);border-radius:4px;padding:0 3px;white-space:nowrap;line-height:1.45;vertical-align:1px}
+.hmi-first-item .m .cause.est{color:var(--cau-tx);border-color:var(--cau-line)}
+.hmi-wq-card{padding:6px 10px 7px}
+.hmi-wq-card .hmi-ch{margin-bottom:3px}
+.hmi-wq-card .hmi-kpis{gap:4px}
+.hmi-wq-card .hmi-kpi{padding:2px 6px 2px}
+.hmi-wq-card .hmi-kpi .v b{font-size:17px;line-height:1.08}
+.hmi-wq-card .hmi-kpi .s{line-height:1.2;font-size:10px}
+.hmi-wq-card .wq-miss{margin-top:3px;padding-top:2px}
+.hmi-wq-card .wq-foot{margin-top:2px}
+.hmi-wq-card .wq-ref{min-height:19px;padding:0 7px;font-size:10px;line-height:1.3}
+@media (min-width:1080px){
+  .hmi-intel{overflow-y:auto}
+  .hmi-ai-list{max-height:clamp(64px, calc(100vh - 838px), 220px)}
+}
+.hmi-mod .t .hmi-mod-loc{flex:0 0 auto;min-height:20px;padding:0 6px;font-size:10px;margin-left:2px}
+.hmi-mod.clickable{cursor:pointer}
+.hmi-mod.clickable:hover{border-color:var(--acc-line)}
+@media (max-width:1079px){
+  .hmi-views{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none}
+  .hmi-views::-webkit-scrollbar{display:none}
+  .hmi-view{flex:0 0 auto}
+}
+@media (max-width:760px), (pointer: coarse){
+  /* 모바일 센서 핀 — 태그만 표시해 14개가 서로 가리지 않게 (전역 44px 터치 규칙 예외) */
+  .tw-pins .tw-pin{font-size:8.5px;padding:0 4px;gap:2px;min-height:0!important;min-width:0!important}
+  .tw-pin span{display:none}
+  .tw-pin i{width:5px;height:5px}
+}
 .hmi-stagebox{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;min-width:0}
 .hmi-stagebox .tw-stagewrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;min-width:0}
 .hmi-stagebox .tw-stage{flex:1;height:auto;min-height:240px;border-radius:11px;border:1px solid var(--line)}
@@ -2052,6 +2128,12 @@ html[data-theme="light"] .dtb-estimate{color:#92400E;border-color:#FCD34D;backgr
 .hmi-chem-item.warning .hmi-chem-bar i{background:var(--warn)} .hmi-chem-item.danger .hmi-chem-bar i{background:var(--dan)}
 .hmi-chem-m{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--tx3);line-height:1.3}
 .hmi-chem-m b{font-family:var(--mono);color:var(--tx2);font-weight:700}
+/* 1단계 압축(1280×800·1600×900 첫 화면에 핵심 요약·3D 스테이지 유지) */
+.hmi-chem{gap:2px}
+.hmi-chem-m{line-height:1.15}
+.hmi-chem-h .pct{font-size:14.5px;line-height:1.05}
+.hmi-chem-bar{height:3px;margin:1px 0 0}
+.hmi-alarm{padding:3px 0}
 
 /* ---------- 하단 스트립 ---------- */
 .hmi-trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
@@ -2138,6 +2220,9 @@ details.hmi-more>summary small{margin-left:auto;font-weight:600;font-size:11px;c
   .hmi-ctool{gap:4px}
   .hmi-mode button{padding:4px 7px;font-size:11px}
   .hmi-ctool .dtb{margin-left:0;order:3}
+  .hmi-views{gap:3px}
+  .hmi-views-lb{display:none}
+  .hmi-view{padding:2px 7px}
 }
 </style>
 
@@ -4498,7 +4583,7 @@ var TABS = [
   {k: 'guide', n: '안내', i: '?', en: 'GUIDE', desc: '산식·기준·데이터 출처·한계'}
 ];
 var S = {
-  tab: 'dash', theme: 'dark', twinMode: 'twin', povSel: null, selTag: null, dashChart: null, liveModule: 'all', hmiMode: 'twin', hmiZone: 'all', hmiMoreOpen: false,
+  tab: 'dash', theme: 'dark', twinMode: 'twin', povSel: null, selTag: null, dashChart: null, liveModule: 'all', hmiMode: 'twin', hmiZone: 'all', hmiMoreOpen: false, hmiView: 'overall',
   dataTab: 'status', period: 'daily', date: '', report: null, alertFilter: 'all',
   navOpen: false, diagOpen: {}, modalAction: null, engineMode: true, lastSaved: null,
   up: {preview: null, file: null, msg: null, busy: false, replace: 'sim', sel: {}, ovr: {}, local: null},
@@ -6194,7 +6279,7 @@ function hmiCollectHtml() {
   '</div>';
 }
 
-/* ---------- 수질·유량 핵심 KPI ---------- */
+/* ---------- WATER QUALITY 요약 (실측 보유 항목 + 미수신 항목 정직 표기) ---------- */
 function hmiKpiHtml() {
   var s = A.sensors;
   function get(role) { var t = A.roles ? A.roles[role] : null; return t && s[t] ? s[t] : null; }
@@ -6205,8 +6290,16 @@ function hmiKpiHtml() {
   if (outq) items.push({lb: '방류유량', sen: outq, val: hmiNum(outq.value, 1), unit: outq.unit, st: outq.status, sub: outq.tag + ' · 정상 0~' + fmt(outq.limits.normal[1], 0), dec: 1});
   if (outph) items.push({lb: '방류 pH', sen: outph, val: fmt(outph.value, 2), unit: 'pH', st: outph.status, sub: outph.tag + ' · 기준 5.8~8.6'});
   if (sump) items.push({lb: '집수조 수위', sen: null, tag: sump.level_tag, val: fmt(sump.level, 1), unit: '%', st: sump.status, sub: 'S-1101 · 정상 25~80%'});
-  return '<div class="hmi-card" data-testid="hmi-kpi-card">' +
-    '<div class="hmi-ch"><span class="ic">▤</span>수질·유량 핵심 KPI<small>' + (hmiIsLiveCollect() ? hmiTrust('measured') : hmiTrust('snapshot')) + '</small></div>' +
+  /* 방류 수질 4항목 — 실측값이 없으면 수치·그래프를 만들지 않고 '미수신'으로만 표기 (SS·LAS는 내장 계측 태그 없음) */
+  var wqDefs = [['방류 TOC', 'AT-1401-TOC'], ['방류 COD', 'AT-1401-COD'], ['SS', 'AT-1401-SS'], ['LAS', null]];
+  var miss = [], got = [];
+  wqDefs.forEach(function (d) {
+    var x = d[1] ? s[d[1]] : null;
+    if (x && x.value != null && (x.series || []).length) got.push({lb: d[0], v: fmt(x.value, x.decimals == null ? 1 : x.decimals) + ' ' + (x.unit || 'mg/L'), tag: d[1]});
+    else miss.push({lb: d[0], tag: d[1]});
+  });
+  return '<div class="hmi-card hmi-wq-card" data-testid="hmi-kpi-card" data-wq="1">' +
+    '<div class="hmi-ch"><span class="ic">▤</span>WATER QUALITY<small>실측 요약 · ' + (hmiIsLiveCollect() ? hmiTrust('measured') : hmiTrust('snapshot')) + '</small></div>' +
     '<div class="hmi-kpis">' + items.map(function (it) {
       var tag = it.sen ? it.sen.tag : it.tag;
       var dec = (it.dec != null) ? it.dec : (it.sen ? it.sen.decimals : 1);
@@ -6214,7 +6307,14 @@ function hmiKpiHtml() {
         '<span class="l"><i class="hmi-dot ' + esc(it.st || 'unknown') + '"></i>' + esc(it.lb) + '</span>' +
         '<span class="v"><b data-lv="' + esc(tag) + '" data-lv-dec="' + dec + '">' + esc(it.val) + '</b><span>' + esc(it.unit || '') + '</span></span>' +
         '<span class="s">' + esc(it.sub) + '</span></button>';
-    }).join('') + '</div></div>';
+    }).join('') + '</div>' +
+    '<div class="wq-miss" data-testid="hmi-wq-missing" role="note" aria-label="미수신 항목 — 값과 그래프 없음">' +
+      '<span class="wq-miss-h" title="계측값이 수신되지 않은 항목 — 가짜 수치·그래프를 만들지 않고 미수신으로 표기">미수신</span>' +
+      miss.map(function (m) { return '<span class="wq-miss-item" data-testid="hmi-wq-miss-' + esc(m.lb.replace(/\s+/g, '_')) + '" data-miss="' + esc(m.lb) + '" title="' + esc(m.lb + ' — ' + (m.tag ? ('태그 ' + m.tag + ' 값 없음 · ') : '내장 계측 태그 없음 · ') + '데이터 미수신(값·그래프 없음)') + '">' + esc(m.lb) + '</span>'; }).join('') +
+      got.map(function (g) { return '<span class="wq-miss-item got" data-testid="hmi-wq-got-' + esc(g.lb.replace(/\s+/g, '_')) + '" title="' + esc(g.lb + ' · ' + g.tag + ' 실측값') + '">' + esc(g.lb + ' ' + g.v) + '</span>'; }).join('') +
+    '</div>' +
+    '<div class="wq-foot"><button type="button" class="wq-ref" data-act="hmi-dp2log" data-testid="hmi-wq-dp2log" title="법적일지 참고 스냅샷(2026-12-29) — 원폐수 pH 7.26 · 방류수 pH 6.77 · 발생 30 / 배출 39 m³/일 · 분석 스냅샷(12-17 22:00)과 별개(진단·예측 미반영)">12-29 일지 참고 →</button></div>' +
+  '</div>';
 }
 
 /* ---------- 중앙 스테이지 ---------- */
@@ -6247,6 +6347,12 @@ function hmiCenterHtml() {
       var on = (S.hmiZone || 'all') === z.k;
       return '<button type="button" class="hmi-zone' + (on ? ' on' : '') + '" data-act="hmi-zone" data-arg="' + z.k + '" data-testid="hmi-zone-' + z.k + '" aria-pressed="' + on + '">' + esc(z.n) + '</button>';
     }).join('') + '</div>';
+    /* 1단계 — 4개 관점 시점 전환 바 (구역 필터와 별도 1줄) */
+    h += '<div class="hmi-views" role="group" aria-label="4개 관점 시점 전환" data-testid="hmi-views">' +
+      '<span class="hmi-views-lb">VIEW</span>' + HMI_VIEWS.map(function (v) {
+        var on = S.hmiView === v[0];
+        return '<button type="button" class="hmi-view' + (on ? ' on' : '') + '" data-act="hmi-view" data-arg="' + v[0] + '" data-testid="hmi-view-' + v[0] + '" aria-pressed="' + on + '" title="' + esc(HMI_VIEW_TIP[v[0]]) + '"><span class="k">' + v[2] + '</span>' + esc(v[1]) + '</button>';
+      }).join('') + '</div>';
     h += '<div class="hmi-stagebox" data-testid="hmi-stagebox">' + hmiStage3dHtml() + '</div>';
   }
   h += '</section>';
@@ -6254,25 +6360,110 @@ function hmiCenterHtml() {
 }
 function hmiSyncZone() {
   if (!window.TW || !TW.isActive || !TW.isActive()) return;
+  /* 4개 관점 시점이 선택돼 있으면 그 시점을 유지(구역 필터보다 시점 우선 — hmi-view 가 S.hmiZone 을 'all' 로 맞춤) */
+  if (S.hmiView && TW.setHmiView) { try { TW.setHmiView(S.hmiView); } catch (e0) {} return; }
   var want = (S.hmiZone && S.hmiZone !== 'all') ? ('zone:' + S.hmiZone) : 'overview';
   var cur = null;
   try { var st = TW.state(); cur = (st && st.proc) ? st.proc : ((st && st.view === 'overview') ? 'overview' : null); } catch (e) {}
   if (cur !== want) { try { TW.setProc(want); } catch (e2) {} }
 }
+/* ---------- 1단계: 4개 관점 시점 · EWMA 이상 설비 3D 연동 · 3D 위치 이동 (2026-12-31) ---------- */
+var HMI_UNIT_IDS = ['INLET', 'S-1101', 'S-1102', 'S-1103', 'S-1104', 'S-1105', 'S-1106', 'S-1107', 'C-1401', 'C-1402', 'S-1401', 'OUTLET', 'D-1701', 'D-1702', 'D-1703', 'D-1704', 'BL-1601', 'S-1501', 'DH-1501'];
+var HMI_VIEWS = [['overall', '전체 조감', 'OV'], ['process', '공정 포커스', 'PR'], ['equip', '설비 근접', 'EQ'], ['sensor', '센서 위치', 'SN']];
+var HMI_VIEW_TIP = {overall: '전체 공정 조감 — 기본 사선 시점', process: '공정 포커스 — 유입·반응·약품·방류 대표 앵글', equip: '설비 근접 — 선택 설비 또는 EWMA 이상 설비 클로즈업', sensor: '센서 위치 — FT-1101·FT-1401·AT-1402·LT-1101 등 계측 포인트 3D 마커'};
+function hmiUnitOrNull(alt) { return (alt && HMI_UNIT_IDS.indexOf(alt) >= 0) ? alt : null; }
+/* EWMA(α 0.3, ±1.96σ) 모듈 상태 → 3D 설비별 'over'(관리한계 초과) / 'near'(관리한계 접근) */
+function hmiEwmaUnitMap() {
+  var map = {};
+  try {
+    hmiAiModules().forEach(function (m) {
+      var uid = hmiUnitOrNull(m.alt); if (!uid) return;
+      if (m.st === 'over') map[uid] = 'over';
+      else if (m.st === 'near' && map[uid] !== 'over') map[uid] = 'near';
+    });
+  } catch (e) {}
+  return map;
+}
+function hmiSyncEwma() { try { if (window.TW && TW.setEwma) TW.setEwma(hmiEwmaUnitMap()); } catch (e) {} }
+function hmiSetViewUI(k) {
+  k = k || null;
+  try {
+    Array.prototype.forEach.call(document.querySelectorAll('.hmi-view'), function (b) {
+      var on = b.getAttribute('data-arg') === k;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.hmi-zone'), function (b) {
+      var on = b.getAttribute('data-arg') === (S.hmiZone || 'all');
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  } catch (e) {}
+}
+ACTIONS['hmi-view'] = function (k) {
+  if (!k || ['overall', 'process', 'equip', 'sensor'].indexOf(k) < 0) return;
+  S.hmiView = k; S.hmiZone = 'all';
+  if (S.tab !== 'dash' || S.present || S.hmiMode === 'overview') {
+    exitPresent(); S.tab = 'dash'; S.hmiMode = 'twin';
+    render();
+    setTimeout(function () { try { if (S.hmiView === k && window.TW && TW.isActive && TW.isActive()) TW.setHmiView(k); } catch (e1) {} }, 700);
+    setTimeout(function () { try { if (S.hmiView === k && window.TW && TW.isActive && TW.isActive()) TW.setHmiView(k); } catch (e2) {} }, 1700);
+    return;
+  }
+  hmiSetViewUI(k);
+  try { if (window.TW && TW.isActive && TW.isActive() && TW.setHmiView) TW.setHmiView(k); } catch (e) {}
+};
+/* AI 핵심 이상 카드·알람 행·모듈 목록의 [3D 위치 보기] — 해당 설비로 카메라 포커스 + 인스펙터 열기 */
+ACTIONS['hmi-loc'] = function (arg) {
+  arg = String(arg || '');
+  if (arg === 'SENSORS' || arg === 'sensor') { ACTIONS['hmi-view']('sensor'); return; }
+  var uid = hmiUnitOrNull(arg);
+  if (!uid) { ACTIONS['go']('diag'); return; }
+  var focus = function () {
+    try {
+      if (window.TW && TW.isActive && TW.isActive()) {
+        if (TW.setHmiView) TW.setHmiView(null);
+        TW.select(uid);
+      }
+    } catch (e) {}
+    try {
+      var sb = document.querySelector('[data-testid="hmi-stagebox"]');
+      if (sb && sb.scrollIntoView && window.innerWidth < 1080) sb.scrollIntoView({behavior: 'smooth', block: 'center'});
+    } catch (e2) {}
+  };
+  if (S.tab !== 'dash' || S.present || S.hmiMode === 'overview') {
+    exitPresent(); S.tab = 'dash'; S.hmiMode = 'twin'; S.hmiZone = 'all'; S.hmiView = null;
+    render();
+    setTimeout(focus, 700); setTimeout(focus, 1700);
+    return;
+  }
+  S.hmiView = null;
+  hmiSetViewUI(null);
+  focus();
+};
+/* 12-29 폐수 법적일지 참고 스냅샷(데이터 탭 하위)으로 이동 — 분석 스냅샷(12-17)과 별개 */
+ACTIONS['hmi-dp2log'] = function () {
+  exitPresent(); S.tab = 'input'; S.dataTab = 'dp2log'; S.navOpen = false;
+  try { clearHashTab(); } catch (e0) {}
+  render();
+  try { window.scrollTo({top: 0, behavior: 'auto'}); } catch (e1) {}
+};
 
 /* ---------- 우측: 통합 알람 ---------- */
 var HMI_LV_ORDER = {danger: 0, warning: 1, caution: 2, info: 3};
+function hmiUnitForCode(code) {
+  for (var i = 0; i < HMI_MOD_DEF.length; i++) if (HMI_MOD_DEF[i].code === code) return hmiUnitOrNull(HMI_MOD_DEF[i].alt);
+  return null;
+}
 function hmiAlarmItems() {
   var out = [], ts = A.data_status.last_ts || '';
   (A.findings || []).forEach(function (f) {
-    out.push({lv: (f.level === 'danger' ? 'danger' : 'warning'), tx: f.name, sub: (f.evidence || [])[0] || '', ts: ts, act: 'diag', src: '진단 엔진'});
+    out.push({lv: (f.level === 'danger' ? 'danger' : 'warning'), tx: f.name, sub: (f.evidence || [])[0] || '', ts: ts, act: 'diag', src: '진단 엔진', unit: hmiUnitForCode(f.code)});
   });
   (A.watch || []).forEach(function (f) {
-    out.push({lv: (f.level === 'danger' ? 'danger' : (f.level === 'warning' ? 'warning' : 'caution')), tx: f.name, sub: (f.evidence || [])[0] || '', ts: ts, act: 'diag', src: '진단 엔진 · 관찰'});
+    out.push({lv: (f.level === 'danger' ? 'danger' : (f.level === 'warning' ? 'warning' : 'caution')), tx: f.name, sub: (f.evidence || [])[0] || '', ts: ts, act: 'diag', src: '진단 엔진 · 관찰', unit: hmiUnitForCode(f.code)});
   });
   (ALERTS || []).slice(-4).reverse().forEach(function (a) {
     if (a.verdict) return;
-    out.push({lv: (a.level === 'danger' ? 'danger' : (a.level === 'warning' ? 'warning' : 'caution')), tx: (a.msg || a.message || ('경보 ' + (a.tag || ''))).slice(0, 60), sub: '경보 이력 · ' + (a.tag || '—'), ts: a.ts || '', act: 'alerts', src: '경보 이력'});
+    out.push({lv: (a.level === 'danger' ? 'danger' : (a.level === 'warning' ? 'warning' : 'caution')), tx: (a.msg || a.message || ('경보 ' + (a.tag || ''))).slice(0, 60), sub: '경보 이력 · ' + (a.tag || '—'), ts: a.ts || '', act: 'alerts', src: '경보 이력', unit: null});
   });
   out.sort(function (a, b) { return HMI_LV_ORDER[a.lv] - HMI_LV_ORDER[b.lv]; });
   return out;
@@ -6288,12 +6479,57 @@ function hmiAlarmsHtml() {
     h += items.map(function (it) {
       var ico = it.lv === 'info' ? 'ℹ' : (it.lv === 'caution' ? '▲' : '⚠');
       var lvTxt = {danger: '위험', warning: '경고', caution: '주의', info: '정보'}[it.lv] || it.lv;
-      return '<button type="button" class="hmi-alarm ' + it.lv + '" data-act="go" data-arg="' + esc(it.act) + '" data-testid="hmi-alarm-' + esc(it.act) + '" title="' + esc(it.tx + ' — ' + it.sub + ' · 눌러서 ' + (it.act === 'diag' ? '진단' : (it.act === 'input' ? '데이터' : '이력')) + ' 이동') + '">' +
+      /* 대상 설비가 있는 알람은 클릭 시 3D 해당 설비 포커스 + 인스펙터 열기(없으면 기존처럼 진단/이력 이동) */
+      var hasLoc = !!it.unit;
+      var act = hasLoc ? 'hmi-loc' : 'go';
+      var arg = hasLoc ? it.unit : it.act;
+      var goTxt = hasLoc ? ('3D ' + it.unit + ' 위치로 이동 + 인스펙터') : ((it.act === 'diag' ? '진단' : (it.act === 'input' ? '데이터' : '이력')) + ' 이동');
+      return '<button type="button" class="hmi-alarm ' + it.lv + '" data-act="' + act + '" data-arg="' + esc(arg) + '" data-testid="hmi-alarm-' + esc(it.act) + '" data-unit="' + esc(it.unit || '') + '" title="' + esc(it.tx + ' — ' + it.sub + ' · 눌러서 ' + goTxt) + '">' +
         '<span class="ico" aria-hidden="true">' + ico + '</span>' +
         '<span class="tx">' + esc(it.tx) + '<small>' + esc(it.sub) + ' · ' + esc(hmiShortTs(it.ts)) + '</small></span>' +
-        '<span class="lv">' + lvTxt + '</span></button>';
+        '<span class="lv">' + lvTxt + (hasLoc ? ' ↗' : '') + '</span></button>';
     }).join('');
   }
+  h += '</div>';
+  return h;
+}
+/* ---------- AI 핵심 이상 1~2건 초간단 요약 ('지금 먼저 볼 것') ---------- */
+function hmiAiPickTop(mods) {
+  var rank = {over: 0, near: 1};
+  var list = (mods || []).filter(function (m) { return m.st === 'over' || m.st === 'near'; })
+    .sort(function (a, b) { if (rank[a.st] !== rank[b.st]) return rank[a.st] - rank[b.st]; return (b.z || 0) - (a.z || 0); });
+  var out = [], seen = {};
+  for (var i = 0; i < list.length && out.length < 2; i++) {
+    var tgt = hmiUnitOrNull(list[i].alt) || 'SENSORS';
+    if (seen[tgt]) continue;
+    seen[tgt] = 1; out.push(list[i]);
+  }
+  return out;
+}
+function hmiAiFirstHtml(mods) {
+  var top = hmiAiPickTop(mods || hmiAiModules());
+  var h = '<div class="hmi-first' + (top.length ? '' : ' allok') + '" data-testid="hmi-ai-first" aria-label="지금 먼저 볼 것 — AI 핵심 이상 1~2건">' +
+    '<div class="hmi-first-h"><span>⚡ 지금 먼저 볼 것</span><small>' + (top.length ? ('EWMA α ' + EWMA_ALPHA + ' ±1.96σ · 상위 ' + top.length + '건') : '관리한계 초과·접근 없음') + '</small></div>';
+  if (!top.length) {
+    h += '<div class="tiny" style="color:var(--tx3)">현재 EWMA 관리한계 초과·접근 모듈이 없습니다 — 13+1 모듈 정상 추세.</div></div>';
+    return h;
+  }
+  top.forEach(function (m, i) {
+    var uid = hmiUnitOrNull(m.alt);
+    var tgt = uid || 'SENSORS';
+    var lvTxt = m.st === 'over' ? '관리한계 초과' : '관리한계 접근';
+    var confirmed = false;
+    try { confirmed = (A.findings || []).some(function (f) { return f.code === m.code; }); } catch (ef) {}
+    /* AI 추정(원인 후보)과 진단 엔진에서 확인된 원인을 구분 — 임의 확률·신뢰도 % 표기 없음 */
+    var cause = m.st === 'over' ? (confirmed ? '진단 엔진 확인 · 경고' : 'EWMA 초과 신호 · 원인 미확정') : 'AI 추정 · 현장 확인 필요';
+    var locTitle = uid ? ('3D ' + uid + ' 설비로 카메라 포커스 + 인스펙터 열기') : '계측 포인트 3D 마커(센서 위치) 보기 — 값 정체 태그 확인';
+    h += '<div class="hmi-first-item ' + m.st + '" role="button" tabindex="0" data-act="hmi-loc" data-arg="' + esc(tgt) + '" data-testid="hmi-ai-first-' + i + '" data-unit="' + esc(tgt) + '" title="' + esc(m.nm + ' — ' + locTitle) + '">' +
+      '<div class="t"><span class="no">' + (i + 1) + '</span><span class="nm">' + esc(m.nm) + '</span><span class="tag">' + lvTxt + '</span><span class="go" data-testid="hmi-ai-first-loc-' + i + '">3D 위치 보기 →</span></div>' +
+      '<div class="m" title="' + esc(m.eq) + '"><b>대상</b> ' + esc(m.eq) + '</div>' +
+      '<div class="m" title="' + esc(m.ev) + '"><b>근거</b> ' + esc(m.ev) + '</div>' +
+      '<div class="m" title="' + esc(m.rec + ' · ' + cause) + '"><b>권고</b> <span class="cause' + (confirmed ? '' : ' est') + '">' + esc(cause) + '</span> ' + esc(m.rec) + '</div>' +
+    '</div>';
+  });
   h += '</div>';
   return h;
 }
@@ -6360,17 +6596,20 @@ function hmiAiHtml() {
     if (order[a.st] !== order[b.st]) return order[a.st] - order[b.st];
     return (b.z || 0) - (a.z || 0);
   });
-  var h = '<div class="hmi-card hmi-ai-card" data-testid="hmi-ai-card" style="display:flex;flex-direction:column;min-height:0;flex:1">' +
+  var h = '<div class="hmi-card hmi-ai-card" data-testid="hmi-ai-card" style="display:flex;flex-direction:column;flex:0 0 auto">' +
     '<div class="hmi-ch"><span class="ic">✦</span>AI 예지분석<small>13+1 모듈 · α ' + EWMA_ALPHA + ' ' + hmiTrust('estimate') + '</small></div>' +
+    hmiAiFirstHtml(mods) +
     '<div class="hmi-ai-sum">' +
       '<span class="hmi-ai-stat"><i class="hmi-dot danger"></i>관리한계 초과 <b>' + cnt.over + '</b></span>' +
       '<span class="hmi-ai-stat"><i class="hmi-dot caution"></i>관리한계 접근 <b>' + cnt.near + '</b></span>' +
       '<span class="hmi-ai-stat"><i class="hmi-dot"></i>정상 추세 <b>' + cnt.ok + '</b></span>' +
       '<span class="hmi-ai-stat"><i class="hmi-dot unknown"></i>데이터 부족 <b>' + cnt.na + '</b></span>' +
     '</div>' +
-    '<div class="hmi-ai-list" style="flex:1;min-height:60px;overflow-y:auto;scrollbar-width:thin">' + list.map(function (m) {
-      return '<div class="hmi-mod ' + m.st + '" data-testid="hmi-mod-' + m.code + '" data-state="' + m.st + '">' +
-        '<div class="t"><span class="nm">' + esc(m.nm) + '</span><span class="tag">' + m.tagTxt + '</span></div>' +
+    '<div class="hmi-ai-list" style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin">' + list.map(function (m) {
+      var muid = hmiUnitOrNull(m.alt);
+      var locBtn = (muid && (m.st === 'over' || m.st === 'near')) ? '<button type="button" class="hmi-sbtn hmi-mod-loc" data-act="hmi-loc" data-arg="' + esc(muid) + '" data-testid="hmi-mod-loc-' + m.code + '" title="3D ' + esc(muid) + ' 설비로 이동 · 인스펙터 열기">3D →</button>' : '';
+      return '<div class="hmi-mod ' + m.st + '" data-testid="hmi-mod-' + m.code + '" data-state="' + m.st + '" data-unit="' + esc(muid || '') + '">' +
+        '<div class="t"><span class="nm">' + esc(m.nm) + '</span><span class="tag">' + m.tagTxt + '</span>' + locBtn + '</div>' +
         '<div class="m" title="' + esc(m.ev) + '"><b>대상</b> ' + esc(m.eq) + ' · <b>근거</b> ' + esc(m.ev) + '</div>' +
         '<div class="m" title="' + esc(m.rec) + '"><b>권고</b> <span class="rec">' + esc(m.rec) + '</span></div>' +
       '</div>';
@@ -6540,15 +6779,10 @@ ACTIONS['hmi-mode'] = function (k) {
   try { if (window.scrollTo && S.tab === 'dash') window.scrollTo({top: 0, behavior: 'auto'}); } catch (e) {}
 };
 ACTIONS['hmi-zone'] = function (k) {
-  S.hmiZone = k || 'all';
+  S.hmiZone = k || 'all'; S.hmiView = null;
   if (S.hmiMode === 'overview') { S.hmiMode = 'twin'; render(); return; }
   try { if (window.TW && TW.setProc) TW.setProc(S.hmiZone === 'all' ? 'overview' : ('zone:' + S.hmiZone)); } catch (e) {}
-  try {
-    Array.prototype.forEach.call(document.querySelectorAll('.hmi-zone'), function (b) {
-      var on = b.getAttribute('data-arg') === S.hmiZone;
-      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  } catch (e2) {}
+  try { hmiSetViewUI(null); } catch (e2) {}
 };
 
 /* ---------------------------------------------------------------- 종합 관제 (기존 상세 — HMI 하단 접기 내부) */
@@ -7968,10 +8202,13 @@ function render() {
   try { if (S.tab === 'live' && !S.present) drawScope(); } catch (eRS0) {}
   try { enhanceStepperIw(); } catch (eRS) {}
   if (S.tab === 'dev' && !S.present) bindTuneInputs();
+  /* 1단계 — EWMA 이상 설비 3D 마커 맵을 마운트 전에 주입 */
+  if (window.TW && (S.tab === 'dash' || S.present)) { try { hmiSyncEwma(); } catch (eEW) {} }
   if (window.TW) { try { var _twOn = S.present || (S.tab === 'twin' && S.twinMode !== 'overview') || (S.tab === 'dash' && S.hmiMode !== 'overview'); if (_twOn) TW.mount(); else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
   if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') {
     try { hmiSyncZone(); } catch (eZ1) {}
     setTimeout(function () { try { if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') hmiSyncZone(); } catch (eZ2) {} }, 800);
+    setTimeout(function () { try { if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') { hmiSyncEwma(); hmiSyncZone(); } } catch (eZ3) {} }, 1800);
   }
   iwHistSync();
 }
@@ -10767,7 +11004,13 @@ function renderTwin() {
 
 
 
-ACTIONS['tw-sel'] = function (id) { TW.select(id); };
+ACTIONS['tw-sel'] = function (id) {
+  /* 설비를 직접 선택하면 4시점 프리셋 선택은 해제(카메라가 설비 근접으로 이동) */
+  S.hmiView = null;
+  try { hmiSetViewUI(null); } catch (e0) {}
+  try { if (window.TW && TW.setHmiView) TW.setHmiView(null); } catch (e1) {}
+  TW.select(id);
+};
 /* IDT 과거 재생 센서 박스(tag) → 매핑된 3D 설비/탱크 선택 + 카메라 포커스 */
 function twUnitForTag(tag) {
   try {
@@ -10796,6 +11039,11 @@ ACTIONS['tw-engine'] = function (arg) {
   TW.setPref(arg === 'iso' ? 'iso' : 'auto');
 };
 ACTIONS['tw-view'] = function (arg) {
+  if (arg === 'iso' || arg === 'top' || arg === 'front' || arg === 'side' || arg === 'reset') {
+    S.hmiView = null;
+    try { hmiSetViewUI(null); } catch (e0) {}
+    try { if (window.TW && TW.setHmiView) TW.setHmiView(null); } catch (e1) {}
+  }
   if (arg === 'iso' || arg === 'top' || arg === 'front' || arg === 'side') TW.resetCam(arg);
   else if (arg === 'reset') TW.resetCam('iso');
   else if (arg === 'in') TW.zoom(1.25);

@@ -407,6 +407,7 @@
     var selectables = [];
     var selectedUnit = '';
     var curPreset = 'overview', camAnim = null;
+    var focus2d = '';
 
     /* ---------- DOM ---------- */
     container.innerHTML = '';
@@ -1126,6 +1127,24 @@
       });
       return h0 + '</g>';
     }
+    function paint2DFocus() {
+      try {
+        var zones = svgWrap.querySelectorAll('.m3z');
+        if (!zones.length) return;
+        var any = false;
+        for (var i = 0; i < zones.length; i++) {
+          var on = !!focus2d && zones[i].getAttribute('data-unit') === focus2d;
+          zones[i].classList.toggle('is-focus', on);
+          if (on) any = true;
+        }
+        svgWrap.classList.toggle('has-focus', any);
+      } catch (eP2) {}
+    }
+    function apply2DFocus(name) {
+      focus2d = (name && name !== 'overview' && VIEW_PRESETS[name]) ? name : '';
+      if (mode !== '2d') return;
+      paint2DFocus();
+    }
     function render2D() {
       var m = MD() || {}, eq = m.equip || {}, air = m.air || {}, ut = m.ut || {}, gas = m.gas || {}, chem = m.chem || {}, floor = m.floor || {};
       var ps = 18, lt = 6;
@@ -1152,6 +1171,7 @@
       svg += '</g>';
       svg += '</svg>';
       svgWrap.innerHTML = svg;
+      paint2DFocus();
     }
 
     /* ============================================================
@@ -1181,6 +1201,7 @@
         mode = '2d';
         canvas.hidden = true; svgWrap.hidden = false; container.classList.add('is-2d'); container.classList.remove('is-3d');
         hint.hidden = true;
+        focus2d = (curPreset && curPreset !== 'overview' && VIEW_PRESETS[curPreset]) ? curPreset : '';
         render2D();
         try { if (global.Mini3D) Mini3D.activateScene('esup-2d'); } catch (eM2) {}
       }
@@ -1194,6 +1215,8 @@
       var uid = g.getAttribute('data-unit');
       if (!uid || !UNIT_MAP[uid]) return;
       selectedUnit = uid;
+      focus2d = uid;
+      paint2DFocus();
       try { onSelect(uid, UNIT_MAP[uid]); } catch (eS) {}
     });
 
@@ -1208,11 +1231,25 @@
     self.getMode = function () { return mode; };
     self.setQuality = function (q) { quality = q; if (T) T.setQuality(q); };
     self.setAutoRotate = function (b) { autoRotate = !!b; };
-    self.resetView = function () { if (T) T.resetView(); else curPreset = 'overview'; };
+    self.resetView = function () {
+      if (T) T.resetView(); else curPreset = 'overview';
+      curPreset = 'overview';
+      if (mode === '2d') {
+        selectedUnit = ''; apply2DFocus('overview');
+        if (typeof opts.onPresetChange === 'function') { try { opts.onPresetChange(curPreset); } catch (eP) {} }
+      }
+    };
     self.setPreset = function (name) {
-      if (T) { T.setPreset(name); return; }
-      curPreset = VIEW_PRESETS[name] ? name : 'overview';
-      if (typeof opts.onPresetChange === 'function') { try { opts.onPresetChange(curPreset); } catch (eP) {} }
+      if (T) T.setPreset(name);
+      else {
+        curPreset = VIEW_PRESETS[name] ? name : 'overview';
+        if (typeof opts.onPresetChange === 'function') { try { opts.onPresetChange(curPreset); } catch (eP) {} }
+      }
+      if (mode === '2d') {
+        /* 2D 대체 화면: 프리셋 = 해당 구역 강조 + 인스펙터 표시 (3D 카메라가 없어도 실제 반응) */
+        apply2DFocus(curPreset);
+        if (curPreset !== 'overview') { selectedUnit = curPreset; try { onSelect(curPreset, UNIT_MAP[curPreset] || null); } catch (eS) {} }
+      }
     };
     self.getPreset = function () { return curPreset; };
     self.getPresets = function () { return PRESET_ORDER.map(function (k) { return { id: k, label: VIEW_PRESETS[k].label }; }); };
@@ -1232,7 +1269,7 @@
     self.getDebug = function () {
       var d = {
         profile: 'magok', siteId: state.siteId, mode: mode, quality: effectiveLow() ? 'low' : quality,
-        hasThree: !!global.THREE, webgl: hasWebGL(), autoRotate: autoRotate, preset: curPreset, selected: selectedUnit,
+        hasThree: !!global.THREE, webgl: hasWebGL(), autoRotate: autoRotate, preset: curPreset, selected: selectedUnit, focus2d: focus2d,
         unitCount: UNITS.length, ringCounts: (T && T.ringCounts) ? T.ringCounts : null,
         summary: SE.Magok3D ? SE.Magok3D.summary() : null
       };

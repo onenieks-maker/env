@@ -712,3 +712,47 @@ p { margin: 0; }
 @media (max-width: 640px) { .fac-inspector .m3-rows { grid-template-columns: 1fr; } }
 /* 마곡 3D HUD — 모바일(≤640px)에서는 보조 칩 숨김(3D 화면 가림 최소화) */
 @media (max-width: 640px) { .fac-hud .hud-opt { display: none; } }
+
+/* ── 2026-12-30 · 대시보드 클릭 반응 UI (KPI 카드·운영 현황·HUD·미니카드·비교표·시각화) ── */
+.domain-panel { scroll-margin-top: 86px; }
+@media (max-width: 640px) { .domain-panel { scroll-margin-top: 148px; } }
+button.kpi, .kpi.kpi-click { font: inherit; color: inherit; text-align: left; width: 100%; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease; }
+button.kpi:hover { border-color: rgba(25, 199, 216, .7); box-shadow: 0 14px 30px rgba(3, 14, 30, .55), inset 0 1px 0 rgba(255, 255, 255, .08); }
+button.kpi:active { transform: translateY(1px); }
+button.kpi:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.badge.is-click { cursor: pointer; }
+.badge.is-click:hover, .badge.is-click:focus-visible { border-color: var(--cyan); color: #fff; }
+button.status-pill { font-family: inherit; cursor: pointer; }
+button.status-pill:hover, button.status-pill:focus-visible { filter: brightness(1.18); }
+.status-reasons li { padding: 0; }
+.status-reasons li > .stat-reason { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 32px; padding: 7px 9px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; line-height: 1.45; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.status-reasons li > .stat-reason:hover, .status-reasons li > .stat-reason:focus-visible { background: rgba(25, 199, 216, .1); color: #eaf6ff; outline: none; }
+.status-reasons li > .stat-reason i { font-style: normal; color: var(--cyan); font-weight: 800; flex: none; }
+.status-reasons li.is-ok > .stat-reason i { color: #43d9a3; }
+button.status-anom { width: 100%; background: transparent; border: 0; border-radius: 8px; padding: 4px 6px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+button.status-anom:hover, button.status-anom:focus-visible { background: rgba(25, 199, 216, .09); color: #eaf6ff; }
+button.status-anom i { margin-left: auto; font-style: normal; color: var(--cyan); font-weight: 800; }
+button.hud-chip { font-family: inherit; }
+.hud-chip.is-click { pointer-events: auto; cursor: pointer; }
+button.hud-chip.is-click:hover, button.hud-chip.is-click:focus-visible { border-color: var(--cyan); color: #fff; }
+.mini.is-click { cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.mini.is-click:hover { border-color: rgba(25, 199, 216, .6); background: rgba(16, 38, 66, .8); }
+.mini.is-click:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.viz-gauges.is-click, .bars3d.is-click { cursor: pointer; border-radius: 10px; }
+.viz-gauges.is-click:hover, .bars3d.is-click:hover { background: rgba(25, 199, 216, .05); }
+.viz-gauges.is-click:focus-visible, .bars3d.is-click:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+#comparePanel tbody tr[data-site-pick] { cursor: pointer; }
+#comparePanel tbody tr[data-site-pick]:hover td { background: rgba(25, 199, 216, .07); }
+#comparePanel .cb-row[data-site-pick] { cursor: pointer; }
+#comparePanel .cb-row[data-site-pick]:hover .cb-l { color: #fff; }
+.is-flash { animation: dashFlash 2.2s ease; }
+@keyframes dashFlash { 0%, 100% { box-shadow: none; } 15%, 55% { box-shadow: 0 0 0 2px var(--cyan), 0 0 26px rgba(25, 199, 216, .55); } }
+/* 2D 대체 화면 구역 포커스(프리셋·구역 클릭) */
+.fac-svg-wrap.has-focus .m3z { opacity: .26; transition: opacity .2s ease; }
+.fac-svg-wrap.has-focus .m3z.is-focus { opacity: 1; }
+.m3z.is-focus rect:first-of-type { filter: drop-shadow(0 0 9px rgba(25, 199, 216, .9)); }
+@media (max-width: 768px), (pointer: coarse) {
+  #mod-dashboard .fac-hud button.hud-chip.is-click { min-height: 30px !important; min-width: 0 !important; padding: 4px 8px; }
+  #mod-dashboard button.status-pill.is-click { min-height: 34px !important; }
+  #mod-dashboard #dashBadges .badge.is-click { min-height: 30px !important; min-width: 0 !important; }
+}

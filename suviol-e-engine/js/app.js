@@ -515,7 +515,13 @@
     var qbtn = document.getElementById('facQuality');
     if (qbtn) { qbtn.textContent = S.settings.quality === 'low' ? '고품질 전환' : '저사양'; qbtn.classList.toggle('is-on', S.settings.quality === 'low'); }
     var abtn = document.getElementById('facAutoRotate');
-    if (abtn) abtn.classList.toggle('is-on', !!S.settings.autoRotate);
+    if (abtn) {
+      abtn.classList.toggle('is-on', !!S.settings.autoRotate);
+      abtn.setAttribute('aria-pressed', S.settings.autoRotate ? 'true' : 'false');
+      abtn.title = S.settings.autoRotate ? '3D 자동 회전 켜짐 — 누르면 끔' : '3D 자동 회전 꺼짐 — 누르면 켬';
+    }
+    if (tbtn) tbtn.setAttribute('aria-pressed', mode === '3d' ? 'false' : 'true');
+    if (qbtn) qbtn.setAttribute('aria-pressed', S.settings.quality === 'low' ? 'true' : 'false');
   }
 
   function renderFacilityHud() {
@@ -527,23 +533,23 @@
       var wD = SE.DP2.water, lD = SE.DP2.iwap.latest;
       var mag = SE.Magok3D ? SE.Magok3D.summary() : { psv: 18, loto: 6, base: 37, ext: 74 };
       hud.innerHTML =
-        '<span class="hud-chip is-status ' + cls + '">● ' + SE.STATUS[st.status].label + '</span>' +
-        '<span class="hud-chip"><b>' + e(A.site.name) + '</b> 실측 매핑</span>' +
-        '<span class="hud-chip hud-opt">기준일 <b>' + e(SE.DP2.meta.iwapSnapshot.slice(0, 10)) + '</b> · 유입 <b>' + f(lD['FT-1101'], 1) + '</b> m³/h · 방류 pH <b>' + f(lD['AT-1402'], 2) + '</b> · TOC <b>' + f(wD.items[2].v, 1) + '</b> 자가측정</span>' +
-        '<span class="hud-chip" data-testid="fac-hud-sum" title="최신 E-ENGINE DP2 · IWAP 현장 확정">안전밸브 <b>' + mag.psv + '</b> · LOTO <b>' + mag.loto + '</b> · 설비 <b>' + mag.base + '+' + mag.ext + '</b>대</span>' +
-        '<span class="hud-chip hud-opt" data-testid="fac-ring-legend"><b>상태 링</b> ● 정상 · ● 주의 · ● 미점검 · 현재값=스냅샷 · 도식(비실측)</span>';
+        '<button type="button" class="hud-chip is-status is-click ' + cls + '" data-hud-act="status" title="눌러서 사업장 상태 상세 보기">● ' + SE.STATUS[st.status].label + '</button>' +
+        '<button type="button" class="hud-chip is-click" data-hud-act="source" title="눌러서 데이터 출처·기준일 안내"><b>' + e(A.site.name) + '</b> 실측 매핑</button>' +
+        '<button type="button" class="hud-chip hud-opt is-click" data-hud-act="iwap" title="눌러서 IWAP 최신 스냅샷 상세 보기">기준일 <b>' + e(SE.DP2.meta.iwapSnapshot.slice(0, 10)) + '</b> · 유입 <b>' + f(lD['FT-1101'], 1) + '</b> m³/h · 방류 pH <b>' + f(lD['AT-1402'], 2) + '</b> · TOC <b>' + f(wD.items[2].v, 1) + '</b> 자가측정</button>' +
+        '<button type="button" class="hud-chip is-click" data-hud-act="summary" data-testid="fac-hud-sum" title="눌러서 안전밸브·LOTO·설비 상세 보기 — 최신 E-ENGINE DP2 · IWAP 현장 확정">안전밸브 <b>' + mag.psv + '</b> · LOTO <b>' + mag.loto + '</b> · 설비 <b>' + mag.base + '+' + mag.ext + '</b>대</button>' +
+        '<button type="button" class="hud-chip hud-opt is-click" data-hud-act="legend" data-testid="fac-ring-legend" title="눌러서 상태 링·도식 안내 보기"><b>상태 링</b> ● 정상 · ● 주의 · ● 미점검 · 현재값=스냅샷 · 도식(비실측)</button>';
       var subD = document.getElementById('facSiteSub');
       if (subD) subD.textContent = '마곡사업소 DP2파트 · E-ENGINE DP2 연계 3D 도식 · 6대 분야 · 안전밸브 18 · LOTO 6 · W1동 7층·KP 26·UT 인입 158 · IWAP ' + SE.DP2.meta.iwapSnapshot + ' 기준';
       return;
     }
     hud.innerHTML =
-      '<span class="hud-chip is-status ' + cls + '">● ' + SE.STATUS[st.status].label + '</span>' +
-      '<span class="hud-chip"><b>' + e(A.site.name) + '</b> ' + e(A.site.type) + '</span>' +
+      '<button type="button" class="hud-chip is-status is-click ' + cls + '" data-hud-act="status" title="눌러서 사업장 상태 상세 보기">● ' + SE.STATUS[st.status].label + '</button>' +
+      '<button type="button" class="hud-chip is-click" data-hud-act="source" title="눌러서 데이터 출처 안내"><b>' + e(A.site.name) + '</b> ' + e(A.site.type) + '</button>' +
       '<span class="hud-chip">기준일 <b>' + e(A.lastDate || '—') + '</b></span>' +
-      '<span class="hud-chip">유입 <b>' + fi(fs.values.inflow) + '</b> m³/d</span>' +
-      '<span class="hud-chip">방류 COD <b>' + f(fs.values.codOut, 1) + '</b> mg/L</span>' +
-      '<span class="hud-chip">DO <b>' + f(A.domain.wastewater.doAvg, 2) + '</b></span>' +
-      '<span class="hud-chip" data-testid="fac-datasplit"><b>값 구분</b> 현재값=스냅샷 · 누적=기간 분석</span>';
+      '<button type="button" class="hud-chip is-click" data-hud-act="tab" data-hud-tab="wastewater" title="폐수처리 탭으로 이동">유입 <b>' + fi(fs.values.inflow) + '</b> m³/d</button>' +
+      '<button type="button" class="hud-chip is-click" data-hud-act="tab" data-hud-tab="water" title="수질 탭으로 이동">방류 COD <b>' + f(fs.values.codOut, 1) + '</b> mg/L</button>' +
+      '<button type="button" class="hud-chip is-click" data-hud-act="tab" data-hud-tab="wastewater" title="폐수처리 탭으로 이동">DO <b>' + f(A.domain.wastewater.doAvg, 2) + '</b></button>' +
+      '<button type="button" class="hud-chip is-click" data-hud-act="source" data-testid="fac-datasplit" title="눌러서 값 구분 안내"><b>값 구분</b> 현재값=스냅샷 · 누적=기간 분석</button>';
     var sub = document.getElementById('facSiteSub');
     if (sub) sub.textContent = A.site.name + ' · ' + A.site.type + ' · ' + (A.source.type === 'upload' ? '업로드 데이터' : (A.source.type === 'real' ? '실데이터 매핑 · IWAP·IRP·E-ENGINE DP2' : '전국 통합 관제 데모(가상)'));
   }
@@ -559,13 +565,364 @@
   /* ============================================================
      MODULE 04. DASHBOARD
      ============================================================ */
+  /* ── 2026-12-30 · 대시보드 클릭 반응 — KPI 카드 → 탭/상세 · 운영 현황 → 상세 · HUD·미니카드·비교표·시각화 → 상세/전환 ── */
+  var KPI_ACTIONS = {
+    E: {
+      air: { act: 'tab', target: 'air', desc: '대기 분야 탭으로 이동' },
+      ww: { act: 'tab', target: 'ww', desc: '폐수 분야 탭으로 이동' },
+      ut: { act: 'tab', target: 'ut', desc: 'UT 분야 탭으로 이동' },
+      gas: { act: 'tab', target: 'gas', desc: '가스 분야 탭으로 이동' },
+      chem: { act: 'tab', target: 'chem', desc: '화학물질 분야 탭으로 이동' },
+      waste: { act: 'tab', target: 'waste', desc: '폐기물 분야 탭으로 이동' },
+      psv: { act: 'tab', target: 'psv', desc: '안전밸브(PSV) 탭으로 이동' },
+      loto: { act: 'tab', target: 'loto', desc: 'LOTO 함 탭으로 이동' },
+      equip: { act: 'tab', target: 'equip', desc: '설비·점검 탭으로 이동' },
+      stale: { act: 'tab', target: 'equip', focus: 'magok-stale-table', desc: '12개월↑ 미점검 목록으로 이동' },
+      kp: { act: 'tab', target: 'floor', focus: 'magok-keypoints-table', desc: '층별 키포인트 목록으로 이동' },
+      irp: { act: 'irp', desc: '위험성평가(IRP) 연계 상세 보기' }
+    },
+    DP2: {
+      inflow: { act: 'tab', target: 'wastewater', desc: '폐수처리 탭으로 이동' },
+      phOut: { act: 'tab', target: 'wastewater', desc: '폐수처리 탭으로 이동' },
+      toc: { act: 'tab', target: 'water', desc: '수질 탭으로 이동' },
+      cod: { act: 'tab', target: 'water', desc: '수질 탭으로 이동' },
+      tank: { act: 'tab', target: 'chemical', desc: '약품 탭으로 이동' },
+      iwapFinding: { act: 'tab', target: 'wastewater', desc: '폐수처리 탭으로 이동' },
+      irp: { act: 'irp', desc: '위험성평가(IRP) 연계 상세 보기' },
+      air: { act: 'tab', target: 'air', desc: '대기방지 탭으로 이동' },
+      ut: { act: 'tab', target: 'equipment', desc: '설비 탭으로 이동' },
+      gas: { act: 'tab', target: 'air', desc: '대기방지 탭으로 이동' },
+      chem: { act: 'tab', target: 'chemical', desc: '약품 탭으로 이동' },
+      equip: { act: 'tab', target: 'equipment', desc: '설비 탭으로 이동' }
+    },
+    GEN: {
+      inflow: { act: 'tab', target: 'wastewater', desc: '폐수처리 탭으로 이동' },
+      codEff: { act: 'tab', target: 'water', desc: '수질 탭으로 이동' },
+      codOut: { act: 'tab', target: 'water', desc: '수질 탭으로 이동' },
+      chemUnit: { act: 'tab', target: 'chemical', desc: '약품 탭으로 이동' },
+      powerUnit: { act: 'tab', target: 'energy', desc: '에너지 탭으로 이동' },
+      anomalies: { act: 'module', target: 'analytics', desc: 'DATA ANALYTICS — 이상 징후 탐지로 이동' }
+    }
+  };
+  function kpiActAttrs(kind, id, label) {
+    var a = (KPI_ACTIONS[kind] || {})[id] || {};
+    if (!a.act) return '';
+    return ' data-kpi-act="' + e(a.act) + '"'
+      + (a.target ? ' data-kpi-target="' + e(a.target) + '"' : '')
+      + (a.focus ? ' data-kpi-focus="' + e(a.focus) + '"' : '')
+      + ' title="' + e(a.desc || '누르면 상세 보기') + '" aria-label="' + e(label + ' — ' + (a.desc || '상세 보기')) + '"';
+  }
+
+  function goDomainTab(tabId, focusTestid) {
+    if (!tabId) return;
+    var A = S.analysis;
+    if (A && A.site && A.site.id === 'E' && SE.MAGOK) { if (!SE.MAGOK.hasTab(tabId)) tabId = 'air'; }
+    else if (!SE.GROUPS.some(function (g) { return g.id === tabId; })) tabId = 'wastewater';
+    S.settings.domainTab = tabId; saveSettings(); renderDomain(); seHistSync();
+    var panel = document.querySelector('.domain-panel');
+    if (panel) { try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (eS) { try { panel.scrollIntoView(); } catch (eS2) {} } }
+    if (focusTestid) {
+      setTimeout(function () {
+        var t = document.querySelector('#domainBody [data-testid="' + focusTestid + '"]');
+        if (!t) return;
+        var wrap = t.closest('.table-wrap') || t;
+        try { wrap.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (eS3) {}
+        wrap.classList.remove('is-flash'); void wrap.offsetWidth; wrap.classList.add('is-flash');
+        setTimeout(function () { wrap.classList.remove('is-flash'); }, 2400);
+      }, 80);
+    }
+  }
+
+  /* 모달에서 확인/이동 버튼: 모달을 닫고(히스토리 복귀 완료 후) fn 실행 */
+  function closeModalAndRun(fn) {
+    var mw = document.getElementById('modalWrap');
+    var wasOpen = !!(mw && !mw.hidden);
+    if (wasOpen) closeModalRaw();
+    var consumed = wasOpen ? seHistConsume('modal') : false;
+    if (!consumed) { try { fn(); } catch (eFn) {} return; }
+    var done = false;
+    function run() { if (done) return; done = true; try { global.removeEventListener('popstate', run); } catch (eR) {} try { fn(); } catch (eFn2) {} }
+    global.addEventListener('popstate', run);
+    setTimeout(run, 160);
+  }
+  function modalJump(tabId, focusTestid) {
+    return function () { closeModalAndRun(function () { goDomainTab(tabId, focusTestid); }); return true; };
+  }
+  function modalModule(target) {
+    return function () { closeModalAndRun(function () { setModule(target); }); return true; };
+  }
+
+  function openInfoModal(title, bodyHtml, buttons) {
+    showModal({ title: title, body: bodyHtml, buttons: buttons || [{ label: '닫기', cls: 'btn-ghost', testid: 'dash-modal-close' }] });
+  }
+  function mRow(k, v) { return '<tr><td style="white-space:nowrap;color:var(--dim)">' + e(k) + '</td><td>' + v + '</td></tr>'; }
+
+  function openSourceModal() {
+    var A = S.analysis; if (!A) return;
+    var body = '';
+    if (A.site.id === 'E' && SE.DP2 && SE.MAGOK) {
+      var m = SE.MAGOK.data.meta, d = SE.DP2.meta;
+      body = '<div class="table-wrap"><table class="data-table"><tbody>' +
+        mRow('현장', '<b>' + e(A.site.name) + '</b> · 실측 매핑 (E-ENGINE DP2 연계)') +
+        mRow('데이터 출처', e(m.source)) +
+        mRow('IWAP 스냅샷', e(d.iwapSnapshot) + ' · ' + fi(d.iwapCount) + '값 / ' + fi(d.iwapDays) + '일 (' + e(d.iwapFirst) + '~)') +
+        mRow('자가측정', e(d.wqLast) + ' · ' + fi(d.wqRows) + '건') +
+        mRow('기준일', '안전밸브·LOTO ' + e(m.psvAsOf || m.lotoAsOf || '') + ' · 설비이력 ' + e((SE.MAGOK.data.equip || {}).refDate || '')) +
+        mRow('값 구분', '현재값 = 최신 스냅샷 · 누적·추이 = 기간 분석 · 실측 아닌 도식(비실측) · Advisory Only') +
+        '</tbody></table></div>';
+    } else {
+      body = '<div class="table-wrap"><table class="data-table"><tbody>' +
+        mRow('현장', '<b>' + e(A.site.name) + '</b> · ' + e(A.site.type)) +
+        mRow('데이터', A.source.type === 'upload' ? '업로드 데이터 · ' + e(A.source.name) : '전국 통합 관제 데모(가상 데이터)') +
+        mRow('분석 기간', e(A.range.label) + ' · ' + fi(A.n) + '일') +
+        mRow('값 구분', '현재값 = 최신 스냅샷 · 누적·추이 = 기간 분석') +
+        '</tbody></table></div>' +
+        '<p class="small muted" style="margin-top:8px">B~D 사업장은 전국 통합 관제 데모(가상 데이터)이며 실제 회사·현장 데이터가 아닙니다.</p>';
+    }
+    openInfoModal('데이터 출처 · 기준일 안내', body, [
+      { label: A.site.id === 'E' ? '설비·점검 탭 보기' : '설비·고장이력 탭 보기', cls: 'btn-ghost', onClick: modalJump(A.site.id === 'E' ? 'equip' : 'equipment') },
+      { label: '닫기', cls: 'btn-cyan' }
+    ]);
+  }
+
+  function openIwapModal() {
+    if (!(SE.DP2 && SE.DP2.iwap)) return;
+    var l = SE.DP2.iwap.latest, w = SE.DP2.water;
+    var rows = [['FT-1101 유입유량', f(l['FT-1101'], 1) + ' m³/h'], ['FT-1401 방류유량', f(l['FT-1401'], 1) + ' m³/h'],
+      ['AT-1101A/B/C 유입 pH', f(l['AT-1101A'], 2) + ' / ' + f(l['AT-1101B'], 2) + ' / ' + f(l['AT-1101C'], 2)],
+      ['AT-1402 방류 pH', f(l['AT-1402'], 2)], ['LT-1101 집수조 수위', f(l['LT-1101'], 1) + ' %'], ['LT-1501 슬러지 저류조', f(l['LT-1501'], 1) + ' %'],
+      ['LT-1701 H₂SO₄', f(l['LT-1701'], 2) + ' %'], ['LT-1702 NaOH', f(l['LT-1702'], 2) + ' %'], ['LT-1703 FeCl₃', f(l['LT-1703'], 2) + ' %'], ['LT-1704 CaCl₂', f(l['LT-1704'], 2) + ' %']]
+      .map(function (r) { return mRow(r[0], r[1]); }).join('');
+    var body = '<p class="small muted" style="margin-bottom:6px">' + e(SE.DP2.meta.iwapSnapshot) + ' 스냅샷 · ' + e(SE.DP2.iwap.facility) + ' · 허가기준 ' + e(SE.DP2.iwap.permit) + '</p>' +
+      '<div class="table-wrap"><table class="data-table"><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="mini-grid" style="margin-top:8px">' +
+      '<div class="mini"><div class="mini-l">IWAP 경고 이상</div><div class="mini-v is-caution">' + SE.DP2.iwap.findings.warning + '<small>건</small></div><div class="mini-s">주의 ' + SE.DP2.iwap.findings.caution + '건 · ' + e(SE.DP2.iwap.findings.note) + '</div></div>' +
+      '<div class="mini"><div class="mini-l">방류 TOC 자가측정</div><div class="mini-v is-good">' + f(w.items[2].v, 1) + '<small>mg/L</small></div><div class="mini-s">허용 ' + w.items[2].hi + ' · ' + e(w.lastDate) + ' · COD 환산 ' + f(w.codFromToc, 1) + '</div></div>' +
+      '</div>';
+    openInfoModal('IWAP 최신 스냅샷 — ' + SE.DP2.meta.iwapSnapshot, body, [
+      { label: '폐수 분야 탭 보기', cls: 'btn-cyan', onClick: modalJump('ww') },
+      { label: '닫기', cls: 'btn-ghost' }
+    ]);
+  }
+
+  function irpStats() {
+    if (SE.DP2 && SE.DP2.irp) return SE.DP2.irp;
+    var D = SE.MAGOK ? SE.MAGOK.data : null;
+    if (!D) return null;
+    return { hazards: D.meta.hazards, measured: 2653, avg: 3.3, grade: [1917, 666, 70, 0], measures: 9996,
+      works: D.meta.works, edu: D.meta.eduCourses, zones: 12, processes: 5,
+      maj: { PROCESS: 227, EQUIPMENT: 110, CHEMICAL: 603, ENVIRONMENT: 40, WORK: 1683 } };
+  }
+  function openIrpModal() {
+    var A = S.analysis, irp = irpStats(); if (!irp) return;
+    var body = '<div class="mini-grid">' +
+      '<div class="mini"><div class="mini-l">전체 위험성평가</div><div class="mini-v">' + fi(irp.hazards) + '<small>건</small></div><div class="mini-s">측정 ' + fi(irp.measured) + '건 · 평균 위험도 ' + irp.avg + '</div></div>' +
+      '<div class="mini"><div class="mini-l">고위험</div><div class="mini-v is-danger">' + fi(irp.grade[2]) + '<small>건</small></div><div class="mini-s">등급 분포 ' + fi(irp.grade[0]) + ' · ' + fi(irp.grade[1]) + ' · ' + fi(irp.grade[2]) + ' · ' + fi(irp.grade[3]) + '</div></div>' +
+      '<div class="mini"><div class="mini-l">대책</div><div class="mini-v">' + fi(irp.measures) + '<small>건</small></div><div class="mini-s">실작업 ' + irp.works + ' · 교육 ' + irp.edu + '과정 · 구역 ' + irp.zones + ' · 공정 ' + irp.processes + '</div></div>' +
+      '</div>' +
+      '<div class="table-wrap" style="margin-top:8px"><table class="data-table"><tbody>' +
+      mRow('분야 WORK', fi(irp.maj.WORK) + '건') + mRow('분야 CHEMICAL', fi(irp.maj.CHEMICAL) + '건') + mRow('분야 PROCESS', fi(irp.maj.PROCESS) + '건') +
+      mRow('분야 EQUIPMENT', fi(irp.maj.EQUIPMENT) + '건') + mRow('분야 ENVIRONMENT', fi(irp.maj.ENVIRONMENT) + '건') +
+      '</tbody></table></div>' +
+      '<p class="small muted" style="margin-top:8px">위험성평가 이력·대책 상세는 <a href="../irp/" target="_blank" rel="noopener" style="color:#7fd0ff;font-weight:700;text-decoration:underline">IRP 상세 화면 ↗</a>에서 확인합니다. · 출처: IRP 2,663건 · 대책 9,996건</p>';
+    openInfoModal('위험성평가 (IRP) — ' + (A && A.site ? A.site.name : '') + ' 연계', body, [
+      { label: '안전밸브 탭 보기', cls: 'btn-cyan', onClick: modalJump('psv') },
+      { label: '닫기', cls: 'btn-ghost' }
+    ]);
+  }
+
+  function openHudSummaryModal() {
+    var mag = (SE.Magok3D && SE.Magok3D.summary) ? SE.Magok3D.summary() : { psv: 18, loto: 6, base: 37, ext: 74 };
+    var body = '<div class="mini-grid">' +
+      '<div class="mini"><div class="mini-l">안전밸브(PSV)</div><div class="mini-v is-good">' + mag.psv + '<small>개소</small></div><div class="mini-s">가스 11 · 폐수 4 · UT 3 · 대기 0 · 현장 확정 2026-12-30</div></div>' +
+      '<div class="mini"><div class="mini-l">LOTO 함</div><div class="mini-v is-good">' + mag.loto + '<small>개소</small></div><div class="mini-s">가스 4 · 폐수 1 · 대기 1 · UT 0 · 현장 확정 2026-12-30</div></div>' +
+      '<div class="mini"><div class="mini-l">설비</div><div class="mini-v">' + mag.base + '+' + mag.ext + '<small>대</small></div><div class="mini-s">기본 37 + 확장 74 · 설비이력 773건</div></div>' +
+      '</div>';
+    openInfoModal('3D 요약 — 안전밸브 · LOTO · 설비', body, [
+      { label: '안전밸브 탭', cls: 'btn-cyan', onClick: modalJump('psv') },
+      { label: 'LOTO 함 탭', cls: 'btn-ghost', onClick: modalJump('loto') },
+      { label: '설비·점검 탭', cls: 'btn-ghost', onClick: modalJump('equip') },
+      { label: '닫기', cls: 'btn-ghost' }
+    ]);
+  }
+
+  function openLegendModal() {
+    var body = '<ul class="ai-list" style="margin-top:2px">' +
+      '<li><b>● 정상(청록)</b> — 스냅샷 값이 관리기준 이내</li>' +
+      '<li><b>● 주의(주황)</b> — 약품 잔량 20% 미만 · 감지기 0 · LN2 PSV 제외 2 등 확인 필요</li>' +
+      '<li><b>● 미점검·주의(적색)</b> — 점검공백 8대 · 12개월↑ 미점검 19대</li>' +
+      '</ul>' +
+      '<p class="small muted" style="margin-top:8px">현재값은 최신 스냅샷 기준이며 실시간 계측이 아닙니다. 형상·배치는 개략 표현(등급 L3 · 도식, 비실측)입니다.</p>';
+    openInfoModal('3D 상태 링 · 도식 안내', body);
+  }
+
+  function openVizModal() {
+    var A = S.analysis; if (!A) return;
+    if (A.site.id === 'E' && SE.DP2) {
+      var w = SE.DP2.water, toc = w.items[2].v, limit = w.items[2].hi;
+      var margin = Math.max(0, 100 - toc / limit * 100);
+      var months = A.monthly.slice(-6);
+      var rows = months.map(function (m) {
+        return mRow(m.label || m.key, m.tocOut === null || m.tocOut === undefined ? '—' : (f(m.tocOut, 1) + ' mg/L · 허용 ' + limit + '의 ' + f(m.tocOut / limit * 100, 1) + '%'));
+      }).join('');
+      var body = '<div class="mini-grid">' +
+        '<div class="mini"><div class="mini-l">최신 자가측정 TOC</div><div class="mini-v is-good">' + f(toc, 1) + '<small>mg/L</small></div><div class="mini-s">허용 ' + limit + ' · 여유율 ' + f(margin, 1) + '% · ' + e(w.lastDate) + '</div></div>' +
+        '<div class="mini"><div class="mini-l">방류 COD (TOC 환산)</div><div class="mini-v is-good">' + f(w.codFromToc, 1) + '<small>mg/L</small></div><div class="mini-s">허용 130 · TOC×' + w.codRatio + ' 환산</div></div>' +
+        '</div>' +
+        '<div class="table-wrap" style="margin-top:8px"><table class="data-table"><thead><tr><th>월</th><th>방류 TOC (자가측정)</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="small muted" style="margin-top:8px">자가측정 ' + fi(SE.DP2.meta.wqRows) + '건 · 실시간 방류 TOC 태그 미수신으로 자가측정 실측 기준입니다.</p>';
+      openInfoModal('방류 TOC 자가측정 추이 상세', body, [
+        { label: '폐수 분야 탭 보기', cls: 'btn-cyan', onClick: modalJump('ww') },
+        { label: '닫기', cls: 'btn-ghost' }
+      ]);
+      return;
+    }
+    var eff = A.eff.cod.pct, lim = A.limits.codOut || 40;
+    var months2 = A.monthly.slice(-6);
+    var rows2 = months2.map(function (m) {
+      return mRow(m.label || m.key, m.codOut === null || m.codOut === undefined ? '—' : (f(m.codOut, 1) + ' mg/L · 기준 ' + lim + '의 ' + f(m.codOut / lim * 100, 1) + '%'));
+    }).join('');
+    var body2 = '<div class="mini-grid">' +
+      '<div class="mini"><div class="mini-l">기간 COD 처리효율</div><div class="mini-v">' + (eff === null ? '—' : f(eff, 1)) + '<small>%</small></div><div class="mini-s">' + e(A.range.label) + ' · ' + fi(A.n) + '일</div></div>' +
+      '<div class="mini"><div class="mini-l">방류 COD 평균</div><div class="mini-v">' + f(A.fields.codOut.mean, 1) + '<small>mg/L</small></div><div class="mini-s">기준 ' + lim + ' mg/L</div></div>' +
+      '</div>' +
+      '<div class="table-wrap" style="margin-top:8px"><table class="data-table"><thead><tr><th>월</th><th>방류 COD</th></tr></thead><tbody>' + rows2 + '</tbody></table></div>';
+    openInfoModal('방류 COD 추이 상세', body2, [
+      { label: '수질 탭 보기', cls: 'btn-cyan', onClick: modalJump('water') },
+      { label: '닫기', cls: 'btn-ghost' }
+    ]);
+  }
+
+  function openStatusModal() {
+    var A = S.analysis, st = S.status; if (!A || !st) return;
+    var stInfo = SE.STATUS[st.status] || { label: st.status };
+    var body = '<div class="mini-grid">' +
+      '<div class="mini"><div class="mini-l">사업장 상태</div><div class="mini-v">' + e(stInfo.label) + '</div><div class="mini-s">기준일 ' + e(A.lastDate || '—') + ' · 최근 7일 이상 ' + st.recentCount + '건</div></div>' +
+      '<div class="mini"><div class="mini-l">현장</div><div class="mini-v" style="font-size:14px">' + e(A.site.name) + '</div><div class="mini-s">' + e(A.site.type) + ' · ' + e(A.range.label) + ' · ' + fi(A.n) + '일</div></div>' +
+      '</div>' +
+      '<div class="section-title" style="margin-top:12px">판정 사유 ' + st.reasons.length + '건</div>' +
+      '<ul class="ai-list">' + st.reasons.map(function (r) { return '<li>' + e(r) + '</li>'; }).join('') + '</ul>';
+    openInfoModal('사업장 운영 현황 상세 — ' + A.site.name, body, [
+      { label: A.site.id === 'E' ? '폐수 분야 탭 보기' : '폐수처리 탭 보기', cls: 'btn-cyan', onClick: modalJump(A.site.id === 'E' ? 'ww' : 'wastewater') },
+      { label: '닫기', cls: 'btn-ghost' }
+    ]);
+  }
+
+  function openReasonModal(idx) {
+    var A = S.analysis, st = S.status; if (!A || !st) return;
+    var text = idx >= 0 && st.reasons[idx] ? st.reasons[idx] : (st.reasons[0] || '관리기준 초과 및 최근 7일 이상 징후 없음 · 안정 운전 중');
+    var body = '<p style="font-size:13px;line-height:1.55"><b>' + e(text) + '</b></p>';
+    var buttons = [{ label: '닫기', cls: 'btn-ghost' }];
+    if (A.site.id === 'E' && SE.DP2) {
+      if (/IWAP 경고/.test(text)) {
+        body += '<div class="table-wrap" style="margin-top:8px"><table class="data-table"><tbody>' +
+          mRow('판정', 'IWAP ' + e(SE.DP2.iwap.findings.note)) +
+          mRow('경고 이상', SE.DP2.iwap.findings.warning + '건 — 계측기/통신 이상') +
+          mRow('주의 시나리오', SE.DP2.iwap.findings.caution + '건 — 추세 확인 필요') +
+          mRow('대상 설비', e(SE.DP2.iwap.facility) + ' · ' + e(SE.DP2.iwap.permit)) +
+          '</tbody></table></div>' +
+          '<p class="small muted" style="margin-top:8px">IWAP 스냅샷 ' + e(SE.DP2.meta.iwapSnapshot) + ' 기준입니다. 실시간 태그가 없는 방류 TOC·COD는 자가측정 실측으로 대체 표시합니다.</p>';
+        buttons.unshift({ label: '폐수 분야 탭 보기', cls: 'btn-cyan', onClick: modalJump('ww') });
+      } else if (/주의 시나리오/.test(text)) {
+        body += '<div class="table-wrap" style="margin-top:8px"><table class="data-table"><tbody>' +
+          mRow('판정', 'IWAP ' + e(SE.DP2.iwap.findings.note)) +
+          mRow('주의 시나리오', SE.DP2.iwap.findings.caution + '건 — 추세 확인 필요') +
+          mRow('경고 이상', SE.DP2.iwap.findings.warning + '건 (계측기/통신 이상)') +
+          '</tbody></table></div>' +
+          '<p class="small muted" style="margin-top:8px">일별 유입유량 추세와 이상 징후는 폐수 분야 탭에서 확인합니다.</p>';
+        buttons.unshift({ label: '폐수 분야 탭 보기', cls: 'btn-cyan', onClick: modalJump('ww') });
+      } else if (/자가측정/.test(text)) {
+        var w = SE.DP2.water;
+        body += '<div class="table-wrap" style="margin-top:8px"><table class="data-table"><tbody>' +
+          mRow('방류 TOC', f(w.items[2].v, 1) + ' mg/L · 허용 ' + w.items[2].hi + '의 ' + Math.round(w.items[2].v / w.items[2].hi * 100) + '%') +
+          mRow('방류 COD', f(w.codFromToc, 1) + ' mg/L · 허용 130의 ' + Math.round(w.codFromToc / 130 * 100) + '% (TOC×' + w.codRatio + ' 환산)') +
+          mRow('방류 pH', f(SE.DP2.iwap.latest['AT-1402'], 2) + ' · 법적기준 5.8~8.6') +
+          mRow('자가측정 이력', fi(SE.DP2.meta.wqRows) + '건 · 최신 ' + e(w.lastDate)) +
+          '</tbody></table></div>';
+        buttons.unshift({ label: '폐수 분야 탭 보기', cls: 'btn-cyan', onClick: modalJump('ww') });
+      } else {
+        body += '<div class="table-wrap" style="margin-top:8px"><table class="data-table"><tbody>' +
+          mRow('분석 기간', e(A.range.label) + ' · ' + fi(A.n) + '일') +
+          mRow('상태', e((SE.STATUS[st.status] || {}).label || st.status)) +
+          '</tbody></table></div>';
+        buttons.unshift({ label: '폐수 분야 탭 보기', cls: 'btn-cyan', onClick: modalJump('ww') });
+      }
+    } else {
+      body += '<div class="table-wrap" style="margin-top:8px"><table class="data-table"><tbody>' +
+        mRow('분석 기간', e(A.range.label) + ' · ' + fi(A.n) + '일') +
+        mRow('상태', e((SE.STATUS[st.status] || {}).label || st.status)) +
+        '</tbody></table></div>';
+      buttons.unshift({ label: 'DATA ANALYTICS 보기', cls: 'btn-cyan', onClick: modalModule('analytics') });
+    }
+    openInfoModal('운영 현황 사유 상세', body, buttons);
+  }
+
+  function openAnomalyModal(idx) {
+    var st = S.status; if (!st) return;
+    var an = (st.recentAnomalies || [])[idx]; if (!an) return;
+    var body = '<div class="mini-grid">' +
+      '<div class="mini"><div class="mini-l">심각도</div><div class="mini-v ' + (an.severity === '위험' ? 'is-danger' : 'is-caution') + '">' + e(an.severity) + '</div><div class="mini-s">' + e(an.date) + '</div></div>' +
+      '<div class="mini"><div class="mini-l">항목</div><div class="mini-v" style="font-size:15px">' + e(an.label) + '</div><div class="mini-s">최근 7일 이상 징후</div></div>' +
+      '</div>' + (an.msg ? '<p class="small muted" style="margin-top:8px">' + e(an.msg) + '</p>' : '');
+    openInfoModal('이상 징후 상세', body, [
+      { label: 'DATA ANALYTICS 보기', cls: 'btn-cyan', onClick: modalModule('analytics') },
+      { label: '닫기', cls: 'btn-ghost' }
+    ]);
+  }
+
+  function openMiniModal(el) {
+    if (!el) return;
+    var l = el.querySelector('.mini-l'), v = el.querySelector('.mini-v'), sub = el.querySelector('.mini-s');
+    var label = l ? l.innerText.trim() : '', val = v ? v.innerText.trim() : '', s = sub ? sub.innerText.trim() : '';
+    var body = '<div class="mini" style="max-width:340px"><div class="mini-l">' + e(label) + '</div><div class="mini-v">' + e(val) + '</div>' + (s ? '<div class="mini-s">' + e(s) + '</div>' : '') + '</div>' +
+      '<p class="small muted" style="margin-top:8px">값은 최신 스냅샷 또는 선택 기간(' + e(S.analysis ? S.analysis.range.label : '') + ') 기준입니다. 현재값=스냅샷 · 누적·추이=기간 분석.</p>';
+    openInfoModal(label || '항목 상세', body);
+  }
+
+  function activateKpi(el) {
+    if (!el) return;
+    var act = el.getAttribute('data-kpi-act'); if (!act) return;
+    if (act === 'tab') { goDomainTab(el.getAttribute('data-kpi-target'), el.getAttribute('data-kpi-focus') || ''); }
+    else if (act === 'irp') openIrpModal();
+    else if (act === 'module') { setModule(el.getAttribute('data-kpi-target') || 'analytics'); }
+  }
+
+  function onHudAct(el) {
+    var act = el.getAttribute('data-hud-act');
+    if (act === 'status') openStatusModal();
+    else if (act === 'source') openSourceModal();
+    else if (act === 'iwap') openIwapModal();
+    else if (act === 'summary') openHudSummaryModal();
+    else if (act === 'legend') openLegendModal();
+    else if (act === 'tab') goDomainTab(el.getAttribute('data-hud-tab'));
+  }
+
+  function markDomainClickables() {
+    var body = document.getElementById('domainBody'); if (!body) return;
+    var list = body.querySelectorAll('.mini');
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (m.getAttribute('role') === 'button') continue;
+      m.classList.add('is-click'); m.setAttribute('role', 'button'); m.setAttribute('tabindex', '0');
+      m.setAttribute('title', '눌러서 항목 상세 보기'); m.setAttribute('data-mini-click', '1');
+    }
+  }
+
+  function switchSite(siteId) {
+    if (!siteId || !SE.SITE_MAP[siteId]) return;
+    var site = SE.SITE_MAP[siteId];
+    if (S.settings.site === siteId) { toast('이미 현재 현장입니다: ' + site.name, 'info'); return; }
+    S.settings.site = siteId; saveSettings(); recompute(); renderAll(); initFacility(); updateFacilityView();
+    toast('현장 전환: ' + site.name + ' · ' + site.type, 'ok');
+  }
+
   function kpiCard(id, label, tag, value, dec, unit, extraHtml, deltaHtml, stateCls) {
     var raw = (value === null || value === undefined || isNaN(value)) ? '' : String(SE.round(value, 4));
     var disp = (value === null || value === undefined || isNaN(value)) ? '—' : '0';
-    return '<div class="kpi ' + (stateCls || '') + '" data-kpi="' + id + '" data-raw="' + raw + '">' +
+    return '<button type="button" class="kpi kpi-click ' + (stateCls || '') + '" data-kpi="' + id + '" data-raw="' + raw + '"' + kpiActAttrs('GEN', id, label) + '>' +
       '<div class="kpi-label"><span>' + e(label) + '</span><i>' + e(tag) + '</i></div>' +
       '<div class="kpi-value">' + (raw !== '' ? '<span data-count="' + raw + '" data-dec="' + dec + '" data-raw="' + raw + '">' + disp + '</span>' : '—') + '<small>' + e(unit) + '</small></div>' +
-      '<div class="kpi-foot">' + (deltaHtml || '') + '<span>' + (extraHtml || '') + '</span></div></div>';
+      '<div class="kpi-foot">' + (deltaHtml || '') + '<span>' + (extraHtml || '') + '</span></div></button>';
   }
 
   /* 마곡 DP2(실측 매핑) 전용 대시보드 — IWAP·IRP·E-ENGINE DP2 실데이터 요약 12 KPI */
@@ -573,18 +930,18 @@
     var badges = document.getElementById('dashBadges');
     if (badges) {
       badges.innerHTML =
-        '<span class="badge badge-cyan badge-dot" data-testid="source-badge">실데이터 매핑 · IWAP·IRP·E-ENGINE DP2</span>' +
-        '<span class="badge badge-navy">' + e(A.site.name) + ' · 실측 매핑</span>' +
-        '<span class="badge badge-navy" data-testid="period-badge">기준 ' + e(SE.DP2.meta.iwapSnapshot) + ' · 자가측정 ' + e(SE.DP2.meta.wqLast) + '</span>';
+        '<span class="badge badge-cyan badge-dot is-click" role="button" tabindex="0" data-dash-info="1" title="눌러서 데이터 출처·기준일 안내">실데이터 매핑 · IWAP·IRP·E-ENGINE DP2</span>' +
+        '<span class="badge badge-navy is-click" role="button" tabindex="0" data-dash-info="1" title="눌러서 데이터 출처·기준일 안내">' + e(A.site.name) + ' · 실측 매핑</span>' +
+        '<span class="badge badge-navy is-click" role="button" tabindex="0" data-dash-info="1" data-testid="period-badge" title="눌러서 데이터 출처·기준일 안내">기준 ' + e(SE.DP2.meta.iwapSnapshot) + ' · 자가측정 ' + e(SE.DP2.meta.wqLast) + '</span>';
     }
     var kpis = document.getElementById('dashKpis');
     if (kpis) {
       kpis.innerHTML = SE.DP2.kpiCards().map(function (c) {
         var raw = String(SE.round(c.value, 4));
-        return '<div class="kpi ' + (c.tone || '') + '" data-kpi="' + c.id + '" data-raw="' + raw + '">' +
+        return '<button type="button" class="kpi kpi-click ' + (c.tone || '') + '" data-kpi="' + c.id + '" data-raw="' + raw + '"' + kpiActAttrs('DP2', c.id, c.label) + '>' +
           '<div class="kpi-label"><span>' + e(c.label) + '</span><i>' + e(c.tag) + '</i></div>' +
           '<div class="kpi-value"><span data-count="' + raw + '" data-dec="' + c.dec + '" data-raw="' + raw + '">0</span><small>' + e(c.unit) + '</small></div>' +
-          '<div class="kpi-foot"><span>' + e(c.extra) + '</span></div></div>';
+          '<div class="kpi-foot"><span>' + e(c.extra) + '</span></div></button>';
       }).join('');
       runCountUps(kpis);
     }
@@ -613,10 +970,10 @@
     el.innerHTML =
       '<h2><span aria-hidden="true">◆</span> 자가측정 추이 · 3D 데이터 시각화</h2>' +
       '<div class="viz-grid">' +
-        '<div class="viz-gauges">' + SE.Charts.gauge({ value: margin, min: 0, max: 100, size: 128, dec: 1, display: f(margin, 1), label: '방류 TOC 허용 여유율 %', color: margin >= 50 ? '#19C7D8' : '#FF9F2E' }) +
+        '<div class="viz-gauges is-click" role="button" tabindex="0" data-viz-detail="toc" aria-label="방류 TOC 허용 여유율 게이지 — 누르면 자가측정 추이 상세">' + SE.Charts.gauge({ value: margin, min: 0, max: 100, size: 128, dec: 1, display: f(margin, 1), label: '방류 TOC 허용 여유율 %', color: margin >= 50 ? '#19C7D8' : '#FF9F2E' }) +
         '<div class="viz-unit">' + (margin >= 50 ? '여유' : '점검 필요') + '</div></div>' +
         '<div><div class="bars3d-title"><span>최근 ' + months.length + '개월 방류 TOC (자가측정)</span><span>허용 ' + limit + ' mg/L</span></div>' +
-        '<div class="bars3d" role="img" aria-label="월별 방류 TOC 자가측정 입체 막대그래프">' + bars + '</div></div>' +
+        '<div class="bars3d is-click" role="button" tabindex="0" data-viz-detail="toc" aria-label="월별 방류 TOC 자가측정 입체 막대그래프 — 누르면 추이 상세">' + bars + '</div></div>' +
       '</div>' +
       '<div class="viz-note">게이지: 자가측정 최신 TOC ' + f(toc, 1) + ' mg/L ÷ 허용 ' + limit + '의 여유율 · 막대: 월별 자가측정 방류 TOC(mg/L) · 방류 COD ' + f(w.codFromToc, 1) + ' mg/L(TOC×' + w.codRatio + ' 환산 · 허용 130)</div>';
   }
@@ -626,18 +983,18 @@
     var badges = document.getElementById('dashBadges');
     if (badges) {
       badges.innerHTML =
-        '<span class="badge badge-cyan badge-dot" data-testid="source-badge">E-ENGINE DP2 통합 현장 · 실데이터 매핑</span>' +
-        '<span class="badge badge-navy">마곡사업소 DP2파트 · 실측 매핑</span>' +
-        '<span class="badge badge-navy" data-testid="period-badge">6대 분야 · 안전밸브 18 · LOTO 6 · ' + e(SE.MAGOK.data.meta.built || '') + ' 스냅샷</span>';
+        '<span class="badge badge-cyan badge-dot is-click" role="button" tabindex="0" data-dash-info="1" data-testid="source-badge" title="눌러서 데이터 출처·기준일 안내">E-ENGINE DP2 통합 현장 · 실데이터 매핑</span>' +
+        '<span class="badge badge-navy is-click" role="button" tabindex="0" data-dash-info="1" title="눌러서 데이터 출처·기준일 안내">마곡사업소 DP2파트 · 실측 매핑</span>' +
+        '<span class="badge badge-navy is-click" role="button" tabindex="0" data-dash-info="1" data-testid="period-badge" title="눌러서 데이터 출처·기준일 안내">6대 분야 · 안전밸브 18 · LOTO 6 · ' + e(SE.MAGOK.data.meta.built || '') + ' 스냅샷</span>';
     }
     var kpis = document.getElementById('dashKpis');
     if (kpis) {
       kpis.innerHTML = SE.MAGOK.kpiCards().map(function (c) {
         var raw = String(SE.round(c.value, 4));
-        return '<div class="kpi ' + (c.tone || '') + '" data-kpi="' + c.id + '" data-raw="' + raw + '">' +
+        return '<button type="button" class="kpi kpi-click ' + (c.tone || '') + '" data-kpi="' + c.id + '" data-raw="' + raw + '"' + kpiActAttrs('E', c.id, c.label) + '>' +
           '<div class="kpi-label"><span>' + e(c.label) + '</span><i>' + e(c.tag) + '</i></div>' +
           '<div class="kpi-value"><span data-count="' + raw + '" data-dec="' + c.dec + '" data-raw="' + raw + '">0</span><small>' + e(c.unit) + '</small></div>' +
-          '<div class="kpi-foot"><span>' + e(c.extra) + '</span></div></div>';
+          '<div class="kpi-foot"><span>' + e(c.extra) + '</span></div></button>';
       }).join('');
       runCountUps(kpis);
     }
@@ -659,10 +1016,10 @@
     var badges = document.getElementById('dashBadges');
     if (badges) {
       badges.innerHTML = (A.source.type === 'upload'
-        ? '<span class="badge badge-cyan badge-dot" data-testid="source-badge">업로드 데이터 · ' + e(A.source.name) + '</span>'
-        : '<span class="badge badge-amber badge-dot" data-testid="source-badge">전국 통합 관제 데모 · 가상 데이터</span>') +
-        '<span class="badge badge-navy">' + e(A.site.name) + ' · ' + e(A.site.type) + '</span>' +
-        '<span class="badge badge-navy" data-testid="period-badge">' + e(A.range.label) + ' · ' + A.n + '일</span>';
+        ? '<span class="badge badge-cyan badge-dot is-click" role="button" tabindex="0" data-dash-info="1" data-testid="source-badge" title="눌러서 데이터 출처 안내">업로드 데이터 · ' + e(A.source.name) + '</span>'
+        : '<span class="badge badge-amber badge-dot is-click" role="button" tabindex="0" data-dash-info="1" data-testid="source-badge" title="눌러서 데이터 출처 안내">전국 통합 관제 데모 · 가상 데이터</span>') +
+        '<span class="badge badge-navy is-click" role="button" tabindex="0" data-dash-info="1" title="눌러서 데이터 출처 안내">' + e(A.site.name) + ' · ' + e(A.site.type) + '</span>' +
+        '<span class="badge badge-navy is-click" role="button" tabindex="0" data-dash-info="1" data-testid="period-badge" title="눌러서 데이터 출처 안내">' + e(A.range.label) + ' · ' + A.n + '일</span>';
     }
     // KPI
     var effMoM = (A.curMonth && A.prevMonth && A.curMonth.codEff && A.prevMonth.codEff) ? (A.curMonth.codEff / A.prevMonth.codEff - 1) * 100 : null;
@@ -707,17 +1064,19 @@
     var A = S.analysis, st = S.status;
     var reasonsHtml = '';
     if (st.reasons.length) {
-      reasonsHtml = st.reasons.map(function (r) { return '<li>' + e(r) + '</li>'; }).join('');
+      reasonsHtml = st.reasons.map(function (r, i) {
+        return '<li><button type="button" class="stat-reason" data-reason-idx="' + i + '" data-testid="status-reason-' + i + '" title="눌러서 사유 상세 보기"><span>' + e(r) + '</span><i aria-hidden="true">›</i></button></li>';
+      }).join('');
     } else {
-      reasonsHtml = '<li class="is-ok">관리기준 초과 및 최근 7일 이상 징후 없음 · 안정 운전 중</li>';
+      reasonsHtml = '<li class="is-ok"><button type="button" class="stat-reason" data-reason-idx="-1" data-testid="status-reason-ok" title="눌러서 상태 상세 보기"><span>관리기준 초과 및 최근 7일 이상 징후 없음 · 안정 운전 중</span><i aria-hidden="true">›</i></button></li>';
     }
-    var anoms = st.recentAnomalies.slice(0, 4).map(function (an) {
-      return '<div class="status-anom"><span class="sev ' + (an.severity === '위험' ? 'sev-danger' : 'sev-caution') + '">' + e(an.severity) + '</span><span>' + e(an.date) + ' · ' + e(an.label) + '</span></div>';
+    var anoms = st.recentAnomalies.slice(0, 4).map(function (an, i) {
+      return '<button type="button" class="status-anom is-click" data-anom-idx="' + i + '" data-testid="status-anom-' + i + '" title="눌러서 이상 징후 상세 보기"><span class="sev ' + (an.severity === '위험' ? 'sev-danger' : 'sev-caution') + '">' + e(an.severity) + '</span><span>' + e(an.date) + ' · ' + e(an.label) + '</span><i aria-hidden="true">›</i></button>';
     }).join('');
     var openEq = A.domain.equipment.open;
     el.innerHTML =
       '<div class="panel-head"><div class="ph-title"><h2>사업장 운영 현황</h2></div><span class="status-date">기준일 ' + e(A.lastDate || '—') + '</span></div>' +
-      '<div class="status-top"><span class="status-pill st-' + st.status + '" data-testid="status-pill">' + SE.STATUS[st.status].label + '</span>' +
+      '<div class="status-top"><button type="button" class="status-pill is-click st-' + st.status + '" data-testid="status-pill" data-status-detail="1" title="눌러서 사업장 상태 상세 보기">' + SE.STATUS[st.status].label + '</button>' +
       '<span class="status-date">최근 7일 이상 ' + st.recentCount + '건' + (openEq ? ' · 설비 점검중 ' + openEq + '건' : '') + '</span></div>' +
       '<ul class="status-reasons">' + reasonsHtml + '</ul>' +
       (anoms ? '<div class="status-anoms"><div class="status-date" style="margin-top:8px">최근 이상 징후</div>' + anoms + '</div>' : '');
@@ -741,10 +1100,10 @@
     el.innerHTML =
       '<h2><span aria-hidden="true">◆</span> 3D 데이터 시각화</h2>' +
       '<div class="viz-grid">' +
-        '<div class="viz-gauges">' + SE.Charts.gauge({ value: eff, min: 0, max: 100, size: 128, dec: 1, display: eff === null ? '—' : f(eff, 1), label: 'COD 처리효율 %', color: gaugeColor }) +
+        '<div class="viz-gauges is-click" role="button" tabindex="0" data-viz-detail="cod" aria-label="COD 처리효율 게이지 — 누르면 방류 COD 추이 상세">' + SE.Charts.gauge({ value: eff, min: 0, max: 100, size: 128, dec: 1, display: eff === null ? '—' : f(eff, 1), label: 'COD 처리효율 %', color: gaugeColor }) +
         '<div class="viz-unit">' + (eff !== null && eff >= 90 ? '우수' : eff !== null && eff >= 80 ? '양호' : '점검 필요') + '</div></div>' +
         '<div><div class="bars3d-title"><span>최근 ' + months.length + '개월 방류 COD</span><span>기준 ' + (A.limits.codOut || '-') + ' mg/L</span></div>' +
-        '<div class="bars3d" role="img" aria-label="최근 개월 방류 COD 입체 막대그래프">' + bars + '</div></div>' +
+        '<div class="bars3d is-click" role="button" tabindex="0" data-viz-detail="cod" aria-label="최근 개월 방류 COD 입체 막대그래프 — 누르면 추이 상세">' + bars + '</div></div>' +
       '</div>' +
       '<div class="viz-note">입체 막대: 월별 방류 COD(mg/L) · 게이지: 기간 COD 처리효율 · 숫자는 KPI 카드에서 카운트업</div>';
   }
@@ -894,6 +1253,7 @@
       }).join('');
       if (sub) sub.textContent = A.site.name + ' · E-ENGINE DP2 6대 분야 · 안전밸브 18개소 · LOTO 함 6개소 · 설비·도면 · ' + A.range.label + ' · ' + A.n + '일';
       body.innerHTML = SE.MAGOK.renderTab(cur);
+      markDomainClickables();
       return;
     }
     if (titleEl) titleEl.textContent = '7대 분야 운영 현황';
@@ -903,6 +1263,7 @@
     }).join('');
     if (sub) sub.textContent = A.site.name + ' · ' + A.range.label + ' · ' + A.n + '일 · ' + (A.source.type === 'upload' ? '업로드 데이터' : (A.source.type === 'real' ? '실데이터 매핑 · IWAP 7,744값' : '전국 통합 관제 데모(가상)'));
     body.innerHTML = buildDomainHtml(cur);
+    markDomainClickables();
   }
 
   function renderCompare() {
@@ -913,7 +1274,7 @@
     var rows = S.comparison.map(function (c) {
       var A = c.analysis, d = A.domain;
       var st = SE.Analytics.assessStatus(A);
-      return '<tr' + (c.site.id === curId ? ' class="is-sel"' : '') + '><td><b>' + e(c.site.name) + '</b> <span class="muted small">' + e(c.site.type) + '</span></td>' +
+      return '<tr data-site-pick="' + e(c.site.id) + '"' + (c.site.id === curId ? ' class="is-sel"' : '') + ' title="눌러서 ' + e(c.site.name) + ' 현장으로 전환"><td><b>' + e(c.site.name) + '</b> <span class="muted small">' + e(c.site.type) + '</span></td>' +
         '<td>' + (A.source.type === 'upload' ? '업로드' : (A.source.type === 'real' ? '실측 매핑' : '데모(가상)')) + '</td>' +
         '<td class="num">' + fi(d.wastewater.inflowAvg) + '</td>' +
         '<td class="num">' + f(A.eff.cod.pct, 1) + '</td>' +
@@ -929,7 +1290,7 @@
     var bars = S.comparison.map(function (c) {
       var v = c.analysis.eff.cod.pct;
       var w = v === null ? 0 : SE.clamp((v - 80) / 20 * 100, 4, 100);
-      return '<div class="cb-row' + (c.site.id === curId ? ' is-cur' : '') + '"><span class="cb-l">' + e(c.site.id) + '</span><div class="cb-track"><div class="cb-fill" style="width:' + w.toFixed(1) + '%"></div></div><span class="cb-v">' + f(v, 1) + '%</span></div>';
+      return '<div class="cb-row' + (c.site.id === curId ? ' is-cur' : '') + '" data-site-pick="' + e(c.site.id) + '" title="눌러서 ' + e(c.site.name) + ' 현장으로 전환"><span class="cb-l">' + e(c.site.id) + '</span><div class="cb-track"><div class="cb-fill" style="width:' + w.toFixed(1) + '%"></div></div><span class="cb-v">' + f(v, 1) + '%</span></div>';
     }).join('');
     el.innerHTML =
       '<div class="panel-head"><div class="ph-title"><h2>현장 간 비교 분석</h2><span class="ph-sub">마곡사업소 DP2파트(실측 매핑) + 전국 통합 관제 데모 B~D(가상) · 동일 기간(' + e(rangeLabel) + ') · 표에서 현재 현장 강조</span></div>' +
@@ -1680,7 +2041,8 @@
       var next = S.facility.getMode() === '3d' ? '2d' : '3d';
       var actual = S.facility.setMode(next);
       updateFacilityChrome();
-      toast(actual === '3d' ? '3D 시설 화면으로 전환했습니다.' : '2D 대체 화면으로 전환했습니다.', 'ok');
+      if (next === '3d' && actual !== '3d') toast('이 기기/브라우저에서는 WebGL 3D를 사용할 수 없어 2D 대체 화면을 유지합니다.', 'err');
+      else toast(actual === '3d' ? '3D 시설 화면으로 전환했습니다.' : '2D 대체 화면으로 전환했습니다.', 'ok');
     });
     document.getElementById('facQuality').addEventListener('click', function () {
       S.settings.quality = S.settings.quality === 'low' ? 'high' : 'low';
@@ -1694,9 +2056,18 @@
       S.settings.autoRotate = !S.settings.autoRotate; saveSettings();
       if (S.facility) S.facility.setAutoRotate(S.settings.autoRotate);
       updateFacilityChrome(); renderUserMenu();
+      var is2d = !!(S.facility && S.facility.getMode && S.facility.getMode() !== '3d');
+      if (is2d) toast('2D 대체 화면에서는 자동 회전이 동작하지 않습니다. 3D 보기에서 사용하세요.', 'info');
+      else toast('3D 자동 회전: ' + (S.settings.autoRotate ? '켜짐' : '꺼짐'), 'ok');
     });
     document.getElementById('facReset').addEventListener('click', function () {
-      if (S.facility) { S.facility.resetView(); syncFacPreset('overview'); toast('3D 시점을 초기화했습니다.', 'ok'); }
+      if (!S.facility) return;
+      var is2d = !!(S.facility.getMode && S.facility.getMode() !== '3d');
+      S.facility.resetView();
+      if (is2d) { S.facSel = ''; renderFacilityInspector(); }
+      syncFacPreset('overview');
+      try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch (eA) {}
+      toast(is2d ? '2D 대체 화면을 전체 보기로 되돌렸습니다.' : '3D 시점을 초기화했습니다.', 'ok');
     });
     /* Phase 1 — 카메라 시점 프리셋 (일반 6종 / 마곡 3D 구역 7종) — 동적 버튼 위임 */
     var facPresetBox = document.getElementById('facPresets');
@@ -1706,6 +2077,7 @@
       var nm = btn.getAttribute('data-fac-preset');
       S.facility.setPreset(nm);
       syncFacPreset(nm);
+      if (S.facility.getMode && S.facility.getMode() !== '3d' && nm === 'overview') { S.facSel = ''; renderFacilityInspector(); }
       try { if (window.SuviolAudio) SuviolAudio.play('select'); } catch (eA) {}
     });
     var facIns = document.getElementById('facInspector');
@@ -1722,10 +2094,49 @@
     });
     // 비교 리포트 버튼
     document.getElementById('comparePanel').addEventListener('click', function (ev) {
+      var pick = ev.target.closest('[data-site-pick]');
+      if (pick) { switchSite(pick.getAttribute('data-site-pick')); return; }
       var b = ev.target.closest('[data-act="compare-report"]'); if (!b) return;
       S.settings.reportType = 'compare'; saveSettings();
       setModule('report');
       generateReport('compare');
+    });
+    // 2026-12-30 · 대시보드 클릭 반응 위임 — KPI 카드→탭/상세 · 운영 현황→상세 · HUD→상세 · 미니카드→항목 상세 · 시각화→추이 상세 · 배지→출처 안내
+    var dashKpiBox = document.getElementById('dashKpis');
+    if (dashKpiBox) dashKpiBox.addEventListener('click', function (ev) {
+      var kb = ev.target.closest('[data-kpi-act]'); if (kb) activateKpi(kb);
+    });
+    var dashBadgeBox = document.getElementById('dashBadges');
+    if (dashBadgeBox) dashBadgeBox.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-dash-info]')) openSourceModal();
+    });
+    var statusPanelBox = document.getElementById('statusPanel');
+    if (statusPanelBox) statusPanelBox.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-status-detail]')) { openStatusModal(); return; }
+      var rb = ev.target.closest('[data-reason-idx]');
+      if (rb) { openReasonModal(parseInt(rb.getAttribute('data-reason-idx'), 10)); return; }
+      var ab2 = ev.target.closest('[data-anom-idx]');
+      if (ab2) { openAnomalyModal(parseInt(ab2.getAttribute('data-anom-idx'), 10)); return; }
+    });
+    var vizPanelBox = document.getElementById('vizPanel');
+    if (vizPanelBox) vizPanelBox.addEventListener('click', function (ev) {
+      if (ev.target.closest('[data-viz-detail]')) openVizModal();
+    });
+    var facHudBox = document.getElementById('facHud');
+    if (facHudBox) facHudBox.addEventListener('click', function (ev) {
+      var hb = ev.target.closest('[data-hud-act]'); if (hb) onHudAct(hb);
+    });
+    var domainBodyBox = document.getElementById('domainBody');
+    if (domainBodyBox) domainBodyBox.addEventListener('click', function (ev) {
+      var mb = ev.target.closest('.mini'); if (mb && domainBodyBox.contains(mb)) openMiniModal(mb);
+    });
+    // role="button" 커스텀 요소(미니카드·시각화·배지) 키보드 Enter/Space 반응
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var t = ev.target; if (!t || !t.closest) return;
+      if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+      var rb2 = t.closest('[role="button"]'); if (!rb2) return;
+      ev.preventDefault(); try { rb2.click(); } catch (eK) {}
     });
     // 업로드 영역 (위임)
     var uploadBody = document.getElementById('uploadBody');

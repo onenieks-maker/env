@@ -544,6 +544,30 @@ def main():
         ok('도식' in _m3 and 'L3' in _sup and 'data-testid="esup-3d-notice"' in _sup,
            'E-SUPERVISION 3D: 실측 아닌 도식 고지 문구 유지')
 
+    # SUVIOL E-SUPERVISION — 대시보드 클릭 반응 (2026-12-30)
+    #   KPI 카드 12종 → 해당 분야 탭/상세 모달 · 운영 현황(상태·사유·이상) → 상세 · HUD 칩 · 미니카드 · 시각화 · 비교표 현장 전환
+    _supcss = H('suviol-e-engine/css/style.css')
+    _supm3 = H('suviol-e-engine/js/magok3d.js') if os.path.exists(_m3d_path) else ''
+    ok(('KPI_ACTIONS' in _supapp) and ('data-kpi-act' in _supapp) and ('kpiActAttrs' in _supapp)
+       and ('activateKpi' in _supapp) and ("<button type=\"button\" class=\"kpi kpi-click" in _supapp),
+       'E-SUPERVISION 대시보드: KPI 카드 12종을 버튼으로 렌더하고 클릭 시 해당 탭/상세(IRP 모달·미점검·키포인트 포커스)로 이동')
+    ok(('openStatusModal' in _supapp) and ('openReasonModal' in _supapp) and ('openAnomalyModal' in _supapp)
+       and ('data-reason-idx' in _supapp) and ('data-status-detail' in _supapp) and ('stat-reason' in _supapp),
+       'E-SUPERVISION 대시보드: 사업장 운영 현황(상태 배지·판정 사유·최근 이상 징후) 클릭 → 상세 모달')
+    ok(('data-hud-act' in _supapp) and ('onHudAct' in _supapp) and ('openHudSummaryModal' in _supapp)
+       and ('openIwapModal' in _supapp) and ('openLegendModal' in _supapp) and ('.hud-chip.is-click' in _supcss),
+       'E-SUPERVISION 대시보드: 3D HUD 칩(상태·출처·IWAP 스냅샷·안전밸브/LOTO/설비·상태 링) 클릭 → 상세 모달')
+    ok(('markDomainClickables' in _supapp) and ('openMiniModal' in _supapp) and ("querySelectorAll('.mini')" in _supapp)
+       and ('data-viz-detail' in _supapp) and ('openVizModal' in _supapp) and ('data-dash-info' in _supapp)
+       and ('openSourceModal' in _supapp),
+       'E-SUPERVISION 대시보드: 분야 탭 미니카드·시각화 게이지/막대·데이터 배지 클릭 → 항목/추이/출처 상세 모달')
+    ok(('data-site-pick' in _supapp) and ('switchSite' in _supapp) and ('closeModalAndRun' in _supapp)
+       and ('modalJump' in _supapp),
+       'E-SUPERVISION 대시보드: 현장 비교표 행·막대 클릭 → 해당 현장 전환, 모달 이동 버튼 → 히스토리 정리 후 탭 이동')
+    ok(('apply2DFocus' in _supm3) and ('paint2DFocus' in _supm3) and ('.m3z.is-focus' in _supcss)
+       and ('2D 대체 화면에서는 자동 회전이 동작하지 않습니다' in _supapp),
+       'E-SUPERVISION 대시보드: 2D 대체 화면에서도 프리셋/구역 클릭 → 구역 강조+인스펙터, 자동회전·초기화 토스트 반응')
+
     # 결과 출력
     print('PASS %d · FAIL %d · WARN %d' % (len(passes), len(fails), len(warns)))
     for w in warns: print('  WARN', w)

@@ -1237,6 +1237,63 @@ html[data-theme="dark"] .pres-top{background:linear-gradient(180deg,rgba(13,33,3
 .phm.on{border-color:var(--acc2);background:var(--acc-soft);box-shadow:0 0 0 2px var(--acc-soft)}
 .pres-exit-btn{flex:0 0 auto;min-height:34px;border-radius:10px;background:var(--panel);margin-left:auto}
 
+/* --- 현황창 이상알람 패널(IWAP LIVE 잠금 해제 후) · 발동 경보 배너 --- */
+.pres-dock{display:flex;flex-direction:column;gap:7px;min-width:0}
+.pres-dock:empty{display:none}
+.pres-ies-slot{display:contents}
+.pres-ies-banner{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;padding:7px 10px;border-radius:12px;border:1px solid var(--dan-line);background:linear-gradient(90deg,rgba(240,82,96,.20) 0%,rgba(240,82,96,.07) 55%,var(--panel2) 100%);color:var(--tx);box-shadow:0 0 0 1px rgba(240,82,96,.12),0 14px 34px -26px rgba(240,82,96,.55);animation:pbGlow 1.8s ease-in-out infinite}
+@keyframes pbGlow{0%,100%{box-shadow:0 0 0 1px rgba(240,82,96,.12),0 14px 34px -26px rgba(240,82,96,.55)}50%{box-shadow:0 0 0 3px rgba(240,82,96,.22),0 14px 34px -26px rgba(240,82,96,.8)}}
+.pres-ies-banner .pb-ico{display:inline-block;margin-right:3px;font-size:14px;line-height:1;vertical-align:-1px}
+.pres-ies-banner .pb-tx{min-width:0;flex:1 1 200px;font-size:12px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.pres-ies-banner .pb-tx b{font-weight:800;color:var(--dan-tx)}
+.pres-ies-banner .pb-tx em{font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--tx2);margin-left:5px;white-space:nowrap}
+.pres-ies-banner .btn.sm{flex:0 0 auto;min-height:30px;padding:3px 9px;font-size:11px;border-radius:8px;font-weight:700}
+.pres-alarm{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;min-width:0;padding:8px 10px 8px 13px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);box-shadow:0 18px 40px -30px rgba(0,0,0,.6)}
+.pres-alarm::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#34D399 0%,#0E7490 100%)}
+.pres-alarm.on{border-color:var(--dan-line);box-shadow:0 0 0 1px rgba(240,82,96,.2),0 18px 40px -30px rgba(240,82,96,.45)}
+.pres-alarm.on::before{background:var(--dan)}
+.pa-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.pa-title{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto}
+.pa-title .beacon{width:8px;height:8px;border-radius:50%;background:var(--dan);box-shadow:0 0 0 0 rgba(240,82,96,.55);animation:paPing 1.6s ease-out infinite}
+@keyframes paPing{0%{box-shadow:0 0 0 0 rgba(240,82,96,.55)}100%{box-shadow:0 0 0 8px rgba(240,82,96,0)}}
+.pa-title em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--tx3);letter-spacing:.04em}
+.pa-state{min-width:0;flex:1 1 120px;font-size:11px;font-weight:600;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pres-alarm.on .pa-state{color:var(--dan-tx);font-weight:800}
+.pa-head .btn.sm{flex:0 0 auto;min-height:28px;padding:2px 8px;font-size:10.5px;border-radius:8px;font-weight:700}
+.pa-x{margin-left:2px}
+.pa-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.pa-b{display:flex;align-items:center;gap:6px;min-width:0;min-height:42px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .12s,box-shadow .15s}
+.pa-b:hover,.pa-b:focus-visible{border-color:var(--dan-line);background:var(--dan-bg);outline:none}
+.pa-b:active{transform:scale(.98)}
+.pa-b .n{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--tx3)}
+.pa-b .t{display:flex;flex-direction:column;min-width:0;line-height:1.22}
+.pa-b .t b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-b .t small{font-size:9.5px;font-weight:600;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-b.on{border-color:var(--dan);background:var(--dan-bg);box-shadow:inset 0 0 0 1px var(--dan-line)}
+.pa-b.on .n,.pa-b.on .t small{color:var(--dan-tx)}
+.pa-foot{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;min-width:0}
+.pa-note{min-width:0;font-size:10px;font-weight:600;color:var(--tx3);line-height:1.35}
+.pa-acts{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;margin-left:auto;min-width:0}
+.pa-acts .btn.sm{flex:0 0 auto;min-height:28px;padding:2px 9px;font-size:10.5px;border-radius:8px;font-weight:700}
+.pa-reset{flex:0 0 auto;min-height:28px;padding:2px 11px;font-size:11px;font-weight:800;border-radius:8px}
+.pres-alarm.on .pa-reset{background:var(--dan);border-color:transparent;color:#fff}
+@media(max-width:1080px){.pa-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .pres-ies-banner{padding:6px 8px;gap:5px 6px}
+  .pres-ies-banner .pb-tx{flex:1 1 100%;font-size:11px}
+  .pres-ies-banner .btn.sm{padding:2px 8px;font-size:10.5px}
+  .pres-alarm{padding:8px 8px 8px 11px;gap:6px}
+  .pa-head{padding-right:44px}
+  .pa-x{position:absolute;top:5px;right:5px;margin-left:0}
+  .pa-state{flex:1 1 100%;order:6;white-space:normal;font-size:10.5px;line-height:1.4}
+  .pa-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .pa-b{gap:5px;padding:4px 7px}
+  .pa-b .t b{font-size:11px}
+  .pa-note{flex:1 1 100%;font-size:9.5px}
+  .pa-acts{flex:1 1 100%;justify-content:flex-start;margin-left:0;gap:4px}
+  .pa-acts .btn.sm.pa-reset{flex:1 1 100%;margin-top:2px}
+}
+
 /* --- 메인 그리드: 좌 3D 스테이지 (+ 빈 공간 없이 유동 폭) / 우 사이드 --- */
 .pres-main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 356px;grid-template-rows:minmax(0,1fr);gap:10px}
 .pres-stage-card{display:flex;flex-direction:column;min-width:0;min-height:0;padding:8px 9px 8px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);box-shadow:0 22px 46px -32px rgba(8,80,105,.55),var(--shadow);position:relative}
@@ -4592,7 +4649,7 @@ var S = {
   dataTab: 'status', period: 'daily', date: '', report: null, alertFilter: 'all',
   navOpen: false, diagOpen: {}, modalAction: null, engineMode: true, lastSaved: null,
   up: {preview: null, file: null, msg: null, busy: false, replace: 'sim', sel: {}, ovr: {}, local: null},
-  present: false, presStrip: false, replay: {idx: null, playing: false, tid: null},
+  present: false, presStrip: false, iesPanel: false, lockSrc: '', replay: {idx: null, playing: false, tid: null},
   gatherStatus: null
 };
 var CFG = null, READINGS = [], ALERTS = [], A = null, ST_DATA = null, SERIES_MAP = {};
@@ -5995,6 +6052,66 @@ function presStageHtml() {
   '<div class="tw-ieshud" id="tw-ieshud" aria-live="polite"></div>' +
   '<div class="tw-hud empty" id="tw-hud"></div>';
 }
+/* ══ 현황창 이상알람 패널 · 발동 경보 배너 — IWAP LIVE 잠금 해제 후 현황창을 유지한 채 그 자리에서 IES 비상 시연 ══ */
+function iesLabelParts(k) {
+  var lb = (IES_SCEN[k] && IES_SCEN[k].label) || String(k), i = lb.indexOf('(');
+  if (i < 0) return {t: lb, s: ''};
+  return {t: lb.slice(0, i).trim(), s: lb.slice(i + 1).replace(/\)\s*$/, '').trim()};
+}
+function presIesActiveId() {
+  return (typeof IES !== 'undefined' && IES && IES.id && IES.id !== 'none' && IES_SCEN[IES.id]) ? IES.id : 'none';
+}
+function presIesBannerHtml(activeId) {
+  if (!activeId || activeId === 'none' || !IES_SCEN[activeId]) return '';
+  var sc = IES_SCEN[activeId], zr = (sc.zones && sc.zones.length) ? sc.zones[sc.zones.length - 1] : null;
+  var t0 = '';
+  try {
+    if (IES.t0) { var d = new Date(IES.t0), p = function (n) { return String(n).padStart(2, '0'); }; t0 = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+  } catch (e) {}
+  return '<div class="pres-ies-banner" id="pres-ies-banner" role="alert" data-ies="' + esc(activeId) + '">' +
+    '<span class="pb-tx"><span class="pb-ico" aria-hidden="true">🚨</span><b>이상알람 발동</b> — ' + esc(sc.label) + '<em>발원 ' + esc(sc.src || '—') + (zr ? ' · 확산 ' + zr.rx + '×' + zr.rz + ' m' : '') + (t0 ? ' · ' + t0 + ' 발동' : '') + '</em></span>' +
+    '<button type="button" class="btn sm" data-act="ies-big" data-arg="' + esc(activeId) + '" title="비상조치를 큰 글씨 · 도해 · 설비 사진으로 크게 보기">🔍 조치 크게 보기</button>' +
+    (S.iesPanel ? '' : '<button type="button" class="btn sm ghost" data-act="ies-panel-open" title="이상알람 패널 열기">▲ 이상알람 패널</button>') +
+    '<button type="button" class="btn sm danger" data-act="pres-ies" data-arg="none" title="이상알람 해제 — 정상 상태로 복귀">■ 정상 복귀</button>' +
+  '</div>';
+}
+function presAlarmPanelHtml(activeId) {
+  if (!devModeOn() || !S.iesPanel) return '';
+  var act = (activeId && activeId !== 'none' && IES_SCEN[activeId]) ? IES_SCEN[activeId] : null;
+  var stateTx = act ? ('발동 중 — ' + act.label + ' · 운전원 현장조치 대기 (Advisory Only)')
+                    : '대기 — 시나리오를 누르면 즉시 발동 (3D 확산 반경 · 경보 HUD · 현장조치 · 음성 경보 연동)';
+  var btns = IES_IDS.map(function (k, i) {
+    var p = iesLabelParts(k), on = activeId === k;
+    return '<button type="button" class="pa-b' + (on ? ' on' : '') + '" data-act="pres-ies" data-arg="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(IES_SCEN[k].label) + ' — 누르면 즉시 발동">' +
+      '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="t"><b>' + esc(p.t) + '</b>' + (p.s ? '<small>' + esc(p.s) + '</small>' : '') + '</span></button>';
+  }).join('');
+  return '<section class="pres-alarm' + (act ? ' on' : '') + '" id="pres-alarm-panel" aria-label="이상알람 · IES 비상 시연 시나리오">' +
+    '<div class="pa-head"><span class="pa-title"><i class="beacon" aria-hidden="true"></i>🚨 이상알람<em>IES 비상 시연</em></span>' +
+      '<span class="pa-state" id="pa-state">' + esc(stateTx) + '</span>' +
+      '<button type="button" class="btn sm ghost pa-x" data-act="ies-panel-close" aria-label="이상알람 패널 닫기" title="패널 닫기 (현황창 IWAP LIVE를 다시 누르면 열립니다)">✕</button></div>' +
+    '<div class="pa-grid">' + btns + '</div>' +
+    '<div class="pa-foot"><span class="pa-note">🚫 자동 제어 · 자동 인터락 없음 — Advisory Only · 운전원 수동 조작</span>' +
+      '<span class="pa-acts">' +
+        '<button type="button" class="btn sm ghost" data-act="ies-atlas" title="전체 시나리오 현장조치 일람표">📋 일람표</button>' +
+        '<button type="button" class="btn sm ghost" data-act="pres-to-dev" title="개발자 모드 탭으로 이동 (시뮬레이션 주입 · 상수 · 진단 로그)">🛠 개발자 모드</button>' +
+        '<button type="button" class="btn sm pa-reset" data-act="pres-ies" data-arg="none" title="발동 중인 이상알람 해제 — 정상 상태로 복귀">■ 정상 복귀 (해제)</button>' +
+      '</span></div>' +
+  '</section>';
+}
+function presAlarmDockHtml() {
+  var activeId = presIesActiveId();
+  return presIesBannerHtml(activeId) + presAlarmPanelHtml(activeId);
+}
+function presAlarmDockPaint() {
+  var d = document.getElementById('pres-ies-dock');
+  if (d) d.innerHTML = presAlarmDockHtml();
+}
+function presAlarmSync() {
+  presAlarmDockPaint();
+  var slot = document.getElementById('ies-mech-slot');
+  if (slot) slot.innerHTML = iesMechPanelHtml();
+}
 function renderPresent() {
   var s = A.sensors, f = A.findings || [], w = A.watch || [], ds = A.data_status, c = A.counts;
   var inq = A.roles.in_q ? s[A.roles.in_q] : null, outq = A.roles.out_q ? s[A.roles.out_q] : null;
@@ -6059,7 +6176,7 @@ function renderPresent() {
     '<div class="card"><div class="ch"><span>핵심 지표</span><small>실시간 연동' + (LIVE.on ? ' · LIVE' : ' · 스냅샷') + '</small></div>' +
       '<div class="pres-kpi-grid">' + kpis + '</div>' + miniKpi + '</div>' +
     '<div class="card"><div class="ch"><span>AI 이상 진단</span><small>' + findSub + '</small></div>' + findH + '</div>' +
-    iesMechPanelHtml() +
+    '<div class="pres-ies-slot" id="ies-mech-slot">' + iesMechPanelHtml() + '</div>' +
     '<div class="card pres-heat"><div class="ch"><span>이상징후 히트맵</span><small>정상·주의·경고·위험</small></div>' + heatStripHtml() +
       '<div class="tw-legend pres-legend"><span><i class="n"></i>정상 (청록)</span><span><i class="c"></i>주의 (황색)</span><span><i class="w"></i>경고·위험 (적색 점멸)</span><span><i class="u"></i>계측 없음</span></div></div>' +
     '<div class="card"><div class="ch"><span>약품 탱크 소진 예상</span><small>현재 추세 외삽</small></div>' + chemH + '</div>' +
@@ -6077,11 +6194,13 @@ function renderPresent() {
   '</section>';
 
   return top + (S.gatherStatus ? statusGatherHtml(S.gatherStatus, true) : '') +
+    '<div class="pres-dock" id="pres-ies-dock">' + presAlarmDockHtml() + '</div>' +
     '<div class="pres-main">' + stageCard + side + '</div>';
 }
 
 function presentToggle() {
   S.present = !S.present;
+  if (!S.present) S.iesPanel = false;
   try {
     if (S.present && document.documentElement.requestFullscreen && !document.fullscreenElement) {
       var pr = document.documentElement.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {});
@@ -6098,7 +6217,7 @@ function presentToggle() {
    render()가 계속 renderPresent()를 그려 화면이 그대로라 '버튼 무반응'처럼 보인다. */
 function exitPresent() {
   if (!S.present) return false;
-  S.present = false;
+  S.present = false; S.iesPanel = false;
   try { S.gatherStatus = null; } catch (e0) {}
   try { idtReplayStopTimer(); } catch (e1) {}
   try { document.body.classList.remove('present'); } catch (e2) {}
@@ -8975,9 +9094,20 @@ function applyTune() {
 }
 function saveTune() { lsSet(TUNE_KEY, TUNE); applyTune(); }
 
-/* 언락 트리거: 버전 배지 두 번 탭(더블클릭) 또는 빠른 3연타, 현황창 좌상단 IWAP LIVE 1클릭 */
-function devTrigger() {
-  if (S.dev) { exitPresent(); S.tab = 'dev'; render(); toast('개발자 모드 — 이미 잠금 해제됨', 'ok'); } else openLock();
+/* 언락 트리거: 버전 배지 두 번 탭(더블클릭) 또는 빠른 3연타, 현황창 좌상단 IWAP LIVE 1클릭
+   src === 'pres' : 현황창 IWAP LIVE 경로 — 잠금 해제 후 개발자 탭으로 보내지 않고 현황창 위에 이상알람 패널을 연다 */
+function devTrigger(src) {
+  if (S.dev) {
+    if (src === 'pres' && S.present) {
+      S.iesPanel = !S.iesPanel;
+      presAlarmDockPaint();
+      toast(S.iesPanel ? '이상알람 패널을 열었습니다' : '이상알람 패널을 닫았습니다', 'ok');
+      return;
+    }
+    exitPresent(); S.tab = 'dev'; render(); toast('개발자 모드 — 이미 잠금 해제됨', 'ok');
+    return;
+  }
+  openLock(src === 'pres' ? 'pres' : '');
 }
 function devTap() {
   var now = Date.now();
@@ -8985,8 +9115,8 @@ function devTap() {
   S.devTaps++; S.devTapAt = now;
   if (S.devTaps >= 2) { S.devTaps = 0; devTrigger(); }
 }
-function openLock() {
-  S.pwBuf = '';
+function openLock(src) {
+  S.pwBuf = ''; S.lockSrc = src || '';
   openModal('<div class="lockish">🔒</div><h3 style="text-align:center;margin:2px 0 2px">개발자 모드 잠금 해제</h3>' +
     '<div class="tiny" style="text-align:center">엔지니어·시연용 기능입니다. 4자리 비밀번호를 입력하세요.</div>' +
     '<div class="pwbox" id="pwbox"><i></i><i></i><i></i><i></i></div>' +
@@ -9002,9 +9132,22 @@ function pwPaint() {
 function devUnlock() {
   var pw = devPw();
   if ((S.pwBuf || '') === pw) {
-    S.dev = true; S.devFails = 0; closeModalRaw(); exitPresent(); S.tab = 'dev';
-    devLog('잠금 해제 성공 — 개발자 모드 활성', 'k');
-    render(); toast('개발자 모드가 열렸습니다', 'ok');
+    S.dev = true; S.devFails = 0; S.pwBuf = '';
+    var fromPres = (S.lockSrc === 'pres') && S.present; S.lockSrc = '';
+    closeModalRaw();
+    if (fromPres) {
+      /* 현황창 IWAP LIVE 경로 — 개발자 탭으로 이동하지 않고 현황창을 그대로 둔 채 이상알람 패널을 연다 */
+      S.iesPanel = true;
+      devLog('잠금 해제 성공 — 현황창 이상알람 패널 열기', 'k');
+      try { presAlarmSync(); } catch (eP0) {}
+      try { if (window.TW && TW.refreshBar) TW.refreshBar(); } catch (eB0) {}
+      try { renderDevPill(); } catch (eD0) {}
+      toast('이상알람 패널이 열렸습니다 — 시나리오를 선택하세요', 'ok');
+    } else {
+      exitPresent(); S.tab = 'dev';
+      devLog('잠금 해제 성공 — 개발자 모드 활성', 'k');
+      render(); toast('개발자 모드가 열렸습니다', 'ok');
+    }
   } else {
     S.devFails++;
     devLog('잠금 해제 실패 — 비밀번호 불일치 (' + S.devFails + '회)', 'e');
@@ -9941,14 +10084,25 @@ ACTIONS['copy-select'] = function () {
 ACTIONS['dev-tap'] = function () { devTap(); };
 /* 폐수처리시설 현황 좌상단 IWAP LIVE 배지 클릭 — 기존 개발자 모드 잠금 해제(openLock → 4자리 비밀번호 → devUnlock)를 1클릭으로 연다.
    트리거만 1클릭이며 인증 절차·비밀번호(기본 0001)·잠금 해제 동작(개발자 모드/IES 비상 시연)은 버전 배지 2회 탭과 100% 동일. */
-ACTIONS['pres-admin'] = function () { S.devTaps = 0; devTrigger(); };
+ACTIONS['pres-admin'] = function () { S.devTaps = 0; devTrigger('pres'); };
+/* 현황창 이상알람 패널 — 1클릭 시나리오 발동/정상 복귀(기존 IES 함수 그대로 호출) · 패널 열기/닫기 · 개발자 모드 탭 이동 */
+ACTIONS['pres-ies'] = function (id) {
+  if (!devModeOn()) { toast('IES 사고 시뮬레이션은 개발자 모드에서만 사용할 수 있습니다', 'err'); return; }
+  if (!IES_SCEN[id]) return;
+  ACTIONS['ies-pick'](id);
+  /* 발동하면 시나리오 그리드를 접고 경보 배너만 남겨 3D 스테이지·IES 사고 HUD를 넓게 보여 준다(배너의 ▲ 이상알람 패널·IWAP LIVE로 다시 열기) */
+  if (id !== 'none' && S.present && S.iesPanel) { S.iesPanel = false; presAlarmDockPaint(); }
+};
+ACTIONS['ies-panel-open'] = function () { S.iesPanel = true; presAlarmDockPaint(); };
+ACTIONS['ies-panel-close'] = function () { S.iesPanel = false; presAlarmDockPaint(); };
+ACTIONS['pres-to-dev'] = function () { exitPresent(); S.tab = 'dev'; render(); toast('개발자 모드 탭으로 이동했습니다', 'ok'); };
 ACTIONS['dev-key'] = function (k) {
   if (!S.pwBuf) S.pwBuf = '';
   if (k === 'del') S.pwBuf = S.pwBuf.slice(0, -1);
   else if (k === 'ok') { devUnlock(); return; }
   else if (S.pwBuf.length < 4) S.pwBuf += String(k);
   pwPaint();
-  if (S.pwBuf.length === 4 && k !== 'ok') { /* 자동 확인 */ setTimeout(function () { if (S.pwBuf && S.pwBuf.length === 4) devUnlock(); }, 130); }
+  if (S.pwBuf.length === 4 && k !== 'ok') { /* 자동 확인 */ setTimeout(function () { if (S.pwBuf && S.pwBuf.length === 4 && !S.dev) devUnlock(); }, 130); }
 };
 ACTIONS['dev-lock'] = function () { devLock(); };
 ACTIONS['dev-pwchange'] = function () {
@@ -11077,7 +11231,7 @@ ACTIONS['tw-hud-toggle'] = function () {
 };
 ACTIONS['ies-hud-min'] = function () { try { TW.hudMin(); } catch (e) {} try { audRepStop(); } catch (eA) {} };
 ACTIONS['ies-hud-open'] = function () { try { TW.hudOpen(); } catch (e) {} try { audRepResume(); } catch (eA) {} };
-ACTIONS['tw-ies'] = function (val) { if (!devModeOn()) { toast('IES 사고 시뮬레이션은 개발자 모드에서만 사용할 수 있습니다', 'err'); return; } TW.setIes(val); if (typeof refreshIesPanel === 'function') { var pn = document.getElementById('ies-mech-panel'); if (pn) pn.outerHTML = iesMechPanelHtml(); } try { audOnIes(val); } catch (eA) {} };
+ACTIONS['tw-ies'] = function (val) { if (!devModeOn()) { toast('IES 사고 시뮬레이션은 개발자 모드에서만 사용할 수 있습니다', 'err'); return; } TW.setIes(val); if (typeof refreshIesPanel === 'function') { var pn = document.getElementById('ies-mech-panel'); if (pn) pn.outerHTML = iesMechPanelHtml(); } try { audOnIes(val); } catch (eA) {} try { presAlarmDockPaint(); } catch (eP) {} };
 ACTIONS['ies-apply'] = function () {
   if (!IES.id || IES.id === 'none') return;
   IES.applied = !IES.applied;
@@ -11112,6 +11266,7 @@ ACTIONS['ies-pick'] = function (id) {
   if (window.TW && TW.setIes) TW.setIes(id);
   var pn = document.getElementById('ies-mech-panel'); if (pn) pn.outerHTML = iesMechPanelHtml();
   try { audOnIes(id); } catch (eA) {}
+  try { presAlarmDockPaint(); } catch (eP) {}
 };
 ACTIONS['ies-atlas'] = function () { if (!devModeOn()) { toast('IES 사고 시뮬레이션은 개발자 모드에서만 사용할 수 있습니다', 'err'); return; } var sh = document.getElementById('sheet'); if (sh) sh.classList.add('wide'); openModal(iesAtlasModalHtml()); };
 ACTIONS['ies-atlas-use'] = function (id) {
@@ -11121,6 +11276,7 @@ ACTIONS['ies-atlas-use'] = function (id) {
   if (window.TW && TW.setIes) TW.setIes(id);
   var pn = document.getElementById('ies-mech-panel'); if (pn) pn.outerHTML = iesMechPanelHtml();
   try { audOnIes(id); } catch (eA) {}
+  try { presAlarmDockPaint(); } catch (eP) {}
   try { var st = document.getElementById('tw-stage'); if (st && st.scrollIntoView) st.scrollIntoView({behavior: 'smooth', block: 'center'}); } catch (e) {}
 };
 

@@ -1217,6 +1217,11 @@ html[data-theme="dark"] .pres-top{background:linear-gradient(180deg,rgba(13,33,3
 .pres-live{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:var(--grad);color:#fff;font-family:var(--disp);font-size:11px;font-weight:800;letter-spacing:.12em;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(8,145,178,.8)}
 .pres-live i{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:presPulse 1.8s ease-out infinite}
 @keyframes presPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.65)}100%{box-shadow:0 0 0 6px rgba(255,255,255,0)}}
+/* 현황창 좌상단 IWAP LIVE — 클릭 시 관리자모드(비상 시연) 잠금 해제 창 (기존 버전 배지 2회 탭과 동일 인증) */
+.pres-live[data-act]{cursor:pointer;transition:transform .12s,box-shadow .15s,filter .15s}
+.pres-live[data-act]:hover,.pres-live[data-act]:focus-visible{filter:brightness(1.08);box-shadow:0 0 0 2px rgba(8,145,178,.35),0 6px 14px -8px rgba(8,145,178,.8);outline:none}
+.pres-live[data-act]:active{transform:scale(.95)}
+@media (max-width:768px),(pointer:coarse){.pres-brand .pres-live[data-act]{min-height:0!important;min-width:0!important}}
 .pres-brand h1{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.2}
 .pres-fac{font-size:11.5px;font-weight:700;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
 .pres-verdict{display:flex;align-items:center;gap:7px;flex:1 1 220px;min-width:0}
@@ -6006,7 +6011,7 @@ function renderPresent() {
   /* 상단 1줄 현황 바 */
   var top = '<header class="pres-top">' +
     '<div class="pres-brand">' +
-      '<span class="pres-live"><i></i>IWAP LIVE</span><h1>폐수처리시설 현황</h1>' +
+      '<span class="pres-live" role="button" tabindex="0" data-act="pres-admin" title="IWAP LIVE — 클릭하면 관리자모드(비상 시연) 잠금 해제" aria-label="IWAP LIVE — 관리자모드(비상 시연) 활성화"><i></i>IWAP LIVE</span><h1>폐수처리시설 현황</h1>' +
       '<span class="pres-fac" title="' + esc(A.facility.name) + '">' + esc(A.facility.name) + '</span>' +
       modeBadge(ds) +
     '</div>' +
@@ -8970,12 +8975,15 @@ function applyTune() {
 }
 function saveTune() { lsSet(TUNE_KEY, TUNE); applyTune(); }
 
-/* 언락 트리거: 버전 배지 두 번 탭(더블클릭) 또는 빠른 3연타 */
+/* 언락 트리거: 버전 배지 두 번 탭(더블클릭) 또는 빠른 3연타, 현황창 좌상단 IWAP LIVE 1클릭 */
+function devTrigger() {
+  if (S.dev) { exitPresent(); S.tab = 'dev'; render(); toast('개발자 모드 — 이미 잠금 해제됨', 'ok'); } else openLock();
+}
 function devTap() {
   var now = Date.now();
   if (now - S.devTapAt > 1400) S.devTaps = 0;
   S.devTaps++; S.devTapAt = now;
-  if (S.devTaps >= 2) { S.devTaps = 0; if (S.dev) { exitPresent(); S.tab = 'dev'; render(); toast('개발자 모드 — 이미 잠금 해제됨', 'ok'); } else openLock(); }
+  if (S.devTaps >= 2) { S.devTaps = 0; devTrigger(); }
 }
 function openLock() {
   S.pwBuf = '';
@@ -9931,6 +9939,9 @@ ACTIONS['copy-select'] = function () {
   toast('길게 눌러 전체 선택 후 복사하세요');
 };
 ACTIONS['dev-tap'] = function () { devTap(); };
+/* 폐수처리시설 현황 좌상단 IWAP LIVE 배지 클릭 — 기존 개발자 모드 잠금 해제(openLock → 4자리 비밀번호 → devUnlock)를 1클릭으로 연다.
+   트리거만 1클릭이며 인증 절차·비밀번호(기본 0001)·잠금 해제 동작(개발자 모드/IES 비상 시연)은 버전 배지 2회 탭과 100% 동일. */
+ACTIONS['pres-admin'] = function () { S.devTaps = 0; devTrigger(); };
 ACTIONS['dev-key'] = function (k) {
   if (!S.pwBuf) S.pwBuf = '';
   if (k === 'del') S.pwBuf = S.pwBuf.slice(0, -1);

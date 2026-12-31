@@ -39,7 +39,7 @@ var TW = (function () {
     ev: [], ro: null, ptrs: {}, pinch0: 0, tap: null, selAt: 0, lastLblT: 0,
     vel: {yaw: 0, pitch: 0}, autoBlend: 0, ptrT: 0,
     sceneVer: 0, c2d: null, sprCache: {},
-    proc: null, opacity: 0, layers: {units: true, pipes: true}, lastFocus: null, focusSeq: 0, hmiView: null, ewma: null,
+    proc: null, opacity: 0, layers: {units: true, pipes: true}, lastFocus: null, focusSeq: 0, hmiView: null, ewma: null, eqLive: null,
     tour: false, tourT: 0, tourIdx: -1, q: 'high', qLock: false, m3d: null, dprCap: 2
   };
 
@@ -3274,8 +3274,68 @@ var TW = (function () {
     return out;
   }
 
+  /* ---- 회전기계 실시간 가동 상태 색상 (현장 표준 · 2026-12-31) ----
+     run 적색(정상 가동) · stop 회색(정상 정지) · fault 노란색 고정(고장) · anom/nodata 노란색 깜빡임(그 밖의 이상·통신두절)
+     X.eqLive[unitId] 로 주입되며, 상태가 바뀐 설비의 재질/정점색만 부분 갱신한다(씬 재마운트 없음). */
+  var EQL_COL = {run: 0xef4444, stop: 0x94a3b8, fault: 0xfacc15, anom: 0xfacc15, nodata: 0xfacc15};
+  var EQL_EM = {run: 0.5, stop: 0.1, fault: 1.0, anom: 0.95, nodata: 0.7};
+  function t3EqRestore(ctx, unit) {
+    if (!window.THREE || !ctx || !ctx.mats) return;
+    if (unit.mats) {
+      var names = ['concrete', 'metal', 'accent', 'rail', 'dark'];
+      for (var k = 0; k < names.length; k++) {
+        var arr = unit.mats[names[k]]; if (!arr) continue;
+        var baseMat = ctx.mats[names[k]];
+        for (var j = 0; j < arr.length; j++) {
+          var mat = arr[j];
+          if (mat.color && baseMat && baseMat.color) mat.color.copy(baseMat.color);
+          if (mat.emissive && baseMat && baseMat.emissive) { mat.emissive.copy(baseMat.emissive); mat.emissiveIntensity = baseMat.emissiveIntensity; }
+        }
+      }
+    }
+    if (unit.twR) for (var ri = 0; ri < unit.twR.length; ri++) { var rr = unit.twR[ri], bm = ctx.mats[rr.cls] || ctx.mats.metal; if (bm && bm.color) t3WriteCol(rr, bm.color); }
+  }
+  function t3EqLivePaint(ctx, unit, u, eql) {
+    var T = window.THREE; if (!T) return;
+    var col = EQL_COL[eql] != null ? EQL_COL[eql] : EQL_COL.stop;
+    var em = EQL_EM[eql] != null ? EQL_EM[eql] : 0.6;
+    var blink = (eql === 'anom' || eql === 'nodata');
+    var c3 = new T.Color(col);
+    var tint = (eql === 'stop') ? 0.78 : 0.6;
+    unit.eqLive = eql; unit.sev = 'normal'; unit.blink = blink; unit.etaSoon = false;
+    if (unit.mats) {
+      var names = ['concrete', 'metal', 'accent', 'rail', 'dark'];
+      for (var k = 0; k < names.length; k++) {
+        var arr = unit.mats[names[k]]; if (!arr) continue;
+        var baseMat = ctx.mats[names[k]];
+        for (var j = 0; j < arr.length; j++) {
+          var mat = arr[j];
+          if (mat.color && baseMat && baseMat.color) mat.color.copy(baseMat.color).lerp(c3, tint);
+          if (mat.emissive) { mat.emissive.setHex(col); mat.emissiveIntensity = blink ? 0.35 : em; }
+        }
+      }
+      var bcs = unit.mats.beacon;
+      if (bcs) for (var b = 0; b < bcs.length; b++) { bcs[b].color.setHex(col); bcs[b].emissive.setHex(col); bcs[b].emissiveIntensity = blink ? 1.7 : 1.25; }
+    }
+    if (unit.twR) {
+      var cT = new T.Color(col);
+      for (var ri = 0; ri < unit.twR.length; ri++) {
+        var rr = unit.twR[ri];
+        t3WriteCol(rr, cT); t3WriteEmis(rr, cT, blink ? 0.35 : em, blink ? 0.55 : 0);
+      }
+    }
+    var alarm = (eql === 'fault' || eql === 'anom' || eql === 'nodata');
+    unit.alarmLv = alarm ? 'caution' : '';
+    unit.ring.visible = alarm || unit.selected;
+    if (unit.ring.visible) { unit.ring.material.color.setHex(alarm ? col : ctx.pal.accent); unit.ring.material.opacity = alarm ? 0.85 : 0.8; }
+    if (unit.runRing) unit.runRing.visible = false;
+  }
+
   function t3PaintUnit(ctx, unit, u) {
     if (!unit) return;
+    var _eql = (X.eqLive && X.eqLive[unit.id]) || '';
+    if (_eql) { t3EqLivePaint(ctx, unit, u, _eql); return; }
+    if (unit.eqLive) { unit.eqLive = ''; t3EqRestore(ctx, unit); }
     var sev = u ? u.sev : (unit.sev || 'normal');
     unit.sev = sev;
     unit.blink = u ? !!u.blink : false;
@@ -4530,6 +4590,8 @@ var TW = (function () {
       }
       if (eqSum) h += '<div class="tw-eqsums" id="tw-eqsums" style="margin:0 0 6px">' + eqSum + '</div>';
     }
+    var _eqLiveH = (typeof window.IWAP_EQUIP_LIVE_HUD === 'function') ? window.IWAP_EQUIP_LIVE_HUD(id) : '';
+    if (_eqLiveH) h += _eqLiveH;
     h += '<div class="tw-hud-state"><b>현재 운전 상태</b> <span class="st sm ' + u.sev + '"><i></i>' + stTxt + '</span>' +
       (u.etaSoon ? ' <span class="tw-ai">임계 도달 임박(60분 이내)</span>' : '') +
       (u.findings.length ? ' · 경고 이상 ' + u.findings.length + '건' : (u.watch.length ? ' · 주의 관찰 ' + u.watch.length + '건' : ' · 감지된 이상 없음')) +
@@ -5246,6 +5308,8 @@ var TW = (function () {
 
   return {viewHtml: viewHtml, barHtml: barHtml, mount: function () { mount(false); }, unmount: unmount, isActive: function () { return X.active; }, unitsRaw: unitDefsRaw,
     setEwma: setEwma, setHmiView: setHmiView, hmiView: function () { return X.hmiView; }, sensorPins: sensorPinList,
+    setEquipLive: function (map) { X.eqLive = (map && typeof map === 'object') ? map : null; if (X.active) { try { sync(); } catch (e) {} } },
+    getEquipLive: function () { return X.eqLive || null; },
     alertState: alertState, toggleTour: toggleTour, stopTour: stopTour, metrics: function () { return (window.Mini3D && Mini3D.getMetrics) ? Mini3D.getMetrics() : null; },
     select: select, onLiveTick: onLiveTick, state: state, model: model, resetCam: resetCam, refreshBar: refreshBar,
     setView: function (k) { setProc(k); },

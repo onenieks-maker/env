@@ -2286,6 +2286,84 @@ details.hmi-more>summary small{margin-left:auto;font-weight:600;font-size:11px;c
   .hmi-views-lb{display:none}
   .hmi-view{padding:2px 7px}
 }
+/* ══ 회전기계 실시간 가동 상태 (현장 표준 4색: 적색 가동 · 회색 정상정지 · 노란색 고정 고장 · 노란색 깜빡임 그 밖의 이상) ══ */
+@keyframes eqxBlinkBg{0%,100%{background:rgba(250,204,21,.26);border-color:#facc15;color:#fde68a}50%{background:rgba(250,204,21,.05);border-color:rgba(250,204,21,.35);color:#facc15}}
+@keyframes eqxBlinkDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.75)}}
+.eqx{font-size:11px;line-height:1.35;color:var(--tx2);min-width:0}
+.eqx-h{display:flex;align-items:center;gap:6px;margin-bottom:4px;min-width:0}
+.eqx-t{font-size:12px;font-weight:800;color:var(--tx);white-space:nowrap}
+.eqx-mode{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.03em;padding:1px 6px;border-radius:4px;border:1px solid var(--line2);color:var(--tx3);white-space:nowrap}
+.eqx-mode.live{color:#fca5a5;border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.14)}
+.eqx-mode.sim{color:#facc15;border-color:rgba(250,204,21,.55);background:rgba(250,204,21,.10)}
+.eqx-mode + .eqx-mode{margin-left:3px}
+.eqx-h .eqx-mode:first-of-type{margin-left:auto}
+.eqx-kpis{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}
+.eqx-k{display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);font-size:10.5px;font-weight:700;color:var(--tx3);white-space:nowrap}
+.eqx-k b{font-family:var(--mono);font-weight:800;font-size:11.5px;color:var(--tx)}
+.eqx-k.run{border-color:rgba(239,68,68,.55);color:#fca5a5} .eqx-k.run b{color:#ef4444}
+.eqx-k.stop{border-color:rgba(148,163,184,.45);color:#cbd5e1} .eqx-k.stop b{color:#94a3b8}
+.eqx-k.fault{border-color:#facc15;background:rgba(250,204,21,.14);color:#fde68a} .eqx-k.fault b{color:#facc15}
+.eqx-k.anom{border-color:#facc15;color:#facc15;animation:eqxBlinkBg 1.1s ease-in-out infinite} .eqx-k.anom b{color:#facc15}
+.eqx-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:5px}
+.eqx-g{display:flex;flex-direction:column;gap:1px;padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);text-align:left;cursor:pointer;font-family:inherit;min-width:0;color:var(--tx2)}
+.eqx-g:hover{border-color:var(--acc-line)}
+.eqx-g .n{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--tx);white-space:nowrap}
+.eqx-g .n b{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--tx3)}
+.eqx-g .s{font-size:10px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqx-g.on{border-color:rgba(239,68,68,.55)} .eqx-g.warn{border-color:#facc15}
+.eqx-legend{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:9.5px;color:var(--tx3);margin:2px 0 4px}
+.eqx-legend span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.eqx-legend i{display:inline-block;width:8px;height:8px;border-radius:2px}
+.eqx-legend .lg-run{background:#ef4444} .eqx-legend .lg-stop{background:#94a3b8}
+.eqx-legend .lg-fault{background:#facc15}
+.eqx-legend .lg-anom{background:#facc15;animation:eqxBlinkDot .9s steps(1,end) infinite}
+.eqx-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:#facc15}
+.eqx-b{display:inline-flex;align-items:center;gap:3px;padding:0 5px;border-radius:4px;font-size:9.5px;font-weight:800;line-height:1.6;white-space:nowrap;border:1px solid transparent}
+.eqx-b.run{background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.65);color:#ef4444}
+.eqx-b.run .eqx-dot{background:#ef4444}
+.eqx-b.stop{background:rgba(148,163,184,.14);border-color:rgba(148,163,184,.55);color:#94a3b8}
+.eqx-b.stop .eqx-dot{background:#94a3b8}
+.eqx-b.fault{background:rgba(250,204,21,.18);border-color:#facc15;color:#facc15}
+.eqx-b.fault .eqx-dot{background:#facc15}
+.eqx-b.anom{background:rgba(250,204,21,.10);border-color:#facc15;color:#facc15;animation:eqxBlinkBg 1.1s ease-in-out infinite}
+.eqx-b.anom .eqx-dot{background:#facc15;animation:eqxBlinkDot 1.1s ease-in-out infinite}
+.eqx-b.nodata{background:transparent;border:1px dashed rgba(250,204,21,.6);color:rgba(250,204,21,.85);animation:eqxBlinkBg 2.2s ease-in-out infinite}
+.eqx-b.nodata .eqx-dot{background:rgba(250,204,21,.8);animation:eqxBlinkDot 2.2s ease-in-out infinite}
+.eqx-alerts{display:flex;flex-direction:column;gap:3px;margin-bottom:4px;max-height:118px;overflow-y:auto}
+.eqx-a{display:flex;align-items:flex-start;gap:4px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);font-size:10px;color:var(--tx2);line-height:1.35;min-width:0}
+.eqx-a.fault{border-color:#facc15;background:rgba(250,204,21,.12);color:#fde68a}
+.eqx-a.anom{border-color:rgba(250,204,21,.6);color:#fde68a;animation:eqxBlinkBg 1.2s ease-in-out infinite}
+.eqx-a b{color:var(--tx)}
+.eqx-wait{font-size:10.5px;color:var(--tx3);padding:2px 0 3px}
+.eqx-det{margin-top:3px;border-top:1px dashed var(--line);padding-top:3px}
+.eqx-det>summary{cursor:pointer;font-size:10.5px;font-weight:800;color:var(--tx2);list-style:none;display:flex;align-items:center;gap:4px}
+.eqx-det>summary::-webkit-details-marker{display:none}
+.eqx-det>summary::before{content:'▸';font-size:9px;color:var(--tx3)}
+.eqx-det[open]>summary::before{content:'▾'}
+.eqx-det>summary small{margin-left:auto;font-weight:600;color:var(--tx3);font-size:9.5px}
+.eqx-tblwrap{overflow-x:auto;margin-top:3px;border:1px solid var(--line);border-radius:7px;max-width:100%}
+.eqx-tbl{width:100%;border-collapse:collapse;font-size:10px;min-width:540px}
+.eqx-tbl th{position:sticky;top:0;background:var(--panel3);color:var(--tx3);font-weight:800;text-align:left;padding:2px 5px;white-space:nowrap;font-size:9.5px}
+.eqx-tbl td{padding:2px 5px;border-top:1px solid var(--line);white-space:nowrap;color:var(--tx2)}
+.eqx-tbl tr.row{cursor:pointer} .eqx-tbl tr.row:hover td{background:var(--acc-soft)}
+.eqx-tbl td.tag{font-family:var(--mono);font-weight:800;color:var(--tx)}
+.eqx-tbl td.nm{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.eqx-tbl td.num{font-family:var(--mono);text-align:right}
+.eqx-bars{display:flex;align-items:flex-end;gap:2px;height:44px;margin:5px 0 3px}
+.eqx-bar{flex:1;min-width:3px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;background:rgba(148,163,184,.08);border-radius:2px;overflow:hidden}
+.eqx-bar i{display:block;width:100%;background:#ef4444;border-radius:2px 2px 0 0}
+.eqx-bar em{position:absolute;top:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#facc15}
+.eqx-ev{max-height:96px;overflow-y:auto;font-size:10px;color:var(--tx2);display:flex;flex-direction:column;gap:2px}
+.eqx-ev div{display:flex;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqx-ev .ts{font-family:var(--mono);color:var(--tx3);flex:0 0 auto}
+.eqx-ev .tg{font-family:var(--mono);font-weight:800;color:var(--tx);flex:0 0 auto}
+.eqx-3dnote{font-size:9.5px;color:var(--tx3);margin-top:3px}
+.eqx-modal .eqx-mrow{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--line);font-size:12px}
+.eqx-modal .eqx-mrow span{color:var(--tx3)} .eqx-modal .eqx-mrow b{font-family:var(--mono)}
+.eqx-modal .eqx-msec{font-size:11px;font-weight:800;color:var(--tx);margin:8px 0 3px}
+.eqx-modal .eqx-tl{font-size:11px;line-height:1.6;color:var(--tx2)}
+@media (prefers-reduced-motion:reduce){ .eqx-b.anom,.eqx-b.anom .eqx-dot,.eqx-a.anom,.eqx-k.anom,.eqx-b.nodata,.eqx-b.nodata .eqx-dot,.eqx-legend .lg-anom{animation:none!important} .eqx-b.anom{border-style:dashed} }
+
 </style>
 
 </head>
@@ -4509,8 +4587,11 @@ function cimonNormTag(raw) {
   var s = String(raw == null ? '' : raw).trim();
   if (!s) return '';
   var up = s.replace(/\s+/g, '').toUpperCase();
-  if (up.indexOf('AI.') === 0) up = up.slice(3);
-  var m = up.match(/^(FIQ|FT|AT|LT|BL)-?(\d.*)$/);
+  /* AI.(아날로그) · DI.(디지털 입력·실제 상태) · DO.(디지털 출력·운전 명령) 접두 제거 — 대소문자·공백 무시 */
+  up = up.replace(/^(AI|DI|DO)\./, '');
+  /* 실제 DP2 설비 접두어 정규화(하이픈 유무 무관): FIQ/FT/AT/LT/BL/PU/AG/RD/G.
+     접미사 _RUN·_ON·_STATUS·_DI·_CMD·_DO·_ORDER·_FAULT·_TRIP·_MODE·_AUTO·_MAN·_AMP·_CURRENT·_HZ·_FREQ·_FLOW·_PRESS·_POWER·_KW·_TEMP·_REF·_RUN_HR·_RUN_MI 는 그대로 유지 */
+  var m = up.match(/^(FIQ|FT|AT|LT|BL|PU|AG|RD|G)-?(\d.*)$/);
   if (m) up = m[1] + '-' + m[2];
   return up;
 }
@@ -6175,6 +6256,7 @@ function renderPresent() {
   var side = '<aside class="pres-side" aria-label="핵심 지표 · AI 이상 진단 · 이상징후">' +
     '<div class="card"><div class="ch"><span>핵심 지표</span><small>실시간 연동' + (LIVE.on ? ' · LIVE' : ' · 스냅샷') + '</small></div>' +
       '<div class="pres-kpi-grid">' + kpis + '</div>' + miniKpi + '</div>' +
+    '<div class="card pres-eq" data-eq-live="pres" data-testid="eq-live-present">' + eqxCardHtml('pres') + '</div>' +
     '<div class="card"><div class="ch"><span>AI 이상 진단</span><small>' + findSub + '</small></div>' + findH + '</div>' +
     '<div class="pres-ies-slot" id="ies-mech-slot">' + iesMechPanelHtml() + '</div>' +
     '<div class="card pres-heat"><div class="ch"><span>이상징후 히트맵</span><small>정상·주의·경고·위험</small></div>' + heatStripHtml() +
@@ -6884,7 +6966,9 @@ function renderHmi() {
     h += '<div class="card acc mb" id="empty-data-banner"><div class="ch"><span>🗂 데이터 없음 — 0값</span><small>기존 데이터 삭제됨</small></div><div class="small mb">현재 분석할 측정값이 없습니다. <b>📥 통합 업로드</b>에서 법적일지·CSV를 올리면 자동 판별해 바로 적용됩니다.</div><button class="btn primary" data-act="hub-open">📥 통합 업로드 열기 →</button></div>';
   }
   h += '<div class="hmi-grid" data-testid="iwap-hmi">' +
-    '<div class="hmi-rail" data-testid="hmi-rail">' + hmiDonutHtml() + hmiCollectHtml() + hmiKpiHtml() + '</div>' +
+    '<div class="hmi-rail" data-testid="hmi-rail">' +
+      '<div class="hmi-card" data-eq-live="hmi" data-testid="eq-live-card" style="padding:7px 9px 8px;border-color:rgba(239,68,68,.35)">' + eqxCardHtml('hmi') + '</div>' +
+      hmiDonutHtml() + hmiCollectHtml() + hmiKpiHtml() + '</div>' +
     hmiCenterHtml() +
     '<div class="hmi-intel" data-testid="hmi-intel">' + hmiAlarmsHtml() + hmiAiHtml() + hmiChemHtml() + '</div>' +
     '<div class="hmi-bottom" data-testid="hmi-bottom">' + hmiTrendsHtml() + hmiTimelineHtml() + '</div>' +
@@ -8298,6 +8382,24 @@ function renderHomeLink() {
     el.innerHTML = '<a class="iconbtn home-pill" href="../" title="Portal HOME — JuGu 업무 포털로 이동" aria-label="Portal HOME — JuGu 업무 포털로 이동" style="text-decoration:none;width:auto;padding:0 10px;gap:4px;white-space:nowrap;font-size:12px;font-weight:700"><span aria-hidden="true">🏠</span><span class="home-pill-lbl">Portal HOME</span></a>';
   } else el.innerHTML = '';
 }
+/* ── Three.js 스테이지 보존: 라이브 폴링 재렌더 시 씬·렌더러를 새로 만들지 않고 캔버스 노드만 되돌려 꽂는다 ── */
+var _TW_STASH = null;
+function _twStashStage() {
+  _TW_STASH = null;
+  if (!(window.TW && TW.isActive && TW.isActive())) return;
+  var st = document.getElementById('tw-stage');
+  if (st && st.querySelector && st.querySelector('#tw-canvas') && st.parentNode) { _TW_STASH = st; st.parentNode.removeChild(st); }
+}
+function _twRestoreStage() {
+  if (!_TW_STASH) return false;
+  var cur = document.getElementById('tw-stage');
+  if (!cur || !cur.parentNode) { _TW_STASH = null; return false; }
+  cur.parentNode.replaceChild(_TW_STASH, cur);
+  _TW_STASH = null;
+  /* 새로 그린 #tw-hud · #tw-ieshud · #tw-bar 에 현재 선택/상태를 다시 반영 */
+  try { if (typeof eqxSync3D === 'function') eqxSync3D(); } catch (eEq) {}
+  return true;
+}
 function render() {
   applyTheme();
   renderNav();
@@ -8313,11 +8415,14 @@ function render() {
   var ts = document.getElementById('tb-sync'); if (ts) ts.innerHTML = '<span>기준 <b>' + esc((A.latest_ts || '—').slice(5, 16)) + '</b></span>';
   renderFoot();
   var view = document.getElementById('view');
+  /* 실시간 폴링·재렌더 시 Three.js 캔버스(#tw-stage)를 떼어두었다가 그대로 되돌린다 — 씬/렌더러 재마운트 0회 */
+  try { _twStashStage(); } catch (eSt) {}
   try { view.innerHTML = S.present ? renderPresent() : (VIEWS[S.tab] ? VIEWS[S.tab]() : renderDash()); }
   catch (e) {
     view.innerHTML = '<div class="card"><div class="empty"><div class="big">⚠</div>화면을 그리는 중 오류가 발생했습니다: ' + esc(e.message) + '</div></div>';
     if (window.console && console.error) console.error(e);
   }
+  var _twReused = false; try { _twReused = _twRestoreStage(); } catch (eSr) { _twReused = false; }
   view.setAttribute('data-tab', S.present ? 'present' : S.tab);
   try { renderRibbon(); } catch (eRR) {}
   try { renderCmdBar(); } catch (eRC) {}
@@ -8328,7 +8433,7 @@ function render() {
   if (S.tab === 'dev' && !S.present) bindTuneInputs();
   /* 1단계 — EWMA 이상 설비 3D 마커 맵을 마운트 전에 주입 */
   if (window.TW && (S.tab === 'dash' || S.present)) { try { hmiSyncEwma(); } catch (eEW) {} }
-  if (window.TW) { try { var _twOn = S.present || (S.tab === 'twin' && S.twinMode !== 'overview') || (S.tab === 'dash' && S.hmiMode !== 'overview'); if (_twOn) TW.mount(); else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
+  if (window.TW) { try { var _twOn = S.present || (S.tab === 'twin' && S.twinMode !== 'overview') || (S.tab === 'dash' && S.hmiMode !== 'overview'); if (_twOn) { if (!_twReused) TW.mount(); else { try { TW.onLiveTick(); TW.refreshBar(); } catch (eLr) {} } } else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
   if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') {
     try { hmiSyncZone(); } catch (eZ1) {}
     setTimeout(function () { try { if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') hmiSyncZone(); } catch (eZ2) {} }, 800);
@@ -9171,7 +9276,9 @@ function devLock() {
 var COLLECT = {
   on: false, tid: null, busy: false, period: 60000, url: 'http://127.0.0.1:8080/api/live',
   status: 'off', lastOk: null, lastTry: null, lastTs: null, msg: '', rows: [], values: {}, base: {},
-  tags: [], count: 0, stale: false, _seen: {}, lastPayload: null
+  tags: [], count: 0, stale: false, _seen: {}, lastPayload: null,
+  /* 회전기계 실시간 가동 상태(펌프·블로워·교반기·감속기) — 숫자 센서(values)와 분리 저장 */
+  lastOkMs: null, ageSec: null, eq: {}, eqUnmapped: {}
 };
 function _collectorUrl() {
   // 미니앱(백엔드) 모드: 페이지는 외부 주소를 직접 못 읽으므로 백엔드 api/live 프록시를 쓴다.
@@ -9260,6 +9367,11 @@ function collectorApply(j) {
   COLLECT.lastTs = (snaps.length ? snaps[snaps.length - 1].ts : _normTs(j.ts)) || COLLECT.lastTs;
   COLLECT.status = 'ok'; COLLECT.lastOk = nowStr(); COLLECT.msg = '';
   COLLECT.lastPayload = {source: j.source || null, age_sec: j.age_sec == null ? null : j.age_sec, stale: !!j.stale, tags: COLLECT.tags.length};
+  /* 회전기계 실시간 가동 상태 태그(DI RUN/DO CMD/FAULT/MODE/A/Hz/kW · equipment[]) — 숫자 센서와 별도 수집 */
+  COLLECT.lastOkMs = Date.now();
+  COLLECT.ageSec = (j.age_sec == null || isNaN(Number(j.age_sec))) ? null : Number(j.age_sec);
+  try { collectorEquipApply(j); } catch (eEq) {}
+  if (!snaps.length && j.ts) { var jts0 = _normTs(j.ts); if (jts0) COLLECT.lastTs = jts0; }
   return added;
 }
 async function collectorPoll() {
@@ -9279,7 +9391,7 @@ async function collectorPoll() {
       COLLECT.stale = true;
     } else {
       collectorApply(j);
-      if (!Object.keys(COLLECT.values).length) { COLLECT.status = 'fail'; COLLECT.msg = '수집기 응답에 사용할 수 있는 태그 값이 없습니다.'; }
+      if (!Object.keys(COLLECT.values).length && !Object.keys(COLLECT.eq || {}).length) { COLLECT.status = 'fail'; COLLECT.msg = '수집기 응답에 사용할 수 있는 태그 값이 없습니다.'; }
     }
   } catch (e) {
     COLLECT.status = 'fail';
@@ -9287,7 +9399,12 @@ async function collectorPoll() {
   } finally {
     COLLECT.busy = false;
   }
-  if (COLLECT.on) { try { rebuildData(); } catch (e3) {} }
+  if (COLLECT.on) {
+    try { rebuildData(); } catch (e3) {}
+    try { liveEquipEvalAll(); } catch (e5) {}
+    try { eqLivePaint(); } catch (e6) {}
+    try { eqxSync3D(); } catch (e7) {}
+  }
   try { render(); } catch (e4) {}
 }
 function collectorStart() {
@@ -9304,7 +9421,11 @@ function collectorStop() {
   if (COLLECT.tid) clearInterval(COLLECT.tid);
   COLLECT.tid = null; COLLECT.status = 'off'; COLLECT.msg = ''; COLLECT.stale = false;
   COLLECT.rows = []; COLLECT.values = {}; COLLECT.base = {}; COLLECT._seen = {}; COLLECT.tags = []; COLLECT.count = 0; COLLECT.lastTs = null;
+  COLLECT.lastOkMs = null; COLLECT.ageSec = null; COLLECT.eq = {}; COLLECT.eqUnmapped = {};
   try { rebuildData(); } catch (e) {}
+  try { liveEquipEvalAll(); } catch (eE1) {}
+  try { eqLivePaint(); } catch (eE2) {}
+  try { eqxSync3D(); } catch (eE3) {}
   render();
   toast('로컬 수집기 연결을 끊었습니다 — 기존 데이터로 복귀했습니다', 'ok');
 }
@@ -9323,6 +9444,686 @@ function collectorCardHtml() {
   h += '</div>';
   return h;
 }
+
+/* ============================================================================
+   ⚙ 회전기계 실시간 가동 상태 — 펌프 · 블로워 · 교반기 · 감속기(상시ON)
+   (2026-12-31 추가 · 읽기 전용 Advisory Only — PLC 제어 명령/쓰기 버튼 없음)
+   · 근거: /api/live 수신값(COLLECT.eq). 수신값이 없으면 추정하지 않고 '미수신'으로 표기한다.
+   · 색상 체계(현장 표준 · 3D·대시보드·현황창·상세팝업·범례 공통):
+       적색(#ef4444)               = 정상 가동 (RUN / ON)
+       회색(#94a3b8)               = 정상 정지 (STOP / OFF)
+       노란색 고정(#facc15)         = 고장 (FAULT / TRIP)
+       노란색 깜빡임(#facc15 blink) = 그 밖의 모든 이상
+         (ON 명령 후 RUN 미확인 · OFF 명령 후 RUN 지속 · RUN 중 전류 0A/저전류 ·
+          과전류·급변 · A/B 예비기 전환 실패 · 감속기 상시ON 정지 · 통신두절·갱신 지연·미수신)
+   · DI(실제 운전 상태 _RUN/_ON/_DI) 와 DO(운전 명령 _CMD/_DO/_ORDER) 는 분리 저장·표시한다.
+   · 시뮬레이션(LIVE 데모)과 실제 PLC 수신값은 절대 섞지 않는다 — 이 카드는 실수신값만 사용.
+   ============================================================================ */
+var EQX = {
+  histKey: 'iwap.v4.equip_hist',   /* 신규 전용 키 — 기존 세이브 키는 건드리지 않는다 */
+  staleMs: 180000,                 /* 마지막 정상 수신 후 3분(폴링 60초 × 3주기) 초과 → 통신두절·갱신 지연 */
+  ampOnMin: 0.05,                  /* 전류 ON 추론 임계(A) — 보수적 기준: 0.05 A 초과 */
+  hzOnMin: 0.5,                    /* 주파수 ON 추론 임계(Hz) — 0.5 Hz 초과 */
+  powerOnMin: 0.05,                /* 전력 ON 추론 임계(kW) — 0.05 kW 초과 */
+  ampZeroMax: 0.05,                /* RUN 중 '전류 0A' 판정 상한(A) */
+  ampLowRatio: 0.4,                /* 평소 운전 전류 대비 저전류 비율(40% 미만) */
+  ampHighRatio: 1.5,               /* 평소 운전 전류 대비 과전류 비율(150% 초과) */
+  ampJumpRatio: 0.5,               /* 직전 값 대비 급변(평소 대비 50% 초과) */
+  maxEvents: 400, maxAlerts: 200, maxTl: 60, maxUnmapped: 30,
+  loaded: false, hist: null, lastEvalMs: 0, modalTag: null, filt: null
+};
+var EQUIP_LIVE = {status: {}, alerts: [], list: [], unmapped: [], issues: [], lastOkTs: null, lastEvalTs: null, mode: 'offline'};
+var EQX_GROUP_NAME = {blower: '블로워', pump: '펌프', agitator: '교반기', reducer: '감속기(상시ON)'};
+var EQX_GROUP_ORDER = ['blower', 'pump', 'agitator', 'reducer'];
+
+/* ---------------- 설비 카탈로그 (e-engine/assets/data.js 마곡 DP2 실존 37대 회전기계) ---------------- */
+function liveEquipCatalog() {
+  if (liveEquipCatalog._c) return liveEquipCatalog._c;
+  var out = [];
+  (typeof EQUIP_MASTER !== 'undefined' ? EQUIP_MASTER : []).forEach(function (e) {
+    var tag = String(e.tag || '');
+    if (!/^(BL|PU|AG|RD|G)-/.test(tag)) return;
+    var g = /^BL-/.test(tag) ? 'blower' : (/^AG-/.test(tag) ? 'agitator' : (/^RD-/.test(tag) ? 'reducer' : 'pump'));
+    out.push({tag: tag, name: e.name || tag, group: g, alwaysOn: g === 'reducer', loc: e.loc || '', spec: e.spec || '',
+      cat: e.cat || '', unitLabel: e.unitLabel || '', units: (e.units || []).slice(), cimon: e.scada || '', extra: e.extra || ''});
+  });
+  liveEquipCatalog._c = out;
+  return out;
+}
+function liveEquipByTag(tag) {
+  var m = liveEquipByTag._m || (liveEquipByTag._m = (function () { var o = {}; liveEquipCatalog().forEach(function (c) { o[c.tag] = c; }); return o; })());
+  return m[tag] || null;
+}
+function liveEquipFind(raw) {
+  var s = String(raw == null ? '' : raw).trim(); if (!s) return null;
+  var n = cimonNormTag(s);
+  var hit = liveEquipByTag(n) || liveEquipByTag(n.replace(/_.*$/, ''));
+  if (hit) return hit;
+  var up = s.toUpperCase().replace(/\s+/g, '');
+  return liveEquipByTag(up) || null;
+}
+/* A/B(예비기) 페어 — 태그 끝 문자(A/B/C)를 떼어낸 공통 키로 묶는다 (예: BL-1601A/B, PU-1701A/B/C) */
+function liveEquipPairs() {
+  var pairs = {};
+  liveEquipCatalog().forEach(function (c) {
+    var m = c.tag.match(/^(.*\d)([A-Z])$/); if (!m) return;
+    (pairs[m[1]] = pairs[m[1]] || []).push(c.tag);
+  });
+  Object.keys(pairs).forEach(function (k) { if (pairs[k].length < 2) delete pairs[k]; });
+  return pairs;
+}
+
+/* ---------------- CimonD 태그명 해석 (AI./DI./DO. 접두 · 접미 규칙) ---------------- */
+function eqxSuffixKind(suf) {
+  if (suf === 'RUN' || suf === 'ON' || suf === 'STATUS' || suf === 'DI') return 'run';       /* DI 실제 운전 상태 */
+  if (suf === 'CMD' || suf === 'DO' || suf === 'ORDER') return 'cmd';                        /* DO 운전 명령 */
+  if (suf === 'FAULT') return 'fault';
+  if (suf === 'TRIP') return 'trip';
+  if (suf === 'MODE' || suf === 'AUTO' || suf === 'MAN') return 'mode';
+  if (suf === 'AMP' || suf === 'CURRENT') return 'amp';
+  if (suf === 'HZ' || suf === 'FREQ') return 'hz';
+  if (suf === 'POWER' || suf === 'KW') return 'power';
+  if (suf === 'RUN_HR') return 'runhr';                                                      /* 가동시간 누적(시간) — CIMON 실태그 */
+  if (suf === 'RUN_MI') return 'runmi';                                                      /* 가동시간 누적(분) */
+  if (/^(FLOW|PRESS|TEMP|REF|DELAY_PV|RUN_HR_PV|STOP_HR_PV)$/.test(suf)) return 'aux';
+  return null;
+}
+function eqxParseKey(raw) {
+  var s = String(raw == null ? '' : raw).trim(); if (!s) return null;
+  var up = s.replace(/\s+/g, '').toUpperCase();
+  var pre = '';
+  var pm = up.match(/^(AI|DI|DO)\./);
+  if (pm) { pre = pm[1]; up = up.slice(3); }
+  var norm = cimonNormTag(up);
+  var m = norm.match(/^([A-Z]+-\d+[A-Z]*)_([A-Z0-9_]+)$/); if (!m) return null;
+  var c = liveEquipByTag(m[1]); if (!c) return null;
+  var kind = eqxSuffixKind(m[2]); if (!kind) return null;
+  if (pre === 'DO' && kind === 'run') kind = 'cmd';    /* DO.X_RUN = 운전 명령 접점 */
+  if (pre === 'DI' && kind === 'cmd') kind = 'run';    /* DI.X_CMD = 실제 상태 접점 */
+  return {tag: c.tag, kind: kind, suf: m[2], pre: pre, norm: norm};
+}
+
+/* ---------------- 값 파서 ---------------- */
+function eqxParseRun(v) {
+  if (v === true || v === 1) return true;
+  if (v === false || v === 0) return false;
+  if (v == null) return null;
+  var t = String(v).trim().toUpperCase(); if (!t) return null;
+  if (/^(1|ON|RUN|RUNNING|START|STARTED|TRUE|Y|YES)$/.test(t)) return true;
+  if (/^(0|OFF|STOP|STOPPED|FALSE|N|NO)$/.test(t)) return false;
+  var n = Number(t); if (!isNaN(n) && isFinite(n)) return n !== 0;
+  return null;
+}
+function eqxParseFault(v) {
+  if (v === true) return true; if (v === false) return false;
+  var t = String(v).trim().toUpperCase(); if (!t) return null;
+  if (/^(1|FAULT|TRIP|ERROR|ERR|ALARM|TRUE|ON|Y|YES|FAIL|FAILED)$/.test(t)) return true;
+  if (/^(0|OK|NORMAL|NONE|FALSE|OFF|N|NO|CLEAR)$/.test(t)) return false;
+  var n = Number(t); if (!isNaN(n) && isFinite(n)) return n !== 0;
+  return null;
+}
+function eqxParseMode(v, key) {
+  var t = String(v == null ? '' : v).trim().toUpperCase();
+  if (/AUTO|자동|^A$/.test(t)) return 'AUTO';
+  if (/MAN|MANUAL|수동|^M$/.test(t)) return 'MAN';
+  if (t !== '') { var n = Number(t); if (!isNaN(n)) { if (/_MAN($|_)/.test(String(key || '').toUpperCase())) return n ? 'MAN' : 'AUTO'; if (/_AUTO($|_)/.test(String(key || '').toUpperCase())) return n ? 'AUTO' : 'MAN'; } }
+  return null;
+}
+function eqxParseNum(v) {
+  if (v == null || v === '') return null;
+  var n = Number(String(v).replace(/,/g, '').trim());
+  return (isNaN(n) || !isFinite(n)) ? null : n;
+}
+
+/* ---------------- /api/live 수신값 파서 (하위 호환: readings/sensors/rows/values/history + equipment) ---------------- */
+function collectorEquipApply(j) {
+  var rxMs = Date.now(), rxStr = nowStr();
+  COLLECT.eq = COLLECT.eq || {};
+  COLLECT.eqUnmapped = COLLECT.eqUnmapped || {};
+  var jts = j.ts || j.timestamp || j.time || j.now || null;
+  var handled = 0;
+  function markUnmapped(raw) {
+    var nm = cimonNormTag(raw); if (!nm || !/\d/.test(nm)) return;
+    if (COLLECT.eqUnmapped[nm]) return;
+    if (Object.keys(COLLECT.eqUnmapped).length >= EQX.maxUnmapped) return;
+    COLLECT.eqUnmapped[nm] = {key: String(raw), rx: rxStr};
+  }
+  function setVal(catTag, kind, rawVal, tsRaw, srcKey) {
+    var rec = COLLECT.eq[catTag] || (COLLECT.eq[catTag] = {});
+    var val = null;
+    if (kind === 'run' || kind === 'cmd') val = eqxParseRun(rawVal);
+    else if (kind === 'fault' || kind === 'trip') val = eqxParseFault(rawVal);
+    else if (kind === 'mode') val = eqxParseMode(rawVal, srcKey);
+    else if (kind === 'amp' || kind === 'hz' || kind === 'power' || kind === 'runhr' || kind === 'runmi') val = eqxParseNum(rawVal);
+    else if (kind === 'aux') { rec.aux = rec.aux || {}; rec.aux[String(srcKey).split('.').pop()] = {v: rawVal, rxMs: rxMs, rx: rxStr}; rec.rxMs = rxMs; rec.rxTs = rxStr; handled++; return; }
+    if (val == null) return;
+    var old = rec[kind];
+    var o = {v: val, raw: rawVal, ts: _normTs(tsRaw) || null, key: srcKey, rx: rxStr, rxMs: rxMs};
+    if (old && old.v != null) { o.prevV = old.v; if (kind === 'runhr' || kind === 'runmi') { if (val > old.v) rec.counterInc = {ms: rxMs, ts: rxStr, key: srcKey, delta: val - old.v}; } }
+    rec[kind] = o;
+    rec.rxMs = rxMs; rec.rxTs = rxStr;
+    var nts = _normTs(tsRaw); if (nts) rec.ts = nts;
+    handled++;
+  }
+  function applyKey(rawKey, val, tsRaw, srcKey) {
+    var p = eqxParseKey(rawKey);
+    if (p) { setVal(p.tag, p.kind, val, tsRaw, srcKey || String(rawKey)); return; }
+    /* 설비 태그도 아니고 기존 센서(CFG.sensors)로도 매핑되지 않는 키 → 태그 매핑 실패 목록 */
+    if (typeof _collectorTag === 'function' && _collectorTag(rawKey)) return;
+    markUnmapped(rawKey);
+  }
+  function scanMap(obj, tsRaw, pre) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
+    Object.keys(obj).forEach(function (k) {
+      var v = obj[k];
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        var vv = (v.value != null ? v.value : (v.val != null ? v.val : (v.v != null ? v.v : null)));
+        if (vv != null) applyKey(k, vv, v.ts || v.timestamp || tsRaw, pre + k);
+        return;
+      }
+      if (v == null || typeof v === 'object') return;
+      applyKey(k, v, tsRaw, pre + k);
+    });
+  }
+  function applyStruct(it, tsRaw) {
+    if (!it || typeof it !== 'object') return;
+    var rawTag = it.tag || it.id || it.equip || it.equipment || it.name; if (!rawTag) return;
+    var c = liveEquipFind(rawTag); if (!c) { markUnmapped(rawTag); return; }
+    var ts = it.ts || it.timestamp || it.time || tsRaw;
+    var fm = {run: ['run', 'on', 'di', 'run_status', 'di_run', 'state'], cmd: ['cmd', 'command', 'do', 'order', 'cmd_val', 'do_cmd'], fault: ['fault', 'trip', 'alarm', 'err'], mode: ['mode', 'auto', 'man'], amp: ['amp', 'a', 'current', 'curr'], hz: ['hz', 'freq', 'frequency'], power: ['power', 'kw', 'watt']};
+    Object.keys(fm).forEach(function (kind) {
+      for (var i = 0; i < fm[kind].length; i++) {
+        var k = fm[kind][i];
+        if (it[k] != null) {
+          if (kind === 'run' && (it.state != null || it.status != null) && k === 'state') { var sv = String(it[k]).toUpperCase(); if (/FAULT|TRIP/.test(sv)) { setVal(c.tag, 'fault', 1, ts, 'equipment.state'); continue; } }
+          setVal(c.tag, kind, it[k], ts, 'equipment.' + k); break;
+        }
+      }
+    });
+  }
+  try {
+    if (j.equipment) {
+      if (Array.isArray(j.equipment)) j.equipment.forEach(function (it) { applyStruct(it, jts); });
+      else if (typeof j.equipment === 'object') Object.keys(j.equipment).forEach(function (k) {
+        var v = j.equipment[k];
+        if (v && typeof v === 'object') { if (!v.tag) v.tag = k; applyStruct(v, jts); }
+        else if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') {
+          var c = liveEquipFind(k); if (!c) { markUnmapped(k); return; }
+          var sv = String(v).toUpperCase();
+          if (/FAULT|TRIP/.test(sv)) setVal(c.tag, 'fault', 1, jts, 'equipment.' + k);
+          else setVal(c.tag, 'run', v, jts, 'equipment.' + k);
+        }
+      });
+    }
+    if (j.values) scanMap(j.values, jts, 'values.');
+    if (Array.isArray(j.history)) j.history.forEach(function (h) { if (h && h.values) scanMap(h.values, h.ts || h.timestamp || jts, 'history.'); });
+    if (Array.isArray(j.rows)) j.rows.forEach(function (r) {
+      if (!r || typeof r !== 'object') return;
+      if (r.values && typeof r.values === 'object') scanMap(r.values, r.ts || r.timestamp || jts, 'rows.');
+      else if (r.tag != null) applyKey(r.tag, r.value != null ? r.value : r.val, r.ts || r.timestamp || jts, 'rows.' + r.tag);
+      else if (r.key != null) applyKey(r.key, r.value != null ? r.value : r.val, r.ts || jts, 'rows.' + r.key);
+    });
+    if (Array.isArray(j.readings)) j.readings.forEach(function (r) { if (r && r.tag != null) applyKey(r.tag, r.value != null ? r.value : r.val, r.ts || jts, 'readings.' + r.tag); });
+    if (j.sensors) {
+      if (Array.isArray(j.sensors)) j.sensors.forEach(function (s) { if (s && s.tag != null) applyKey(s.tag, s.value != null ? s.value : s.val, s.ts || jts, 'sensors.' + s.tag); });
+      else scanMap(j.sensors, jts, 'sensors.');
+    }
+  } catch (eE) {}
+  return handled;
+}
+
+/* ---------------- 운영 이력 (신규 전용 localStorage 키 iwap.v4.equip_hist) ---------------- */
+function eqxPad2(n) { n = Number(n); return (n < 10 ? '0' : '') + n; }
+function eqxHourKey(d) { return d.getFullYear() + '-' + eqxPad2(d.getMonth() + 1) + '-' + eqxPad2(d.getDate()) + ' ' + eqxPad2(d.getHours()); }
+function eqxDayKey(d) { return d.getFullYear() + '-' + eqxPad2(d.getMonth() + 1) + '-' + eqxPad2(d.getDate()); }
+function eqxHist() {
+  if (EQX.loaded && EQX.hist) return EQX.hist;
+  EQX.loaded = true;
+  var h = null;
+  try { h = JSON.parse(localStorage.getItem(EQX.histKey) || 'null'); } catch (e) { h = null; }
+  if (!h || typeof h !== 'object' || h.v !== 1) h = {v: 1, since: nowStr()};
+  if (!h.run || typeof h.run !== 'object') h.run = {};
+  if (!h.hours || typeof h.hours !== 'object') h.hours = {};
+  if (!h.days || typeof h.days !== 'object') h.days = {};
+  if (!Array.isArray(h.events)) h.events = [];
+  if (!Array.isArray(h.alerts)) h.alerts = [];
+  if (!h.tl || typeof h.tl !== 'object') h.tl = {};
+  if (!h.amp || typeof h.amp !== 'object') h.amp = {};
+  if (!h.since) h.since = nowStr();
+  EQX.hist = h;
+  return h;
+}
+function eqxHistSave() { try { localStorage.setItem(EQX.histKey, JSON.stringify(EQX.hist)); } catch (e) {} }
+
+/* ---------------- 통신 상태 ---------------- */
+function eqxLinkLost() {
+  if (!COLLECT.on) return false;
+  if (COLLECT.status !== 'ok') return true;
+  var now = Date.now();
+  if (!COLLECT.lastOkMs || now - COLLECT.lastOkMs > EQX.staleMs) return true;
+  if (COLLECT.stale) return true;
+  if (COLLECT.ageSec != null && COLLECT.ageSec * 1000 > EQX.staleMs) return true;
+  return false;
+}
+function eqxSensorVal(tag) {
+  if (COLLECT.values && COLLECT.values[tag] != null) return Number(COLLECT.values[tag]);
+  return null;
+}
+
+/* ---------------- 상태 판정 (실수신값 기반 · 미수신이면 추정 금지) ---------------- */
+function eqxEvalRun(c, r, nowMs) {
+  if (!r) return {run: null, basis: ''};
+  if (r.run) return {run: r.run.v, basis: 'DI RUN 접점 ' + (r.run.key || ''), di: true};
+  var amp = r.amp ? r.amp.v : null, hz = r.hz ? r.hz.v : null, pw = r.power ? r.power.v : null;
+  if (amp != null || hz != null || pw != null) {
+    var onInf = (amp != null && amp > EQX.ampOnMin) || (hz != null && hz > EQX.hzOnMin) || (pw != null && pw > EQX.powerOnMin);
+    return {run: onInf, est: true, basis: '전류/주파수/전력 추론(접점 없음)' + (amp != null ? ' · ' + fmt(amp, 2) + 'A' : '') + (hz != null ? ' · ' + fmt(hz, 1) + 'Hz' : '') + (pw != null ? ' · ' + fmt(pw, 2) + 'kW' : '')};
+  }
+  if (c.group === 'blower') {
+    var pv = eqxSensorVal(c.tag + '_POWER'), rv = eqxSensorVal(c.tag + '_REF'), fv = eqxSensorVal(c.tag + '_FLOW');
+    if (pv != null || rv != null || fv != null) return {run: _blIsOn(pv, rv, fv), est: true, basis: '블로워 전력/지령/유량 폴백(_blIsOn)'};
+  }
+  if (r.counterInc && (nowMs - r.counterInc.ms) < EQX.staleMs) return {run: true, est: true, basis: '가동시간 누적 카운터 증가(' + (r.counterInc.key || 'RUN_HR/MI') + ')'};
+  return {run: null, basis: ''};
+}
+function eqxLabelOf(st) {
+  if (st.cls === 'run') return '가동';
+  if (st.cls === 'stop') return '정지';
+  if (st.cls === 'fault') return st.trip ? 'TRIP 고장' : 'FAULT 고장';
+  if (st.st === 'always_off_warn') return '상시ON 정지';
+  if (st.st === 'nodata') return (st.why && /통신두절/.test(st.why)) ? '통신두절' : (st.why && /지연/.test(st.why) ? '갱신 지연' : '미수신');
+  return '이상';
+}
+
+function liveEquipEvalAll(nowMs) {
+  nowMs = nowMs || Date.now();
+  var cat = liveEquipCatalog();
+  var h = eqxHist();
+  var on = !!COLLECT.on;
+  var ok = on && COLLECT.status === 'ok';
+  var nowD = new Date(nowMs), hk = eqxHourKey(nowD), dk = eqxDayKey(nowD), nowS = nowStr();
+  var linkLost = eqxLinkLost();
+  var prevMap = EQUIP_LIVE.status || {};
+  var dtSec = (ok && EQX.lastEvalMs) ? Math.min(300, Math.max(0, (nowMs - EQX.lastEvalMs) / 1000)) : 0;
+  var status = {}, activeAlerts = [], issues = [], globalLost = false;
+  if (ok) COLLECT.eq = COLLECT.eq || {};
+
+  cat.forEach(function (c) {
+    var r = (COLLECT.eq && COLLECT.eq[c.tag]) || null;
+    var s = {tag: c.tag, name: c.name, group: c.group, alwaysOn: c.alwaysOn, units: c.units, cls: 'nodata', st: 'nodata', label: '미수신',
+      run: null, cmd: null, mode: null, amp: null, hz: null, power: null, fault: false, trip: false, basis: '', est: false,
+      rxTs: null, lastOkTs: null, ts: null, stale: false, anomalies: [], why: '', _k: ''};
+    if (!on) { s.why = '실시간 연동 대기 — 미수신'; status[c.tag] = s; return; }
+    if (r) { s.rxTs = r.rxTs || null; s.lastOkTs = r.rxTs || null; s.ts = r.ts || null; }
+    var rStale = r ? ((nowMs - (r.rxMs || 0)) > EQX.staleMs) : false;
+    if (linkLost || rStale || !r) {
+      s.stale = rStale || linkLost;
+      s.cls = 'anom'; s.st = 'nodata'; s.label = '미수신';
+      s.why = linkLost ? ('통신두절 — 마지막 정상 수신 ' + (COLLECT.lastOk || '—')) : (rStale ? ('데이터 갱신 지연 — 마지막 정상 수신 ' + (r.rxTs || '—')) : '미수신 — 해당 설비 태그 없음');
+      if (!linkLost) { s.anomalies.push({code: rStale ? 'EQ_STALE' : 'EQ_NODATA', sev: 'anom', text: s.why}); }
+      s._k = s.st + '|' + s.cls + '|' + (linkLost ? 'lost' : '');
+      status[c.tag] = s; return;
+    }
+    var runRes = eqxEvalRun(c, r, nowMs);
+    s.run = runRes.run; s.est = !!runRes.est; s.basis = runRes.basis || '';
+    s.cmd = r.cmd ? r.cmd.v : null;
+    if (r.mode) s.mode = r.mode.v;
+    if (r.amp) s.amp = r.amp.v; if (r.hz) s.hz = r.hz.v; if (r.power) s.power = r.power.v;
+    s.fault = !!(r.fault && r.fault.v === true); s.trip = !!(r.trip && r.trip.v === true);
+    if (s.fault || s.trip) {
+      s.cls = 'fault'; s.st = 'fault'; s.label = s.trip ? 'TRIP 고장' : 'FAULT 고장';
+      s.anomalies.push({code: 'EQ_FAULT', sev: 'fault', text: (s.trip ? 'TRIP' : 'FAULT') + ' 접점 수신 — 고장'});
+    } else if (s.run === true) { s.cls = 'run'; s.st = 'on'; s.label = '가동'; }
+    else if (s.run === false) {
+      if (c.alwaysOn) { s.cls = 'anom'; s.st = 'always_off_warn'; s.label = '상시ON 정지'; s.anomalies.push({code: 'EQ_ALWAYS_OFF', sev: 'anom', text: '상시운전 정지 감지 — 감속기 RUN=OFF'}); }
+      else { s.cls = 'stop'; s.st = 'off'; s.label = '정지'; }
+    } else { s.cls = 'anom'; s.st = 'nodata'; s.label = '미수신'; s.why = '운전 접점·계측 미수신'; s.anomalies.push({code: 'EQ_NODATA', sev: 'anom', text: '운전 상태 태그 미수신'}); }
+    /* --- 이상 운전 감지 (실수신값이 있을 때만) --- */
+    if (s.cmd === true && s.run === false) s.anomalies.push({code: 'EQ_CMD_ON_NO_RUN', sev: 'anom', text: 'ON 명령 후 RUN 미확인 (CMD=ON · RUN=OFF)'});
+    if (s.cmd === false && s.run === true) s.anomalies.push({code: 'EQ_CMD_OFF_STILL_RUN', sev: 'anom', text: 'OFF 명령 후 RUN 지속 (CMD=OFF · RUN=ON)'});
+    var ab = h.amp[c.tag] && h.amp[c.tag].base != null ? h.amp[c.tag].base : null;
+    if (s.run === true && s.amp != null) {
+      if (s.amp <= EQX.ampZeroMax) s.anomalies.push({code: 'EQ_RUN_ZERO_AMP', sev: 'anom', text: 'RUN 중 전류 0A (' + fmt(s.amp, 2) + ' A)'});
+      else if (ab && s.amp < ab * EQX.ampLowRatio) s.anomalies.push({code: 'EQ_RUN_LOW_AMP', sev: 'anom', text: '비정상 저전류 — ' + fmt(s.amp, 2) + ' A (평소 ' + fmt(ab, 2) + ' A의 ' + Math.round(s.amp / ab * 100) + '%)'});
+      else if (ab && s.amp > ab * EQX.ampHighRatio) s.anomalies.push({code: 'EQ_OVER_AMP', sev: 'anom', text: '과전류 의심 — ' + fmt(s.amp, 2) + ' A (평소 ' + fmt(ab, 2) + ' A의 ' + Math.round(s.amp / ab * 100) + '%)'});
+      else if (r.amp && r.amp.prevV != null && ab && Math.abs(s.amp - r.amp.prevV) > ab * EQX.ampJumpRatio) s.anomalies.push({code: 'EQ_AMP_JUMP', sev: 'anom', text: '전류 급변 — ' + fmt(r.amp.prevV, 2) + ' → ' + fmt(s.amp, 2) + ' A'});
+    }
+    if (s.anomalies.length && s.cls !== 'fault') s.cls = 'anom';
+    /* 단위 불일치 의심 (매핑·단위 이상 리스트) */
+    if ((s.amp != null && (s.amp > 500 || s.amp < 0)) || (s.hz != null && (s.hz > 100 || s.hz < 0)) || (s.power != null && (s.power > 2000 || s.power < 0))) {
+      issues.push({tag: c.tag, text: '단위 불일치 의심 — ' + (s.amp != null ? 'A=' + s.amp + ' ' : '') + (s.hz != null ? 'Hz=' + s.hz + ' ' : '') + (s.power != null ? 'kW=' + s.power : '')});
+      s.anomalies.push({code: 'EQ_UNIT_SUSPECT', sev: 'anom', text: '단위 불일치 의심 — 계측값 범위 확인 필요'});
+      if (s.cls !== 'fault') s.cls = 'anom';
+    }
+    s._k = s.st + '|' + s.cls;
+    status[c.tag] = s;
+  });
+
+  /* A/B(예비기) 전환 실패 — 페어 중 고장/명령-운전 불일치 설비가 있고 대체 설비가 가동 중이 아닐 때 */
+  var pairs = liveEquipPairs();
+  Object.keys(pairs).forEach(function (pk) {
+    var tags = pairs[pk], anyRun = false, bad = [];
+    tags.forEach(function (t) { var s = status[t]; if (!s) return; if (s.run === true) anyRun = true; var b = (s.cls === 'fault') || s.anomalies.some(function (a) { return a.code === 'EQ_CMD_ON_NO_RUN' || a.code === 'EQ_FAULT'; }); if (b) bad.push(t); });
+    if (!anyRun && bad.length) {
+      tags.forEach(function (t) {
+        var s = status[t]; if (!s) return;
+        s.anomalies.push({code: 'EQ_STANDBY_FAIL', sev: 'anom', text: 'A/B 예비기 전환 실패 — ' + bad.join('·') + ' 이상, 대체 설비 미가동'});
+        if (s.cls !== 'fault') s.cls = 'anom';
+      });
+    }
+  });
+  cat.forEach(function (c) { var s = status[c.tag]; if (s) { s.label = eqxLabelOf(s); s._k = s.st + '|' + s.cls; } });
+
+  /* 전역 통신두절 알림 1건 */
+  if (on && linkLost) { globalLost = true; activeAlerts.push({key: 'ALL|EQ_COMM_LOST', tag: '-', code: 'EQ_COMM_LOST', sev: 'anom', text: (COLLECT.status !== 'ok' ? '수집기 통신두절 — ' + (COLLECT.msg || '응답 없음') : '데이터 갱신 지연·통신두절 — 마지막 정상 수신 ' + (COLLECT.lastOk || '—'))}); }
+  /* 미수신(EQ_NODATA)은 설비 배지로만 표기하고 이상 알림 목록은 실제 이상·통신두절·갱신 지연만 남긴다 */
+  if (on) cat.forEach(function (c) { var s = status[c.tag]; (s.anomalies || []).forEach(function (a) { if (a.code === 'EQ_NODATA') return; activeAlerts.push({key: c.tag + '|' + a.code, tag: c.tag, code: a.code, sev: a.sev, text: a.text}); }); });
+
+  /* --- 이력 갱신 (실수신 상태에서만) --- */
+  if (ok) {
+    var activeKey = {}; activeAlerts.forEach(function (a) { activeKey[a.key] = true; });
+    cat.forEach(function (c) {
+      var s = status[c.tag], p = prevMap[c.tag];
+      if (dtSec > 0 && s.run === true && !s.stale) {
+        var rr = h.run[c.tag] || (h.run[c.tag] = {sec: 0});
+        rr.sec = (rr.sec || 0) + dtSec;
+        (h.hours[hk] = h.hours[hk] || {}); h.hours[hk][c.tag] = (h.hours[hk][c.tag] || 0) + dtSec;
+        (h.days[dk] = h.days[dk] || {}); h.days[dk][c.tag] = (h.days[dk][c.tag] || 0) + dtSec;
+      }
+      /* 전류 평소 운전값 베이스라인(EWMA) — 정상 가동 + 전류 이상 없을 때만 갱신 */
+      if (s.run === true && s.amp != null && s.amp > EQX.ampZeroMax && !s.anomalies.some(function (a) { return /AMP/.test(a.code); })) {
+        var ah = h.amp[c.tag] || (h.amp[c.tag] = {base: null, n: 0});
+        ah.base = (ah.base == null) ? s.amp : (ah.base + (s.amp - ah.base) * 0.2); ah.n = (ah.n || 0) + 1;
+      }
+      if (p && p._k !== s._k && !s.stale) {
+        var ev = {ts: nowS, tag: c.tag, from: p.label || p.st, to: s.label, why: s.basis || s.why || ''};
+        h.events.push(ev); if (h.events.length > EQX.maxEvents) h.events = h.events.slice(-EQX.maxEvents);
+        var tl = h.tl[c.tag] || (h.tl[c.tag] = []);
+        tl.push(ev); if (tl.length > EQX.maxTl) h.tl[c.tag] = tl.slice(-EQX.maxTl);
+      }
+      (s.anomalies || []).forEach(function (a) {
+        if (activeKey[c.tag + '|' + a.code] && !h.alerts.some(function (al) { return al.tag === c.tag && al.code === a.code && al.resolvedTs == null; })) {
+          var id = h.alerts.reduce(function (m, al) { return Math.max(m, al.id || 0); }, 0) + 1;
+          h.alerts.push({id: id, ts: nowS, tag: c.tag, code: a.code, sev: a.sev, text: a.text, resolvedTs: null});
+        }
+      });
+    });
+    /* 복구 확인 — 이전 미해결 알림 중 현재 비활성 → resolvedTs 기록 + 복구 이벤트 */
+    var recovered = 0;
+    h.alerts.forEach(function (al) {
+      if (!linkLost && al.resolvedTs == null && (al.ts !== nowS) && !activeKey[al.tag + '|' + al.code]) {
+        al.resolvedTs = nowS; recovered++;
+        var ev2 = {ts: nowS, tag: al.tag, from: al.code, to: '복구', why: '이상 해소 확인'};
+        h.events.push(ev2); var tl2 = h.tl[al.tag] || (h.tl[al.tag] = []); tl2.push(ev2); if (tl2.length > EQX.maxTl) h.tl[al.tag] = tl2.slice(-EQX.maxTl);
+      }
+    });
+    if (h.alerts.length > EQX.maxAlerts) h.alerts = h.alerts.slice(-EQX.maxAlerts);
+    /* 오래된 시간별/일별 버킷 정리 (무한 증가 방지) */
+    var hkKeep = {}; for (var hi = 0; hi < 26; hi++) hkKeep[eqxHourKey(new Date(nowMs - hi * 3600000))] = 1;
+    Object.keys(h.hours).forEach(function (k) { if (!hkKeep[k]) delete h.hours[k]; });
+    var dkKeep = {}; for (var di = 0; di < 14; di++) dkKeep[eqxDayKey(new Date(nowMs - di * 86400000))] = 1;
+    Object.keys(h.days).forEach(function (k) { if (!dkKeep[k]) delete h.days[k]; });
+    eqxHistSave();
+    EQX.lastEvalMs = nowMs;
+  }
+
+  /* 미매핑 태그·이슈 */
+  var unmapped = [];
+  Object.keys(COLLECT.eqUnmapped || {}).forEach(function (k) { unmapped.push({key: k, rx: COLLECT.eqUnmapped[k].rx}); });
+  EQUIP_LIVE.status = status;
+  EQUIP_LIVE.alerts = activeAlerts;
+  EQUIP_LIVE.list = cat.map(function (c) { return status[c.tag]; });
+  EQUIP_LIVE.unmapped = unmapped;
+  EQUIP_LIVE.issues = issues;
+  EQUIP_LIVE.lastEvalTs = nowS;
+  EQUIP_LIVE.mode = !on ? 'offline' : (ok && !linkLost ? 'live' : 'lost');
+  if (ok && !linkLost) { EQUIP_LIVE.lastOkTs = COLLECT.lastOkMs ? COLLECT.lastOk : nowS; }
+  EQUIP_LIVE.lastOkMs = COLLECT.lastOkMs || null;
+  return status;
+}
+
+/* ---------------- 3D 색상 연동 (적색 가동 · 회색 정상정지 · 노란색 고정 고장 · 노란색 깜빡임 그 밖의 이상) ---------------- */
+function eqxUnitStates() {
+  var cat = liveEquipCatalog(), agg = {};
+  cat.forEach(function (c) {
+    var s = EQUIP_LIVE.status[c.tag]; if (!s) return;
+    (c.units || []).forEach(function (u) {
+      var a = agg[u] || (agg[u] = {run: 0, stop: 0, fault: 0, anom: 0, nodata: 0});
+      a[s.cls] = (a[s.cls] || 0) + 1;
+    });
+  });
+  var map = {};
+  Object.keys(agg).forEach(function (u) {
+    var a = agg[u];
+    map[u] = a.fault ? 'fault' : (a.anom ? 'anom' : (a.run ? 'run' : (a.stop ? 'stop' : 'nodata')));
+  });
+  return map;
+}
+function eqxSync3D() {
+  if (!(window.TW && TW.setEquipLive)) return;
+  var map = null;
+  if (COLLECT.on) {
+    if (COLLECT.status === 'ok' && !eqxLinkLost()) map = eqxUnitStates();
+    else { map = {}; liveEquipCatalog().forEach(function (c) { (c.units || []).forEach(function (u) { map[u] = 'anom'; }); }); }
+  }
+  try { TW.setEquipLive(map); } catch (e) {}
+}
+
+/* ---------------- UI 공통 HTML 조각 ---------------- */
+function eqxHint(v) { return v == null ? '—' : (v === true ? 'ON' : (v === false ? 'OFF' : esc(v))); }
+function eqxBadge(s) {
+  if (!s) return '<span class="eqx-b nodata"><i class="eqx-dot"></i>미수신</span>';
+  var cls = s.cls, lbl = s.label || '미수신';
+  if (s.cls === 'nodata') cls = 'nodata';
+  return '<span class="eqx-b ' + cls + '" data-cls="' + esc(s.cls) + '"><i class="eqx-dot"></i>' + esc(lbl) + '</span>';
+}
+function eqxLegendHtml() {
+  return '<div class="eqx-legend" data-testid="eqx-legend"><span><i class="lg-run"></i>적색 · 정상 가동</span><span><i class="lg-stop"></i>회색 · 정상 정지</span><span><i class="lg-fault"></i>노란색 고정 · 고장(FAULT)</span><span><i class="lg-anom"></i>노란색 점멸 · 그 밖의 이상</span></div>';
+}
+function eqxCtx() {
+  var cat = liveEquipCatalog(), st = EQUIP_LIVE.status || {};
+  var cnt = {run: 0, stop: 0, fault: 0, anom: 0, nodata: 0, total: cat.length};
+  cat.forEach(function (c) { var s = st[c.tag]; var cl = s ? s.cls : 'nodata'; cnt[cl] = (cnt[cl] || 0) + 1; });
+  return {cat: cat, st: st, cnt: cnt, mode: EQUIP_LIVE.mode || (COLLECT.on ? (COLLECT.status === 'ok' ? 'live' : 'lost') : 'offline')};
+}
+function eqxStats24() {
+  var h = eqxHist(), n = liveEquipCatalog().length || 1, now = new Date(), bars = [], evByHour = {};
+  h.alerts.forEach(function (al) { if (al.ts) { var hk = String(al.ts).slice(0, 13); evByHour[hk] = (evByHour[hk] || 0) + 1; } });
+  for (var i = 23; i >= 0; i--) {
+    var d = new Date(now.getTime() - i * 3600000), hk = eqxHourKey(d), hm = h.hours[hk] || {};
+    var span = (i === 0) ? Math.max(60, now.getMinutes() * 60 + now.getSeconds()) : 3600;
+    var sum = 0; Object.keys(hm).forEach(function (t) { sum += Math.min(span, hm[t] || 0); });
+    bars.push({hk: hk, lbl: hk.slice(11, 13), rate: Math.max(0, Math.min(100, Math.round(sum / (n * span) * 100))), ev: evByHour[hk] || 0});
+  }
+  return {bars: bars, days: h.days, run: h.run, events: h.events, alerts: h.alerts};
+}
+
+function eqxCardHtml(ctxId) {
+  var cx = eqxCtx(), st = cx.st, cat = cx.cat, cnt = cx.cnt;
+  var mode = cx.mode;
+  var modeLbl = mode === 'live' ? '● LIVE 실시간' : (mode === 'offline' ? '○ OFFLINE 대기' : '◌ 통신두절');
+  var modeCls = mode === 'live' ? 'live' : (mode === 'offline' ? 'off' : 'sim');
+  var alerts = EQUIP_LIVE.alerts || [];
+  var nAnom = cnt.anom + cnt.nodata;
+  var h = '<div class="eqx" data-testid="eqx-card" data-eq-mode="' + esc(mode) + '">';
+  var simOn = (typeof LIVE !== 'undefined' && LIVE && LIVE.on);
+  h += '<div class="eqx-h"><span class="eqx-t">⚙ 회전기계 가동 상태</span>' + (simOn ? '<span class="eqx-mode sim" data-testid="eqx-mode-sim" title="개발자 시연(가상) 스트림 — 회전기계 가동 상태는 실제 수신값만 사용하며 시뮬레이션과 섞지 않습니다">SIMULATION</span>' : '') + '<span class="eqx-mode ' + modeCls + '" data-testid="eqx-mode">' + modeLbl + '</span></div>';
+  /* 상단 요약 KPI — 전체 / 가동(적색) / 정지(회색) / 고장(노란색 고정) / 통신두절·이상(노란색 점멸) */
+  h += '<div class="eqx-kpis" data-testid="eqx-kpis">' +
+    '<span class="eqx-k">전체 <b>' + cnt.total + '</b></span>' +
+    '<span class="eqx-k run" data-testid="eqx-k-run">가동 <b>' + cnt.run + '</b></span>' +
+    '<span class="eqx-k stop" data-testid="eqx-k-stop">정지 <b>' + cnt.stop + '</b></span>' +
+    '<span class="eqx-k fault" data-testid="eqx-k-fault">고장 <b>' + cnt.fault + '</b></span>' +
+    '<span class="eqx-k anom" data-testid="eqx-k-anom">통신두절·이상 <b>' + nAnom + '</b></span>' +
+  '</div>';
+  /* 그룹별 현황 */
+  h += '<div class="eqx-groups">';
+  EQX_GROUP_ORDER.forEach(function (g) {
+    var ms = cat.filter(function (c) { return c.group === g; }), gc = {run: 0, stop: 0, fault: 0, bad: 0};
+    ms.forEach(function (c) { var s = st[c.tag]; if (!s) gc.bad++; else if (s.cls === 'run') gc.run++; else if (s.cls === 'stop') gc.stop++; else if (s.cls === 'fault') gc.fault++; else gc.bad++; });
+    var gcls = (gc.fault || gc.bad) ? ' warn' : (gc.run ? ' on' : '');
+    h += '<button type="button" class="eqx-g' + gcls + '" data-act="eqx-grp" data-arg="' + g + '" data-testid="eqx-grp-' + g + '" title="' + esc(EQX_GROUP_NAME[g] + ' ' + ms.length + '대 — 눌러서 해당 그룹 상세 보기') + '">' +
+      '<span class="n">' + esc(EQX_GROUP_NAME[g]) + '<b>' + ms.length + '</b></span>' +
+      '<span class="s">가동 ' + gc.run + ' · 정지 ' + gc.stop + ' · 이상 ' + (gc.fault + gc.bad) + '</span></button>';
+  });
+  h += '</div>';
+  h += eqxLegendHtml();
+  /* 실시간 이상 알림 목록 */
+  if (alerts.length) {
+    var shown = alerts.slice().sort(function (a, b) { return (a.sev === 'fault' ? 0 : 1) - (b.sev === 'fault' ? 0 : 1); }).slice(0, 4);
+    h += '<div class="eqx-alerts" data-testid="eqx-alerts">' + shown.map(function (a) {
+      return '<div class="eqx-a ' + esc(a.sev || 'anom') + '" data-code="' + esc(a.code) + '" data-tag="' + esc(a.tag) + '"><span>⚠</span><span><b>' + esc(a.tag) + '</b> ' + esc(a.text) + '</span></div>';
+    }).join('') + (alerts.length > 4 ? '<div class="eqx-wait">외 ' + (alerts.length - 4) + '건 — 설비별 상세에서 확인</div>' : '') + '</div>';
+  }
+  if (mode === 'offline' && !cnt.run && !cnt.stop && !cnt.fault) {
+    h += '<div class="eqx-wait" data-testid="eqx-wait">실시간 연동 대기 · 미수신 — 수집기 연결 시 37대 가동 상태가 표시됩니다 (추정값 표시 없음).</div>';
+  }
+  if (EQUIP_LIVE.unmapped && EQUIP_LIVE.unmapped.length) {
+    h += '<div class="eqx-wait" data-testid="eqx-unmapped" style="color:#facc15">태그 매핑 실패 ' + EQUIP_LIVE.unmapped.length + '건 — ' + esc(EQUIP_LIVE.unmapped.slice(0, 5).map(function (u) { return u.key; }).join(', ')) + '</div>';
+  }
+  if (EQUIP_LIVE.issues && EQUIP_LIVE.issues.length) {
+    h += '<div class="eqx-wait" data-testid="eqx-issues" style="color:#facc15">단위 불일치 의심 ' + EQUIP_LIVE.issues.length + '건 — ' + esc(EQUIP_LIVE.issues.slice(0, 3).map(function (u) { return u.tag; }).join(', ')) + '</div>';
+  }
+
+  /* 설비별 상세 계측 (접힘) */
+  var rows = cat.filter(function (c) { return !EQX.filt || c.group === EQX.filt; });
+  h += '<details class="eqx-det" data-testid="eqx-detail" id="eqx-det-' + esc(ctxId) + '"><summary>설비별 상세 계측 <small>' + rows.length + '대' + (EQX.filt ? ' · ' + esc(EQX_GROUP_NAME[EQX.filt]) : '') + (EQX.filt ? ' (필터 해제: 그룹 다시 누름)' : '') + '</small></summary>' +
+    '<div class="eqx-tblwrap"><table class="eqx-tbl"><thead><tr><th>태그</th><th>설비명</th><th>상태</th><th>RUN(DI)</th><th>CMD(DO)</th><th>모드</th><th>A</th><th>Hz</th><th>kW</th><th>수신시각</th></tr></thead><tbody>';
+  rows.forEach(function (c) {
+    var s = st[c.tag];
+    h += '<tr class="row" data-act="eqx-open" data-arg="' + esc(c.tag) + '" data-tag="' + esc(c.tag) + '">' +
+      '<td class="tag">' + esc(c.tag) + '</td><td class="nm" title="' + esc(c.name) + '">' + esc(c.name) + '</td>' +
+      '<td>' + eqxBadge(s) + '</td>' +
+      '<td class="num">' + (s && s.run != null ? (s.run ? 'ON' : 'OFF') : '—') + '</td>' +
+      '<td class="num">' + (s && s.cmd != null ? (s.cmd ? 'ON' : 'OFF') : '—') + '</td>' +
+      '<td>' + (s && s.mode ? esc(s.mode) : '미수신') + '</td>' +
+      '<td class="num">' + (s && s.amp != null ? fmt(s.amp, 2) : '—') + '</td>' +
+      '<td class="num">' + (s && s.hz != null ? fmt(s.hz, 1) : '—') + '</td>' +
+      '<td class="num">' + (s && s.power != null ? fmt(s.power, 2) : '—') + '</td>' +
+      '<td class="num" style="font-size:9px">' + (s && s.lastOkTs ? esc(String(s.lastOkTs).slice(11, 19) || s.lastOkTs) : '—') + '</td></tr>';
+  });
+  h += '</tbody></table></div></details>';
+
+  /* 최근 24시간 운전 이력 */
+  var stt = eqxStats24();
+  h += '<details class="eqx-det" data-testid="eqx-hist24"><summary>최근 24시간 운전 이력 <small>시간별 평균 가동률 · 이상 이력</small></summary>' +
+    '<div class="eqx-bars" role="img" aria-label="최근 24시간 시간별 평균 가동률 막대">' + stt.bars.map(function (b) {
+      return '<div class="eqx-bar" title="' + esc(b.hk + '시 · 평균 가동률 ' + b.rate + '%' + (b.ev ? ' · 이상 이력 ' + b.ev + '건' : '')) + '"><i style="height:' + Math.max(2, b.rate) + '%"></i>' + (b.ev ? '<em></em>' : '') + '</div>';
+    }).join('') + '</div>' +
+    '<div class="tiny" style="display:flex;justify-content:space-between;color:var(--tx3);font-size:9px"><span>24시간 전</span><span>적색 막대 = 시간당 평균 가동 설비 비율 · 노란 점 = 이상 이력</span><span>현재</span></div>' +
+    '<div class="eqx-ev" data-testid="eqx-events">' + (stt.events.length ? stt.events.slice(-8).reverse().map(function (e) {
+      return '<div><span class="ts">' + esc(String(e.ts).slice(5, 16)) + '</span><span class="tg">' + esc(e.tag) + '</span><span>' + esc(e.from) + ' → ' + esc(e.to) + (e.why ? ' · ' + esc(e.why) : '') + '</span></div>';
+    }).join('') : '<div>저장된 상태 변경 이력 없음 — 실시간 수신이 시작되면 기록됩니다.</div>') + '</div>' +
+    (stt.alerts.length ? '<div class="eqx-ev" data-testid="eqx-hist-alerts" style="margin-top:3px">' + stt.alerts.slice(-6).reverse().map(function (a) {
+      return '<div><span class="ts">' + esc(String(a.ts).slice(5, 16)) + '</span><span class="tg">' + esc(a.tag) + '</span><span>' + esc(a.text) + (a.resolvedTs ? ' · 복구 ' + esc(String(a.resolvedTs).slice(11, 16)) : ' · 진행 중') + '</span></div>';
+    }).join('') + '</div>' : '') +
+    '</details>';
+  h += '<div class="eqx-3dnote">읽기 전용 관제 — PLC 제어 명령(ON/OFF) 없음 · Advisory Only</div>';
+  h += '</div>';
+  return h;
+}
+
+/* 카드 DOM만 갱신 (3D 재마운트 없음) */
+function eqLivePaint() {
+  try {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-eq-live]'), function (el) {
+      var html = eqxCardHtml(el.getAttribute('data-eq-live') || 'hmi');
+      if (el.innerHTML !== html) el.innerHTML = html;
+    });
+  } catch (e) {}
+  try {
+    if (EQX.modalTag) {
+      var ov = document.getElementById('overlay'), sh = document.getElementById('sheet');
+      if (ov && ov.classList.contains('on') && sh && sh.querySelector('.eqx-modal')) sh.innerHTML = eqxModalHtml(EQX.modalTag);
+    }
+  } catch (e2) {}
+}
+
+function eqxModalHtml(tag) {
+  var c = liveEquipByTag(tag), s = (EQUIP_LIVE.status || {})[tag] || null, h = eqxHist();
+  if (!c) return '<div class="eqx eqx-modal">설비 ' + esc(tag) + ' 정보 없음</div>';
+  var mode = EQUIP_LIVE.mode || 'offline';
+  var rr = h.run[tag] ? h.run[tag].sec || 0 : 0;
+  var dk = eqxDayKey(new Date()), todaySec = (h.days[dk] && h.days[dk][tag]) || 0;
+  var elapsed = Math.max(60, (Date.now() - new Date(new Date().setHours(0, 0, 0, 0)).getTime()) / 1000);
+  var tl = (h.tl[tag] || []).slice().reverse().slice(0, 15);
+  var ans = (h.alerts || []).filter(function (a) { return a.tag === tag; }).slice(-8).reverse();
+  var hh = '<div class="eqx eqx-modal" data-testid="eqx-modal" data-tag="' + esc(tag) + '">' +
+    '<h3 style="margin:2px 0 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">⚙ ' + esc(c.tag) + ' · ' + esc(c.name) + ' ' + eqxBadge(s) + '</h3>' +
+    '<div class="tiny" style="margin-bottom:6px;color:var(--tx3)">' + esc(c.cat + ' · ' + EQX_GROUP_NAME[c.group] + (c.alwaysOn ? ' · 상시운전' : '') + ' · ' + (c.loc || c.unitLabel || '')) + (c.spec ? ' · ' + esc(c.spec) : '') + '</div>' +
+    '<div class="tiny" style="margin-bottom:6px">데이터 모드 <b>' + (mode === 'live' ? 'LIVE — 실수신' : (mode === 'offline' ? 'OFFLINE — 미수신(추정값 없음)' : '통신두절')) + '</b> · CIMON 태그 규칙 <span class="mono">' + esc(c.cimon || '') + '</span></div>' +
+    '<div class="eqx-msec">실시간 계측 (DI · DO 분리)</div>' +
+    '<div class="eqx-mrow"><span>DI RUN (실제 운전 상태)</span><b>' + (s && s.run != null ? (s.run ? 'ON (1)' : 'OFF (0)') + (s.est ? ' · 추정' : '') : '미수신') + '</b></div>' +
+    '<div class="eqx-mrow"><span>DO CMD (운전 명령)</span><b>' + (s && s.cmd != null ? (s.cmd ? 'ON' : 'OFF') : '미수신') + '</b></div>' +
+    '<div class="eqx-mrow"><span>운전 모드 (AUTO/MAN)</span><b>' + (s && s.mode ? esc(s.mode) : '미수신') + '</b></div>' +
+    '<div class="eqx-mrow"><span>전류 (A)</span><b>' + (s && s.amp != null ? fmt(s.amp, 2) + ' A' : '미수신') + '</b></div>' +
+    '<div class="eqx-mrow"><span>주파수 (Hz)</span><b>' + (s && s.hz != null ? fmt(s.hz, 1) + ' Hz' : '미수신') + '</b></div>' +
+    '<div class="eqx-mrow"><span>소비전력 (kW)</span><b>' + (s && s.power != null ? fmt(s.power, 2) + ' kW' : '미수신') + '</b></div>' +
+    '<div class="eqx-mrow"><span>데이터 수신 시각</span><b>' + (s && s.ts ? esc(s.ts) : '—') + '</b></div>' +
+    '<div class="eqx-mrow"><span>마지막 정상 수신 시각</span><b>' + (s && s.lastOkTs ? esc(s.lastOkTs) : '—') + '</b></div>' +
+    '<div class="eqx-mrow"><span>판정 근거</span><b style="font-family:inherit;font-weight:600;max-width:62%;text-align:right">' + (s && (s.basis || s.why) ? esc(s.basis || s.why) : '—') + '</b></div>';
+  hh += '<div class="eqx-msec">이상 사유 (' + ((s && s.anomalies) ? s.anomalies.length : 0) + ')</div>';
+  if (s && s.anomalies && s.anomalies.length) hh += s.anomalies.map(function (a) { return '<div class="eqx-a ' + esc(a.sev) + '" data-code="' + esc(a.code) + '"><span>⚠</span><span>' + esc(a.text) + ' <span class="mono" style="font-size:9px;color:var(--tx3)">' + esc(a.code) + '</span></span></div>'; }).join('');
+  else hh += '<div class="tiny">현재 활성 이상 없음' + (s && s.stale ? ' (통신 상태 확인 필요)' : '') + '</div>';
+  hh += '<div class="eqx-msec">누적 가동시간 · 가동률</div>' +
+    '<div class="eqx-mrow"><span>누적 가동시간</span><b>' + Math.floor(rr / 3600) + ' h ' + Math.floor((rr % 3600) / 60) + ' m</b></div>' +
+    '<div class="eqx-mrow"><span>오늘 가동률</span><b>' + fmt(Math.min(100, todaySec / elapsed * 100), 1) + ' %</b></div>';
+  hh += '<div class="eqx-msec">최근 상태 변경 타임라인 (' + tl.length + '건)</div>';
+  hh += '<div class="eqx-tl">' + (tl.length ? tl.map(function (e) { return '<div><span class="mono">' + esc(e.ts) + '</span> · ' + esc(e.from) + ' → <b>' + esc(e.to) + '</b>' + (e.why ? ' · ' + esc(e.why) : '') + '</div>'; }).join('') : '이력 없음') + '</div>';
+  if (ans.length) { hh += '<div class="eqx-msec">고장·이상 발생/복구 이력</div><div class="eqx-tl">' + ans.map(function (a) { return '<div><span class="mono">' + esc(a.ts) + '</span> · ' + esc(a.text) + (a.resolvedTs ? ' · <b>복구 ' + esc(a.resolvedTs) + '</b>' : ' · 진행 중') + '</div>'; }).join('') + '</div>'; }
+  hh += '<div class="row wrap" style="justify-content:flex-end;gap:6px;margin-top:8px">' +
+    (c.units && c.units.length ? '<button class="btn sm" data-act="eqx-3d" data-arg="' + esc(c.units[0]) + '">3D에서 보기 (' + esc(c.units[0]) + ')</button>' : '') +
+    '<button class="btn sm ghost" data-act="modal-close">닫기</button></div>' +
+    '<div class="tiny" style="margin-top:5px">읽기 전용 관제 — PLC 제어 명령(쓰기/ON·OFF 버튼) 없음 · Advisory Only</div></div>';
+  return hh;
+}
+ACTIONS['eqx-open'] = function (tag) { EQX.modalTag = String(tag || ''); openModal(eqxModalHtml(EQX.modalTag)); };
+ACTIONS['eqx-grp'] = function (g) {
+  EQX.filt = (EQX.filt === g) ? null : g;
+  eqLivePaint();
+  try {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-eq-live] .eqx-det'), function (d) { d.open = true; });
+    var f = document.querySelector('[data-eq-live] .eqx-det'); if (f && f.scrollIntoView) f.scrollIntoView({block: 'nearest'});
+  } catch (e) {}
+};
+ACTIONS['eqx-3d'] = function (unitId) {
+  closeModal();
+  try {
+    if (S.present) exitPresent();
+    S.tab = 'dash'; S.hmiMode = 'twin'; S.hmiZone = 'all'; S.hmiView = null;
+    render();
+    setTimeout(function () { try { if (window.TW && TW.select) TW.select(unitId); } catch (e) {} }, 900);
+    setTimeout(function () { try { if (window.TW && TW.select) TW.select(unitId); var sb = document.querySelector('[data-testid="hmi-center"]'); if (sb && sb.scrollIntoView) sb.scrollIntoView({block: 'center'}); } catch (e2) {} }, 1700);
+  } catch (e) {}
+};
+
+/* 3D 설비 상세 팝업(tw-hud)에 실시간 가동 상태를 주입하는 훅 — vendor/iwap_twin3d.js hudHtml()이 호출 */
+window.IWAP_EQUIP_LIVE_HUD = function (unitId) {
+  var tags = (typeof EQUIP_MASTER !== 'undefined' ? EQUIP_MASTER : []).filter(function (d) { return (d.units || []).indexOf(unitId) >= 0; }).map(function (d) { return d.tag; });
+  if (!tags.length) return '';
+  var mode = EQUIP_LIVE.mode || 'offline';
+  var hh = '<div class="tw-hud-sec">⚙ 회전기계 실시간 가동 상태 <span class="tw-sec-src">' + (mode === 'live' ? 'LIVE 수신' : (mode === 'offline' ? 'OFFLINE 미수신' : '통신두절')) + '</span></div>';
+  hh += '<div class="eqx" data-testid="eqx-hud" style="margin-bottom:6px">' + eqxLegendHtml();
+  tags.forEach(function (t) {
+    var c = liveEquipByTag(t), s = (EQUIP_LIVE.status || {})[t] || null;
+    hh += '<div data-eq-hud="' + esc(t) + '" style="border:1px solid var(--line);border-radius:8px;padding:4px 6px;margin-bottom:4px">' +
+      '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap"><b class="mono" style="font-size:11px">' + esc(t) + '</b><span style="font-size:11px">' + esc(c ? c.name : '') + '</span>' + eqxBadge(s) +
+      '<button class="btn sm" data-act="eqx-open" data-arg="' + esc(t) + '" style="margin-left:auto">상세 팝업</button></div>' +
+      '<div style="font-size:10.5px;color:var(--tx3);line-height:1.6">DI RUN <b>' + (s && s.run != null ? (s.run ? 'ON' : 'OFF') : '—') + '</b> · DO CMD <b>' + (s && s.cmd != null ? (s.cmd ? 'ON' : 'OFF') : '—') + '</b> · 모드 <b>' + (s && s.mode ? esc(s.mode) : '미수신') + '</b> · <b>' + (s && s.amp != null ? fmt(s.amp, 2) : '—') + '</b>A · <b>' + (s && s.hz != null ? fmt(s.hz, 1) : '—') + '</b>Hz · <b>' + (s && s.power != null ? fmt(s.power, 2) : '—') + '</b>kW<br>' +
+      '수신 <span class="mono">' + (s && s.ts ? esc(s.ts) : '—') + '</span> · 마지막 정상 <span class="mono">' + (s && s.lastOkTs ? esc(s.lastOkTs) : '—') + '</span>' +
+      ((s && s.anomalies && s.anomalies.length) ? '<br><span style="color:#facc15">⚠ ' + esc(s.anomalies.map(function (a) { return a.text; }).join(' / ')) + '</span>' : '') + '</div></div>';
+  });
+  hh += '</div>';
+  return hh;
+};
+
+/* 3D·현황창·대시보드 렌더 후 반영 */
+function eqxApply() {
+  try { liveEquipEvalAll(); } catch (e1) {}
+  try { eqLivePaint(); } catch (e2) {}
+  try { eqxSync3D(); } catch (e3) {}
+}
+
 
 /* ------------------------------------------------------------------ LIVE engine */
 var LIVE = {on: false, tid: null, period: 1500, noise: 1.0, gain: 1.0, scen: 'normal', tickN: 0, base: {}, drift: {}, vals: {}, status: {}, prev: {}, hist: {}, tag: 'AT-1402', lastT: null};
@@ -9911,6 +10712,7 @@ function commsModalHtml() {
       '<div><div class="k">갱신 주기</div><div class="v">' + c.period + '초' + (c.stale ? ' · <b class="warn">수집기 파일 오래됨(stale)</b>' : '') + '</div></div>' +
       '<div style="grid-column:1/-1"><div class="k">수집기 주소</div><div class="v mono" style="font-size:11px">' + esc(c.url) + '</div></div>' +
     '</div>' +
+    '<div class="notice info mb" data-testid="eqx-tag-guide"><span>⚙ <b>회전기계 실시간 태그 규칙</b> — DI <b>RUN</b>(실제 운전 상태) / DO <b>CMD</b>(운전 명령) 분리, FAULT·TRIP, MODE·AUTO·MAN, AMP·CURRENT, HZ·FREQ, POWER·KW, RUN_HR·RUN_MI. 예: <span class="mono">DI.BL1601A_RUN</span>, <span class="mono">DO.PU1701A_CMD</span>, <span class="mono">DI.AG1102_RUN</span>, <span class="mono">DI.RD1101_RUN</span>, <span class="mono">AI.PU1701A_AMP</span>, <span class="mono">DI.PU1701A_FAULT</span> · <span class="mono">equipment:[{tag,run,cmd,mode,amp,hz,kw,fault}]</span> 배열도 인식합니다. (누적 가동시간 <span class="mono">AI.BL1601A_RUN_HR</span>·<span class="mono">RUN_MI</span> 형식의 CIMON 실태그도 매핑)</span></div>' +
     (c.st === 'fail' && c.msg ? '<div class="notice warn mb"><span>⚠ ' + esc(c.msg) + '</span></div>' : '') +
     (!c.on ? '<div class="notice info mb"><span>▷ 현재 <b>대기</b> 상태입니다 — 수집기와 CimonD 스크립트를 켠 뒤 [수집기 연결]을 누르면 60초마다 최신 값을 받아 대시보드·EWMA·TOC 예측에 반영합니다.</span></div>' : '') +
     '<div class="row wrap" style="justify-content:flex-end;gap:6px;margin-top:6px">' +
@@ -17093,6 +17895,7 @@ function boot() {
       if (_k && _k !== S.tab) { exitPresent(); S.tab = _k; S.navOpen = false; S.gatherStatus = null; render(); }
     });
   } catch (e3) {}
+  try { liveEquipEvalAll(); } catch (eEL) {}
   // 초기 로드 시에는 저장하지 않음(저장된 시작값 덮어쓰기 방지)
   try { applyTheme(); } catch (eT) {}
   try { IWH.hold = false; } catch (eH) {}

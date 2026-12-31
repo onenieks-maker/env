@@ -71,8 +71,8 @@ body.locked{overflow:hidden}
 .btn:active{transform:scale(.98)}
 .btn.sm{min-height:34px;padding:0 11px;font-size:12.5px;border-radius:9px}
 .btn.xs{min-height:30px;padding:0 9px;font-size:11.5px;border-radius:8px}
-.btn.pri{background:linear-gradient(180deg,#ffe066,#ffd23f);color:#1b1500;border-color:var(--yellow);font-weight:850}
-.btn.pri:hover{background:linear-gradient(180deg,#ffe98a,#ffd94f)}
+.btn.pri{background-color:#ffd23f;background-image:linear-gradient(180deg,#ffe066,#ffd23f);color:#1b1500;border-color:var(--yellow);font-weight:850}
+.btn.pri:hover{background-color:#ffd94f;background-image:linear-gradient(180deg,#ffe98a,#ffd94f)}
 .btn.red{background:linear-gradient(180deg,#ff6272,#e53945);border-color:var(--red);color:#fff}
 .btn.gh{background:rgba(255,255,255,.03)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -676,6 +676,18 @@ tbody tr:hover{background:rgba(108,171,255,.05)}
   .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
 }
 </style>
+<style id="env-pc-a11y">
+/* 2027-01-01 · P1 PC 가독성(1280/1440 우선) — 클릭 영역 최소 40px (모바일 규칙은 env-mobile-a11y 유지) */
+@media (min-width: 1024px) {
+  button, a[href], input:not([type=hidden]), select, textarea, summary,
+  [role="button"], [role="tab"] { min-height: 40px !important; }
+  button, a[href], [role="button"], [role="tab"] { min-width: 40px !important; }
+  .iconbtn, .tbtn, .ver-badge, .tb-pill, .btn.sm, .btn.xs, .chip, .z3-tab, .mcal-btn, .cc-grp, .cc-zone, .cc-rail-btn, .cc-ev-chip, footer.foot a[href] {
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  footer.foot a[href] { padding: 0 6px; }
+}
+</style>
 <style id="env-eengine-mobile-links">
 @media (max-width: 768px), (pointer: coarse) { footer.foot a[href] { display: inline-flex; align-items: center; justify-content: center; min-height: 44px !important; min-width: 44px !important; } }
 </style>
@@ -756,8 +768,8 @@ a{color:var(--cyan)}
 .kpi.kpi-btn.on{border-color:var(--cyan);background:linear-gradient(180deg,rgba(53,217,255,.16),rgba(11,26,43,.96));box-shadow:0 0 0 2px rgba(53,217,255,.22)}
 .kpi.kpi-btn::after{color:var(--cyan)}
 .kpi.kpi-btn:hover{border-color:var(--cyan)}
-.btn.pri{background:linear-gradient(180deg,#62e3ff,#35D9FF);border-color:var(--cyan);color:#04202b}
-.btn.pri:hover{background:linear-gradient(180deg,#84eaff,#4fdcff)}
+.btn.pri{background-color:#35D9FF;background-image:linear-gradient(180deg,#62e3ff,#35D9FF);border-color:var(--cyan);color:#04202b}
+.btn.pri:hover{background-color:#4fdcff;background-image:linear-gradient(180deg,#84eaff,#4fdcff)}
 .wchip.on{color:#04202b;background:var(--cyan);border-color:var(--cyan)}
 .maj.on{border-color:var(--cyan);background:var(--blue-bg)}
 .tt.on{border-color:var(--cyan);background:var(--blue-bg);color:#c9f3ff}
@@ -3174,14 +3186,17 @@ function refreshZoneUI(key){
 }
 
 /* ═══ v2.2 성능 고도화 — 정적 메시 병합(재질 시그니처별) + 외곽선 병합. 드로우콜 절감, 설비 구분·피킹·펄스/흐름/상태링은 유지 ═══ */
-function eeBatchScene(T, scene, meshes, units, pulses, flows){
+function eeBatchScene(T, scene, meshes, units, pulses, flows, opt){
   try{
+    var LOWLOD = !!(opt && opt.low);
     scene.updateMatrixWorld(true);
     var KEEP = new Set();
-    (pulses || []).forEach(function(p){ if(p && p.m) KEEP.add(p.m); });
+    /* P1 2027-01-01 Low LOD — 저품질에서는 펄스(호흡 발광) 애니메이션을 하지 않으므로(Loop 의 T3.q !== 'low' 조건)
+       펄스 메시도 정적 배치(EE_BATCH)에 병합한다. 흐름(flows)·상태 링(MeshBasic)은 그대로 유지. */
+    if (!LOWLOD) (pulses || []).forEach(function(p){ if(p && p.m) KEEP.add(p.m); });
     (flows || []).forEach(function(f){ if(f && f.m){ KEEP.add(f.m); if(f.m.userData) f.m.userData._keep = true; } });
     var lineObjs = [];
-    scene.traverse(function(o){ if(o && (o.isLineSegments || o.isLine) && o.type !== 'GridHelper'){ if(o.parent && o.parent.isMesh) lineObjs.push(o); } });
+    scene.traverse(function(o){ if(o && (o.isLineSegments || o.isLine) && o.type !== 'GridHelper'){ if(o.parent && o.parent.isMesh) lineObjs.push(o); else if (LOWLOD && o.userData && o.userData.zone) lineObjs.push(o); } });
     var buckets = new Map(), lineBuckets = new Map(), matCache = {};
     var kept = [], removed = [];
     var tmpN = new T.Matrix3(), v = new T.Vector3(), nv = new T.Vector3();
@@ -3255,7 +3270,18 @@ function eeBatchScene(T, scene, meshes, units, pulses, flows){
       var mm = new T.Mesh(geo, _uniMat(b.key, b.mat)); mm.name = 'EE_BATCH'; mm.userData = { zone: '', faceTag: b.tag };
       scene.add(mm); merged.push(mm);
     });
-    lineBuckets.forEach(function(b){
+    if (LOWLOD) {
+      /* P1 2027-01-01 Low LOD — 외곽선 버킷을 정점 색상 단일 LineSegments 로 통합(드로우콜 절감) */
+      var lpos = [], lcol = [], ccTmp = new T.Color();
+      lineBuckets.forEach(function(b){ if(!b.pos.length) return; ccTmp.setHex(b.col || 0x6fb4ff); for (var li = 0; li < b.pos.length; li += 3) { lpos.push(b.pos[li], b.pos[li + 1], b.pos[li + 2]); lcol.push(ccTmp.r, ccTmp.g, ccTmp.b); } });
+      if (lpos.length) {
+        var lgeo = new T.BufferGeometry();
+        lgeo.setAttribute('position', new T.Float32BufferAttribute(lpos, 3));
+        lgeo.setAttribute('color', new T.Float32BufferAttribute(lcol, 3));
+        var lls = new T.LineSegments(lgeo, new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.4 }));
+        lls.name = 'EE_BATCH_LINE'; scene.add(lls);
+      }
+    } else lineBuckets.forEach(function(b){
       if(!b.pos.length) return;
       var geo = new T.BufferGeometry();
       geo.setAttribute('position', new T.Float32BufferAttribute(b.pos, 3));
@@ -3270,7 +3296,8 @@ function eeBatchScene(T, scene, meshes, units, pulses, flows){
     window.__EE_BATCH = { before: removed.length, after: merged.length, kept: kept.length, buckets: buckets.size, lines: lineBuckets.size, cnt: _cnt };
   } catch(e){ try{ console.warn('eeBatchScene', e && e.message); }catch(e2){} }
 }
-function buildScene(T, scene){
+function buildScene(T, scene, opt){
+  var LOW_LOD = !!(opt && opt.low);   /* P1 2027-01-01: Low 품질 정적 배치 병합(펄스 메시 포함) */
   var meshes = [], pulses = [], flows = [], detailLabels = [], zoneLabels = [];
   var units = [], geoCache = {};
   /* Phase 1: 설비 단위 상태 매핑 레지스트리 — 설비 메시에 userData.unit 부여 + 상태 링 */
@@ -3669,7 +3696,7 @@ function buildScene(T, scene){
     u.ring = ringM; u.ringMat = rm;
   });
 
-  try{ eeBatchScene(T, scene, meshes, units, pulses, flows); }catch(eB){}
+  try{ eeBatchScene(T, scene, meshes, units, pulses, flows, { low: LOW_LOD }); }catch(eB){}
   var __bt = window.__EE_BATCH || null;
   return { meshes: meshes, pulses: pulses, flows: flows, detailLabels: detailLabels, zoneLabels: zoneLabels, units: units, batch: __bt };
 }
@@ -3890,7 +3917,7 @@ ACTS['ee3d-units-toggle'] = function(){
 EE3D.sites['magok-dp2'] = {
   id: 'magok-dp2', name: '마곡 DP2 사업장',
   zones: ZONE_FOCUS, tabs: ZONE_TABS,
-  build: function(T, scene){ return buildScene(T, scene); },
+  build: function(T, scene, opt){ return buildScene(T, scene, opt); },
   focus: function(k, aspect){ return focusScaled(k, aspect); },
   inspector: function(k){ return (__UI.zoneInspectorHtml ? __UI.zoneInspectorHtml(k) : ''); },
   info: function(k){ return zoneInfo(k); }
@@ -3998,7 +4025,10 @@ function init3D(){
     renderer.setPixelRatio(dpr0); renderer.setSize(w, h, false);
     if('outputColorSpace' in renderer && T.SRGBColorSpace) renderer.outputColorSpace = T.SRGBColorSpace;
     var scene = new T.Scene(); var camera = new T.PerspectiveCamera(40, w / h, 0.1, 500);
-    var built = SITE.build(T, scene);
+    var _lowQ0 = false;
+    /* P1 2027-01-01: Low 품질이면 정적 배치 병합(펄스 포함)으로 빌드 — Mini3D 품질 판정을 빌드 전에 먼저 수행 */
+    try { if (window.Mini3D) { Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' }); _lowQ0 = (Mini3D.getQuality() === 'low'); } } catch (eQ0) {}
+    var built = SITE.build(T, scene, { low: _lowQ0 });
     var fk = SITE.focus(zkey(), w / h);
     T3 = { renderer: renderer, scene: scene, camera: camera, canvas: canvas, raf: 0, ac: (typeof AbortController !== 'undefined') ? new AbortController() : null, yaw: fk.yaw, pitch: fk.pitch, dist: fk.dist, tx: fk.tx, ty: fk.ty, tz: fk.tz, goal: null, spin: false, lost: false, meshes: built.meshes, pulses: built.pulses, flows: built.flows, detailLabels: built.detailLabels, zoneLabels: built.zoneLabels, units: built.units || [], dataMap: null, q: (window.Mini3D ? Mini3D.getQuality() : 'high'), tour: 0, tourNext: 0, tourIdx: -1, m3d: null, ro: null, dragging: false, dxy: null, moved: 0, pr: dpr0, lowRes: false, acc: 0, frames: 0, lastTs: 0 };
     /* Phase 1 — 설비 단위 상태 매핑 실제 연동(상태 링 색상) */
@@ -6998,7 +7028,10 @@ ACTS['lab-new-day'] = ACTS['lab-new'];
     var BOOST = 11;
     function fixEl(e) {
       if (!e || e.nodeType !== 1) return;
-      if (e.children && e.children.length) return;
+      /* P1 2027-01-01: 자식 요소가 있어도 '직접 텍스트 노드'를 가진 배지·칩·라벨(예: eqx-b·hmi-view .k)도 11px 로 보정 */
+      var _hasTxt = false;
+      if (e.childNodes) { for (var _ci = 0; _ci < e.childNodes.length; _ci++) { var _cn = e.childNodes[_ci]; if (_cn.nodeType === 3 && _cn.textContent && _cn.textContent.trim().length > 1) { _hasTxt = true; break; } } }
+      if (!_hasTxt && e.children && e.children.length) return;
       var tag = e.tagName;
       var ns = e.namespaceURI || '';
       if (ns.indexOf('svg') >= 0 && tag !== 'text' && tag !== 'tspan') return;

@@ -62,7 +62,7 @@ html[data-theme="dark"]{
   /* DEEP FOREST & TEAL — bg #071412 (55%) · panel #0D211E (25%) · forest #13302B (10%) · teal #34D399 (6%) · semantic ok #23C99A / warn #F4B74B / danger #F05260 (4%) */
   --bg:#071412; --bg2:#0a1b17; --panel:#0D211E; --panel2:#102521; --panel3:#13302B;
   --line:rgba(52,211,153,.16); --line2:rgba(52,211,153,.32); --grid:rgba(52,211,153,.07);
-  --tx:#E8F5F0; --tx2:#9CBDB2; --tx3:#6E8E85;
+  --tx:#E8F5F0; --tx2:#9CBDB2; --tx3:#94B8AD;
   --acc:#34D399; --acc2:#34D399; --acc3:#6EE7C2; --acc-soft:rgba(52,211,153,.12); --acc-line:rgba(52,211,153,.42);
   --grad:linear-gradient(180deg,#0D211E 0%,#091A17 100%);
   --grad-soft:linear-gradient(135deg,rgba(52,211,153,.10),rgba(52,211,153,.04));
@@ -225,6 +225,7 @@ html[data-theme="dark"] .badge.mixed{background:rgba(139,92,246,.22);color:#DDD6
 .st.normal{background:var(--ok)} .st.caution{background:var(--cau)} .st.warning{background:var(--warn)} .st.danger{background:var(--dan)} .st.unknown{background:var(--unk)}
 html[data-theme="dark"] .st.normal{color:#052E22} html[data-theme="dark"] .st.caution{color:#3B2500}
 html[data-theme="dark"] .st.warning{color:#3B1500} html[data-theme="dark"] .st.danger{color:#3B0A0A} html[data-theme="dark"] .st.unknown{color:#0F172A}
+html[data-theme="dark"] .cf.e{color:#231703} html[data-theme="dark"] .cf.w{color:#04241B} html[data-theme="dark"] .cf.c{color:#1B0204} html[data-theme="dark"] .alertbar.warning{color:#231703} html[data-theme="dark"] .alertbar.danger{color:#1B0204}
 .st.lg{font-size:13px;padding:4px 12px;border-radius:10px}
 .chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:600;background:var(--panel3);color:var(--tx2);border:1px solid var(--line);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:11px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);font-size:12.5px;font-weight:700;transition:all .15s;white-space:nowrap}
@@ -1869,6 +1870,24 @@ html.iwap-lb-open,html.iwap-lb-open body{overflow:hidden;touch-action:none}
   button[class], a[href][class],
   .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .btn.sm, .btn.xs, .chip, .tb-pill, .ver-badge { min-width: 44px !important; }
   .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
+}
+</style>
+<style id="env-pc-a11y">
+/* 2027-01-01 · P1 PC 가독성(1280/1440 우선) — 클릭 영역 최소 40px · 소형 라벨/아이콘 정렬 (모바일 규칙은 env-mobile-a11y 유지) */
+@media (min-width: 1024px) {
+  button, a[href], input:not([type=hidden]), select, textarea, summary,
+  [role="button"], [role="tab"] { min-height: 40px !important; }
+  button, a[href], [role="button"], [role="tab"] { min-width: 40px !important; }
+  .iconbtn, .audio-btn, .home-pill, .hmi-sbtn, .hmi-zone, .hmi-view, .htab, .btn.sm, .btn.xs, .ver-badge, .tb-pill, .chip,
+  .hmi-logo, .wq-ref, .hmi-extra-line, .hmi-alarm, .eqx-g, .hmi-allmenu button, .tw-lbl {
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .hmi-extra-line { justify-content: space-between; }
+  .hmi-alarm { justify-content: flex-start; }
+  .hmi-allmenu button { justify-content: flex-start; }
+  .tw-lbl { font-size: 11px; }
+  .eqx-b.nodata { font-size: 10.5px !important; }
+  .hmi-view .k, .eqx-g .n, .eqx-g .n b, .eqx-g .s, .eqx-k { font-size: 11px !important; }
 }
 </style>
 <style id="env-iwap-mobile-wrap">
@@ -5874,15 +5893,16 @@ function miniChemBars(chems) {
 /* ---------------------------------------------------------------- v2.1 시각화 · 시연 모드 helpers */
 function phTone(v) {
   if (v == null || isNaN(v)) return null;
-  if (v < 6.5) return {label: '산성', color: '#DC2626'};
-  if (v < 6.9) return {label: '약산성', color: '#EA580C'};
-  if (v <= 8.0) return {label: '중성', color: '#047857'};
-  if (v <= 8.6) return {label: '약알칼리', color: '#0891B2'};
-  return {label: '알칼리', color: '#6366F1'};
+  /* P1 2027-01-01: 배경색 대비 4.5:1 이상 글자색을 함께 지정(흰 글자 대비 3.6~5.6:1) */
+  if (v < 6.5) return {label: '산성', color: '#DC2626', fg: '#FFFFFF'};
+  if (v < 6.9) return {label: '약산성', color: '#EA580C', fg: '#140800'};
+  if (v <= 8.0) return {label: '중성', color: '#047857', fg: '#FFFFFF'};
+  if (v <= 8.6) return {label: '약알칼리', color: '#0891B2', fg: '#02161C'};
+  return {label: '알칼리', color: '#6366F1', fg: '#FFFFFF'};
 }
 function phPillHtml(v) {
   var t = phTone(v); if (!t) return '';
-  return '<span class="ph-pill" style="background:' + t.color + '" title="pH ' + fmt(v, 2) + ' · ' + t.label + '">pH ' + fmt(v, 2) + ' ' + t.label + '</span>';
+  return '<span class="ph-pill" style="background:' + t.color + ';color:' + (t.fg || '#FFFFFF') + '" title="pH ' + fmt(v, 2) + ' · ' + t.label + '">pH ' + fmt(v, 2) + ' ' + t.label + '</span>';
 }
 function tankPhValue(t) {
   var roles = A.roles || {}, ss = A.sensors;
@@ -7163,7 +7183,7 @@ function renderDashLegacyBody() {
   if (S.gatherStatus) h += statusGatherHtml(S.gatherStatus, false);
 
   if (f.length) {
-    h += '<div class="alertbar ' + f[0].level + '"><span>⚠</span><span>' + esc(A.composite.summary || '') + '</span><button class="btn sm" style="margin-left:auto;background:rgba(255,255,255,.2);border-color:transparent;color:#fff" data-act="go" data-arg="diag">진단 상세 →</button></div>';
+    h += '<div class="alertbar ' + f[0].level + '"><span>⚠</span><span>' + esc(A.composite.summary || '') + '</span><button class="btn sm" style="margin-left:auto;background:rgba(255,255,255,.2);border-color:transparent;color:inherit" data-act="go" data-arg="diag">진단 상세 →</button></div>';
   }
 
   h += liveDemoBanner();
@@ -18204,7 +18224,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var BOOST = 11;
     function fixEl(e) {
       if (!e || e.nodeType !== 1) return;
-      if (e.children && e.children.length) return;
+      /* P1 2027-01-01: 자식 요소가 있어도 '직접 텍스트 노드'를 가진 배지·칩·라벨(예: eqx-b·hmi-view .k)도 11px 로 보정 */
+      var _hasTxt = false;
+      if (e.childNodes) { for (var _ci = 0; _ci < e.childNodes.length; _ci++) { var _cn = e.childNodes[_ci]; if (_cn.nodeType === 3 && _cn.textContent && _cn.textContent.trim().length > 1) { _hasTxt = true; break; } } }
+      if (!_hasTxt && e.children && e.children.length) return;
       var tag = e.tagName;
       var ns = e.namespaceURI || '';
       if (ns.indexOf('svg') >= 0 && tag !== 'text' && tag !== 'tspan') return;

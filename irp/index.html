@@ -165,7 +165,7 @@ h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.01em}
   background:var(--panel2);cursor:pointer;position:relative;flex:none;
 }
 .iconbtn:active{transform:scale(.96)}
-.badge-dot{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--vhigh);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)}
+.badge-dot{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--vhigh);color:#1b0204;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
 .role-sel{
   display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);
   border-radius:9px;padding:4px 6px 4px 9px;max-width:44vw;
@@ -1763,6 +1763,15 @@ body.focus3d-on{overflow:hidden}
   .iconbtn, .tbtn, button.nav, .menu-btn, .audio-btn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
 }
 </style>
+<style id="env-pc-a11y">
+/* 2027-01-01 · P1 PC 가독성(1280/1440 우선) — 클릭 영역 최소 40px (모바일 규칙은 env-mobile-a11y 유지) */
+@media (min-width: 1024px) {
+  button, a[href], input:not([type=hidden]), select, textarea, summary,
+  [role="button"], [role="tab"] { min-height: 40px !important; }
+  button, a[href], [role="button"], [role="tab"] { min-width: 40px !important; }
+  .iconbtn, .ver-badge { display: inline-flex; align-items: center; justify-content: center; }
+}
+</style>
 <style id="env-irp-phase-a">
 /* 2026-12-29 Phase A · IRP: 모바일 메타 줄바꿈(잘림 해소) */
 @media (max-width: 760px) {
@@ -1778,7 +1787,7 @@ body.focus3d-on{overflow:hidden}
    ===================================================================== */
 :root{
   --bg:#071412; --bg2:#0a1b18; --panel:#0d211e; --panel2:#112a26; --panel3:#16342f;
-  --line:#1d453e; --line2:#2a5c54; --ink:#e6f4ef; --dim:#93b4ab; --dim2:#6d9188;
+  --line:#1d453e; --line2:#2a5c54; --ink:#e6f4ef; --dim:#93b4ab; --dim2:#7fa79c;
   --blue:#34d399; --blue-d:#1fa97a; --blue-bg:rgba(52,211,153,.14);
   --orange:#f4b74b; --orange-d:#c98f22; --orange-bg:rgba(244,183,75,.14);
   --green:#23c99a; --green-bg:rgba(35,201,154,.15);
@@ -1833,7 +1842,7 @@ html[data-theme="light"] .deck{background:var(--panel);}
 html[data-theme="light"] .hmi-head{background:linear-gradient(135deg,#ffffff,#eef7f3 60%,#e2f1ea);box-shadow:0 10px 26px rgba(10,40,30,.10)}
 .hmi-brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
 .hmi-logo{font-family:var(--cond);font-size:40px;font-weight:800;letter-spacing:.06em;line-height:1;
-  background:linear-gradient(180deg,#8ff5d4,#23c99a 55%,#0f8f68);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background:linear-gradient(180deg,#8ff5d4,#23c99a 55%,#0f8f68);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#8ff5d4;
   filter:drop-shadow(0 0 14px rgba(52,211,153,.35));}
 .hmi-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--hmi-acc);text-transform:uppercase}
 .hmi-head h1{font-size:22px;line-height:1.2;margin-top:2px;color:var(--ink)}
@@ -1946,7 +1955,7 @@ html[data-theme="light"] .hmi-ctl button{background:rgba(255,255,255,.9)}
 .hmi-feed .hmi-item{border-left:3px solid var(--hmi-red)}
 .hmi-note{font-size:10.5px;color:var(--dim2);line-height:1.5;padding:8px 2px 0}
 .hmi-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;border:1px solid var(--line2);background:var(--panel2);white-space:nowrap}
-.hmi-chip.r{color:var(--hmi-red);border-color:rgba(240,82,96,.45);background:rgba(240,82,96,.12)}
+.hmi-chip.r{color:#ff8590;border-color:rgba(240,82,96,.45);background:rgba(240,82,96,.12)}
 .hmi-chip.o{color:var(--hmi-amber);border-color:rgba(244,183,75,.45);background:rgba(244,183,75,.12)}
 .hmi-chip.g{color:var(--hmi-teal);border-color:rgba(35,201,154,.45);background:rgba(35,201,154,.12)}
 .hmi-chip.b{color:var(--hmi-acc);border-color:var(--hmi-line);background:var(--blue-bg)}
@@ -6306,7 +6315,7 @@ function heatHoloBatchMat(){
   });
   HEAT.animMats.push(m); return m;
 }
-function heatBatchStatic(root, zoneId, skipSet, holoMat, track, keepTrack){
+function heatBatchStatic(root, zoneId, skipSet, holoMat, track, keepTrack, lowStore){
   try{
     root.updateMatrixWorld(true);
     const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
@@ -6342,7 +6351,7 @@ function heatBatchStatic(root, zoneId, skipSet, holoMat, track, keepTrack){
       } else {
         const mat = m.material;
         var key, sig = null;
-        if(mat && mat.isMeshBasicMaterial && !(mat.userData && mat.userData.keep)){
+        if(mat && mat.isMeshBasicMaterial && (lowStore || !(mat.userData && mat.userData.keep))){
           sig = mat.color.getHexString() + '|' + (mat.opacity != null ? mat.opacity : 1).toFixed(2) + '|' + (mat.blending || 1) + '|' + (mat.side || 0) + '|' + (mat.depthWrite ? 1 : 0) + '|' + (mat.transparent ? 1 : 0);
           key = 'b|' + sig;
         } else { key = 'm|' + (mat ? mat.uuid : 'x'); }
@@ -6389,6 +6398,15 @@ function heatBatchStatic(root, zoneId, skipSet, holoMat, track, keepTrack){
     }
     buckets.forEach(function(b){
       if(!b.pos.length) return;
+      if(lowStore){
+        /* P1 2027-01-01 Low LOD — 구역을 넘어 시그니처 버킷으로 누적(힙 메모리 절감 + 단일 드로우콜) */
+        var lb = lowStore[b.key] || (lowStore[b.key] = { mat: b.mat, pos: [], nrm: [], zones: [] });
+        for(var li=0; li<b.pos.length; li++) lb.pos.push(b.pos[li]);
+        for(var li2=0; li2<b.nrm.length; li2++) lb.nrm.push(b.nrm[li2]);
+        var ltri = Math.floor(b.pos.length / 9);
+        for(var lt=0; lt<ltri; lt++) lb.zones.push(zoneId || '');
+        return;
+      }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(b.nrm, 3));
@@ -7172,6 +7190,7 @@ const HEAT_ZONE_TOP = { INLET:2.55, AER:2.6, CLAR:2.75, FILT:3.6, DEW:3.1, PUMP:
 
 function heatBuildZones(scene, agg){
   HEAT.meshes=[]; HEAT.zoneObjs={}; HEAT.flows=[]; HEAT.bubbles=[]; HEAT.spinObjs=[]; HEAT.animMats=[]; HEAT.pipes=[]; HEAT.pipeLinks=[];
+  const lowStore = HEAT.lowLod ? {} : null;   /* P1 2027-01-01 Low LOD — 구역 횡단 정적 배치 저장소 */
   const lvF = (S.filter && S.filter.heatLv!=null && S.filter.heatLv!=='') ? String(S.filter.heatLv) : '';
   const zmap = {}; agg.zones.forEach(e=>{ zmap[e.z.id]=e; });
   agg.zones.forEach(e=>{
@@ -7218,8 +7237,8 @@ function heatBuildZones(scene, agg){
     if(!empty){ const cap = NP(new THREE.SphereGeometry(0.09, 8, 6), barMat, bx, by+bh+0.04, bz); }
     /* v2.2 — 구역 정적 메시 병합(홀로그램 1메시 + 기본재질 묶음 + 외곽선 묶음). 회전체(bridge 등)는 별도 유지 */
     const spinSet = new Set();
-    HEAT.spinObjs.forEach(sO=>{ if(sO && sO.obj && sO.obj.parent){ spinSet.add(sO.obj); try{ heatBatchStatic(sO.obj, z.id, null, holoBatch, track, true); }catch(eS){} } });
-    heatBatchStatic(group, z.id, spinSet, holoBatch, track);
+    HEAT.spinObjs.forEach(sO=>{ if(sO && sO.obj && sO.obj.parent){ spinSet.add(sO.obj); try{ heatBatchStatic(sO.obj, z.id, null, holoBatch, track, true, lowStore); }catch(eS){} } });
+    heatBatchStatic(group, z.id, spinSet, holoBatch, track, false, lowStore);
     try{ track.mats = track.mats.filter(mt=>!(mt && mt.userData && mt.userData.holo)); track.baseOps = []; track.baseGlow = []; track.mats.forEach((mt,i)=>{ track.baseOps.push(mt.userData && mt.userData._baseOp != null ? mt.userData._baseOp : 0.86); track.baseGlow.push(0.2); }); }catch(eT){}
     /* 라벨 스프라이트 (CHEM 복합 구역은 640px 와이드 라벨) */
     const isWide = (z.id==='TANKS');
@@ -7248,6 +7267,18 @@ function heatBuildZones(scene, agg){
       sprite:sp, beam:beam, rings:rings, barMat:barMat, lv:e.lv, lvCol:lvHex, idx:e.idx, empty:empty, inLv:(lvF==='' || (!empty && String(e.lv)===lvF)), phase: z.x*0.37 + z.z*0.21, zen:z };
     scene.add(group);
   });
+  /* P1 2027-01-01 Low LOD — 구역 횡단 병합 메시 생성(faceIndex→구역ID zoneTags 로 3D 클릭 피킹 유지) */
+  if (lowStore) {
+    Object.keys(lowStore).forEach(function(lk){
+      const lb = lowStore[lk]; if(!lb.pos.length) return;
+      const lgeo = new THREE.BufferGeometry();
+      lgeo.setAttribute('position', new THREE.Float32BufferAttribute(lb.pos, 3));
+      lgeo.setAttribute('normal', new THREE.Float32BufferAttribute(lb.nrm, 3));
+      const lmm = new THREE.Mesh(lgeo, lb.mat); lmm.name = 'BATCH_MESH';
+      lmm.userData.zoneTags = lb.zones; lmm.userData.lowMerged = true;
+      HEAT.meshes.push(lmm); scene.add(lmm);
+    });
+  }
   /* 공정 흐름 배관 — 폐수 처리 라인 6개 구역(유입수조→반응조→침전조→여과기→탈수기→방류펌프(재이용)) 사이에만 유지.
      비폐수 독립 설비(화학물질보관소·대기·가스·LN2·스크러버·유틸리티)는 구역 간 연결 배관·유체 흐름선을 두지 않는다. */
   const pipeMat = new THREE.MeshBasicMaterial({ color:0x4a90c4, transparent:true, opacity:0.85 });
@@ -7282,7 +7313,7 @@ function heatPickAt(cx, cy){
   const nx=((cx-r.left)/r.width)*2-1, ny=-(((cy-r.top)/r.height)*2-1);
   const ray=new THREE.Raycaster(); ray.setFromCamera({x:nx,y:ny}, HEAT.camera);
   const hits=ray.intersectObjects(HEAT.meshes, false);
-  if(hits && hits.length){ const zid=hits[0].object.userData.zoneId; if(zid) heatSetSel(zid); }
+  if(hits && hits.length){ const ho=hits[0].object; let zid=ho.userData.zoneId; if(!zid && ho.userData.zoneTags && hits[0].faceIndex!=null) zid=ho.userData.zoneTags[hits[0].faceIndex]||''; if(zid) heatSetSel(zid); }
   else if(S.filter && S.filter.heatZone) heatSetSel('');
 }
 function heatBindControls(c){
@@ -7514,6 +7545,8 @@ function heatInit3D(){
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, w0/h0, 0.1, 420);
   HEAT.renderer=renderer; HEAT.scene=scene; HEAT.camera=camera; HEAT.canvas=canvas; HEAT.stage=stage;
+  /* P1 2027-01-01 Low LOD — 씬 빌드 전에 Mini3D 품질을 먼저 판정(Mini3D.init 은 멱등) */
+  try { if (window.Mini3D) { Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' }); HEAT.lowLod = (Mini3D.getQuality() === 'low'); } } catch (eQ0) {}
   HEAT.baseDist = (w0/h0 >= 1.5) ? 58 : 66;
   HEAT.narrow = ((stage.clientWidth||w0) < 480);
   if(!HEAT.target) HEAT.target = new THREE.Vector3(HEAT_HOME.tx, HEAT_HOME.ty, HEAT_HOME.tz);
@@ -20628,7 +20661,10 @@ if(typeof document!=='undefined'){
     var BOOST = 11;
     function fixEl(e) {
       if (!e || e.nodeType !== 1) return;
-      if (e.children && e.children.length) return;
+      /* P1 2027-01-01: 자식 요소가 있어도 '직접 텍스트 노드'를 가진 배지·칩·라벨(예: eqx-b·hmi-view .k)도 11px 로 보정 */
+      var _hasTxt = false;
+      if (e.childNodes) { for (var _ci = 0; _ci < e.childNodes.length; _ci++) { var _cn = e.childNodes[_ci]; if (_cn.nodeType === 3 && _cn.textContent && _cn.textContent.trim().length > 1) { _hasTxt = true; break; } } }
+      if (!_hasTxt && e.children && e.children.length) return;
       var tag = e.tagName;
       var ns = e.namespaceURI || '';
       if (ns.indexOf('svg') >= 0 && tag !== 'text' && tag !== 'tspan') return;

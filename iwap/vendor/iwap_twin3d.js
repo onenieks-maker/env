@@ -2529,6 +2529,11 @@ var TW = (function () {
         try { eo.parent.remove(eo); } catch (e6) {}
       }
     }
+    /* P1 2027-01-01 Low LOD — 수면 파트를 'water' 버킷으로 병합(단일 TW_water 메시) */
+    if (ctx.lowWaterParts && ctx.lowWaterParts.length && ctx.twMats && ctx.twMats.water) {
+      buckets.water = (buckets.water || []).concat(ctx.lowWaterParts);
+      ctx.lowWaterParts = [];
+    }
     ctx.twMerged = ctx.twMerged || [];
     for (k in buckets) {
       var res = t3MergeParts(buckets[k]); if (!res.geo.attributes.position.count) continue;
@@ -2709,6 +2714,23 @@ var TW = (function () {
     var geo;
     if (round) { geo = new T.CircleGeometry(0.5, 40); geo.rotateX(-Math.PI / 2); }
     else { geo = new T.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2); }
+    /* P1 2027-01-01 Low LOD — 수면 17개 메시를 twAttr 'water' 버킷 1개로 병합(드로우콜 절감).
+       수위는 빌드 시점 스냅샷(A.tanks / A.chemicals) 기준으로 고정. High 품질은 기존 그대로. */
+    if (ctx.lowLod) {
+      var _pct = null;
+      try {
+        if (d.tank && typeof A !== 'undefined' && A && A.tanks) { var _t = null; for (var _ti = 0; _ti < A.tanks.length; _ti++) { if (A.tanks[_ti].id === d.tank) { _t = A.tanks[_ti]; break; } } if (_t && _t.pct != null) _pct = _t.pct; }
+        if (d.chem && typeof A !== 'undefined' && A && A.chemicals) { var _c = null; for (var _ci = 0; _ci < A.chemicals.length; _ci++) { if (A.chemicals[_ci].id === d.chem) { _c = A.chemicals[_ci]; break; } } if (_c && _c.level_pct != null) _pct = _c.level_pct; }
+      } catch (eP) {}
+      var _pv = _pct == null ? 52 : clampN(_pct, 0, 100);
+      var _wy = d.h * (isChem ? (0.06 + 0.86 * _pv / 100) : (0.10 + 0.76 * _pv / 100));
+      if (d.kind === 'clarifier') _wy = d.h * (0.10 + 0.72 * _pv / 100);
+      var _sx = round ? (d.r * 0.84 * 2) : (d.w * 0.86), _sz = round ? (d.r * 0.84 * 2) : (d.d * 0.86);
+      var _mtx = new T.Matrix4().makeTranslation(d.x, _wy, d.z).multiply(new T.Matrix4().makeScale(_sx, 1, _sz));
+      ctx.lowWaterParts = ctx.lowWaterParts || [];
+      ctx.lowWaterParts.push({ geo: geo, matrix: _mtx, unitId: unit.id, color: t3Linear(isChem ? ctx.pal.chem : ctx.pal.water), em: [0, 0, 0], emI: 0, op: 0.92 });
+      return null;
+    }
     var tex = ctx.waterTex.clone(); tex.needsUpdate = true;
     tex.repeat.set(round ? 3 : 4, round ? 3 : 4);
     tex.center.set(0.5, 0.5);
@@ -2866,11 +2888,11 @@ var TW = (function () {
       var ringR = Math.max(hw, hd) + 0.6;
       var ring = new T.Mesh(t3RingGeo(), new T.MeshBasicMaterial({ color: 0x23C99A, transparent: true, opacity: 0.85, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }));
       ring.rotation.x = -Math.PI / 2; ring.position.y = 0.07; ring.scale.set(ringR, ringR, 1); ring.visible = false; ring.renderOrder = 1;
-      ring.userData.unitId = id; g.add(ring);
+      ring.userData.unitId = id; if (!ctx.lowLod) g.add(ring);
       /* 가동 펌프·송풍기 발광 링 (INLET / OUTLET / BL-1601) */
       var runRing = new T.Mesh(t3RingGeo(), new T.MeshBasicMaterial({ color: 0x2BB894, transparent: true, opacity: 0, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false }));
       runRing.rotation.x = -Math.PI / 2; runRing.position.y = 0.05; runRing.scale.set(ringR * 1.1, ringR * 1.1, 1); runRing.visible = false; runRing.renderOrder = 1;
-      runRing.userData.unitId = id; g.add(runRing);
+      runRing.userData.unitId = id; if (!ctx.lowLod) g.add(runRing);
       // placeholder geometry until GLB arrives
       var ph = t3Placeholder(ctx, d, round); ph.userData.unitId = id; ph.castShadow = true; ph.receiveShadow = true; g.add(ph);
       var phMats = {};   /* [P0] 임시 몸체는 공유 재질 + 병합 대상 — unit.mats 에 등록하지 않음 */
@@ -2889,7 +2911,7 @@ var TW = (function () {
       ctx.units[id] = unit; ctx.order.push(id);
       if (!ctx.forceLow && (d.kind === 'dehyd' || d.mix || d.kind === 'blower' || d.kind === 'chem')) { try { t3AddDetail(ctx, unit); } catch (ed) {} }
       if (d.tank || d.chem) unit.water = t3AddWater(ctx, unit);
-      t3RequestModel(ctx, unit);
+      if (!(ctx.lowLod && T3_EXT[url])) t3RequestModel(ctx, unit);   /* P1 Low LOD: 외부 고폴리 GLB 생략 → placeholder 병합 유지 */
     }
   }
 
@@ -3019,6 +3041,7 @@ var TW = (function () {
     var T = window.THREE;
     var clone = root.clone(true), mats = {};
     var isExt = !!T3_EXT[unit.url];
+    if (isExt && ctx.lowLod) return;   /* P1 Low LOD: 외부 GLB 생략(placeholder 유지) */
     clone.traverse(function (o) {
       if (o.isMesh) {
         var nm = (o.material && o.material.name) || 'metal';
@@ -4209,8 +4232,11 @@ var TW = (function () {
       if (_lowMob) { renderer.shadowMap.enabled = false; }
       else { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; }
     } catch (e) {}
+    /* P1 2027-01-01 Low LOD — Low 품질이면 정적 장식(링)과 외부 고폴리 GLB 를 생략해 드로우콜·삼각형 예산(60/50K) 안에 맞춘다 */
+    var _lowLod = _lowMob || _softGL;
+    try { if (window.Mini3D) { if (Mini3D.init) Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' }); if (Mini3D.getQuality && Mini3D.getQuality() === 'low') _lowLod = true; } } catch (eLL) {}
     var ctx = {
-      forceLow: _lowMob, lowFx: _lowMob,
+      forceLow: _lowMob, lowFx: _lowMob, lowLod: _lowLod,
       renderer: renderer, pal: pal, view: 'overview', autoFocus: true, camTween: null,
       scene: new T.Scene(), camera: new T.PerspectiveCamera(38, (X.W || 1) / Math.max(1, X.H || 1), 0.1, 600),
       units: {}, order: [], flows: [], iesGroup: null, iesKey: '', iesTid: 0, beams: null, beamTex: null,
@@ -4242,6 +4268,8 @@ var TW = (function () {
       ctx.waterTex = t3WaterTexture();
       ctx.beamTex = t3BeamGradientTex();
       try { ctx.dashTex = t3DashTexture(); ctx.waterTex = t3WaterTexture(); ctx.beamTex = t3BeamGradientTex(); } catch (eT) {}
+      /* P1 2027-01-01 Low LOD — 수면 병합용 twAttr 'water' 재질(수면 텍스처 맵 · 반투명 · 양면) */
+      try { if (ctx.lowLod && ctx.twMats) { var _wm = t3AttrMat(T, { metalness: 0.25, roughness: 0.16, envMapIntensity: 1.1 }, ctx.twPulse); _wm.map = ctx.waterTex; _wm.transparent = true; _wm.depthWrite = false; _wm.side = T.DoubleSide; ctx.twMats.water = _wm; } } catch (eWM) {}
       try { if (!ctx.forceLow) { ctx.shadowTex = t3ShadowTexture(); ctx.contactMat = new T.MeshBasicMaterial({ map: ctx.shadowTex, color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false }); } } catch (es) {}
       t3BuildWorld(ctx);
       t3BuildUnits(ctx);

@@ -27,7 +27,7 @@ window.iwapEnsureXlsx = function () {
 </script>
 <script src="./assets/mini3d-runtime.js"></script>
 <script src="./assets/suviol-control-audio.js"></script>
-<script src="vendor/iwap_twin3d.js"></script>
+<script src="vendor/iwap_twin3d.js?v=20261231c"></script>
 <script src="assets/photos/photos_data.js"></script>
 <script>
 try { var t0 = localStorage.getItem('iwap.v2.theme'); document.documentElement.setAttribute('data-theme', t0 === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
@@ -800,6 +800,11 @@ html[data-theme="dark"] .tw-lbl{background:rgba(9,26,23,.9)}
 /* EWMA 이상 설비 강조 라벨(1단계) — 앰버=접근, 레드=초과 */
 .tw-lbl.ewma-near{border-color:var(--cau-line);box-shadow:inset 0 0 0 1px var(--cau-line)}
 .tw-lbl.ewma-over{border-color:var(--dan-line);box-shadow:inset 0 0 0 1px var(--dan-line)}
+/* EWMA ! 마커 호버·선택 툴팁 — 'EWMA 추세 주의 · 원인 태그명 · 현재값 / z값' 한 줄 (2026-12-31) */
+.tw-ewtip{position:absolute;left:0;top:0;z-index:12;display:none;max-width:min(420px,calc(100% - 16px));padding:5px 9px;border-radius:9px;border:1px solid var(--cau-line);background:rgba(8,20,18,.96);color:#fff;font-size:11px;font-weight:700;line-height:1.35;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.75)}
+.tw-ewtip.on{display:block}
+.tw-ewtip.pin{border-color:var(--dan-line);box-shadow:0 0 0 1px var(--dan-line),0 10px 24px -10px rgba(0,0,0,.75)}
+html[data-theme="light"] .tw-ewtip{background:rgba(15,36,51,.96)}
 /* 센서 위치(계측 포인트) 3D 마커 핀 — '센서 위치' 시점에서만 표시 */
 .tw-pins{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:3}
 .tw-pin{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:3px;padding:1px 5px 1px 4px;border-radius:6px;border:1px solid var(--acc-line);background:rgba(7,22,19,.9);color:var(--tx);font-size:9.5px;font-weight:800;line-height:1.3;white-space:nowrap;pointer-events:auto;cursor:pointer;font-family:var(--mono);box-shadow:0 2px 8px -3px rgba(0,0,0,.5);will-change:transform;min-height:0}
@@ -1605,6 +1610,21 @@ body.present .gather-card{position:fixed;right:12px;top:66px;width:min(470px,cal
 /* 2.5D 폴백·3D 공통 범례 */
 .tw-hint{max-width:calc(100% - 120px);overflow:hidden;text-overflow:ellipsis}
 
+/* 2026-12-31 · 설비이력(EQUIP-LOG) 상단 점프 바 — 37대 회전설비 | 점검 공백·교체주기 | 확장 카드 | 설비현황 표 */
+.eq-jump{position:sticky;top:calc(var(--hdr-h) + 37px);z-index:34;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 0 10px;padding:6px 8px;border:1px solid var(--acc-line);border-radius:12px;background:var(--panel);box-shadow:0 8px 20px -16px rgba(8,60,80,.55)}
+.eq-jump::-webkit-scrollbar{display:none}
+.eq-jump-lbl{flex:0 0 auto;font-family:var(--disp);font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--acc);padding:0 2px}
+.eq-jump-b{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx2);font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer;transition:.15s}
+.eq-jump-b:hover,.eq-jump-b:focus-visible{border-color:var(--acc);color:var(--acc2);background:var(--acc-soft);outline:none}
+.eq-jump-b.on{background:var(--grad);border-color:transparent;color:#fff}
+.eq-jump-hint{flex:0 0 auto;margin-left:auto;font-size:10.5px;color:var(--tx3);white-space:nowrap}
+#eq-master-top,#eq-insight,#eq-extra,#eq-official{scroll-margin-top:calc(var(--hdr-h) + 64px)}
+@media (max-width:1079px){.eq-jump{position:static}.eq-jump-hint{display:none}#eq-master-top,#eq-insight,#eq-extra,#eq-official{scroll-margin-top:calc(var(--hdr-h) + var(--mt-h) + 12px)}}
+/* 점프 중에는 지연 렌더(content-visibility:auto) 카드를 즉시 펼쳐 스크롤 목표 높이가 흔들리지 않게 한다 */
+body.eq-jumping .eq-grid .eq-card{content-visibility:visible}
+/* 클릭 안정화 — 사진 타일 이미지는 클릭 대상을 가로채지 않는다(figure[data-act=photo-open]가 항상 수신) */
+.eqphoto-item img,.ies-photo img{pointer-events:none;-webkit-user-drag:none;user-select:none}
+.eq-card,.eq-card *{cursor:pointer}
 /* ===== 설비이력카드 (1단계 경량 · 37대 회전설비) ===== */
 .eq-hero{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .eq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
@@ -6579,18 +6599,119 @@ var HMI_VIEWS = [['overall', '전체 조감', 'OV'], ['process', '공정 포커�
 var HMI_VIEW_TIP = {overall: '전체 공정 조감 — 기본 사선 시점', process: '공정 포커스 — 유입·반응·약품·방류 대표 앵글', equip: '설비 근접 — 선택 설비 또는 EWMA 이상 설비 클로즈업', sensor: '센서 위치 — FT-1101·FT-1401·AT-1402·LT-1101 등 계측 포인트 3D 마커'};
 function hmiUnitOrNull(alt) { return (alt && HMI_UNIT_IDS.indexOf(alt) >= 0) ? alt : null; }
 /* EWMA(α 0.3, ±1.96σ) 모듈 상태 → 3D 설비별 'over'(관리한계 초과) / 'near'(관리한계 접근) */
+/* ============================================================================
+   [2026-12-31] EWMA ! 마커 정확 매핑 — 모듈 대표 설비(alt) 1개 고정 방식 폐기.
+   · 각 모듈의 실제 '주의/경고/위험' 상태 또는 EWMA |z| >= 1.5 에 걸린 "태그"를 찾아
+     그 태그가 설치된 설비(유닛 또는 개별 호기) 전부에 ! 마커를 붙인다.
+     예: CHEM_DEPLETION 에서 LT-1701·LT-1702 가 걸리면 D-1701·D-1702 둘 다, 정상인 D-1703·D-1704 는 제외.
+   · BL-1601A/B 실확장 태그(FLOW/PRESS/POWER/TEMP/REF)는 해당 개별 호기(BL-1601A / BL-1601B)에 붙인다.
+   · 모듈이 시나리오(진단)로만 올라가고 개별 태그에서 걸린 것이 없을 때에만 대표 설비(alt)로 폴백한다.
+   ========================================================================== */
+var EWMA_Z_NEAR = 1.5;                 /* EWMA |z| 관리한계 접근 임계 (95% 밴드 ±1.96σ 근접) */
+var EWMA_TAG_UNIT = {
+  'FT-1101': 'INLET', 'FIQ-1101': 'INLET',
+  'FT-1401': 'S-1401', 'FIQ-1401': 'S-1401',
+  'FT-1102': 'S-1501', 'FIQ-1102': 'S-1501',
+  'AT-1101A': 'S-1102', 'AT-1101B': 'S-1104', 'AT-1101C': 'S-1105', 'AT-1402': 'S-1401',
+  'AT-1401-COD': 'S-1401', 'AT-1401-TOC': 'S-1401', 'AT-1401-F': 'S-1401', 'AT-1401-SS': 'S-1401',
+  'LT-1101': 'S-1101', 'LT-1501': 'S-1501',
+  'LT-1701': 'D-1701', 'PU-1701': 'D-1701', 'LT-1701_KG': 'D-1701',
+  'LT-1702': 'D-1702', 'PU-1702': 'D-1702', 'LT-1702_KG': 'D-1702',
+  'LT-1703': 'D-1703', 'PU-1703': 'D-1703', 'LT-1703_KG': 'D-1703',
+  'LT-1704': 'D-1704', 'PU-1704': 'D-1704', 'LT-1704_KG': 'D-1704',
+  'G-1401A-RUN': 'OUTLET',
+  /* 블로워 확장 실태그 → 개별 호기 3D 메쉬(BL-1601A / BL-1601B) */
+  'BL-1601A_FLOW': 'BL-1601A', 'BL-1601A_PRESS': 'BL-1601A', 'BL-1601A_POWER': 'BL-1601A', 'BL-1601A_TEMP': 'BL-1601A', 'BL-1601A_REF': 'BL-1601A',
+  'BL-1601B_FLOW': 'BL-1601B', 'BL-1601B_PRESS': 'BL-1601B', 'BL-1601B_POWER': 'BL-1601B', 'BL-1601B_TEMP': 'BL-1601B', 'BL-1601B_REF': 'BL-1601B'
+};
+function hmiEwmaUnitOfTag(tag) {
+  if (EWMA_TAG_UNIT[tag]) return EWMA_TAG_UNIT[tag];
+  var u = (typeof twUnitForTag === 'function') ? twUnitForTag(tag) : null;
+  return u || null;
+}
+function hmiEwmaTagEval(tag) {
+  var s = (A && A.sensors) ? A.sensors[tag] : null;
+  if (!s) {
+    /* 모듈 비활성(cimon_ext 등)으로 A.sensors 에서 빠진 실확장 태그(BL-1601A/B_* 등)
+       — CFG 정의 + 실시간 수집값(COLLECT.values)으로 상태를 직접 판정한다(값이 없으면 마커 없음). */
+    var cs = (typeof CFG !== 'undefined' && CFG && CFG.sensors) ? CFG.sensors.filter(function (x) { return x.tag === tag; })[0] : null;
+    if (!cs) return null;
+    var lv0 = (typeof COLLECT !== 'undefined' && COLLECT && COLLECT.values && COLLECT.values[tag] != null) ? Number(COLLECT.values[tag]) : null;
+    if (lv0 == null || !isFinite(lv0)) return null;
+    var st0 = 'normal';
+    try { if (typeof classify === 'function' && typeof sensorLimitsFor === 'function') st0 = classify(lv0, sensorLimitsFor(CFG, cs), cs.kind) || 'normal'; } catch (e0) {}
+    return {tag: tag, name: cs.name || tag, value: lv0, unit: cs.unit || '', st: st0, z: null, n: 0};
+  }
+  var arr = (s.series || []).map(function (p) { return p[1]; }).filter(function (v) { return v != null && isFinite(v); });
+  var z = null, last = null;
+  if (arr.length >= MIN_TREND) {
+    var pk = ewmaCompat(arr, EWMA_ALPHA);
+    last = arr[arr.length - 1];
+    z = (pk.sigma && pk.sigma > 1e-9) ? Math.abs((last - pk.lastEw) / pk.sigma) : 0;
+  }
+  var st = (s.status && s.status !== 'unknown') ? s.status : 'normal';
+  var val = (s.value != null && isFinite(Number(s.value))) ? Number(s.value) : last;
+  return {tag: tag, name: s.name || tag, value: val, unit: s.unit || '', st: st, z: z, n: arr.length};
+}
+function hmiEwmaTipText(lv, ev, tag, nm, value, unit, z) {
+  var dec = (unit === '%' || unit === '°C' || unit === 'pH') ? 1 : 2;
+  var vTxt = (value != null && isFinite(Number(value))) ? (fmt(Number(value), dec) + (unit === '—' ? '' : (unit || ''))) : '—';
+  var zTxt = (z != null && isFinite(Number(z))) ? fmt(Number(z), 2) : '—';
+  return 'EWMA 추세 ' + (lv === 'over' ? '관리한계 초과' : '주의') + ' · 원인 ' + (tag || '-') + (nm ? ' ' + nm : '') + ' · 현재값 ' + vTxt + ' / z ' + zTxt;
+}
 function hmiEwmaUnitMap() {
-  var map = {};
+  var map = {}, info = {};
   try {
+    function rankOf(lv, z) { return (lv === 'over' ? 100 : 0) + (z != null && isFinite(z) ? Math.min(99, Math.abs(z)) : 0); }
+    function put(key, lv, d) {
+      if (!key || (lv !== 'over' && lv !== 'near')) return;
+      var prev = map[key];
+      if (prev) {
+        if (prev === 'over' && lv !== 'over') return;
+        var pi = info[key];
+        if (prev === lv && pi && rankOf(prev, pi.z) >= rankOf(lv, d.z)) return;
+      }
+      map[key] = lv; info[key] = d;
+    }
+    var evald = {};
+    function ev(t) { if (!(t in evald)) evald[t] = hmiEwmaTagEval(t); return evald[t]; }
+    var allTags = [];
+    (HMI_MOD_DEF || []).forEach(function (d) { (d.tags || []).forEach(function (t) { if (allTags.indexOf(t) < 0) allTags.push(t); }); });
+    Object.keys(EWMA_TAG_UNIT).forEach(function (t) { if (allTags.indexOf(t) < 0) allTags.push(t); });
+    allTags.forEach(function (t) {
+      var key = hmiEwmaUnitOfTag(t); if (!key) return;
+      var e = ev(t); if (!e) return;
+      var lv = '';
+      if (e.st === 'warning' || e.st === 'danger') lv = 'over';
+      else if (e.st === 'caution' || (e.z != null && e.z >= EWMA_Z_NEAR)) lv = 'near';
+      if (!lv) return;
+      dPut(key, lv, e, t);
+    });
+    function dPut(key, lv, e, t) {
+      put(key, lv, {lv: lv, tag: t, name: e.name, value: e.value, unit: e.unit, z: e.z, st: e.st,
+        tip: hmiEwmaTipText(lv, e, t, e.name, e.value, e.unit, e.z)});
+    }
+    /* 모듈이 시나리오(진단)로만 올라가고 그 모듈 태그에서 걸린 것이 하나도 없을 때만 대표 설비(alt) 폴백 */
     hmiAiModules().forEach(function (m) {
+      if (m.st !== 'over' && m.st !== 'near') return;
+      var def = null; (HMI_MOD_DEF || []).forEach(function (d) { if (d.code === m.code) def = d; });
+      var hit = false;
+      ((def && def.tags) || []).forEach(function (t) { var k = hmiEwmaUnitOfTag(t); if (k && map[k]) hit = true; });
+      if (hit) return;
       var uid = hmiUnitOrNull(m.alt); if (!uid) return;
-      if (m.st === 'over') map[uid] = 'over';
-      else if (m.st === 'near' && map[uid] !== 'over') map[uid] = 'near';
+      var lv = m.st === 'over' ? 'over' : 'near';
+      var zt = m.zTag || null, ze = zt ? ev(zt) : null;
+      var val = ze ? ze.value : null, un = ze ? ze.unit : '', nm = ze ? ze.name : (m.nm || '');
+      var z = (m.z != null) ? m.z : (ze ? ze.z : null);
+      put(uid, lv, {lv: lv, tag: zt || m.code, name: nm, value: val, unit: un, z: z,
+        tip: hmiEwmaTipText(lv, ze, zt || m.code, nm, val, un, z)});
     });
   } catch (e) {}
+  hmiEwmaUnitMap._info = info;
   return map;
 }
-function hmiSyncEwma() { try { if (window.TW && TW.setEwma) TW.setEwma(hmiEwmaUnitMap()); } catch (e) {} }
+function hmiEwmaInfoMap() { return hmiEwmaUnitMap._info || {}; }
+function hmiSyncEwma() { try { if (window.TW && TW.setEwma) TW.setEwma(hmiEwmaUnitMap(), hmiEwmaInfoMap()); } catch (e) {} }
 function hmiSetViewUI(k) {
   k = k || null;
   try {
@@ -9469,6 +9590,8 @@ var EQX = {
   ampLowRatio: 0.4,                /* 평소 운전 전류 대비 저전류 비율(40% 미만) */
   ampHighRatio: 1.5,               /* 평소 운전 전류 대비 과전류 비율(150% 초과) */
   ampJumpRatio: 0.5,               /* 직전 값 대비 급변(평소 대비 50% 초과) */
+  /* BL-1601A/B 실확장 태그(POWER kW · FLOW m³/min · PRESS kPa · TEMP °C) 부하 판정 임계 — CFG 센서 정상 상한과 동일. 전류(A)는 임의 환산하지 않는다 */
+  blPowerMax: 15, blFlowMin: 4.0, blPressMax: 60, blTempMax: 70,
   maxEvents: 400, maxAlerts: 200, maxTl: 60, maxUnmapped: 30,
   loaded: false, hist: null, lastEvalMs: 0, modalTag: null, filt: null
 };
@@ -9525,7 +9648,12 @@ function eqxSuffixKind(suf) {
   if (suf === 'POWER' || suf === 'KW') return 'power';
   if (suf === 'RUN_HR') return 'runhr';                                                      /* 가동시간 누적(시간) — CIMON 실태그 */
   if (suf === 'RUN_MI') return 'runmi';                                                      /* 가동시간 누적(분) */
-  if (/^(FLOW|PRESS|TEMP|REF|DELAY_PV|RUN_HR_PV|STOP_HR_PV)$/.test(suf)) return 'aux';
+  /* 2026-12-31 — 블로워 실확장 태그: FLOW(흡입유량) · PRESS(토출압력) · TEMP(모터온도) · REF(속도지령) */
+  if (suf === 'FLOW') return 'flow';
+  if (suf === 'PRESS') return 'press';
+  if (suf === 'TEMP') return 'temp';
+  if (suf === 'REF') return 'ref';
+  if (/^(DELAY_PV|RUN_HR_PV|STOP_HR_PV)$/.test(suf)) return 'aux';
   return null;
 }
 function eqxParseKey(raw) {
@@ -9594,7 +9722,7 @@ function collectorEquipApply(j) {
     if (kind === 'run' || kind === 'cmd') val = eqxParseRun(rawVal);
     else if (kind === 'fault' || kind === 'trip') val = eqxParseFault(rawVal);
     else if (kind === 'mode') val = eqxParseMode(rawVal, srcKey);
-    else if (kind === 'amp' || kind === 'hz' || kind === 'power' || kind === 'runhr' || kind === 'runmi') val = eqxParseNum(rawVal);
+    else if (kind === 'amp' || kind === 'hz' || kind === 'power' || kind === 'runhr' || kind === 'runmi' || kind === 'flow' || kind === 'press' || kind === 'temp' || kind === 'ref') val = eqxParseNum(rawVal);
     else if (kind === 'aux') { rec.aux = rec.aux || {}; rec.aux[String(srcKey).split('.').pop()] = {v: rawVal, rxMs: rxMs, rx: rxStr}; rec.rxMs = rxMs; rec.rxTs = rxStr; handled++; return; }
     if (val == null) return;
     var old = rec[kind];
@@ -9630,7 +9758,7 @@ function collectorEquipApply(j) {
     var rawTag = it.tag || it.id || it.equip || it.equipment || it.name; if (!rawTag) return;
     var c = liveEquipFind(rawTag); if (!c) { markUnmapped(rawTag); return; }
     var ts = it.ts || it.timestamp || it.time || tsRaw;
-    var fm = {run: ['run', 'on', 'di', 'run_status', 'di_run', 'state'], cmd: ['cmd', 'command', 'do', 'order', 'cmd_val', 'do_cmd'], fault: ['fault', 'trip', 'alarm', 'err'], mode: ['mode', 'auto', 'man'], amp: ['amp', 'a', 'current', 'curr'], hz: ['hz', 'freq', 'frequency'], power: ['power', 'kw', 'watt']};
+    var fm = {run: ['run', 'on', 'di', 'run_status', 'di_run', 'state'], cmd: ['cmd', 'command', 'do', 'order', 'cmd_val', 'do_cmd'], fault: ['fault', 'trip', 'alarm', 'err'], mode: ['mode', 'auto', 'man'], amp: ['amp', 'a', 'current', 'curr'], hz: ['hz', 'freq', 'frequency'], power: ['power', 'kw', 'watt'], flow: ['flow', 'suction_flow'], press: ['press', 'pressure', 'discharge_press'], temp: ['temp', 'temperature', 'motor_temp'], ref: ['ref', 'speed_ref']};
     Object.keys(fm).forEach(function (kind) {
       for (var i = 0; i < fm[kind].length; i++) {
         var k = fm[kind][i];
@@ -9720,11 +9848,36 @@ function eqxEvalRun(c, r, nowMs) {
     return {run: onInf, est: true, basis: '전류/주파수/전력 추론(접점 없음)' + (amp != null ? ' · ' + fmt(amp, 2) + 'A' : '') + (hz != null ? ' · ' + fmt(hz, 1) + 'Hz' : '') + (pw != null ? ' · ' + fmt(pw, 2) + 'kW' : '')};
   }
   if (c.group === 'blower') {
-    var pv = eqxSensorVal(c.tag + '_POWER'), rv = eqxSensorVal(c.tag + '_REF'), fv = eqxSensorVal(c.tag + '_FLOW');
-    if (pv != null || rv != null || fv != null) return {run: _blIsOn(pv, rv, fv), est: true, basis: '블로워 전력/지령/유량 폴백(_blIsOn)'};
+    var pv = (r.power ? r.power.v : null), rv = (r.ref ? r.ref.v : null), fv = (r.flow ? r.flow.v : null);
+    if (pv == null) pv = eqxSensorVal(c.tag + '_POWER');
+    if (rv == null) rv = eqxSensorVal(c.tag + '_REF');
+    if (fv == null) fv = eqxSensorVal(c.tag + '_FLOW');
+    if (pv != null || rv != null || fv != null) return {run: _blIsOn(pv, rv, fv), est: true, basis: '블로워 실태그 POWER/FLOW/REF 폴백(_blIsOn)' + (pv != null ? ' · ' + fmt(pv, 2) + ' kW' : '') + (fv != null ? ' · ' + fmt(fv, 2) + ' m³/min' : '') + (rv != null ? ' · REF ' + fmt(rv, 1) + '%' : '')};
   }
   if (r.counterInc && (nowMs - r.counterInc.ms) < EQX.staleMs) return {run: true, est: true, basis: '가동시간 누적 카운터 증가(' + (r.counterInc.key || 'RUN_HR/MI') + ')'};
   return {run: null, basis: ''};
+}
+/* ---------------- 블로워 실태그(POWER·FLOW·PRESS·TEMP·REF) 부하 판정 ----------------
+   · BL-1601A/B 확장 실태그 중 실시간 수신값이 있을 때만 판정한다. 전류(A)는 임의 환산·추정하지 않는다. */
+function eqxBlowerLoad(s) {
+  var out = {ok: true, flags: []};
+  if (!s) return out;
+  var running = (s.run === true);
+  if (running && s.power != null && s.power > EQX.blPowerMax) out.flags.push('과부하(소비전력 ' + fmt(s.power, 2) + ' kW > ' + EQX.blPowerMax + ' kW)');
+  if (running && s.flow != null && s.flow < EQX.blFlowMin) out.flags.push('저풍량(흡입유량 ' + fmt(s.flow, 2) + ' m³/min < ' + EQX.blFlowMin + ')');
+  if (running && s.press != null && s.press > EQX.blPressMax) out.flags.push('토출압력 상승(' + fmt(s.press, 1) + ' kPa > ' + EQX.blPressMax + ' kPa)');
+  if (s.temp != null && s.temp > EQX.blTempMax) out.flags.push('모터 고온(' + fmt(s.temp, 1) + ' °C > ' + EQX.blTempMax + ' °C)');
+  out.ok = !out.flags.length;
+  return out;
+}
+function eqxBlowerChecks(s) {
+  var out = [], running = !!(s && s.run === true);
+  if (!s) return out;
+  if (running && s.power != null && s.power > EQX.blPowerMax) out.push({code: 'EQ_BL_OVERLOAD', sev: 'anom', text: '블로워 과부하 의심 — 소비전력 ' + fmt(s.power, 2) + ' kW (정상 상한 ' + EQX.blPowerMax + ' kW)'});
+  if (running && s.flow != null && s.flow < EQX.blFlowMin) out.push({code: 'EQ_BL_LOW_FLOW', sev: 'anom', text: '블로워 저풍량 — 흡입유량 ' + fmt(s.flow, 2) + ' m³/min (8 m³/min 정격의 ' + Math.round(s.flow / 8 * 100) + '%)'});
+  if (running && s.press != null && s.press > EQX.blPressMax) out.push({code: 'EQ_BL_HIGH_PRESS', sev: 'anom', text: '블로워 토출압력 상승 — ' + fmt(s.press, 1) + ' kPa (정상 상한 ' + EQX.blPressMax + ' kPa)'});
+  if (s.temp != null && s.temp > EQX.blTempMax) out.push({code: 'EQ_BL_HIGH_TEMP', sev: 'anom', text: '블로워 모터 고온 — ' + fmt(s.temp, 1) + ' °C (정상 상한 ' + EQX.blTempMax + ' °C)'});
+  return out;
 }
 function eqxLabelOf(st) {
   if (st.cls === 'run') return '가동';
@@ -9751,7 +9904,7 @@ function liveEquipEvalAll(nowMs) {
   cat.forEach(function (c) {
     var r = (COLLECT.eq && COLLECT.eq[c.tag]) || null;
     var s = {tag: c.tag, name: c.name, group: c.group, alwaysOn: c.alwaysOn, units: c.units, cls: 'nodata', st: 'nodata', label: '미수신',
-      run: null, cmd: null, mode: null, amp: null, hz: null, power: null, fault: false, trip: false, basis: '', est: false,
+      run: null, cmd: null, mode: null, amp: null, hz: null, power: null, flow: null, press: null, temp: null, ref: null, fault: false, trip: false, basis: '', est: false,
       rxTs: null, lastOkTs: null, ts: null, stale: false, anomalies: [], why: '', _k: ''};
     if (!on) { s.why = '실시간 연동 대기 — 미수신'; status[c.tag] = s; return; }
     if (r) { s.rxTs = r.rxTs || null; s.lastOkTs = r.rxTs || null; s.ts = r.ts || null; }
@@ -9769,6 +9922,7 @@ function liveEquipEvalAll(nowMs) {
     s.cmd = r.cmd ? r.cmd.v : null;
     if (r.mode) s.mode = r.mode.v;
     if (r.amp) s.amp = r.amp.v; if (r.hz) s.hz = r.hz.v; if (r.power) s.power = r.power.v;
+    if (r.flow) s.flow = r.flow.v; if (r.press) s.press = r.press.v; if (r.temp) s.temp = r.temp.v; if (r.ref) s.ref = r.ref.v;
     s.fault = !!(r.fault && r.fault.v === true); s.trip = !!(r.trip && r.trip.v === true);
     if (s.fault || s.trip) {
       s.cls = 'fault'; s.st = 'fault'; s.label = s.trip ? 'TRIP 고장' : 'FAULT 고장';
@@ -9787,6 +9941,11 @@ function liveEquipEvalAll(nowMs) {
       else if (ab && s.amp < ab * EQX.ampLowRatio) s.anomalies.push({code: 'EQ_RUN_LOW_AMP', sev: 'anom', text: '비정상 저전류 — ' + fmt(s.amp, 2) + ' A (평소 ' + fmt(ab, 2) + ' A의 ' + Math.round(s.amp / ab * 100) + '%)'});
       else if (ab && s.amp > ab * EQX.ampHighRatio) s.anomalies.push({code: 'EQ_OVER_AMP', sev: 'anom', text: '과전류 의심 — ' + fmt(s.amp, 2) + ' A (평소 ' + fmt(ab, 2) + ' A의 ' + Math.round(s.amp / ab * 100) + '%)'});
       else if (r.amp && r.amp.prevV != null && ab && Math.abs(s.amp - r.amp.prevV) > ab * EQX.ampJumpRatio) s.anomalies.push({code: 'EQ_AMP_JUMP', sev: 'anom', text: '전류 급변 — ' + fmt(r.amp.prevV, 2) + ' → ' + fmt(s.amp, 2) + ' A'});
+    }
+    /* --- 블로워 확장 실태그(POWER·FLOW·PRESS·TEMP·REF) 기반 부하·이상 판정 (실수신값이 있을 때만, 전류 A 임의 환산 없음) --- */
+    if (c.group === 'blower') {
+      var blc = eqxBlowerChecks(s);
+      for (var bi = 0; bi < blc.length; bi++) s.anomalies.push(blc[bi]);
     }
     if (s.anomalies.length && s.cls !== 'fault') s.cls = 'anom';
     /* 단위 불일치 의심 (매핑·단위 이상 리스트) */
@@ -9883,7 +10042,15 @@ function liveEquipEvalAll(nowMs) {
 }
 
 /* ---------------- 3D 색상 연동 (적색 가동 · 회색 정상정지 · 노란색 고정 고장 · 노란색 깜빡임 그 밖의 이상) ---------------- */
+function eqxTagStates() {
+  /* 2026-12-31 — 수조·구역(unit) 단위가 아닌 개별 호기(tag) 단위 4색 상태 맵: {'G-1101A':'run','G-1101B':'stop',...}
+     → 3D는 호기별 독립 메쉬에만 색상을 적용한다(A만 켜져도 구역 전체가 적색이 되지 않음). */
+  var map = {};
+  liveEquipCatalog().forEach(function (c) { var s = EQUIP_LIVE.status[c.tag]; map[c.tag] = s ? s.cls : 'nodata'; });
+  return map;
+}
 function eqxUnitStates() {
+  /* (참고용) 유닛별 집계 — 3D 색상에는 더 이상 사용하지 않는다 */
   var cat = liveEquipCatalog(), agg = {};
   cat.forEach(function (c) {
     var s = EQUIP_LIVE.status[c.tag]; if (!s) return;
@@ -9903,8 +10070,8 @@ function eqxSync3D() {
   if (!(window.TW && TW.setEquipLive)) return;
   var map = null;
   if (COLLECT.on) {
-    if (COLLECT.status === 'ok' && !eqxLinkLost()) map = eqxUnitStates();
-    else { map = {}; liveEquipCatalog().forEach(function (c) { (c.units || []).forEach(function (u) { map[u] = 'anom'; }); }); }
+    if (COLLECT.status === 'ok' && !eqxLinkLost()) map = eqxTagStates();
+    else { map = {}; liveEquipCatalog().forEach(function (c) { map[c.tag] = 'anom'; }); }
   }
   try { TW.setEquipLive(map); } catch (e) {}
 }
@@ -9938,6 +10105,25 @@ function eqxStats24() {
   return {bars: bars, days: h.days, run: h.run, events: h.events, alerts: h.alerts};
 }
 
+/* 블로워 확장 실태그 (BL-1601A/B — POWER·FLOW·PRESS·TEMP·REF) — 실수신값만 표기, 전류(A) 추정 없음 */
+function eqxBlowerExtHtml() {
+  var st = EQUIP_LIVE.status || {}, rows = ['BL-1601A', 'BL-1601B'].map(function (tag) { return liveEquipByTag(tag); }).filter(Boolean);
+  if (!rows.length) return '';
+  function cell(v, dec, unit) { return v == null ? '<td class="num" style="color:var(--tx3)">미수신</td>' : '<td class="num">' + fmt(v, dec) + ' <span style="font-size:9px;color:var(--tx3)">' + unit + '</span></td>'; }
+  var h = '<details class="eqx-det" data-testid="eqx-bl-ext"><summary>블로워 확장 실태그 — POWER·FLOW·PRESS·TEMP·REF <small>BL-1601A/B 5종 · 실수신값만 표시(전류 A 임의 환산 없음)</small></summary>' +
+    '<div class="eqx-tblwrap"><table class="eqx-tbl"><thead><tr><th>태그</th><th>설비명</th><th>상태</th><th>POWER</th><th>FLOW</th><th>PRESS</th><th>TEMP</th><th>REF</th><th>부하 판정</th><th>수신시각</th></tr></thead><tbody>';
+  rows.forEach(function (c) {
+    var s = st[c.tag] || null, ld = eqxBlowerLoad(s);
+    var hasAny = !!(s && (s.power != null || s.flow != null || s.press != null || s.temp != null));
+    h += '<tr class="row" data-act="eqx-open" data-arg="' + esc(c.tag) + '" data-tag="' + esc(c.tag) + '" data-testid="eqx-bl-row-' + esc(c.tag) + '">' +
+      '<td class="tag">' + esc(c.tag) + '</td><td class="nm">' + esc(c.name) + '</td><td>' + eqxBadge(s) + '</td>' +
+      cell(s && s.power, 2, 'kW') + cell(s && s.flow, 2, 'm³/min') + cell(s && s.press, 1, 'kPa') + cell(s && s.temp, 1, '°C') + cell(s && s.ref, 1, '%') +
+      '<td>' + (hasAny ? (ld.ok ? '<span style="color:#34d399;font-weight:800">정상 부하</span>' : '<span style="color:#facc15;font-weight:800">⚠ ' + esc(ld.flags.join(' / ')) + '</span>') : '<span style="color:var(--tx3)">—</span>') + '</td>' +
+      '<td class="num" style="font-size:9px">' + (s && s.lastOkTs ? esc(String(s.lastOkTs).slice(11, 19)) : '—') + '</td></tr>';
+  });
+  h += '</tbody></table></div></details>';
+  return h;
+}
 function eqxCardHtml(ctxId) {
   var cx = eqxCtx(), st = cx.st, cat = cx.cat, cnt = cx.cnt;
   var mode = cx.mode;
@@ -10003,6 +10189,7 @@ function eqxCardHtml(ctxId) {
       '<td class="num" style="font-size:9px">' + (s && s.lastOkTs ? esc(String(s.lastOkTs).slice(11, 19) || s.lastOkTs) : '—') + '</td></tr>';
   });
   h += '</tbody></table></div></details>';
+  h += eqxBlowerExtHtml();
 
   /* 최근 24시간 운전 이력 */
   var stt = eqxStats24();
@@ -10059,6 +10246,13 @@ function eqxModalHtml(tag) {
     '<div class="eqx-mrow"><span>전류 (A)</span><b>' + (s && s.amp != null ? fmt(s.amp, 2) + ' A' : '미수신') + '</b></div>' +
     '<div class="eqx-mrow"><span>주파수 (Hz)</span><b>' + (s && s.hz != null ? fmt(s.hz, 1) + ' Hz' : '미수신') + '</b></div>' +
     '<div class="eqx-mrow"><span>소비전력 (kW)</span><b>' + (s && s.power != null ? fmt(s.power, 2) + ' kW' : '미수신') + '</b></div>' +
+    (c.group === 'blower' ? (
+      '<div class="eqx-mrow" data-testid="eqx-bl-flow"><span>흡입유량 (FLOW)</span><b>' + (s && s.flow != null ? fmt(s.flow, 2) + ' m³/min' : '미수신') + '</b></div>' +
+      '<div class="eqx-mrow" data-testid="eqx-bl-press"><span>토출압력 (PRESS)</span><b>' + (s && s.press != null ? fmt(s.press, 1) + ' kPa' : '미수신') + '</b></div>' +
+      '<div class="eqx-mrow" data-testid="eqx-bl-temp"><span>모터 온도 (TEMP)</span><b>' + (s && s.temp != null ? fmt(s.temp, 1) + ' °C' : '미수신') + '</b></div>' +
+      '<div class="eqx-mrow" data-testid="eqx-bl-ref"><span>속도 지령 (REF)</span><b>' + (s && s.ref != null ? fmt(s.ref, 1) + ' %' : '미수신') + '</b></div>' +
+      '<div class="eqx-mrow" data-testid="eqx-bl-load"><span>부하 판정 (POWER·FLOW·PRESS·TEMP)</span><b style="font-family:inherit">' + (s && (s.power != null || s.flow != null || s.press != null || s.temp != null) ? (eqxBlowerLoad(s).ok ? '정상 부하' : '⚠ ' + esc(eqxBlowerLoad(s).flags.join(' / '))) : '미수신') + '</b></div>'
+    ) : '') +
     '<div class="eqx-mrow"><span>데이터 수신 시각</span><b>' + (s && s.ts ? esc(s.ts) : '—') + '</b></div>' +
     '<div class="eqx-mrow"><span>마지막 정상 수신 시각</span><b>' + (s && s.lastOkTs ? esc(s.lastOkTs) : '—') + '</b></div>' +
     '<div class="eqx-mrow"><span>판정 근거</span><b style="font-family:inherit;font-weight:600;max-width:62%;text-align:right">' + (s && (s.basis || s.why) ? esc(s.basis || s.why) : '—') + '</b></div>';
@@ -10111,11 +10305,54 @@ window.IWAP_EQUIP_LIVE_HUD = function (unitId) {
       '<button class="btn sm" data-act="eqx-open" data-arg="' + esc(t) + '" style="margin-left:auto">상세 팝업</button></div>' +
       '<div style="font-size:10.5px;color:var(--tx3);line-height:1.6">DI RUN <b>' + (s && s.run != null ? (s.run ? 'ON' : 'OFF') : '—') + '</b> · DO CMD <b>' + (s && s.cmd != null ? (s.cmd ? 'ON' : 'OFF') : '—') + '</b> · 모드 <b>' + (s && s.mode ? esc(s.mode) : '미수신') + '</b> · <b>' + (s && s.amp != null ? fmt(s.amp, 2) : '—') + '</b>A · <b>' + (s && s.hz != null ? fmt(s.hz, 1) : '—') + '</b>Hz · <b>' + (s && s.power != null ? fmt(s.power, 2) : '—') + '</b>kW<br>' +
       '수신 <span class="mono">' + (s && s.ts ? esc(s.ts) : '—') + '</span> · 마지막 정상 <span class="mono">' + (s && s.lastOkTs ? esc(s.lastOkTs) : '—') + '</span>' +
+      ((c && c.group === 'blower') ? '<br>POWER <b>' + (s && s.power != null ? fmt(s.power, 2) + ' kW' : '미수신') + '</b> · FLOW <b>' + (s && s.flow != null ? fmt(s.flow, 2) + ' m³/min' : '미수신') + '</b> · PRESS <b>' + (s && s.press != null ? fmt(s.press, 1) + ' kPa' : '미수신') + '</b> · TEMP <b>' + (s && s.temp != null ? fmt(s.temp, 2) + ' °C' : '미수신') + '</b> · REF <b>' + (s && s.ref != null ? fmt(s.ref, 1) + ' %' : '미수신') + '</b>' : '') +
       ((s && s.anomalies && s.anomalies.length) ? '<br><span style="color:#facc15">⚠ ' + esc(s.anomalies.map(function (a) { return a.text; }).join(' / ')) + '</span>' : '') + '</div></div>';
   });
   hh += '</div>';
   return hh;
 };
+
+/* 3D 개별 호기 메쉬 클릭 인스펙터(tw-hud) — 해당 설비 태그의 실시간 상태·계측·이상 사유·상세 팝업 (2026-12-31) */
+window.IWAP_EQUIP_INSPECT = function (tag) {
+  var c = liveEquipByTag(tag), s = (EQUIP_LIVE.status || {})[tag] || null; if (!c) return '';
+  var mode = EQUIP_LIVE.mode || 'offline';
+  var modeTxt = mode === 'live' ? '● LIVE 실시간' : (mode === 'offline' ? '○ OFFLINE 미수신' : '◌ 통신두절');
+  function row(k, v) { return '<div class="eqx-mrow"><span>' + k + '</span><b>' + v + '</b></div>'; }
+  var ld = eqxBlowerLoad(s);
+  var hasBl = !!(s && (s.power != null || s.flow != null || s.press != null || s.temp != null));
+  var h = '<div class="eqx eqx-modal" data-testid="eqx-inspect" data-tag="' + esc(tag) + '" style="margin-bottom:4px">' +
+    '<div class="tw-hud-sec" style="margin-top:2px">⚙ 회전기계 개별 호기 상태 <span class="tw-sec-src">' + modeTxt + '</span></div>' +
+    '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px"><b class="mono" style="font-size:12px">' + esc(tag) + '</b><span style="font-size:11px">' + esc(c.name) + '</span>' + eqxBadge(s) + '<span class="tiny">' + esc(EQX_GROUP_NAME[c.group] || '') + (c.alwaysOn ? ' · 상시운전' : '') + '</span></div>' +
+    eqxLegendHtml() +
+    '<div class="eqx-msec">실시간 계측 (DI · DO 분리)</div>' +
+    row('DI RUN (실제 운전 상태)', s && s.run != null ? (s.run ? 'ON (1)' : 'OFF (0)') + (s.est ? ' · 추정' : '') : '미수신') +
+    row('DO CMD (운전 명령)', s && s.cmd != null ? (s.cmd ? 'ON' : 'OFF') : '미수신') +
+    row('운전 모드 (AUTO/MAN)', s && s.mode ? esc(s.mode) : '미수신') +
+    row('전류 (A)', s && s.amp != null ? fmt(s.amp, 2) + ' A' : '미수신 <span class="tiny">(임의 환산 없음)</span>') +
+    row('주파수 (Hz)', s && s.hz != null ? fmt(s.hz, 1) + ' Hz' : '미수신') +
+    row('소비전력 (kW)', s && s.power != null ? fmt(s.power, 2) + ' kW' : '미수신') +
+    (c.group === 'blower' ? (
+      row('흡입유량 (FLOW)', s && s.flow != null ? fmt(s.flow, 2) + ' m³/min' : '미수신') +
+      row('토출압력 (PRESS)', s && s.press != null ? fmt(s.press, 1) + ' kPa' : '미수신') +
+      row('모터 온도 (TEMP)', s && s.temp != null ? fmt(s.temp, 1) + ' °C' : '미수신') +
+      row('속도 지령 (REF)', s && s.ref != null ? fmt(s.ref, 1) + ' %' : '미수신') +
+      row('부하 판정 (POWER·FLOW·PRESS·TEMP)', hasBl ? (ld.ok ? '정상 부하' : '⚠ ' + esc(ld.flags.join(' / '))) : '미수신')
+    ) : '') +
+    row('데이터 수신 시각', s && s.ts ? esc(s.ts) : '—') +
+    row('마지막 정상 수신 시각', s && s.lastOkTs ? esc(s.lastOkTs) : '—') +
+    row('판정 근거', s && (s.basis || s.why) ? esc(s.basis || s.why) : '—') +
+    '<div class="eqx-msec">이상 사유 (' + ((s && s.anomalies) ? s.anomalies.length : 0) + ')</div>' +
+    ((s && s.anomalies && s.anomalies.length) ? s.anomalies.map(function (a) { return '<div class="eqx-a ' + esc(a.sev) + '" data-code="' + esc(a.code) + '"><span>⚠</span><span>' + esc(a.text) + ' <span class="mono" style="font-size:9px;color:var(--tx3)">' + esc(a.code) + '</span></span></div>'; }).join('') : '<div class="tiny">현재 활성 이상 없음' + (mode === 'offline' ? ' — 실시간 연동 대기(미수신)' : '') + '</div>') +
+    '<div class="row wrap" style="gap:6px;margin-top:6px">' +
+      '<button class="btn sm primary" data-act="eqx-open" data-arg="' + esc(tag) + '" data-testid="eqx-inspect-detail">상세 팝업</button>' +
+      '<button class="btn sm" data-act="equip-open" data-arg="' + esc(tag) + '">📋 설비이력 보기</button>' +
+      (c.units && c.units.length ? '<button class="btn sm ghost" data-act="eqx-unit-sel" data-arg="' + esc(c.units[0]) + '">' + esc(c.units[0]) + ' 구역 보기</button>' : '') +
+    '</div>' +
+    '<div class="tiny" style="margin-top:5px">읽기 전용 관제 — PLC 제어 명령(쓰기/ON·OFF 버튼) 없음 · Advisory Only · CIMON 태그 규칙 <span class="mono">' + esc(c.cimon || '') + '</span></div>' +
+    '</div>';
+  return h;
+};
+ACTIONS['eqx-unit-sel'] = function (uid) { try { if (window.TW && TW.select) TW.select(uid); } catch (e) {} };
 
 /* 3D·현황창·대시보드 렌더 후 반영 */
 function eqxApply() {
@@ -15426,6 +15663,8 @@ function iwapLbRender() {
 }
 function iwapOpenLightbox(list, i) {
   if (!list || !list.length) return;
+  /* 2026-12-31 — 혹시 다른 모달/오버레이가 열려 있으면 닫고 라이트박스를 최상단에 표시 */
+  try { var _ov = document.getElementById('overlay'); if (_ov && _ov.classList.contains('on') && typeof closeModalRaw === 'function') closeModalRaw(); } catch (e0) {}
   IWAP_LB.list = list;
   IWAP_LB.i = Math.max(0, Math.min(list.length - 1, i || 0));
   IWAP_LB.open = true;
@@ -15773,6 +16012,48 @@ function equipOfficialHtml() {
     '<div class="tbl-wrap"><table class="eq-offtable"><thead><tr><th>구분</th><th>설비 / TAG</th><th>용도</th><th class="num">수량</th><th>사양 · 비고</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<div class="tiny mt">표의 1단계 수량만 기재(2단계 없음). 37대 회전설비 카드(EQUIP_MASTER)의 TAG·매핑·이력 저장 키는 그대로이며, 위 표는 원본 설비현황 표를 정정·보완해 함께 보여 주는 참고 자료입니다. 정격 스펙은 사진 원문을 기준으로 하였고, COD계측기 모델(HACA-3000)은 현장 명판 재확인 대상입니다.</div></details>';
 }
+/* 2026-12-31 · 설비이력 상단 점프 바 (37대 회전설비 · 점검 공백·교체주기 · 확장 카드 · 설비현황 표) */
+function eqJumpBarHtml() {
+  var items = [
+    {id: 'eq-master-top', label: '37대 회전설비', ic: '📋', testid: 'eq-jump-master'},
+    {id: 'eq-insight', label: '점검 공백·교체주기', ic: '🔎', testid: 'eq-jump-insight'},
+    {id: 'eq-extra', label: '확장 카드 ' + _exList().length + '대', ic: '🧰', testid: 'eq-jump-extra'},
+    {id: 'eq-official', label: '설비현황 표', ic: '📐', testid: 'eq-jump-official'}
+  ];
+  return '<nav class="eq-jump" id="eq-jump" data-testid="eq-jump" aria-label="설비이력 섹션 바로가기">' +
+    '<span class="eq-jump-lbl">바로가기</span>' +
+    items.map(function (it) { return '<button type="button" class="eq-jump-b" data-act="equip-jump" data-arg="' + it.id + '" data-testid="' + it.testid + '">' + it.ic + ' ' + esc(it.label) + '</button>'; }).join('') +
+    '<span class="eq-jump-hint">누르면 해당 섹션으로 이동</span></nav>';
+}
+function eqJumpOffset() {
+  var off = 8;
+  try {
+    var tb = document.querySelector('.topbar'); if (tb && tb.getClientRects && tb.getClientRects().length) off += tb.offsetHeight;
+    var mt = document.getElementById('mobile-tabs'); if (mt && mt.offsetParent !== null && getComputedStyle(mt).display !== 'none') off += mt.offsetHeight;
+    var jp = document.getElementById('eq-jump');
+    if (jp && getComputedStyle(jp).position === 'sticky') {
+      off += jp.offsetHeight;
+      var cmd = document.getElementById('cmdb'); if (cmd && cmd.offsetParent !== null) off += cmd.offsetHeight;   /* 점프 바 바로 위 고정 명령 바 */
+    }
+  } catch (e) {}
+  return off;
+}
+var _eqJumpT1 = null, _eqJumpT2 = null;
+ACTIONS['equip-jump'] = function (id) {
+  var el = id ? document.getElementById(id) : null; if (!el) return;
+  var de = document.documentElement;
+  try { document.body.classList.add('eq-jumping'); } catch (eJ) {}
+  function jumpY() { var off = eqJumpOffset(); return Math.max(0, Math.round(el.getBoundingClientRect().top + (window.pageYOffset || de.scrollTop || 0) - off)); }
+  var y = jumpY();
+  try { window.scrollTo({top: y, behavior: 'smooth'}); } catch (e) { try { window.scrollTo(0, y); } catch (e2) {} }
+  /* 지연 렌더 카드·반응형 줄바꿈으로 목표가 조금 어긋나면 정확한 위치로 보정 */
+  if (_eqJumpT1) clearTimeout(_eqJumpT1);
+  if (_eqJumpT2) clearTimeout(_eqJumpT2);
+  _eqJumpT1 = setTimeout(function () { try { var off = eqJumpOffset(), cur = Math.abs(el.getBoundingClientRect().top - off); if (cur > 4) window.scrollTo({top: jumpY(), behavior: 'auto'}); } catch (e3) {} }, 820);
+  _eqJumpT2 = setTimeout(function () { try { document.body.classList.remove('eq-jumping'); } catch (e4) {} }, 1500);
+  try { Array.prototype.forEach.call(document.querySelectorAll('#eq-jump .eq-jump-b'), function (b) { b.classList.toggle('on', b.getAttribute('data-arg') === id); }); } catch (e5) {}
+  return y;
+};
 function renderEquip() {
   if (!EQUIP.loaded) _eqLoadLocal();
   if (!EQUIP._init) equipInit();
@@ -15782,7 +16063,7 @@ function renderEquip() {
   h += '<section class="sec"><div class="alertbar normal" style="align-items:flex-start"><span>📋</span><span><b>설비이력카드 v2.2</b> — 마곡 DP2 <b>37대 회전설비</b>(12.csv RUN_HR 기준) + <b>확장 카드 75대</b>(계측기·자동밸브·판넬·탱크 — 설비이력카드 엑셀 71장·온도측정 판넬 3점)·정비 이력(점검/교체/수리/고장) + <b>진동(mm/s)·열화상(°C) 다회차 추세</b>·<b>교체 주기·점검 공백 알림</b>. 저장: ' +
     (EQUIP.mode === 'backend' ? '미니앱 백엔드(data/equip_log.json) + 로컬 캐시' : '브라우저 localStorage') +
     ' · <b>Advisory Only</b> — 자동 제어·인터락 없음.</span></div></section>';
-  h += '<section class="sec"><div class="card">' +
+  h += '<section class="sec" id="eq-master-top" data-eq-sec="master"><div class="card">' +
     '<div class="eq-hero"><div><div class="ch">📋 설비이력카드 · 37대 회전설비</div>' +
     '<div class="tiny">디지털 트윈(3D·2.5D)에서 설비를 클릭하면 팝업의 [📋 설비이력 보기] 버튼으로 해당 설비 카드가 바로 열립니다.</div></div>' +
     '<div class="row wrap" style="gap:6px"><button class="btn sm primary" data-act="hub-open" id="eq-open-hub">📥 통합 업로드 열기</button>' +
@@ -15792,6 +16073,7 @@ function renderEquip() {
     '<button class="btn sm" data-act="equip-import-trigger">↑ JSON/CSV 불러오기</button>' +
     '<input type="file" id="eq-import-file" accept=".json,.csv,text/csv,application/json" style="display:none" data-change="equip-import-file">' +
     '<input type="file" id="eq-map-file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="display:none" data-change="equip-map-file"></div></div>';
+  h += eqJumpBarHtml();
   h += '<div id="eq-map-panel">' + (EQUIP.map ? equipMapPanelHtml() : '') + '</div>';
   h += '<div class="eq-stats">' +
     '<div class="eq-stat"><b>' + EQUIP_MASTER.length + '</b><span>대상 회전설비(대)</span></div>' +

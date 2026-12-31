@@ -2231,6 +2231,183 @@ var TW = (function () {
   var T3_SEV = { normal: 0x23C99A, caution: 0xF4B74B, warning: 0xF4B74B, danger: 0xF05260, unknown: 0x7d97b3 };
   function t3SevColor(sev) { return T3_SEV[sev] != null ? T3_SEV[sev] : T3_SEV.normal; }
 
+/* ═══════════ 3D REALITY KIT (High 전용) — 절차적 PMREM 환경 + PBR CanvasTexture + 접지 AO ═══════════
+   · 외부 HDR/CDN 없이 100% 로컬·인라인 절차 생성(CanvasTexture + PMREMGenerator.fromScene).
+   · High/Medium 빌드에서만 생성해 적용한다(Low 빌드에서는 호출하지 않아 예산·동작 100% 보존). */
+function envRealityKit(T, renderer){
+  var K = { envRT: null, tex: [], clones: [] };
+  function cvs(w, h){ var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function hash2(ix, iy, s){ var n = Math.sin(ix * 127.1 + iy * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n); }
+  /* 주기성 value-noise — 캔버스 경계에서 끊김 없이 타일링 */
+  function vnoise(u, v, f, seed){
+    var x = u * f, y = v * f, x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
+    var sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    var i0 = ((x0 % f) + f) % f, j0 = ((y0 % f) + f) % f, i1 = (i0 + 1) % f, j1 = (j0 + 1) % f;
+    var a = hash2(i0, j0, seed), b = hash2(i1, j0, seed), c = hash2(i0, j1, seed), d = hash2(i1, j1, seed);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+  }
+  function fbm(u, v, f, seed, oct){
+    var s = 0, amp = 0.5, fr = f, norm = 0;
+    for (var o = 0; o < (oct || 3); o++){ s += amp * vnoise(u, v, fr, seed + o * 17); norm += amp; amp *= 0.5; fr *= 2; }
+    return s / norm;
+  }
+  var maxAn = 4; try { maxAn = Math.min(4, renderer.capabilities.getMaxAnisotropy()); } catch (e0) {}
+  function mkTex(c, srgb){
+    var t = new T.CanvasTexture(c);
+    t.wrapS = t.wrapT = T.RepeatWrapping;
+    if (srgb && T.SRGBColorSpace) t.colorSpace = T.SRGBColorSpace;
+    t.anisotropy = maxAn;
+    K.tex.push(t); return t;
+  }
+  function greyPix(data, i, l, r, g, b, a){ data[i] = Math.max(0, Math.min(255, l * (r == null ? 1 : r))); data[i + 1] = Math.max(0, Math.min(255, l * (g == null ? 1 : g))); data[i + 2] = Math.max(0, Math.min(255, l * (b == null ? 1 : b))); data[i + 3] = a == null ? 255 : a; }
+  function bake(w, h, fn){
+    var c = cvs(w, h), g = c.getContext('2d'), im = g.createImageData(w, h), d = im.data;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) fn(d, (y * w + x) * 4, (x + 0.5) / w, (y + 0.5) / h, x, y);
+    g.putImageData(im, 0, 0); return c;
+  }
+
+  /* ── 1) 콘크리트 수조·바닥 — 미세 입자·줄눈·거칠기 (albedo/roughness/bump) ── */
+  (function(){
+    var N = 256;
+    var alb = bake(N, N, function(d, i, u, v, x, y){
+      var n1 = fbm(u, v, 4, 11, 4), n2 = fbm(u, v, 28, 23, 2), sp = hash2(x, y, 7);
+      var l = 0.66 + 0.28 * n1 + 0.12 * (n2 - 0.5) + (sp > 0.965 ? 0.12 : (sp < 0.035 ? -0.16 : 0));
+      /* 2×2 패널 줄눈(경계 + 슬래브 이음) */
+      var px = x % 128, py = y % 128;
+      var jd = Math.min(px, 128 - px, py, 128 - py);
+      if (jd < 2) l *= 0.44; else if (jd < 5) l *= 0.76; else if (jd < 9) l *= 0.92;
+      /* 거푸집 세로 결 */
+      l += (vnoise(u, v, 36, 41) - 0.5) * 0.05;
+      var b = 248 + (Math.max(0, Math.min(1, l)) - 0.76) * 60;
+      greyPix(d, i, b, b, b + 2, 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v, x, y){
+      var h = 0.55 + 0.22 * fbm(u, v, 20, 61, 3) + 0.14 * (hash2(x, y, 13) - 0.5);
+      var px = x % 128, py = y % 128, jd = Math.min(px, 128 - px, py, 128 - py);
+      if (jd < 2) h -= 0.38; else if (jd < 5) h -= 0.12;
+      var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    var rgh = bake(N, N, function(d, i, u, v, x, y){
+      var r = 0.80 + 0.20 * fbm(u, v, 6, 71, 3) + 0.06 * (fbm(u, v, 40, 73, 2) - 0.5);
+      var px = x % 128, py = y % 128, jd = Math.min(px, 128 - px, py, 128 - py);
+      if (jd < 3) r = 0.98;
+      var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.concrete = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
+  })();
+
+  /* ── 2) 브러시드 스테인리스 — 배관·펌프·블로워·난간 (albedo/roughness/bump) ── */
+  (function(){
+    var N = 256;
+    var alb = bake(N, N, function(d, i, u, v, x, y){
+      var streak = vnoise(0.5, v, 110, 5), band = vnoise(0.5, v, 11, 9), slow = vnoise(u, v, 2, 15);
+      var l = 0.74 + 0.20 * streak + 0.13 * band + 0.05 * slow;
+      greyPix(d, i, l * 255, l * 255, (l + 0.015) * 255, 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v){
+      var h = 0.5 + 0.35 * (vnoise(0.5, v, 110, 25) - 0.5) + 0.12 * (vnoise(0.5, v, 23, 27) - 0.5);
+      var b = h * 255; greyPix(d, i, b, b, b, 255);
+    });
+    var rgh = bake(N, N, function(d, i, u, v, x, y){
+      var r = 0.62 + 0.34 * vnoise(0.5, v, 64, 35) + 0.10 * vnoise(0.5, v, 8, 37);
+      var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.steel = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
+  })();
+
+  /* ── 3) 도장 강재(탱크·하우징) — 오렌지필 미세 요철 + 얼룩 (albedo/roughness) ── */
+  (function(){
+    var N = 128;
+    var alb = bake(N, N, function(d, i, u, v, x, y){
+      var l = 0.85 + 0.11 * fbm(u, v, 36, 81, 2) + 0.06 * (fbm(u, v, 6, 83, 3) - 0.5);
+      greyPix(d, i, l * 255, l * 255, l * 255, 255);
+    });
+    var rgh = bake(N, N, function(d, i, u, v){
+      var r = 0.70 + 0.22 * fbm(u, v, 28, 87, 2) + 0.10 * fbm(u, v, 5, 89, 2);
+      var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.paint = { map: mkTex(alb, true), rough: mkTex(rgh, false) };
+  })();
+
+  /* ── 4) 반투명 수면 잔물결 — caustic 알베도 + 물결 bump ── */
+  (function(){
+    var N = 256, TAU = Math.PI * 2;
+    var alb = bake(N, N, function(d, i, u, v){
+      var w = Math.sin(TAU * (u * 2 + v * 1 + 0.18 * Math.sin(TAU * v * 2)));
+      var w2 = Math.sin(TAU * (u * 3 - v * 2 + 0.22 * Math.sin(TAU * u)));
+      var w3 = Math.sin(TAU * (u * 5 + v * 3));
+      var l = 0.78 + 0.13 * w * w2 + 0.08 * w3 + 0.05 * (fbm(u, v, 8, 131, 2) - 0.5);
+      greyPix(d, i, l * 235, l * 245, Math.min(255, l * 255), 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v){
+      var h = 0.5 + 0.17 * Math.sin(TAU * (u * 2 + v * 1)) + 0.13 * Math.sin(TAU * (u * 3 - v * 2)) + 0.07 * Math.sin(TAU * (u * 5 + v * 3)) + 0.06 * (fbm(u, v, 6, 141, 2) - 0.5);
+      var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.water = { map: mkTex(alb, true), bump: mkTex(bmp, false) };
+  })();
+
+  /* ── 5) 접지 AO 데칼 — 부드러운 방사형 그라디언트(바닥 접촉 그림자) ── */
+  (function(){
+    var c = cvs(128, 128), g = c.getContext('2d');
+    var grd = g.createRadialGradient(64, 64, 6, 64, 64, 64);
+    grd.addColorStop(0, 'rgba(255,255,255,0.90)');
+    grd.addColorStop(0.45, 'rgba(255,255,255,0.56)');
+    grd.addColorStop(0.78, 'rgba(255,255,255,0.16)');
+    grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+    var t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.ClampToEdgeWrapping; K.tex.push(t); K.ao = t;
+  })();
+
+  /* 텍스처 복제 + 반복 설정(지면·패드처럼 UV 0..1 인 메시용) */
+  K.cloneTex = function(t, rx, ry){
+    var c = t.clone(); c.needsUpdate = true; c.repeat.set(rx, ry); K.clones.push(c); return c;
+  };
+  K.fit = function(t, rx, ry){ var c = t.clone(); c.needsUpdate = true; c.repeat.set(rx, ry); K.clones.push(c); return c; };
+
+  /* ── 6) 절차적 스튜디오/플랜트 환경맵 — PMREMGenerator.fromScene (HDR 스트립 라이트) ── */
+  K.buildEnv = function(){
+    try {
+      var s = new T.Scene();
+      var geo = new T.BoxGeometry(1, 1, 1), geos = [geo], mats = [];
+      function panel(w, h, d, x, y, z, r, g, b, ry){
+        var mm = new T.MeshBasicMaterial({ color: new T.Color(r, g, b) }); mats.push(mm);
+        var m = new T.Mesh(geo, mm); m.scale.set(w, h, d); m.position.set(x, y, z); if (ry) m.rotation.y = ry; s.add(m); return m;
+      }
+      /* 어두운 산업용 홀 셸 */
+      var sg = new T.BoxGeometry(64, 38, 64); geos.push(sg);
+      var sm = new T.MeshBasicMaterial({ color: new T.Color(0.016, 0.028, 0.042), side: T.BackSide }); mats.push(sm);
+      s.add(new T.Mesh(sg, sm));
+      /* 천장 스트립 라이트 — 따뜻한 키 + 중립 + 쿨 틸 (HDR 값) */
+      panel(34, 0.5, 2.4, 0, 15.5, 5, 4.2, 3.5, 2.6);
+      panel(34, 0.4, 1.1, 0, 15.5, -6, 2.2, 2.5, 2.9);
+      panel(30, 0.45, 1.6, -8, 13.5, -1, 0.8, 2.1, 2.3, 0.42);
+      /* 벽면 소프트 패널 — 틸 창측(+X) · 쿨 백(-Z) · 웜 반사(-X) */
+      panel(0.35, 10, 26, 24, 4.5, 0, 0.5, 1.25, 1.4);
+      panel(22, 4.0, 0.35, 0, 4.5, -28, 0.4, 0.95, 1.15);
+      panel(0.35, 6, 20, -28, 3.5, 6, 1.15, 0.8, 0.55);
+      /* 갠트리 램프 점광원 — 금속 하이라이트 스파클 */
+      for (var i = 0; i < 7; i++) panel(1.8, 0.35, 0.6, -20 + i * 6.6, 11.5 - (i % 2) * 1.2, 11 - i * 3.2, 3.2, 2.9, 2.5);
+      /* 바닥 바운스(짙은 틸) */
+      panel(48, 0.3, 48, 0, -11, 0, 0.05, 0.10, 0.11);
+      var pm = new T.PMREMGenerator(renderer);
+      try { if (pm.compileCubemapShader) pm.compileCubemapShader(); } catch (e1) {}
+      K.envRT = pm.fromScene(s, 0.04, 0.1, 120);
+      try { pm.dispose(); } catch (e2) {}
+      s.traverse(function(o){ if (o.material && o.material.dispose) { try { o.material.dispose(); } catch (e3) {} } });
+      geos.forEach(function(g){ try { g.dispose(); } catch (e4) {} });
+    } catch (e) { K.envRT = null; }
+    return K.envRT;
+  };
+  K.dispose = function(){
+    try { if (K.envRT && K.envRT.dispose) K.envRT.dispose(); } catch (e0) {}
+    K.envRT = null;
+    for (var i = 0; i < K.tex.length; i++) { try { K.tex[i].dispose(); } catch (e1) {} }
+    for (var j = 0; j < K.clones.length; j++) { try { K.clones[j].dispose(); } catch (e2) {} }
+    K.tex = []; K.clones = [];
+  };
+  return K;
+}
+
   function t3Palette() {
     var holo = X.style !== 'cad';
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -2377,6 +2554,29 @@ var TW = (function () {
     };
     ctx.twPulse = { value: 0 };
     ctx.twMats = t3BuildTwMats(ctx);
+    if (ctx.kit) { try { twApplyReality(ctx, ctx.kit); } catch (eTW) {} }
+  }
+  /* High 전용 — 병합 클래스 재질(twAttr)에 절차적 PBR 텍스처(콘크리트·브러시드 스테인리스·도장 강재) 부착 */
+  function twApplyReality(ctx, K){
+    var tw = ctx.twMats; if (!tw || !K) return;
+    function setM(m, map, bump, rough, rx, ry, envI, bumpS){
+      if (!m) return;
+      try {
+        if (map) m.map = K.cloneTex(map, rx || 1, ry || 1);
+        if (bump) { m.bumpMap = K.cloneTex(bump, rx || 1, ry || 1); m.bumpScale = bumpS || 0.4; }
+        if (rough) m.roughnessMap = K.cloneTex(rough, rx || 1, ry || 1);
+        if (envI != null) m.envMapIntensity = envI;
+        m.needsUpdate = true;
+      } catch (e) {}
+    }
+    setM(tw.concrete, K.concrete.map, K.concrete.bump, K.concrete.rough, 2, 2, 0.40, 0.5);
+    setM(tw.metal, K.steel.map, K.steel.bump, K.steel.rough, 2, 2, 1.25, 0.18);
+    setM(tw.dmetal, K.steel.map, K.steel.bump, K.steel.rough, 2, 2, 1.25, 0.18);
+    setM(tw.flange, K.steel.map, K.steel.bump, K.steel.rough, 1.5, 1.5, 1.30, 0.15);
+    setM(tw.pipe, K.steel.map, K.steel.bump, K.steel.rough, 1.5, 1.5, 1.00, 0.15);
+    setM(tw.rail, K.paint.map, null, K.paint.rough, 2, 2, 0.70);
+    setM(tw.dark, K.paint.map, null, K.paint.rough, 2, 2, 0.50);
+    setM(tw.accent, K.paint.map, null, K.paint.rough, 3, 3, 0.80);
   }
 
   /* ============================================================ [P0 2026-12-30] IWAP 3D 드로우콜 최적화(278 → ≤150)
@@ -2554,6 +2754,7 @@ var TW = (function () {
       var pn = t3MergeParts(padParts);
       if (pn.geo.attributes.position.count) {
         var pmat = new T.MeshStandardMaterial({ color: ctx.pal.pad, roughness: 0.9, metalness: 0.05, transparent: true, opacity: 0.92 });
+        if (ctx.kit) { try { pmat.map = ctx.kit.cloneTex(ctx.kit.concrete.map, 1.2, 1.2); pmat.bumpMap = ctx.kit.cloneTex(ctx.kit.concrete.bump, 1.2, 1.2); pmat.bumpScale = 0.35; pmat.roughnessMap = ctx.kit.cloneTex(ctx.kit.concrete.rough, 1.2, 1.2); pmat.envMapIntensity = 0.35; } catch (ePM) {} }
         ctx.padMat = pmat;
         var pmesh = new T.Mesh(pn.geo, pmat); pmesh.name = 'TW_PADS'; pmesh.renderOrder = 0; pmesh.receiveShadow = true;
         pmesh.userData.twTriUnits = pn.triU;
@@ -2630,14 +2831,17 @@ var TW = (function () {
        · 소프트웨어 렌더러(SwiftShader·llvmpipe)·저사양 모드에서는 생략해 프레임 보호 */
     try {
       if (!window.__TW_NO_ENV && (!ctx.softGL || window.__TW_FORCE_ENV)) {
-        var envSrc = t3EnvTexture(pal, X.style !== 'cad');
-        var pm = new T.PMREMGenerator(ctx.renderer);
-        if (pm.compileEquirectangularShader) pm.compileEquirectangularShader();
-        ctx.envRT = pm.fromEquirectangular(envSrc);
-        ctx.envTex = ctx.envRT.texture;
-        sc.environment = ctx.envTex;
-        try { envSrc.dispose(); } catch (eD) {}
-        try { pm.dispose(); } catch (eP) {}
+        if (ctx.kit && ctx.kit.envRT) { ctx.envRT = ctx.kit.envRT; ctx.envTex = ctx.envRT.texture; sc.environment = ctx.envTex; }
+        else {
+          var envSrc = t3EnvTexture(pal, X.style !== 'cad');
+          var pm = new T.PMREMGenerator(ctx.renderer);
+          if (pm.compileEquirectangularShader) pm.compileEquirectangularShader();
+          ctx.envRT = pm.fromEquirectangular(envSrc);
+          ctx.envTex = ctx.envRT.texture;
+          sc.environment = ctx.envTex;
+          try { envSrc.dispose(); } catch (eD) {}
+          try { pm.dispose(); } catch (eP) {}
+        }
       }
     } catch (ee) {}
     sc.add(new T.HemisphereLight(pal.hemi, pal.hemiG, pal.hemiI));
@@ -2659,10 +2863,14 @@ var TW = (function () {
       ctx.rimLights = [rim, rim2];
     } else { ctx.rimLights = []; }
     // ground
-    var ground = new T.Mesh(new T.PlaneGeometry(110, 66), new T.MeshStandardMaterial({ color: pal.ground, roughness: 0.96, metalness: 0.02 }));
+    var gMat = new T.MeshStandardMaterial({ color: pal.ground, roughness: 0.96, metalness: 0.02 });
+    if (ctx.kit) { try { gMat.map = ctx.kit.cloneTex(ctx.kit.concrete.map, 22, 13); gMat.bumpMap = ctx.kit.cloneTex(ctx.kit.concrete.bump, 22, 13); gMat.bumpScale = 0.45; gMat.roughnessMap = ctx.kit.cloneTex(ctx.kit.concrete.rough, 22, 13); gMat.envMapIntensity = 0.30; } catch (eGM) {} }
+    var ground = new T.Mesh(new T.PlaneGeometry(110, 66), gMat);
     ground.rotation.x = -Math.PI / 2; ground.position.set(2.4, -0.02, 0.6); ground.receiveShadow = true; sc.add(ground);
     // plant pad
-    var pad = new T.Mesh(new T.PlaneGeometry(64.5, 27.5), new T.MeshStandardMaterial({ color: pal.pad, roughness: 0.92, metalness: 0.04 }));
+    var pdMat = new T.MeshStandardMaterial({ color: pal.pad, roughness: 0.92, metalness: 0.04 });
+    if (ctx.kit) { try { pdMat.map = ctx.kit.cloneTex(ctx.kit.concrete.map, 10, 4.2); pdMat.bumpMap = ctx.kit.cloneTex(ctx.kit.concrete.bump, 10, 4.2); pdMat.bumpScale = 0.35; pdMat.roughnessMap = ctx.kit.cloneTex(ctx.kit.concrete.rough, 10, 4.2); pdMat.envMapIntensity = 0.35; } catch (ePD) {} }
+    var pad = new T.Mesh(new T.PlaneGeometry(64.5, 27.5), pdMat);
     pad.rotation.x = -Math.PI / 2; pad.position.set(2.4, 0.004, 0.9); pad.receiveShadow = true; sc.add(pad);
     // grid — 깔끔하게 낮춘 불투명도
     var grid = new T.GridHelper(120, 60, pal.grid, pal.grid2);
@@ -2738,6 +2946,7 @@ var TW = (function () {
       map: tex, color: isChem ? ctx.pal.chem : ctx.pal.water, transparent: true, opacity: 0.92,
       roughness: 0.06, metalness: 0.55, envMapIntensity: 1.35, emissive: isChem ? ctx.pal.chem : ctx.pal.waterEm, emissiveIntensity: 0.32, side: T.DoubleSide
     });
+    if (ctx.kit && ctx.kit.waterBump) { try { mat.bumpMap = ctx.kit.waterBump; mat.bumpScale = 0.85; mat.needsUpdate = true; } catch (eWB) {} }
     var mesh = new T.Mesh(geo, mat);
     mesh.userData.unitId = unit.id;
     if (round) { var rr = d.r * 0.84 * 2; mesh.scale.set(rr, 1, rr); }
@@ -2850,7 +3059,7 @@ var TW = (function () {
       } else if (e.kind === 'agit') {
         /* 저사양 모드(forceLow)에서는 기존 상세 믹서(t3AddDetail)가 생략되므로 교반기 구동부를 직접 그린다.
            표준 모드에서는 기존 믹서 상세 메쉬에 eqTag(AG-110x)를 부여해 함께 색상이 바뀐다. */
-        if (ctx.forceLow) {
+        if (ctx.forceLow || ctx.lowLod) {
           B(0.50, 0.34, 0.50, 'dmetal', 0, 0.34, 0);
           C(0.21, 0.21, 0.62, 14, 'metal', 0, 0.86, 0);
           C(0.30, 0.30, 0.09, 14, 'metal', 0, 1.20, 0);
@@ -2909,7 +3118,7 @@ var TW = (function () {
         waterTargetY: null, _wy: null, iesHit: false, iesSrc: false, gritAdded: false, grit: null, gritWaterMat: null,
         ewmaLv: '', ewmaRing: null, ewmaMark: null };
       ctx.units[id] = unit; ctx.order.push(id);
-      if (!ctx.forceLow && (d.kind === 'dehyd' || d.mix || d.kind === 'blower' || d.kind === 'chem')) { try { t3AddDetail(ctx, unit); } catch (ed) {} }
+      if (!ctx.forceLow && !ctx.lowLod && (d.kind === 'dehyd' || d.mix || d.kind === 'blower' || d.kind === 'chem')) { try { t3AddDetail(ctx, unit); } catch (ed) {} }
       if (d.tank || d.chem) unit.water = t3AddWater(ctx, unit);
       if (!(ctx.lowLod && T3_EXT[url])) t3RequestModel(ctx, unit);   /* P1 Low LOD: 외부 고폴리 GLB 생략 → placeholder 병합 유지 */
     }
@@ -3217,7 +3426,7 @@ var TW = (function () {
       }
       /* [v2.9] 배관 플랜지 — 관 양단 + 약 2.4m 간격 중간 플랜지(곡선 접선에 수직 정렬) · lowFx에서는 생략 */
       try {
-        if (!ctx.forceLow) {
+        if (!ctx.forceLow && !ctx.lowLod) {
           ctx.fgeo = ctx.fgeo || {};
           var fg = ctx.fgeo[rad] || (ctx.fgeo[rad] = new T.TorusGeometry(rad * 1.55, rad * 0.36, 6, 14));
           var nj = Math.max(1, Math.round(len / 2.4));
@@ -3234,7 +3443,7 @@ var TW = (function () {
       } catch (ef) {}
       /* 흐름 오버레이(가산 대시) — lowFx 에서는 생략(기존 동일) */
       var ft = null, fmat = null, fgeo = null;
-      if (!ctx.forceLow) {
+      if (!ctx.forceLow && !ctx.lowLod) {
         ft = ctx.dashTex.clone(); ft.needsUpdate = true; ft.wrapS = T.RepeatWrapping;
         ft.repeat.set(Math.max(2, len / 1.6), 1);
         fmat = new T.MeshBasicMaterial({ map: ft, color: colFlow[def.kind], transparent: true, opacity: 0.95, blending: T.AdditiveBlending, depthWrite: false });
@@ -3808,7 +4017,7 @@ var TW = (function () {
         if (f.mat) f.mat.color.setHex(facol);
         if (f.mrg) { _twCol.setHex(facol); t3WriteEmis(f.mrg, _twCol, fal === 'caution' ? 0.55 : 0.9, 0); }
         f.speed = Math.max(f.speed * (fal === 'caution' ? 1.5 : 2.3), fal === 'caution' ? 1.6 : 2.4);
-        if (!ctx.forceLow) { try { t3FlowAura(ctx, f); } catch (ea) {} }
+        if (!ctx.forceLow && !ctx.lowLod) { try { t3FlowAura(ctx, f); } catch (ea) {} }
         if (f.aura) { f.aura.visible = true; f.auraMat.color.setHex(facol); }
       } else {
         f.alert = ''; f.alertCol = 0;
@@ -3975,6 +4184,7 @@ var TW = (function () {
         }
       }
     }
+    if (ctx.kit && ctx.kit.waterBump && !ctx.lowFx) { ctx.kit.waterBump.offset.x = (tt * 0.05) % 1; ctx.kit.waterBump.offset.y = (tt * -0.03) % 1; }
     if (ctx.glow && ctx.glow.material) ctx.glow.material.opacity = (ctx.pal.glow == null ? 1 : ctx.pal.glow) * (0.30 + 0.05 * Math.sin(tt * 0.9));
     if (ctx.iesGroup) {
       var ch = ctx.iesGroup.children;
@@ -4197,6 +4407,7 @@ var TW = (function () {
     try { if (ctx.glowTex) ctx.glowTex.dispose(); } catch (e) {}
     try { if (ctx.shadowTex) ctx.shadowTex.dispose(); } catch (e) {}
     try { if (ctx.contactMat) ctx.contactMat.dispose(); } catch (e) {}
+    try { if (ctx.kit && ctx.kit.dispose) ctx.kit.dispose(); } catch (eK) {}
     try { if (ctx.envRT && ctx.envRT.dispose) ctx.envRT.dispose(); } catch (eE) {}
     try { if (ctx.skyTex) ctx.skyTex.dispose(); } catch (eS) {}
     try { ctx.renderer.dispose(); } catch (e) {}
@@ -4233,10 +4444,21 @@ var TW = (function () {
       else { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; }
     } catch (e) {}
     /* P1 2027-01-01 Low LOD — Low 품질이면 정적 장식(링)과 외부 고폴리 GLB 를 생략해 드로우콜·삼각형 예산(60/50K) 안에 맞춘다 */
-    var _lowLod = _lowMob || _softGL;
-    try { if (window.Mini3D) { if (Mini3D.init) Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' }); if (Mini3D.getQuality && Mini3D.getQuality() === 'low') _lowLod = true; } } catch (eLL) {}
+    var _hardLow = _lowMob || _softGL;   /* 모바일·소프트웨어 GL — 품질 버튼과 무관하게 Low LOD 고정 */
+    var _lowLod = _hardLow;
+    try { if (window.Mini3D) { if (Mini3D.init && !(Mini3D.state && Mini3D.state.ready)) Mini3D.init({ profile: 'env', fallback: '2d' }); if (Mini3D.getQuality && Mini3D.getQuality() === 'low') _lowLod = true; } } catch (eLL) {}
+    /* High 전용 리얼리티 — 절차적 PMREM 환경 + PBR CanvasTexture (Low 빌드에서는 생성하지 않음) */
+    var _kit = null;
+    if (!_lowLod) {
+      try {
+        _kit = envRealityKit(T, renderer);
+        try { _kit.buildEnv(); } catch (eKE) {}
+        try { _kit.waterBump = _kit.cloneTex(_kit.water.bump, 4, 4); } catch (eWb) {}
+        try { renderer.toneMappingExposure = 1.20; } catch (eEX) {}
+      } catch (eKT) { _kit = null; }
+    }
     var ctx = {
-      forceLow: _lowMob, lowFx: _lowMob, lowLod: _lowLod,
+      forceLow: _lowMob, lowFx: _lowMob, lowLod: _lowLod, hardLow: _hardLow, kit: _kit, _attached: false, _rb: false,
       renderer: renderer, pal: pal, view: 'overview', autoFocus: true, camTween: null,
       scene: new T.Scene(), camera: new T.PerspectiveCamera(38, (X.W || 1) / Math.max(1, X.H || 1), 0.1, 600),
       units: {}, order: [], flows: [], iesGroup: null, iesKey: '', iesTid: 0, beams: null, beamTex: null,
@@ -4288,7 +4510,7 @@ var TW = (function () {
     /* Phase 1 — Mini3D Runtime(env) 부착: 품질 가드·FPS 감시·컨텍스트 복구·2.5D 등각 폴백 계약 */
     if (window.Mini3D) {
       try {
-        Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' });
+        if (!(Mini3D.state && Mini3D.state.ready)) Mini3D.init({ profile: 'env', fallback: '2d' });
         ctx.m3d = Mini3D.attach({
           id: 'iwap-twin3d', canvas: canvas, renderer: renderer, scene: ctx.scene, camera: ctx.camera,
           applyQuality: function (q, budget) {
@@ -4301,8 +4523,13 @@ var TW = (function () {
             ctx.dpr = Math.min(ctx.dpr || cap, cap);
             try { ctx.renderer.setPixelRatio(ctx.dpr); ctx.renderer.setSize(X.W, X.H, false); } catch (e1) {}
             try { ctx.scene.environment = low ? null : (ctx.envTex || null); } catch (e2) {}
-            try { if (ctx.renderer.shadowMap) ctx.renderer.shadowMap.enabled = !low; } catch (e3) {}
+            try { if (ctx.renderer.shadowMap) { ctx.renderer.shadowMap.enabled = !low; if (!low) ctx.renderer.shadowMap.needsUpdate = true; } } catch (e3) {}
             try { refreshBar(); } catch (e4) {}
+            /* High↔Low 전환 시 리얼리티 레이어 재구성(High 빌드 ↔ Low LOD 빌드) */
+            if (ctx._attached && !ctx._rb && !ctx.hardLow && ((q === 'low') !== !!ctx.lowLod)) {
+              ctx._rb = true;
+              setTimeout(function () { if (T3 !== ctx) return; try { t3Dispose(); } catch (eR1) {} try { mount(true); } catch (eR2) {} }, 30);
+            }
           },
           fallback: function (reason) {
             try { X.pref = 'iso'; X.t3Blocked = true; mount(true); if (typeof toast === 'function') toast('3D 엔진을 사용할 수 없어 2.5D 등각 엔진으로 전환했습니다', 'err'); } catch (eF) {}
@@ -4311,6 +4538,7 @@ var TW = (function () {
           /* [Phase B-1 · G-04] 기본 restore=false — webglcontextrestored 가 와도 2.5D 등각 폴백 유지(같은 세션 자동 재시도 금지) */
           restore: function () { return false; }
         });
+        ctx._attached = true; ctx._rb = false;
         Mini3D.registerScene('iwap-twin3d', { type: '3d', rendererType: 'three', priority: 1, fallbackType: '2.5d' });
         Mini3D.registerScene('iwap-iso25d', { type: '2d', fallback: true });
         Mini3D.activateScene('iwap-twin3d'); Mini3D.clearFallback();

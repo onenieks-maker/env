@@ -5894,7 +5894,7 @@ const HEAT_LV = [
 const HEAT = { renderer:null, scene:null, camera:null, canvas:null, stage:null, target:null, raf:0, yaw:0.62, pitch:0.78, dist:44, baseDist:44,
   spin:false, ptrs:new Map(), drag:null, pinch0:0, dist0:0, moved:0, meshes:[], zoneObjs:{}, sel:'', t0:0, last:0, ro:null, limit:30, _gl:null, lost:false,
   narrow:false, init:false, goal:null, animMats:[], flows:[], bubbles:[], spinObjs:[], dust:null, holoMats:[],
-  pipes:[], pipeLinks:[], preset:'all', layers:{pipes:true, units:true}, lowQ:false, m3d:null };
+  pipes:[], pipeLinks:[], preset:'all', layers:{pipes:true, units:true}, lowQ:false, m3d:null, kit:null, lowLod:false, _attached:false, _rb:false };
 const HEAT_GROUPS = {
   all:   { label:'전체',       zones: HEAT_ZONES.map(z=>z.id) },
   ww:    { label:'폐수',       zones: ['INLET','AER','CLAR','FILT','DEW','PUMP'] },
@@ -6294,22 +6294,199 @@ function heatClearAll(){
   S.page = S.page||{}; S.page.heatTable = 0; HEAT.limit = 30;
   heatRerender();
 }
+/* ═══════════ 3D REALITY KIT (High 전용) — 절차적 PMREM 환경 + PBR CanvasTexture + 접지 AO ═══════════
+   · 외부 HDR/CDN 없이 100% 로컬·인라인 절차 생성(CanvasTexture + PMREMGenerator.fromScene).
+   · High/Medium 빌드에서만 생성해 적용한다(Low 빌드에서는 호출하지 않아 예산·동작 100% 보존). */
+function envRealityKit(T, renderer){
+  var K = { envRT: null, tex: [], clones: [] };
+  function cvs(w, h){ var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  function hash2(ix, iy, s){ var n = Math.sin(ix * 127.1 + iy * 311.7 + s * 74.7) * 43758.5453; return n - Math.floor(n); }
+  /* 주기성 value-noise — 캔버스 경계에서 끊김 없이 타일링 */
+  function vnoise(u, v, f, seed){
+    var x = u * f, y = v * f, x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
+    var sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    var i0 = ((x0 % f) + f) % f, j0 = ((y0 % f) + f) % f, i1 = (i0 + 1) % f, j1 = (j0 + 1) % f;
+    var a = hash2(i0, j0, seed), b = hash2(i1, j0, seed), c = hash2(i0, j1, seed), d = hash2(i1, j1, seed);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+  }
+  function fbm(u, v, f, seed, oct){
+    var s = 0, amp = 0.5, fr = f, norm = 0;
+    for (var o = 0; o < (oct || 3); o++){ s += amp * vnoise(u, v, fr, seed + o * 17); norm += amp; amp *= 0.5; fr *= 2; }
+    return s / norm;
+  }
+  var maxAn = 4; try { maxAn = Math.min(4, renderer.capabilities.getMaxAnisotropy()); } catch (e0) {}
+  function mkTex(c, srgb){
+    var t = new T.CanvasTexture(c);
+    t.wrapS = t.wrapT = T.RepeatWrapping;
+    if (srgb && T.SRGBColorSpace) t.colorSpace = T.SRGBColorSpace;
+    t.anisotropy = maxAn;
+    K.tex.push(t); return t;
+  }
+  function greyPix(data, i, l, r, g, b, a){ data[i] = Math.max(0, Math.min(255, l * (r == null ? 1 : r))); data[i + 1] = Math.max(0, Math.min(255, l * (g == null ? 1 : g))); data[i + 2] = Math.max(0, Math.min(255, l * (b == null ? 1 : b))); data[i + 3] = a == null ? 255 : a; }
+  function bake(w, h, fn){
+    var c = cvs(w, h), g = c.getContext('2d'), im = g.createImageData(w, h), d = im.data;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) fn(d, (y * w + x) * 4, (x + 0.5) / w, (y + 0.5) / h, x, y);
+    g.putImageData(im, 0, 0); return c;
+  }
+
+  /* ── 1) 콘크리트 수조·바닥 — 미세 입자·줄눈·거칠기 (albedo/roughness/bump) ── */
+  (function(){
+    var N = 256;
+    var alb = bake(N, N, function(d, i, u, v, x, y){
+      var n1 = fbm(u, v, 4, 11, 4), n2 = fbm(u, v, 28, 23, 2), sp = hash2(x, y, 7);
+      var l = 0.66 + 0.28 * n1 + 0.12 * (n2 - 0.5) + (sp > 0.965 ? 0.12 : (sp < 0.035 ? -0.16 : 0));
+      /* 2×2 패널 줄눈(경계 + 슬래브 이음) */
+      var px = x % 128, py = y % 128;
+      var jd = Math.min(px, 128 - px, py, 128 - py);
+      if (jd < 2) l *= 0.44; else if (jd < 5) l *= 0.76; else if (jd < 9) l *= 0.92;
+      /* 거푸집 세로 결 */
+      l += (vnoise(u, v, 36, 41) - 0.5) * 0.05;
+      var b = 248 + (Math.max(0, Math.min(1, l)) - 0.76) * 60;
+      greyPix(d, i, b, b, b + 2, 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v, x, y){
+      var h = 0.55 + 0.22 * fbm(u, v, 20, 61, 3) + 0.14 * (hash2(x, y, 13) - 0.5);
+      var px = x % 128, py = y % 128, jd = Math.min(px, 128 - px, py, 128 - py);
+      if (jd < 2) h -= 0.38; else if (jd < 5) h -= 0.12;
+      var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    var rgh = bake(N, N, function(d, i, u, v, x, y){
+      var r = 0.80 + 0.20 * fbm(u, v, 6, 71, 3) + 0.06 * (fbm(u, v, 40, 73, 2) - 0.5);
+      var px = x % 128, py = y % 128, jd = Math.min(px, 128 - px, py, 128 - py);
+      if (jd < 3) r = 0.98;
+      var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.concrete = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
+  })();
+
+  /* ── 2) 브러시드 스테인리스 — 배관·펌프·블로워·난간 (albedo/roughness/bump) ── */
+  (function(){
+    var N = 256;
+    var alb = bake(N, N, function(d, i, u, v, x, y){
+      var streak = vnoise(0.5, v, 110, 5), band = vnoise(0.5, v, 11, 9), slow = vnoise(u, v, 2, 15);
+      var l = 0.74 + 0.20 * streak + 0.13 * band + 0.05 * slow;
+      greyPix(d, i, l * 255, l * 255, (l + 0.015) * 255, 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v){
+      var h = 0.5 + 0.35 * (vnoise(0.5, v, 110, 25) - 0.5) + 0.12 * (vnoise(0.5, v, 23, 27) - 0.5);
+      var b = h * 255; greyPix(d, i, b, b, b, 255);
+    });
+    var rgh = bake(N, N, function(d, i, u, v, x, y){
+      var r = 0.62 + 0.34 * vnoise(0.5, v, 64, 35) + 0.10 * vnoise(0.5, v, 8, 37);
+      var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.steel = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
+  })();
+
+  /* ── 3) 도장 강재(탱크·하우징) — 오렌지필 미세 요철 + 얼룩 (albedo/roughness) ── */
+  (function(){
+    var N = 128;
+    var alb = bake(N, N, function(d, i, u, v, x, y){
+      var l = 0.85 + 0.11 * fbm(u, v, 36, 81, 2) + 0.06 * (fbm(u, v, 6, 83, 3) - 0.5);
+      greyPix(d, i, l * 255, l * 255, l * 255, 255);
+    });
+    var rgh = bake(N, N, function(d, i, u, v){
+      var r = 0.70 + 0.22 * fbm(u, v, 28, 87, 2) + 0.10 * fbm(u, v, 5, 89, 2);
+      var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.paint = { map: mkTex(alb, true), rough: mkTex(rgh, false) };
+  })();
+
+  /* ── 4) 반투명 수면 잔물결 — caustic 알베도 + 물결 bump ── */
+  (function(){
+    var N = 256, TAU = Math.PI * 2;
+    var alb = bake(N, N, function(d, i, u, v){
+      var w = Math.sin(TAU * (u * 2 + v * 1 + 0.18 * Math.sin(TAU * v * 2)));
+      var w2 = Math.sin(TAU * (u * 3 - v * 2 + 0.22 * Math.sin(TAU * u)));
+      var w3 = Math.sin(TAU * (u * 5 + v * 3));
+      var l = 0.78 + 0.13 * w * w2 + 0.08 * w3 + 0.05 * (fbm(u, v, 8, 131, 2) - 0.5);
+      greyPix(d, i, l * 235, l * 245, Math.min(255, l * 255), 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v){
+      var h = 0.5 + 0.17 * Math.sin(TAU * (u * 2 + v * 1)) + 0.13 * Math.sin(TAU * (u * 3 - v * 2)) + 0.07 * Math.sin(TAU * (u * 5 + v * 3)) + 0.06 * (fbm(u, v, 6, 141, 2) - 0.5);
+      var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.water = { map: mkTex(alb, true), bump: mkTex(bmp, false) };
+  })();
+
+  /* ── 5) 접지 AO 데칼 — 부드러운 방사형 그라디언트(바닥 접촉 그림자) ── */
+  (function(){
+    var c = cvs(128, 128), g = c.getContext('2d');
+    var grd = g.createRadialGradient(64, 64, 6, 64, 64, 64);
+    grd.addColorStop(0, 'rgba(255,255,255,0.90)');
+    grd.addColorStop(0.45, 'rgba(255,255,255,0.56)');
+    grd.addColorStop(0.78, 'rgba(255,255,255,0.16)');
+    grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+    var t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.ClampToEdgeWrapping; K.tex.push(t); K.ao = t;
+  })();
+
+  /* 텍스처 복제 + 반복 설정(지면·패드처럼 UV 0..1 인 메시용) */
+  K.cloneTex = function(t, rx, ry){
+    var c = t.clone(); c.needsUpdate = true; c.repeat.set(rx, ry); K.clones.push(c); return c;
+  };
+  K.fit = function(t, rx, ry){ var c = t.clone(); c.needsUpdate = true; c.repeat.set(rx, ry); K.clones.push(c); return c; };
+
+  /* ── 6) 절차적 스튜디오/플랜트 환경맵 — PMREMGenerator.fromScene (HDR 스트립 라이트) ── */
+  K.buildEnv = function(){
+    try {
+      var s = new T.Scene();
+      var geo = new T.BoxGeometry(1, 1, 1), geos = [geo], mats = [];
+      function panel(w, h, d, x, y, z, r, g, b, ry){
+        var mm = new T.MeshBasicMaterial({ color: new T.Color(r, g, b) }); mats.push(mm);
+        var m = new T.Mesh(geo, mm); m.scale.set(w, h, d); m.position.set(x, y, z); if (ry) m.rotation.y = ry; s.add(m); return m;
+      }
+      /* 어두운 산업용 홀 셸 */
+      var sg = new T.BoxGeometry(64, 38, 64); geos.push(sg);
+      var sm = new T.MeshBasicMaterial({ color: new T.Color(0.016, 0.028, 0.042), side: T.BackSide }); mats.push(sm);
+      s.add(new T.Mesh(sg, sm));
+      /* 천장 스트립 라이트 — 따뜻한 키 + 중립 + 쿨 틸 (HDR 값) */
+      panel(34, 0.5, 2.4, 0, 15.5, 5, 4.2, 3.5, 2.6);
+      panel(34, 0.4, 1.1, 0, 15.5, -6, 2.2, 2.5, 2.9);
+      panel(30, 0.45, 1.6, -8, 13.5, -1, 0.8, 2.1, 2.3, 0.42);
+      /* 벽면 소프트 패널 — 틸 창측(+X) · 쿨 백(-Z) · 웜 반사(-X) */
+      panel(0.35, 10, 26, 24, 4.5, 0, 0.5, 1.25, 1.4);
+      panel(22, 4.0, 0.35, 0, 4.5, -28, 0.4, 0.95, 1.15);
+      panel(0.35, 6, 20, -28, 3.5, 6, 1.15, 0.8, 0.55);
+      /* 갠트리 램프 점광원 — 금속 하이라이트 스파클 */
+      for (var i = 0; i < 7; i++) panel(1.8, 0.35, 0.6, -20 + i * 6.6, 11.5 - (i % 2) * 1.2, 11 - i * 3.2, 3.2, 2.9, 2.5);
+      /* 바닥 바운스(짙은 틸) */
+      panel(48, 0.3, 48, 0, -11, 0, 0.05, 0.10, 0.11);
+      var pm = new T.PMREMGenerator(renderer);
+      try { if (pm.compileCubemapShader) pm.compileCubemapShader(); } catch (e1) {}
+      K.envRT = pm.fromScene(s, 0.04, 0.1, 120);
+      try { pm.dispose(); } catch (e2) {}
+      s.traverse(function(o){ if (o.material && o.material.dispose) { try { o.material.dispose(); } catch (e3) {} } });
+      geos.forEach(function(g){ try { g.dispose(); } catch (e4) {} });
+    } catch (e) { K.envRT = null; }
+    return K.envRT;
+  };
+  K.dispose = function(){
+    try { if (K.envRT && K.envRT.dispose) K.envRT.dispose(); } catch (e0) {}
+    K.envRT = null;
+    for (var i = 0; i < K.tex.length; i++) { try { K.tex[i].dispose(); } catch (e1) {} }
+    for (var j = 0; j < K.clones.length; j++) { try { K.clones[j].dispose(); } catch (e2) {} }
+    K.tex = []; K.clones = [];
+  };
+  return K;
+}
+
 /* ---------- 3D 뷰 (Three.js r160 · 절차적 디지털 트윈 · 홀로그램 셰이더) ---------- */
 const HEAT_VS_HOLO = 'varying vec3 vHoloN; varying vec3 vHoloV; varying vec3 vHoloW; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vHoloW = wp.xyz; vHoloN = normalize(mat3(modelMatrix) * normal); vHoloV = cameraPosition - wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }';
-const HEAT_FS_HOLO = 'uniform vec3 uCol; uniform float uTime; uniform float uOp; uniform float uScan; uniform float uGlow; varying vec3 vHoloN; varying vec3 vHoloV; varying vec3 vHoloW; void main(){ vec3 N = normalize(vHoloN); vec3 V = normalize(vHoloV); float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.1); float diff = max(dot(N, normalize(vec3(0.32, 0.86, 0.4))), 0.0); float diff2 = max(dot(N, normalize(vec3(-0.55, 0.45, -0.52))), 0.0); float sky = 0.5 + 0.5 * N.y; float scan = 0.5 + 0.5 * sin(vHoloW.y * 16.0 - uTime * 2.6); float band = 0.5 + 0.5 * sin(vHoloW.y * 1.7 + uTime * 0.8); vec3 col = uCol * (0.42 + 0.60 * diff + 0.26 * diff2 + 0.30 * sky + uGlow * 0.85 * fres + 0.13 * band); col += uCol * (0.10 * scan * uScan); gl_FragColor = vec4(col, clamp(uOp * (0.90 + 0.24 * fres), 0.0, 1.0)); }';
+const HEAT_FS_HOLO = 'uniform vec3 uCol; uniform float uTime; uniform float uOp; uniform float uScan; uniform float uGlow; uniform float uHi; varying vec3 vHoloN; varying vec3 vHoloV; varying vec3 vHoloW; void main(){ vec3 N = normalize(vHoloN); vec3 V = normalize(vHoloV); float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.1); float diff = max(dot(N, normalize(vec3(0.32, 0.86, 0.4))), 0.0); float diff2 = max(dot(N, normalize(vec3(-0.55, 0.45, -0.52))), 0.0); float sky = 0.5 + 0.5 * N.y; float scan = 0.5 + 0.5 * sin(vHoloW.y * 16.0 - uTime * 2.6); float band = 0.5 + 0.5 * sin(vHoloW.y * 1.7 + uTime * 0.8); vec3 col = uCol * (0.42 + 0.60 * diff + 0.26 * diff2 + 0.30 * sky + uGlow * 0.85 * fres + 0.13 * band); col += uCol * (0.10 * scan * uScan); if(uHi > 0.5){ vec3 Rr = reflect(-V, N); float upR = clamp(Rr.y * 0.5 + 0.5, 0.0, 1.0); vec3 envC = mix(vec3(0.12, 0.23, 0.34), vec3(0.62, 0.78, 0.95), smoothstep(0.35, 0.95, upR)); float bandS = smoothstep(0.78, 0.99, Rr.y); float az = atan(Rr.z, Rr.x); float strip = smoothstep(0.82, 0.99, abs(sin(az * 2.0 + 0.6))) * smoothstep(0.04, 0.42, Rr.y) * (1.0 - smoothstep(0.55, 0.9, Rr.y)); float grain = 0.90 + 0.10 * sin(vHoloW.y * 42.0 + sin(vHoloW.x * 6.5 + vHoloW.z * 4.3) * 2.2); float specK = pow(max(dot(N, normalize(V + vec3(0.32, 0.86, 0.4))), 0.0), 28.0); vec3 refl = envC * bandS * 0.55 + vec3(0.55, 0.85, 0.95) * strip * 0.42 + vec3(1.0, 0.93, 0.80) * specK * 0.55; col = col * grain + refl * (0.28 + 0.62 * fres + 0.40 * sky) * (0.55 + 0.45 * uCol) * 1.15; } gl_FragColor = vec4(col, clamp(uOp * (0.90 + 0.24 * fres), 0.0, 1.0)); }';
 const HEAT_VS_WATER = 'varying vec3 vHoloW; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vHoloW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }';
-const HEAT_FS_WATER = 'uniform vec3 uCol; uniform float uTime; uniform float uOp; varying vec3 vHoloW; void main(){ float w1 = 0.5 + 0.5 * sin(vHoloW.x * 5.0 + uTime * 1.7); float w2 = 0.5 + 0.5 * sin(vHoloW.z * 6.4 - uTime * 1.25); float w3 = 0.5 + 0.5 * sin((vHoloW.x + vHoloW.z) * 9.0 + uTime * 2.2); float sh = 0.42 + 0.34 * w1 * w2 + 0.24 * w3; gl_FragColor = vec4(uCol * (0.72 + 0.95 * sh), uOp); }';
+const HEAT_FS_WATER = 'uniform vec3 uCol; uniform float uTime; uniform float uOp; uniform float uHi; varying vec3 vHoloW; void main(){ float w1 = 0.5 + 0.5 * sin(vHoloW.x * 5.0 + uTime * 1.7); float w2 = 0.5 + 0.5 * sin(vHoloW.z * 6.4 - uTime * 1.25); float w3 = 0.5 + 0.5 * sin((vHoloW.x + vHoloW.z) * 9.0 + uTime * 2.2); float sh = 0.42 + 0.34 * w1 * w2 + 0.24 * w3; vec3 wc = uCol * (0.72 + 0.95 * sh); if(uHi > 0.5){ float sp1 = 0.5 + 0.5 * sin(vHoloW.x * 9.0 + uTime * 2.1); float sp2 = 0.5 + 0.5 * sin(vHoloW.z * 11.0 - uTime * 1.7); float glint = pow(sp1 * sp2, 3.0); float crest = pow(0.5 + 0.5 * sin((vHoloW.x * 1.4 + vHoloW.z * 1.1) * 6.5 - uTime * 1.9), 8.0); wc += vec3(0.70, 0.90, 1.0) * (glint * 0.42 + crest * 0.30); } gl_FragColor = vec4(wc, uOp); }';
 const HEAT_VS_BEAM = 'varying vec3 vHoloN; varying vec3 vHoloV; varying vec3 vHoloW; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vHoloW = wp.xyz; vHoloN = normalize(mat3(modelMatrix) * normal); vHoloV = cameraPosition - wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }';
 const HEAT_FS_BEAM = 'uniform vec3 uCol; uniform float uTime; uniform float uInt; uniform float uBaseY; uniform float uH; varying vec3 vHoloN; varying vec3 vHoloV; varying vec3 vHoloW; void main(){ float h = clamp((vHoloW.y - uBaseY) / uH, 0.0, 1.0); float vfade = pow(1.0 - h, 1.6) * smoothstep(0.0, 0.07, h + 0.02); float face = pow(max(dot(normalize(vHoloN), normalize(vHoloV)), 0.0), 1.25); float pulse = 0.72 + 0.28 * sin(h * 22.0 - uTime * 4.5); float a = uInt * vfade * face * pulse; gl_FragColor = vec4(uCol * (0.85 + 0.6 * face), clamp(a, 0.0, 1.0)); }';
 
 /* ═══ v2.2 성능 고도화 — 정적 메시 병합(구역별 홀로그램 단일 ShaderMaterial) + 흐름·기포 InstancedMesh ═══
    GPT Phase C-2 B-5: 오브젝트 삭제 없이 재질 통합 → 정적 메시 병합 → 반복 입자 InstancedMesh */
 const HEAT_VS_HOLO_B = 'attribute vec3 aCol; attribute float aOp; attribute float aGlow; attribute float aScan; varying vec3 vHoloN; varying vec3 vHoloV; varying vec3 vHoloW; varying vec3 vHoloC; varying float vHoloOp; varying float vHoloGl; varying float vHoloSc; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vHoloW = wp.xyz; vHoloN = normalize(mat3(modelMatrix) * normal); vHoloV = cameraPosition - wp.xyz; vHoloC = aCol; vHoloOp = aOp; vHoloGl = aGlow; vHoloSc = aScan; gl_Position = projectionMatrix * viewMatrix * wp; }';
-const HEAT_FS_HOLO_B = 'uniform float uTime; uniform float uOp; uniform float uGlowMul; uniform float uGlowAdd; varying vec3 vHoloN; varying vec3 vHoloV; varying vec3 vHoloW; varying vec3 vHoloC; varying float vHoloOp; varying float vHoloGl; varying float vHoloSc; void main(){ vec3 N = normalize(vHoloN); vec3 V = normalize(vHoloV); float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.1); float diff = max(dot(N, normalize(vec3(0.32, 0.86, 0.4))), 0.0); float diff2 = max(dot(N, normalize(vec3(-0.55, 0.45, -0.52))), 0.0); float sky = 0.5 + 0.5 * N.y; float scan = 0.5 + 0.5 * sin(vHoloW.y * 16.0 - uTime * 2.6); float band = 0.5 + 0.5 * sin(vHoloW.y * 1.7 + uTime * 0.8); float glow = vHoloGl * uGlowMul + uGlowAdd; vec3 col = vHoloC * (0.42 + 0.60 * diff + 0.26 * diff2 + 0.30 * sky + glow * 0.85 * fres + 0.13 * band); col += vHoloC * (0.10 * scan * vHoloSc); gl_FragColor = vec4(col, clamp(uOp * vHoloOp * (0.90 + 0.24 * fres), 0.0, 1.0)); }';
+const HEAT_FS_HOLO_B = 'uniform float uTime; uniform float uOp; uniform float uGlowMul; uniform float uGlowAdd; uniform float uHi; varying vec3 vHoloN; varying vec3 vHoloV; varying vec3 vHoloW; varying vec3 vHoloC; varying float vHoloOp; varying float vHoloGl; varying float vHoloSc; void main(){ vec3 N = normalize(vHoloN); vec3 V = normalize(vHoloV); float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.1); float diff = max(dot(N, normalize(vec3(0.32, 0.86, 0.4))), 0.0); float diff2 = max(dot(N, normalize(vec3(-0.55, 0.45, -0.52))), 0.0); float sky = 0.5 + 0.5 * N.y; float scan = 0.5 + 0.5 * sin(vHoloW.y * 16.0 - uTime * 2.6); float band = 0.5 + 0.5 * sin(vHoloW.y * 1.7 + uTime * 0.8); float glow = vHoloGl * uGlowMul + uGlowAdd; vec3 col = vHoloC * (0.42 + 0.60 * diff + 0.26 * diff2 + 0.30 * sky + glow * 0.85 * fres + 0.13 * band); col += vHoloC * (0.10 * scan * vHoloSc); if(uHi > 0.5){ vec3 Rr = reflect(-V, N); float upR = clamp(Rr.y * 0.5 + 0.5, 0.0, 1.0); vec3 envC = mix(vec3(0.12, 0.23, 0.34), vec3(0.62, 0.78, 0.95), smoothstep(0.35, 0.95, upR)); float bandS = smoothstep(0.78, 0.99, Rr.y); float az = atan(Rr.z, Rr.x); float strip = smoothstep(0.82, 0.99, abs(sin(az * 2.0 + 0.6))) * smoothstep(0.04, 0.42, Rr.y) * (1.0 - smoothstep(0.55, 0.9, Rr.y)); float grain = 0.90 + 0.10 * sin(vHoloW.y * 42.0 + sin(vHoloW.x * 6.5 + vHoloW.z * 4.3) * 2.2); float specK = pow(max(dot(N, normalize(V + vec3(0.32, 0.86, 0.4))), 0.0), 28.0); vec3 refl = envC * bandS * 0.55 + vec3(0.55, 0.85, 0.95) * strip * 0.42 + vec3(1.0, 0.93, 0.80) * specK * 0.55; col = col * grain + refl * (0.28 + 0.62 * fres + 0.40 * sky) * (0.55 + 0.45 * vHoloC) * 1.15; } gl_FragColor = vec4(col, clamp(uOp * vHoloOp * (0.90 + 0.24 * fres), 0.0, 1.0)); }';
 var heatBatchMatCache = {};
 function heatHoloBatchMat(){
   const m = new THREE.ShaderMaterial({
-    uniforms: { uTime:{value:0}, uOp:{value:1}, uGlowMul:{value:1}, uGlowAdd:{value:0} },
+    uniforms: { uTime:{value:0}, uOp:{value:1}, uGlowMul:{value:1}, uGlowAdd:{value:0}, uHi:{value: HEAT.lowLod ? 0 : 1} },
     vertexShader: HEAT_VS_HOLO_B, fragmentShader: HEAT_FS_HOLO_B,
     transparent:true, depthWrite:true, side:THREE.DoubleSide
   });
@@ -6359,11 +6536,13 @@ function heatBatchStatic(root, zoneId, skipSet, holoMat, track, keepTrack, lowSt
         if(!b){
           var useMat = mat;
           if(sig){ useMat = heatBatchMatCache[sig] || (heatBatchMatCache[sig] = mat); }
-          b = { mat: useMat, pos: [], nrm: [] }; buckets.set(key, b);
+          b = { mat: useMat, pos: [], nrm: [], uv: [] }; buckets.set(key, b);
         }
+        var _uva = src.attributes.uv;
         for(var j=0;j<cnt;j++){
           v.fromBufferAttribute(pa, j).applyMatrix4(tmpM); b.pos.push(v.x, v.y, v.z);
           if(na){ nv.fromBufferAttribute(na, j).applyMatrix3(tmpN).normalize(); b.nrm.push(nv.x, nv.y, nv.z); } else b.nrm.push(0, 1, 0);
+          if(!lowStore) { if(_uva) b.uv.push(_uva.getX(j), _uva.getY(j)); else b.uv.push(0, 0); }
         }
       }
       if(src !== g && src.dispose) src.dispose();
@@ -6410,6 +6589,7 @@ function heatBatchStatic(root, zoneId, skipSet, holoMat, track, keepTrack, lowSt
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(b.nrm, 3));
+      if(b.uv && b.uv.length) geo.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
       const mm = new THREE.Mesh(geo, b.mat); mm.name = 'BATCH_MESH';
       if(zoneId){ mm.userData.zoneId = zoneId; HEAT.meshes.push(mm); }
       root.add(mm);
@@ -6460,7 +6640,7 @@ function heatBuildInstances(){
 }
 function heatHoloMat(hex, op, scan, glow, track){
   const m = new THREE.ShaderMaterial({
-    uniforms: { uCol:{value:new THREE.Color(hex)}, uTime:{value:0}, uOp:{value:(op!=null?op:0.92)}, uScan:{value:(scan!=null?scan:0.45)}, uGlow:{value:(glow!=null?glow:0.55)} },
+    uniforms: { uCol:{value:new THREE.Color(hex)}, uTime:{value:0}, uOp:{value:(op!=null?op:0.92)}, uScan:{value:(scan!=null?scan:0.45)}, uGlow:{value:(glow!=null?glow:0.55)}, uHi:{value: HEAT.lowLod ? 0 : 1} },
     vertexShader: HEAT_VS_HOLO, fragmentShader: HEAT_FS_HOLO,
     transparent:true, depthWrite:true, side:THREE.DoubleSide
   });
@@ -6471,7 +6651,7 @@ function heatHoloMat(hex, op, scan, glow, track){
 }
 function heatWaterMat(hex, op, track){
   const m = new THREE.ShaderMaterial({
-    uniforms: { uCol:{value:new THREE.Color(hex)}, uTime:{value:0}, uOp:{value:(op!=null?op:0.78)} },
+    uniforms: { uCol:{value:new THREE.Color(hex)}, uTime:{value:0}, uOp:{value:(op!=null?op:0.78)}, uHi:{value: HEAT.lowLod ? 0 : 1} },
     vertexShader: HEAT_VS_WATER, fragmentShader: HEAT_FS_WATER,
     transparent:true, depthWrite:false, side:THREE.DoubleSide
   });
@@ -6607,7 +6787,10 @@ function heatBuildEnv(scene){
   const dir2 = new THREE.DirectionalLight(0xb8d8ff, 0.95); dir2.position.set(-20, 14, -16); scene.add(dir2);
   const pl = new THREE.PointLight(0x3d86f7, 110, 72); pl.position.set(-12, 9, 2); scene.add(pl);
   const pl2 = new THREE.PointLight(0x22c59a, 75, 62); pl2.position.set(14, 6, 8); scene.add(pl2);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(170, 120), new THREE.MeshStandardMaterial({ color:0x53728f, roughness:1, metalness:0 }));
+  const KIT = HEAT.kit || null;
+  const groundMat = new THREE.MeshStandardMaterial({ color:0x53728f, roughness:1, metalness:0 });
+  if (KIT) { try { groundMat.map = KIT.cloneTex(KIT.concrete.map, 30, 20); groundMat.bumpMap = KIT.cloneTex(KIT.concrete.bump, 30, 20); groundMat.bumpScale = 0.5; groundMat.roughnessMap = KIT.cloneTex(KIT.concrete.rough, 30, 20); groundMat.envMapIntensity = 0.35; } catch(eG0){} }
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(170, 120), groundMat);
   ground.rotation.x = -Math.PI/2; ground.position.y = -0.08; scene.add(ground);
   /* v2.1 주간 그리드 — 밝은 하늘색 라인(중심선 0xcfe9ff / 격자 0x9cc6e6) */
   const grid = new THREE.GridHelper(116, 58, 0xcfe9ff, 0x9cc6e6); grid.position.set(0, -0.03, 4.2);
@@ -6618,9 +6801,12 @@ function heatBuildEnv(scene){
   const SL = { x0:-19.0, x1:19.0, z0:-8.1, z1:16.5, cz:4.2, w:38.0, d:24.6 };
   /* v2.1 밝은 슬레이트 주간 관제 바닥(먹색 0x0b2033 → 0x3d5f7e) */
   const slabMat = new THREE.MeshStandardMaterial({ color:0x3d5f7e, roughness:.92, metalness:.06 });
+  if (KIT) { try { slabMat.map = KIT.cloneTex(KIT.concrete.map, 10, 7); slabMat.bumpMap = KIT.cloneTex(KIT.concrete.bump, 10, 7); slabMat.bumpScale = 0.4; slabMat.roughnessMap = KIT.cloneTex(KIT.concrete.rough, 10, 7); slabMat.envMapIntensity = 0.45; } catch(eG1){} }
   const slab = new THREE.Mesh(new THREE.BoxGeometry(SL.w, 0.3, SL.d), slabMat); slab.position.set(0, -0.15, SL.cz); scene.add(slab);
   const slabEdge = heatAddEdges(slab, 0xbfe4ff, 0.6); if(slabEdge) slabEdge.position.copy(slab.position);
-  const alley = new THREE.Mesh(new THREE.BoxGeometry(SL.w, 0.05, 1.5), new THREE.MeshStandardMaterial({ color:0x6a90b2, roughness:.9 }));
+  const alleyMat = new THREE.MeshStandardMaterial({ color:0x6a90b2, roughness:.9, metalness:.06 });
+  if (KIT) { try { alleyMat.map = KIT.cloneTex(KIT.concrete.map, 10, 1); alleyMat.envMapIntensity = 0.4; } catch(eG2){} }
+  const alley = new THREE.Mesh(new THREE.BoxGeometry(SL.w, 0.05, 1.5), alleyMat);
   alley.position.set(0, 0.005, 0.7); scene.add(alley);
   /* 통로 점선 (앞줄 폐수 라인 ↔ 뒷줄 독립 설비 사이) */
   for(let x=-18; x<=18; x+=1.6){
@@ -6651,6 +6837,7 @@ function heatBuildEnv(scene){
   fenceLine(FX1+1.1, FZ0-0.6, FX1+1.1, FZ1+0.6);
   /* 조명 타워 */
   const poleMat = new THREE.MeshStandardMaterial({ color:0x86a6c0, roughness:.55, metalness:.35 });
+  if (KIT) { try { poleMat.map = KIT.cloneTex(KIT.steel.map, 2, 1); poleMat.roughnessMap = KIT.cloneTex(KIT.steel.rough, 2, 1); poleMat.envMapIntensity = 1.15; poleMat.metalness = 0.55; poleMat.roughness = 0.4; } catch(eG3){} }
   const lampMat = new THREE.MeshBasicMaterial({ color:0xfff3cf, transparent:true, opacity:0.95, blending:THREE.AdditiveBlending });
   [[FX0-0.6,FZ0-0.2],[-6.7,FZ0-0.2],[6.7,FZ0-0.2],[FX1+0.6,FZ0-0.2],[FX0-0.6,FZ1+0.2],[FX1+0.6,FZ1+0.2]].forEach(p=>{
     heatBar(scene, poleMat, [p[0],0,p[1]], [p[0],3.3,p[1]], 0.055);
@@ -6668,6 +6855,24 @@ function heatBuildEnv(scene){
   /* v2.2 — 외곽 펜스·조명·통로 표시 등 환경 정적 메시 병합 */
   heatBatchMatCache = {};
   heatBatchStatic(scene, null, null, null, null);
+}
+
+/* High 전용 — 13개 구역 바닥 접지 AO 데칼(방사형 그라디언트 1메시 = 1 DC). Low 빌드에는 넣지 않는다 */
+function heatBuildRealityAO(scene){
+  const KIT = HEAT.kit; if (!KIT || !KIT.ao || typeof HEAT_ZONES === 'undefined') return;
+  const pos = [], uv = [], idx = []; let acc = 0;
+  HEAT_ZONES.forEach(function(z){
+    const cx = z.x, cz = z.z, hw = (z.w || 4.2) / 2 + 1.25, hd = (z.d || 4.5) / 2 + 1.25, y = 0.02;
+    pos.push(cx - hw, y, cz - hd, cx + hw, y, cz - hd, cx + hw, y, cz + hd, cx - hw, y, cz + hd);
+    uv.push(0, 0, 1, 0, 1, 1, 0, 1);
+    idx.push(acc, acc + 2, acc + 1, acc, acc + 3, acc + 2); acc += 4;
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx);
+  const mat = new THREE.MeshBasicMaterial({ map: KIT.ao, color: 0x000000, transparent: true, opacity: 0.58, depthWrite: false, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(geo, mat); mesh.name = 'HEAT_AO_DECAL'; mesh.renderOrder = 1; scene.add(mesh);
 }
 
 /* ---------- 구역별 절차적 디지털 트윈 모델 ---------- */
@@ -7546,7 +7751,16 @@ function heatInit3D(){
   const camera = new THREE.PerspectiveCamera(38, w0/h0, 0.1, 420);
   HEAT.renderer=renderer; HEAT.scene=scene; HEAT.camera=camera; HEAT.canvas=canvas; HEAT.stage=stage;
   /* P1 2027-01-01 Low LOD — 씬 빌드 전에 Mini3D 품질을 먼저 판정(Mini3D.init 은 멱등) */
-  try { if (window.Mini3D) { Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' }); HEAT.lowLod = (Mini3D.getQuality() === 'low'); } } catch (eQ0) {}
+  try { if (window.Mini3D) { if (!(Mini3D.state && Mini3D.state.ready)) Mini3D.init({ profile: 'env', fallback: '2d' }); HEAT.lowLod = (Mini3D.getQuality() === 'low'); } } catch (eQ0) {}
+  /* High 전용 리얼리티 — ACES 노출 보정 + 절차적 PMREM 환경 + PBR CanvasTexture (Low 는 생성하지 않음) */
+  HEAT.kit = null;
+  if (!HEAT.lowLod) {
+    try {
+      HEAT.kit = envRealityKit(THREE, renderer);
+      try { HEAT.kit.buildEnv(); } catch (eKE) {}
+      try { renderer.toneMappingExposure = 1.16; } catch (eEX) {}
+    } catch (eKT) { HEAT.kit = null; }
+  }
   HEAT.baseDist = (w0/h0 >= 1.5) ? 58 : 66;
   HEAT.narrow = ((stage.clientWidth||w0) < 480);
   if(!HEAT.target) HEAT.target = new THREE.Vector3(HEAT_HOME.tx, HEAT_HOME.ty, HEAT_HOME.tz);
@@ -7555,7 +7769,9 @@ function heatInit3D(){
   }
   HEAT.ptrs = new Map(); HEAT.drag=null; HEAT.pinch0=0; HEAT.lost=false;
   heatBuildEnv(scene);
+  if (HEAT.kit && HEAT.kit.envRT) { try { scene.environment = HEAT.kit.envRT.texture; } catch (eEnv) {} }
   heatBuildZones(scene, heatAgg());
+  if (!HEAT.lowLod) { try { heatBuildRealityAO(scene); } catch (eAO) {} }
   heatBindControls(canvas);
   heatSelectScene((S.filter && S.filter.heatZone) || '');
   heatSyncSpinBtn();
@@ -7564,7 +7780,7 @@ function heatInit3D(){
   /* Phase 1 — Mini3D Runtime(env) 부착: 품질 가드·FPS 감시·컨텍스트 복구·2D 폴백 */
   if (window.Mini3D) {
     try {
-      Mini3D.init({ profile: 'env', quality: 'auto', fallback: '2d' });
+      if (!(Mini3D.state && Mini3D.state.ready)) Mini3D.init({ profile: 'env', fallback: '2d' });
       HEAT.m3d = Mini3D.attach({
         id: 'irp-heat3d', canvas: canvas, renderer: renderer, scene: scene, camera: camera,
         applyQuality: function (q, budget) {
@@ -7575,7 +7791,14 @@ function heatInit3D(){
           HEAT.lowQ = (q === 'low');
           heatSetLowFx(HEAT.lowQ);
           if (HEAT.dust) HEAT.dust.visible = !HEAT.lowQ;
+          /* High 전용 셰이더 디테일(uHi) · 환경 반사 on/off + High↔Low 리얼리티 레이어 재구성 */
+          try { for (let mi = 0; mi < HEAT.animMats.length; mi++) { const am = HEAT.animMats[mi]; if (am && am.uniforms && am.uniforms.uHi) am.uniforms.uHi.value = HEAT.lowQ ? 0 : 1; } } catch (eHi) {}
+          if (HEAT.kit) { try { scene.environment = HEAT.lowQ ? null : (HEAT.kit.envRT && HEAT.kit.envRT.texture); } catch (eEnv2) {} }
           heatSyncPresetUI();
+          if (HEAT._attached && !HEAT._rb && ((q === 'low') !== !!HEAT.lowLod)) {
+            HEAT._rb = true;
+            setTimeout(function () { try { heatDispose3D(); } catch (eR1) {} try { heatInit3D(); } catch (eR2) {} }, 30);
+          }
         },
         fallback: function (reason) {
           try { if (S.tab) S.tab.heatmap = '2d'; heatRerender(); } catch (eF) {}
@@ -7589,6 +7812,7 @@ function heatInit3D(){
       });
       Mini3D.registerScene('irp-heat3d', { type: '3d', rendererType: 'three', priority: 1, fallbackType: '2d' });
       Mini3D.registerScene('irp-heat2d', { type: '2d', fallback: true });
+      HEAT._attached = true; HEAT._rb = false;
       Mini3D.activateScene('irp-heat3d'); Mini3D.clearFallback();
     } catch (eM) {}
   }
@@ -7633,7 +7857,8 @@ function heatDispose3D(){
   HEAT.meshes=[]; HEAT.zoneObjs={}; HEAT.sel=''; HEAT.drag=null; HEAT.ptrs=new Map(); HEAT.pinch0=0; HEAT.lost=false;
   HEAT.animMats=[]; HEAT.flows=[]; HEAT.bubbles=[]; HEAT.spinObjs=[]; HEAT.dust=null; HEAT.pipes=[]; HEAT.pipeLinks=[];
   HEAT._instDummy=null; try{ if(HEAT._instTouched) HEAT._instTouched.clear(); }catch(eI){} HEAT.flowInst=[]; HEAT.batchStats=null;
-  HEAT.lowQ=false;
+  try{ if(HEAT.kit && HEAT.kit.dispose) HEAT.kit.dispose(); }catch(eK){} HEAT.kit=null;
+  HEAT.lowQ=false; HEAT.lowLod=false; HEAT._attached=false; HEAT._rb=false;
 }
 function heatScope(){
   if(typeof S!=='undefined' && typeof document!=='undefined'){

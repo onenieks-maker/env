@@ -933,6 +933,31 @@ a{color:var(--cyan)}
   .cc-intel .prio-row .p-go{font-size:10.5px}
 }
 </style>
+<style id="ee-aireel-style-20270101">
+/* ===== 2027-01-01 · AIReel 업무 자산 — 6대 영역 아이콘 · 홈 키비주얼/영역/안전/브리핑 배너 (AI 개념 일러스트) ===== */
+.aiart-tag{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:99px;border:1px solid var(--yellow-line);background:var(--yellow-bg);color:#ffe9a3;font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.area6-card .a-top{gap:8px}
+.area6-card .a-ico{width:40px;height:40px;border-radius:11px;overflow:hidden;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:#0b1a33;border:1px solid var(--line-2);box-shadow:0 4px 10px -6px rgba(0,0,0,.6);font-size:16px;line-height:1}
+.area6-card .a-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-slim.cc-status{position:relative;overflow:hidden;isolation:isolate}
+.hero-slim.cc-status .hs-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;opacity:.44;filter:saturate(.92) brightness(.72);pointer-events:none;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.4) 34%,#000 80%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.4) 34%,#000 80%)}
+.hero-slim.cc-status:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(10,23,48,.95) 0%,rgba(10,26,52,.8) 48%,rgba(12,34,64,.44) 100%);pointer-events:none}
+.hero-slim.cc-status>*{position:relative;z-index:1}
+.area6-cover{position:relative;margin:10px 0 2px;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#07162c;min-width:0}
+.area6-cover img{display:block;width:100%;height:clamp(110px,13vw,168px);object-fit:cover;object-position:50% 52%;opacity:.9}
+.area6-cover figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:22px 11px 8px;background:linear-gradient(180deg,transparent,rgba(5,14,28,.92));font-size:11.5px;font-weight:800;color:#eef5ff}
+.area6-cover figcaption em{font-style:normal;font-weight:600;color:#b9cfea;font-size:11px}
+.brief-top{position:relative;overflow:hidden;isolation:isolate}
+.brief-top .brief-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:.52;filter:saturate(.95) brightness(.72);pointer-events:none;z-index:-2;-webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.75) 44%,rgba(0,0,0,.2) 82%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.75) 44%,rgba(0,0,0,.2) 82%,transparent 100%)}
+.brief-top:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,rgba(16,32,12,.94) 0%,rgba(10,23,48,.82) 54%,rgba(10,23,48,.36) 100%);pointer-events:none}
+.brief-top>*{position:relative;z-index:1}
+.ee-banner{position:relative;margin:8px 0 10px;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#07162c;min-width:0}
+.ee-banner img{display:block;width:100%;height:clamp(104px,11vw,150px);object-fit:cover;object-position:50% 46%;opacity:.92}
+.ee-banner figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:24px 12px 9px;background:linear-gradient(180deg,transparent,rgba(5,14,28,.94));font-size:12px;font-weight:800;color:#eef5ff}
+.ee-banner figcaption em{font-style:normal;font-weight:600;font-size:11px;color:#b9cfea}
+@media (max-width:640px){ .area6-cover img{height:104px} .ee-banner img{height:96px} .hero-slim.cc-status .hs-bg{opacity:.3} .area6-card .a-ico{width:36px;height:36px} }
+@media print{ .ee-banner,.area6-cover{display:none!important} .brief-top .brief-cover,.hero-slim.cc-status .hs-bg{display:none!important} }
+</style>
 </head>
 <body class="locked">
 <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-testid="lock-screen" hidden>
@@ -1439,11 +1464,12 @@ function eeArea6Html(ctx){
   var h = '<div class="area6" data-testid="' + ctx + '-areas6">';
   h += '<div class="area6-head"><div class="area6-kicker">E-ENGINE · MAGOK 6 SCOPE</div><h2>🏢 마곡 사업장 6대 담당 영역</h2>'
     + '<div class="area6-sub"><b>마곡 사업장</b> — 사이언스파크 환경·유틸리티 위탁운영</div></div>';
+  h += '<figure class="area6-cover"><img src="assets/banners/area-process.webp" alt="AI 개념 일러스트 — 마곡 사업장 6대 담당 영역 공정 개념도" decoding="async"><figcaption><span class="aiart-tag">AI 개념 일러스트</span> 마곡 사업장 6대 담당 영역 — 대기 · 폐수 · UT · 가스 · 화학물질 · 폐기물</figcaption></figure>';
   h += '<div class="area6-grid">' + EE_AREAS6.map(function(a){
     var isW = a.id === 'waste';
     var act = isW ? 'waste-open' : 'nav'; var arg = isW ? '' : a.go;
     return '<button type="button" class="area6-card" data-act="' + act + '" data-arg="' + arg + '" data-testid="' + ctx + '-area-' + a.id + '" style="--ac:' + a.tone + '">'
-      + '<span class="a-top"><span class="a-ico">' + a.ico + '</span><b>' + esc(a.name) + '</b><span class="a-go">' + (isW ? '점검 열기' : '모듈 →') + '</span></span>'
+      + '<span class="a-top"><span class="a-ico"><img src="assets/area-icons/' + esc(a.id) + '.webp" alt="" width="40" height="40" decoding="async"></span><b>' + esc(a.name) + '</b><span class="a-go">' + (isW ? '점검 열기' : '모듈 →') + '</span></span>'
       + '<span class="a-hl">' + esc(a.hl) + '</span>'
       + '<span class="a-items">' + a.items.map(function(t){ return '<span class="a-it">· ' + esc(t) + '</span>'; }).join('') + '</span></button>';
   }).join('') + '</div></div>';
@@ -1998,9 +2024,10 @@ function homeView(){
 
   /* 0-1. 상단 상태 스트립 (사업장 · 상태 요약) */
   h += '<section class="hero-slim cc-status" data-testid="home-hero">'
+    + '<img class="hs-bg" src="assets/banners/home-keyvisual.webp" alt="AI 개념 일러스트 — 마곡 사업장 3D 디지털 트윈 개념도" decoding="async">'
     + '<span class="hs-sym" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" focusable="false"><path d="M12 2.6 20.4 7.3v9.4L12 21.4 3.6 16.7V7.3L12 2.6Z" stroke="#7fd0ff" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.2v9.6M8.2 9.4l7.6 5.2M15.8 9.4l-7.6 5.2" stroke="#7fd0ff" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="#7fd0ff"/></svg></span>'
     + '<div class="hs-main"><b>E-ENGINE — 마곡 토탈 엔진</b><span>MAGOK DP2 · 3D 관제 · 환경 운영 · 안전·작업 · 실험실 공사정비</span></div>'
-    + '<div class="hs-chips"><span class="chip y">MAGOK DP2</span><span class="chip">위험성평가 ' + fmt(mc.hazards) + '</span><span class="chip">설비 ' + fmt((D.equip37 || []).length) + ' / ' + fmt(mc.ext74 || (D.equipExt74 || []).length) + '</span><span class="chip r">감지기 ' + fmt(t.cylDet) + ' · 봄베 ' + fmt(t.cylN) + '</span><span class="chip g">Advisory Only</span></div>'
+    + '<div class="hs-chips"><span class="chip y">MAGOK DP2</span><span class="chip">위험성평가 ' + fmt(mc.hazards) + '</span><span class="chip">설비 ' + fmt((D.equip37 || []).length) + ' / ' + fmt(mc.ext74 || (D.equipExt74 || []).length) + '</span><span class="chip r">감지기 ' + fmt(t.cylDet) + ' · 봄베 ' + fmt(t.cylN) + '</span><span class="chip g">Advisory Only</span><span class="aiart-tag" title="배경·아이콘·배너는 AI 생성 개념 일러스트입니다">AI 개념 일러스트</span></div>'
     + '<div class="hs-acts"><button class="btn sm pri hs-brief" type="button" data-act="nav" data-arg="brief" data-testid="hero-brief">🎯 현황 브리핑</button>'
     + '<button class="btn sm gh" type="button" data-act="nav" data-arg="upload" data-testid="hero-upload">📤 통합 업로드</button></div>'
     + '</section>';
@@ -2098,6 +2125,7 @@ function homeView(){
   /* ── 08 작업 안전 통제 (5단계 위저드 이동) ── */
   var wsCount = function(st){ return myWorks.filter(function(w){ return w.status === st; }).length; };
   h += '<div class="sec-h jt" id="secSafety"><h2>🛡 작업 안전 통제</h2><span class="line"></span><span class="hint">ONE WORK 하나로 TBM → PERMIT → LOTO → CAPA까지 이어서 진행</span></div>';
+  h += '<figure class="ee-banner" data-testid="home-safety-banner"><img src="assets/banners/area-safety.webp" alt="AI 개념 일러스트 — 작업 안전 통제 (안전 캐비닛·보호구·점검)" decoding="async"><figcaption><span class="aiart-tag">AI 개념 일러스트</span> 작업 안전 통제 — ONE WORK → SMART TBM → WORK PERMIT → LOTO → CAPA</figcaption></figure>';
   h += '<div class="wiz">'
     + wizStep(1, 'work', '🧩 ONE WORK', fmt(myWorks.length) + '건', '작업 등록 · 상태 흐름 (' + EE.WORK_STATUS[0] + '→' + EE.WORK_STATUS[EE.WORK_STATUS.length - 1] + ') · 진행 ' + fmt(myWorks.length - wsCount('완료')) + '건')
     + wizStep(2, 'tbm', '📋 SMART TBM', fmt(tbmRecs.length) + '건', '작업별 위험요인·체크리스트 기록 · 10분 안전점검')
@@ -3022,9 +3050,9 @@ function briefView(){
   var wqRows = briefWqRows();
   var last = wq.last || {};
   var h = '';
-  h += '<div class="brief-top" id="briefTop" data-testid="brief-header"><div style="min-width:0">'
+  h += '<div class="brief-top" id="briefTop" data-testid="brief-header"><img class="brief-cover" src="assets/banners/brief-cover.webp" alt="" aria-hidden="true" decoding="async"><div style="min-width:0">'
     + '<div style="font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--yellow);font-weight:700">E-ENGINE · OPERATION STATUS BRIEFING</div>'
-    + '<h1>🎯 운영 현황 브리핑 <small>마곡 DP2 · 스냅샷 '+esc(mc.built || '')+'</small></h1>'
+    + '<h1>🎯 운영 현황 브리핑 <small>마곡 DP2 · 스냅샷 '+esc(mc.built || '')+'</small> <span class="aiart-tag" title="커버·영역 배경은 AI 생성 개념 일러스트입니다">AI 개념 일러스트</span></h1>'
     + '<div class="sub"><b>10초 안에 현황 → 이슈 → 조치 → 증빙</b>으로 운영 현황을 보고하는 한 화면 브리핑입니다. 정상·주의·위험 3단계로 통일했고, 모든 수치는 상세·모듈 버튼으로 원본까지 이어집니다.</div></div>'
     + '<div class="brief-acts"><button class="btn gh sm" type="button" data-act="nav" data-arg="upload" data-testid="brief-upload">📤 통합 업로드</button><button class="btn pri sm" type="button" data-act="brief-print" data-testid="brief-print">🖨 인쇄 / PDF</button><button class="btn gh sm" type="button" data-act="brief-copy" data-testid="brief-copy">📋 요약 복사</button></div></div>';
 

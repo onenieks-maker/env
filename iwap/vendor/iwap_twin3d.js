@@ -5266,6 +5266,8 @@ function envRealityKit(T, renderer){
     }
     var _eqLiveH = (typeof window.IWAP_EQUIP_LIVE_HUD === 'function') ? window.IWAP_EQUIP_LIVE_HUD(id) : '';
     if (_eqLiveH) h += _eqLiveH;
+    var _eqArtH = (typeof window.IWAP_EQUIP_ART_HUD === 'function') ? window.IWAP_EQUIP_ART_HUD(id) : '';
+    if (_eqArtH) h += _eqArtH;
     h += '<div class="tw-hud-state"><b>현재 운전 상태</b> <span class="st sm ' + u.sev + '"><i></i>' + stTxt + '</span>' +
       (u.etaSoon ? ' <span class="tw-ai">임계 도달 임박(60분 이내)</span>' : '') +
       (u.findings.length ? ' · 경고 이상 ' + u.findings.length + '건' : (u.watch.length ? ' · 주의 관찰 ' + u.watch.length + '건' : ' · 감지된 이상 없음')) +

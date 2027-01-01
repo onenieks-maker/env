@@ -1322,6 +1322,25 @@ body.present .pres-stage-card .tw-stage{flex:1 1 auto;height:auto;min-height:260
 /* [2027-01-01 P2-6] 현황(발표) 모드 — IES HUD는 스테이지 래퍼 안에서만 스크롤되고, 아래 재생바(.pres-replay)와 겹치지 않는다 */
 body.present .pres-stagewrap .tw-ieshud{left:10px;bottom:10px;top:auto;max-width:min(430px,calc(100% - 20px));max-height:calc(100% - 20px);z-index:9}
 body.present .pres-stagewrap .tw-ieshud.on{pointer-events:none}
+/* [2027-01-01] 현황(발표) 모드 + 이상알람 패널 + IES 사고 HUD 동시 오픈 — 스테이지가 좁아져 IES 카드 스크롤 뷰포트가 105px로 줄던 문제 보정.
+   이 상태에서만(패널 DOM 존재 + IES 카드 펼침 + body.present) ① 3D 도구 바를 모바일과 같은 1줄 가로 스크롤로 접고 ② 이상알람 시나리오 그리드를
+   1줄 10칸으로 압축해 IES 카드 높이를 확보한다. 재생바·알람 도크·패널과의 겹침은 그대로 0px²(스테이지 래퍼 안에서만 스크롤).
+   패널이 닫힌 현황 모드와 일반 B안 시연 모드(.hero-idt.demo-mode)에는 적용되지 않는다. */
+@media (min-width:1080px){
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pres-alarm{padding:6px 10px 6px 13px;gap:5px}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pa-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pa-b{padding:3px 6px;gap:4px}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pa-b .t small{display:none}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pa-b .t b{font-size:9.5px;line-height:1.18;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pres-stage-tools .tw-bar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;min-width:0}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pres-stage-tools .tw-bar>.tw-grp,
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pres-stage-tools .tw-bar .tw-tools,
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pres-stage-tools .tw-bar .tw-tools>.tw-grp{flex:0 0 auto;flex-wrap:nowrap}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pres-stage-tools .tw-bar .tw-tools{margin-top:0}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pres-stage-tools .tw-bar::-webkit-scrollbar{height:8px}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pres-stage-tools .tw-bar::-webkit-scrollbar-track{background:rgba(127,127,127,.16);border-radius:99px}
+  body.present:has(.pres-alarm):has(#tw-ieshud.on:not(.min)) .pres-stage-tools .tw-bar::-webkit-scrollbar-thumb{background:var(--acc-line);border-radius:99px}
+}
 .pres-stage-card .tw-hud{max-height:calc(100% - 20px)}
 
 /* --- 3D 하단 슬림 과거 재생 바 (칩은 접힘) --- */
@@ -5275,7 +5294,7 @@ function rebuildData() {
     m[r.ts] = [r.ts, Number(r.value), src];
     extraCount[src] = (extraCount[src] || 0) + 1;
   });
-  // 로컬 수집기(CIMON 127.0.0.1:8080/api/live) 실시간 수신값 — 메모리 오버레이(저장 안 함)
+  // 수집기 실시간 수신값(사용자 설정 주소 iwap_collector_url_v1) — 메모리 오버레이(저장 안 함)
   if (typeof COLLECT !== 'undefined' && COLLECT.rows && COLLECT.rows.length) {
     COLLECT.rows.forEach(function (r) {
       if (!r || !r.tag || r.value == null || !r.ts) return;
@@ -6912,7 +6931,7 @@ function hmiCollectHtml() {
   var ds = A.data_status || {};
   var missing = ds.missing_tags || [];
   var age = c.lastTs ? ageStr(c.lastTs) : '—';
-  var statusTxt = live ? '수신 중 · ' + c.period + '초 갱신' : (c.on ? (c.st === 'fail' ? '연결 실패 — 스냅샷 유지' : '연결 확인 중') : '대기 — 스냅샷 모드');
+  var statusTxt = live ? '수신 중 · ' + c.period + '초 갱신' : (c.on ? (c.st === 'fail' ? '연결 실패 — 스냅샷 유지' : '연결 확인 중') : (c.configured ? '대기 — 스냅샷 모드' : 'OFFLINE — 수집기 URL 미설정'));
   var btn;
   if (!c.on) btn = '<button type="button" class="hmi-sbtn primary" data-act="collector-toggle" id="hmi-collector-btn" title="현장 수집기(CIMON) 실시간 수신 연결">수집기 연결</button>';
   else if (c.st === 'ok') btn = '<button type="button" class="hmi-sbtn" data-act="collector-toggle" title="수신 중 — 누르면 연결 끊기">■ 연결 끊기</button>';
@@ -9825,9 +9844,34 @@ function devLock() {
   render(); toast('개발자 모드를 잠갔습니다', 'ok');
 }
 
-/* ------------------------------------------------------------------ 로컬 CIMON 수집기 실시간 연결 (127.0.0.1:8080/api/live) */
+/* ------------------------------------------------------------------ 로컬 CIMON 수집기 실시간 연결
+   · 수집기 주소는 하드코딩하지 않는다 — 이 브라우저 localStorage 전용 키(iwap_collector_url_v1)에 사용자가 입력한 주소만 저장.
+   · 기본값은 빈 문자열(미설정 = OFFLINE) — 주소가 없으면 어떤 로컬/외부 주소로도 자동 fetch 하지 않는다.
+   · http:// · https:// 형식만 검증해 저장한다. */
+var COLLECT_URL_KEY = 'iwap_collector_url_v1';
+function collectorUrlLoad() { try { return String(localStorage.getItem(COLLECT_URL_KEY) || '').trim(); } catch (e) { return ''; } }
+function collectorUrlNorm(raw) {
+  var s = String(raw == null ? '' : raw).trim();
+  if (!s) return {ok: true, url: '', cleared: true};
+  if (!/^https?:\/\//i.test(s)) return {ok: false, msg: '수집기 주소는 http:// 또는 https:// 로 시작해야 합니다.'};
+  if (/\s/.test(s)) return {ok: false, msg: '수집기 주소에 공백이 있을 수 없습니다.'};
+  var u = null; try { u = new URL(s); } catch (e) { u = null; }
+  if (!u || !/^https?:$/.test(u.protocol) || !u.hostname) return {ok: false, msg: '올바른 http(s) 주소 형식이 아닙니다.'};
+  return {ok: true, url: u.href, cleared: false};
+}
+function collectorUrlSave(raw) {
+  var r = collectorUrlNorm(raw);
+  if (!r.ok) return r;
+  COLLECT.url = r.url;
+  try { if (r.url) localStorage.setItem(COLLECT_URL_KEY, r.url); else localStorage.removeItem(COLLECT_URL_KEY); } catch (e) {}
+  return r;
+}
+function collectorHasUrl() {
+  if (typeof BACKEND !== 'undefined' && BACKEND.ok) return true;   // 미니앱(백엔드) api/live 프록시
+  return !!COLLECT.url;
+}
 var COLLECT = {
-  on: false, tid: null, busy: false, period: 60000, url: 'http://127.0.0.1:8080/api/live',
+  on: false, tid: null, busy: false, period: 60000, url: collectorUrlLoad(),
   status: 'off', lastOk: null, lastTry: null, lastTs: null, msg: '', rows: [], values: {}, base: {},
   tags: [], count: 0, stale: false, _seen: {}, lastPayload: null,
   /* 회전기계 실시간 가동 상태(펌프·블로워·교반기·감속기) — 숫자 센서(values)와 분리 저장 */
@@ -9835,7 +9879,9 @@ var COLLECT = {
 };
 function _collectorUrl() {
   // 미니앱(백엔드) 모드: 페이지는 외부 주소를 직접 못 읽으므로 백엔드 api/live 프록시를 쓴다.
-  return (typeof BACKEND !== 'undefined' && BACKEND.ok) ? 'api/live' : COLLECT.url;
+  // 그 외에는 사용자가 설정한 주소만 쓴다(미설정이면 빈 문자열 — 호출 전 collectorHasUrl()로 차단).
+  if (typeof BACKEND !== 'undefined' && BACKEND.ok) return 'api/live';
+  return COLLECT.url || '';
 }
 function _collectorTag(raw) {
   var s = String(raw == null ? '' : raw).trim();
@@ -9929,6 +9975,15 @@ function collectorApply(j) {
 }
 async function collectorPoll() {
   if (!COLLECT.on || COLLECT.busy) return;
+  /* 수집기 URL 미설정(기본값) — 어떤 주소로도 자동 요청하지 않고 안전한 OFFLINE 유지 */
+  if (!collectorHasUrl()) {
+    COLLECT.on = false; COLLECT.busy = false; if (COLLECT.tid) clearInterval(COLLECT.tid); COLLECT.tid = null;
+    COLLECT.status = 'off'; COLLECT.stale = false;
+    COLLECT.msg = '수집기 URL 미설정 — 통신 연결 상세에서 수집기 주소를 입력하세요.';
+    try { commsModalRefresh(); } catch (eU0) {}
+    try { render(); } catch (eU1) {}
+    return;
+  }
   COLLECT.busy = true; COLLECT.lastTry = nowStr();
   if (COLLECT.status === 'off') COLLECT.status = 'connecting';
   try {
@@ -9948,7 +10003,7 @@ async function collectorPoll() {
     }
   } catch (e) {
     COLLECT.status = 'fail';
-    COLLECT.msg = '로컬 수집기(127.0.0.1:8080)에 연결할 수 없습니다 — PowerShell 수집기 실행 여부와 Chrome의 "로컬 네트워크 접근 허용"을 확인하세요. 기존 데이터는 그대로 유지됩니다.';
+    COLLECT.msg = '수집기(' + (_collectorUrl() || '주소 미설정') + ')에 연결할 수 없습니다 — 수집기 실행 여부와 주소 형식·CORS(로컬 네트워크 접근 허용)를 확인하세요. 기존 데이터는 그대로 유지됩니다.';
   } finally {
     COLLECT.busy = false;
   }
@@ -9959,15 +10014,25 @@ async function collectorPoll() {
     try { eqxSync3D(); } catch (e7) {}
   }
   try { render(); } catch (e4) {}
+  try { commsModalRefresh(); } catch (e8) {}
 }
 function collectorStart() {
   if (COLLECT.on) return;
+  if (!collectorHasUrl()) {
+    /* 주소 미설정 — fetch 없이 OFFLINE 유지, 주소 입력(통신 연결 상세)으로 안내 */
+    COLLECT.on = false; COLLECT.status = 'off'; COLLECT.stale = false;
+    COLLECT.msg = '수집기 URL 미설정 — 통신 연결 상세에서 수집기 주소를 입력하세요.';
+    try { render(); } catch (e0) {}
+    try { if (!document.getElementById('collector-url-inp')) openModal(commsModalHtml()); } catch (e1) {}
+    toast('수집기 URL 미설정 — 수집기 주소를 입력하세요', 'err');
+    return;
+  }
   COLLECT.on = true; COLLECT.status = 'connecting'; COLLECT.msg = ''; COLLECT.lastTry = nowStr();
   if (COLLECT.tid) clearInterval(COLLECT.tid);
   COLLECT.tid = setInterval(function () { collectorPoll(); }, COLLECT.period || 60000);
   collectorPoll();
   render();
-  toast('로컬 수집기 연결을 시작했습니다 — 60초마다 CIMON 태그 값을 읽습니다', 'ok');
+  toast('수집기 연결을 시작했습니다 — 60초마다 CIMON 태그 값을 읽습니다', 'ok');
 }
 function collectorStop() {
   COLLECT.on = false;
@@ -9980,17 +10045,67 @@ function collectorStop() {
   try { eqLivePaint(); } catch (eE2) {}
   try { eqxSync3D(); } catch (eE3) {}
   render();
-  toast('로컬 수집기 연결을 끊었습니다 — 기존 데이터로 복귀했습니다', 'ok');
+  toast('수집기 연결을 끊었습니다 — 기존 데이터로 복귀했습니다', 'ok');
 }
-ACTIONS['collector-toggle'] = function () { if (COLLECT.on) collectorStop(); else collectorStart(); };
-ACTIONS['collector-retry'] = function () { if (COLLECT.on) collectorPoll(); else collectorStart(); };
+ACTIONS['collector-toggle'] = function () {
+  if (COLLECT.on) { collectorStop(); return; }
+  if (collectorHasUrl()) { collectorStart(); return; }
+  /* 수집기 URL 미설정 — 임의 주소로 요청하지 않고 통신 연결 상세(주소 입력)를 연다 */
+  COLLECT.on = false; COLLECT.status = 'off'; COLLECT.msg = '수집기 URL 미설정 — 통신 연결 상세에서 수집기 주소를 입력하세요.';
+  try { openModal(commsModalHtml()); } catch (e0) {}
+  toast('수집기 URL 미설정 — 수집기 주소를 입력하세요', 'err');
+};
+ACTIONS['collector-retry'] = function () { if (COLLECT.on) collectorPoll(); else ACTIONS['collector-toggle'](); };
+/* 통신 연결 모달 — 수집기 주소 저장(형식 검증 후 연결 확인) · 초기화 */
+ACTIONS['collector-url-save'] = function () {
+  var inp = document.getElementById('collector-url-inp');
+  var err = document.getElementById('collector-url-err');
+  var r = collectorUrlSave(inp ? inp.value : '');
+  if (!r.ok) {
+    if (err) { err.style.color = 'var(--dan-tx)'; err.textContent = '⚠ ' + r.msg; }
+    toast(r.msg, 'err');
+    return;
+  }
+  if (err) err.textContent = '';
+  if (r.cleared) {
+    if (COLLECT.on) { try { collectorStop(); } catch (e1) {} }
+    COLLECT.status = 'off'; COLLECT.stale = false; COLLECT.msg = '';
+    if (inp) inp.value = '';
+    try { commsModalRefresh(); } catch (e2) {}
+    try { render(); } catch (e3) {}
+    toast('수집기 주소가 비어 있어 OFFLINE로 유지합니다', 'ok');
+    return;
+  }
+  if (inp) inp.value = r.url;
+  COLLECT.msg = '';
+  /* 같은 주소라도 다시 확인 — 켜져 있으면 새 주소로 즉시 재시도 */
+  if (COLLECT.tid) { clearInterval(COLLECT.tid); COLLECT.tid = null; }
+  COLLECT.on = false;
+  collectorStart();
+  try { commsModalRefresh(); } catch (e4) {}
+  toast('수집기 주소를 저장했습니다 — 연결을 확인합니다', 'ok');
+};
+ACTIONS['collector-url-clear'] = function () {
+  try { localStorage.removeItem(COLLECT_URL_KEY); } catch (e0) {}
+  COLLECT.url = '';
+  COLLECT.msg = '';
+  if (COLLECT.on) { try { collectorStop(); } catch (e1) {} }
+  COLLECT.status = 'off'; COLLECT.stale = false;
+  var inp = document.getElementById('collector-url-inp'); if (inp) inp.value = '';
+  var err = document.getElementById('collector-url-err'); if (err) err.textContent = '';
+  try { commsModalRefresh(); } catch (e2) {}
+  try { render(); } catch (e3) {}
+  toast('수집기 주소를 초기화했습니다 — OFFLINE 상태로 유지합니다', 'ok');
+};
 function collectorCardHtml() {
-  var st = !COLLECT.on ? '○ 꺼짐' : (COLLECT.status === 'ok' ? '● 연결됨' : (COLLECT.status === 'fail' ? '○ 연결 실패' : '… 연결 확인 중'));
+  var cfg = collectorHasUrl();
+  var st = !COLLECT.on ? (cfg ? '○ 꺼짐' : '○ OFFLINE · URL 미설정') : (COLLECT.status === 'ok' ? '● 연결됨' : (COLLECT.status === 'fail' ? '○ 연결 실패' : '… 연결 확인 중'));
   var h = '<div class="card pad-sm mb" id="collector-card"><div class="collect-card">' +
-    '<div class="ch" style="margin:0;flex:1;min-width:180px"><span>🔌 로컬 수집기 실시간 연결</span><small>CIMON 마곡_DP2 → 127.0.0.1:8080/api/live · 60초 폴링</small></div>' +
+    '<div class="ch" style="margin:0;flex:1;min-width:180px"><span>🔌 로컬 수집기 실시간 연결</span><small>CIMON 마곡_DP2 → ' + esc(cfg ? _collectorUrl() : '수집기 주소 미설정') + ' · 60초 폴링</small></div>' +
     '<span class="chip">' + esc(st) + '</span>' +
     '<button class="btn sm ' + (COLLECT.on ? '' : 'primary') + '" data-act="collector-toggle">' + (COLLECT.on ? '■ 연결 끊기' : '로컬 수집기 연결') + '</button></div>';
-  if (!COLLECT.on) h += '<div class="tiny mt">수집기(PowerShell)와 CimonD 스크립트를 켠 뒤 [로컬 수집기 연결]을 누르면 최신 CIMON 태그 값을 읽어 대시보드·EWMA·TOC 예측에 반영합니다. 수집기가 없어도 기존 데이터·화면은 그대로 동작합니다.</div>';
+  if (!cfg) h += '<div class="tiny mt">수집기 주소가 설정되지 않아 <b>OFFLINE</b> 상태입니다 — [통신 연결 상세]에서 수집기 주소(http:// 또는 https://)를 입력하세요. 주소를 넣기 전에는 어떤 요청도 보내지 않으며, 수집기가 없어도 기존 데이터·화면은 그대로 동작합니다.</div>';
+  else if (!COLLECT.on) h += '<div class="tiny mt">수집기(PowerShell)와 CimonD 스크립트를 켠 뒤 [로컬 수집기 연결]을 누르면 최신 CIMON 태그 값을 읽어 대시보드·EWMA·TOC 예측에 반영합니다. 수집기가 없어도 기존 데이터·화면은 그대로 동작합니다.</div>';
   else if (COLLECT.status === 'ok') h += '<div class="tiny mt">마지막 수신 <b class="mono">' + esc(COLLECT.lastTs || '—') + '</b> · ' + COLLECT.tags.length + '태그 · ' + fmtInt(COLLECT.count) + '값(메모리 오버레이, 저장 안 함)' + (COLLECT.stale ? ' · <b style="color:var(--warn-tx)">수집기 파일이 오래됨(stale)</b>' : '') + ' · <b>Advisory Only</b> — 자동 제어 없음</div>';
   else if (COLLECT.status === 'fail') h += '<div class="notice warn mt"><span>⚠ ' + esc(COLLECT.msg || '수집기 연결 실패 — 기존 데이터로 정상 동작 중입니다.') + ' (마지막 시도 ' + esc(COLLECT.lastTry || '—') + ')</span></div>';
   else h += '<div class="tiny mt">연결을 확인하고 있습니다…</div>';
@@ -11331,10 +11446,12 @@ function devModeOn() { return !!(typeof S !== 'undefined' && S && S.dev); }
 function commsInfo() {
   var on = !!(typeof COLLECT !== 'undefined' && COLLECT.on);
   var st = on ? (COLLECT.status || 'connecting') : 'off';
+  var configured = (typeof collectorHasUrl === 'function') ? collectorHasUrl() : !!(COLLECT && COLLECT.url);
   var state, label, cls;
   if (on && st === 'ok') { state = 'ok'; label = '수신 중'; cls = 'st-ok'; }
   else if (on && st === 'fail') { state = 'lost'; label = '끊김'; cls = 'st-lost'; }
   else if (on) { state = 'wait'; label = '연결 중'; cls = 'st-wait'; }
+  else if (!configured) { state = 'offline'; label = 'OFFLINE'; cls = 'st-wait'; }
   else { state = 'wait'; label = '대기'; cls = 'st-wait'; }
   var sens = (A && A.sensors) || {};
   var keys = Object.keys(sens), totalTags = keys.length, snapTags = 0, ab = 0;
@@ -11348,7 +11465,7 @@ function commsInfo() {
   return {on: on, st: st, state: state, label: label, cls: cls, tagN: tagN, totalTags: totalTags, lastTs: lastTs,
     lastOk: COLLECT.lastOk || null, lastTry: COLLECT.lastTry || null, dcls: dcls, dtext: dtext, findings: f.length, watch: w.length, ab: ab,
     stale: !!COLLECT.stale, count: COLLECT.count || 0, backend: (typeof BACKEND !== 'undefined' && BACKEND.ok),
-    url: (typeof _collectorUrl === 'function' ? _collectorUrl() : COLLECT.url), period: Math.round((COLLECT.period || 60000) / 1000), msg: COLLECT.msg || ''};
+    configured: configured, offline: (!on && !configured), url: ((typeof _collectorUrl === 'function' ? _collectorUrl() : COLLECT.url) || ''), period: Math.round((COLLECT.period || 60000) / 1000), msg: COLLECT.msg || ''};
 }
 function commsBarHtml() {
   var c = commsInfo(), btn;
@@ -11356,7 +11473,7 @@ function commsBarHtml() {
   else if (c.st === 'fail') btn = '<button class="live-btn collector on fail" data-act="collector-retry" id="collector-btn" title="수집기 재연결 시도"><span class="ld"></span>↻ 재연결</button><button class="live-btn collector" data-act="collector-toggle" id="collector-btn-off" title="수집기 연결 끊기">■ 끊기</button>';
   else if (c.st === 'ok') btn = '<button class="live-btn collector on" data-act="collector-toggle" id="collector-btn" title="수신 중 — 누르면 연결 끊기"><span class="ld"></span>수신 중 · 끊기</button>';
   else btn = '<button class="live-btn collector on" data-act="collector-toggle" id="collector-btn" title="연결 확인 중 — 누르면 취소"><span class="ld"></span>연결 중…</button>';
-  var tar = !c.on ? '실시간 수신 대기 — [수집기 연결]을 누르면 현장 값을 받습니다' : (c.st === 'ok' ? '수집기 수신 중 · ' + c.period + '초 갱신' : (c.st === 'fail' ? '수집기 응답 없음 — 기존 데이터 유지' : '수집기 연결 확인 중'));
+  var tar = !c.on ? (c.configured ? '실시간 수신 대기 — [수집기 연결]을 누르면 현장 값을 받습니다' : 'OFFLINE — 수집기 URL 미설정 · [수집기 연결]에서 주소를 입력하세요') : (c.st === 'ok' ? '수집기 수신 중 · ' + c.period + '초 갱신' : (c.st === 'fail' ? '수집기 응답 없음 — 기존 데이터 유지' : '수집기 연결 확인 중'));
   return '<span class="clab">통신 연결</span>' +
     '<span class="comms-state ' + c.cls + '" id="comms-state"><i></i>' + c.label + '</span>' +
     '<span class="comms-kv">마지막 수신 <b id="comms-last">' + esc(String(c.lastTs).slice(0, 16)) + '</b></span>' +
@@ -11368,30 +11485,55 @@ function commsBarHtml() {
     '<button class="btn sm" data-act="comms-open" id="comms-detail-btn" title="통신 연결 상세 — 수집기 주소·마지막 수신·태그 수·데이터 상태">상세</button>' +
     '<span class="tar">' + tar + '</span>';
 }
-function commsModalHtml() {
+function commsLiveHtml() {
   var c = commsInfo();
-  var h = '<h3 style="margin:2px 0 4px">📡 통신 연결 — 수집기 / 현장 실시간 연동</h3>' +
-    '<div class="small mb">현장 CIMON 수집기(PowerShell) → ' + (c.backend ? '미니앱 백엔드 api/live 프록시' : '로컬 수집기') + ' 경로로 최신 태그 값을 읽습니다. 수집기가 없어도 기존 데이터·화면은 그대로 동작합니다.</div>' +
-    '<div class="comms-grid">' +
+  return '<div class="comms-grid">' +
       '<div><div class="k">연결 상태</div><div class="v"><span class="comms-state ' + c.cls + '"><i></i>' + c.label + '</span></div></div>' +
       '<div><div class="k">데이터 상태</div><div class="v"><b class="' + c.dcls + '" style="color:inherit">' + esc(c.dtext) + '</b>' + ((c.findings || c.watch) ? ' <span class="tiny">(경고 ' + c.findings + ' · 관찰 ' + c.watch + ')</span>' : '') + '</div></div>' +
       '<div><div class="k">마지막 수신 시각</div><div class="v mono">' + esc(c.lastTs || '—') + '</div></div>' +
       '<div><div class="k">마지막 통신 확인</div><div class="v mono">' + esc(c.lastOk ? ('성공 ' + c.lastOk) : (c.lastTry ? ('시도 ' + c.lastTry) : '—')) + '</div></div>' +
       '<div><div class="k">수신 태그 수</div><div class="v"><b>' + c.tagN + '</b>개 / 전체 ' + c.totalTags + '태그' + (c.on && c.st === 'ok' ? ' <span class="tiny">(' + fmtInt(c.count) + '값 수신)</span>' : '') + '</div></div>' +
       '<div><div class="k">갱신 주기</div><div class="v">' + c.period + '초' + (c.stale ? ' · <b class="warn">수집기 파일 오래됨(stale)</b>' : '') + '</div></div>' +
-      '<div style="grid-column:1/-1"><div class="k">수집기 주소</div><div class="v mono" style="font-size:11px">' + esc(c.url) + '</div></div>' +
+      '<div style="grid-column:1/-1"><div class="k">수집기 주소</div><div class="v mono" style="font-size:11px">' + esc(c.url || (c.backend ? 'api/live (미니앱 백엔드 프록시)' : '미설정 — OFFLINE')) + '</div></div>' +
     '</div>' +
     '<div class="notice info mb" data-testid="eqx-tag-guide"><span>⚙ <b>회전기계 실시간 태그 규칙</b> — DI <b>RUN</b>(실제 운전 상태) / DO <b>CMD</b>(운전 명령) 분리, FAULT·TRIP, MODE·AUTO·MAN, AMP·CURRENT, HZ·FREQ, POWER·KW, RUN_HR·RUN_MI. 예: <span class="mono">DI.BL1601A_RUN</span>, <span class="mono">DO.PU1701A_CMD</span>, <span class="mono">DI.AG1102_RUN</span>, <span class="mono">DI.RD1101_RUN</span>, <span class="mono">AI.PU1701A_AMP</span>, <span class="mono">DI.PU1701A_FAULT</span> · <span class="mono">equipment:[{tag,run,cmd,mode,amp,hz,kw,fault}]</span> 배열도 인식합니다. (누적 가동시간 <span class="mono">AI.BL1601A_RUN_HR</span>·<span class="mono">RUN_MI</span> 형식의 CIMON 실태그도 매핑)</span></div>' +
-    (c.st === 'fail' && c.msg ? '<div class="notice warn mb"><span>⚠ ' + esc(c.msg) + '</span></div>' : '') +
-    (!c.on ? '<div class="notice info mb"><span>▷ 현재 <b>대기</b> 상태입니다 — 수집기와 CimonD 스크립트를 켠 뒤 [수집기 연결]을 누르면 60초마다 최신 값을 받아 대시보드·EWMA·TOC 예측에 반영합니다.</span></div>' : '') +
+    (c.st === 'fail' && c.msg ? '<div class="notice warn mb" data-testid="collector-url-status"><span>⚠ ' + esc(c.msg) + '</span></div>' : '') +
+    (c.offline ? '<div class="notice warn mb" data-testid="collector-url-unset"><span>▷ <b>OFFLINE</b> — 수집기 URL이 설정되지 않아 어떤 주소로도 자동 요청하지 않습니다. 아래에 수집기 주소(http:// 또는 https://)를 입력하고 [연결 확인]을 누르세요.</span></div>' : '') +
+    (!c.on && c.configured && !c.backend ? '<div class="notice info mb"><span>▷ 현재 <b>대기</b> 상태입니다 — 수집기와 CimonD 스크립트를 켠 뒤 [수집기 연결]을 누르면 60초마다 최신 값을 받아 대시보드·EWMA·TOC 예측에 반영합니다.</span></div>' : '');
+}
+function commsUrlFormHtml() {
+  var c = commsInfo();
+  if (c.backend) return '<div class="tiny mt" data-testid="collector-url-form"><b>미니앱(백엔드) 모드</b> — 서버 <span class="mono">api/live</span> 프록시로 수신하므로 별도 주소 설정이 필요하지 않습니다.</div>';
+  return '<div class="field mt" data-testid="collector-url-form">' +
+    '<label class="lb" for="collector-url-inp">수집기 주소 (http:// 또는 https://)</label>' +
+    '<div class="row wrap" style="gap:6px;align-items:center">' +
+      '<input class="inp mono" id="collector-url-inp" data-testid="collector-url-input" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="예: http://수집기-호스트:포트/api/live" value="' + esc(COLLECT.url || '') + '" style="flex:1 1 240px;min-width:0">' +
+      '<button type="button" class="btn sm primary" data-act="collector-url-save" data-testid="collector-url-save" title="http/https 형식을 확인해 저장한 뒤 연결을 확인합니다">연결 확인</button>' +
+      '<button type="button" class="btn sm" data-act="collector-url-clear" data-testid="collector-url-clear" title="저장된 수집기 주소를 지우고 OFFLINE 상태로 되돌립니다">초기화</button>' +
+    '</div>' +
+    '<div class="tiny" id="collector-url-err" role="alert"></div>' +
+    '<div class="tiny">이 브라우저(localStorage <span class="mono">iwap_collector_url_v1</span>)에만 저장됩니다. 기본값은 비어 있으며(미설정 = OFFLINE) 주소를 넣기 전에는 어떤 요청도 보내지 않습니다.</div>' +
+  '</div>';
+}
+function commsModalHtml() {
+  var c = commsInfo();
+  var h = '<h3 style="margin:2px 0 4px">📡 통신 연결 — 수집기 / 현장 실시간 연동</h3>' +
+    '<div class="small mb">현장 CIMON 수집기(PowerShell) → ' + (c.backend ? '미니앱 백엔드 api/live 프록시' : '사용자가 설정한 수집기 주소') + ' 경로로 최신 태그 값을 읽습니다. 수집기가 없어도 기존 데이터·화면은 그대로 동작합니다.</div>' +
+    '<div id="comms-live">' + commsLiveHtml() + '</div>' +
+    commsUrlFormHtml() +
     '<div class="row wrap" style="justify-content:flex-end;gap:6px;margin-top:6px">' +
       (c.on && c.st === 'ok' ? '<button class="btn" data-act="collector-toggle">■ 연결 끊기</button>' : '') +
       (c.on && c.st === 'fail' ? '<button class="btn primary" data-act="collector-retry">↻ 재연결</button><button class="btn" data-act="collector-toggle">■ 연결 끊기</button>' : '') +
-      (!c.on ? '<button class="btn primary" data-act="collector-toggle">수집기 연결</button>' : '') +
+      (!c.on && c.configured ? '<button class="btn primary" data-act="collector-toggle">수집기 연결</button>' : '') +
       (c.on && c.st !== 'ok' && c.st !== 'fail' ? '<button class="btn" data-act="collector-toggle">■ 취소</button>' : '') +
       '<button class="btn ghost" data-act="modal-close">닫기</button>' +
     '</div>';
   return h;
+}
+function commsModalRefresh() {
+  var box = document.getElementById('comms-live');
+  if (!box) return;
+  box.innerHTML = commsLiveHtml();
 }
 function renderCmdBar() {
   var box = document.getElementById('cmdb'); if (!box) return;

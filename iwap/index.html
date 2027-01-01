@@ -2935,7 +2935,7 @@ html[data-theme="light"] .eqai-imgwrap .eqai-badge{color:#0b5f63}
 #iwap-cine.docking .cine-bd{opacity:0}
 #iwap-cine .cine-host{position:absolute;inset:0;z-index:1}
 #iwap-cine .tw-stage{position:absolute!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;border-radius:0!important;border:0!important;flex:none!important;margin:0!important;z-index:1}
-#iwap-cine .cine-vig{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:1;transition:opacity .45s ease;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(2,10,8,.52) 100%),linear-gradient(180deg,rgba(3,12,10,.52) 0%,transparent 17%,transparent 78%,rgba(3,12,10,.70) 100%)}
+#iwap-cine .cine-vig{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:1;transition:opacity .55s ease;background:radial-gradient(120% 95% at 50% 45%,transparent 52%,rgba(2,10,8,.56) 100%),radial-gradient(62% 58% at 0% 0%,rgba(1,7,5,.62) 0%,rgba(1,7,5,0) 72%),radial-gradient(62% 58% at 100% 0%,rgba(1,7,5,.62) 0%,rgba(1,7,5,0) 72%),radial-gradient(62% 58% at 0% 100%,rgba(1,7,5,.66) 0%,rgba(1,7,5,0) 72%),radial-gradient(62% 58% at 100% 100%,rgba(1,7,5,.66) 0%,rgba(1,7,5,0) 72%),linear-gradient(180deg,rgba(3,12,10,.44) 0%,transparent 16%,transparent 80%,rgba(3,12,10,.62) 100%)}
 #iwap-cine.docking .cine-vig{opacity:0}
 #iwap-cine .cine-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:9px;font-family:var(--mono,ui-monospace,monospace);color:#8fd6c1;font-size:10.5px;letter-spacing:.26em;text-align:center;transition:opacity .3s ease}
 #iwap-cine .cine-load b{font-size:28px;letter-spacing:.34em;text-indent:.34em;font-weight:800;color:#e6fbf4}
@@ -2957,11 +2957,16 @@ html[data-theme="light"] .eqai-imgwrap .eqai-badge{color:#0b5f63}
 #iwap-cine .cine-cap .sep{font-size:11px;color:#3f8f7d}
 #iwap-cine .cine-cap .t{font-size:13px;font-weight:800;letter-spacing:.18em;color:#e8fbf5}
 #iwap-cine .cine-cap .s{font-size:10.5px;font-weight:600;letter-spacing:.03em;color:#9fd2c2;margin-left:2px;overflow:hidden;text-overflow:ellipsis}
-#iwap-cine .cine-logo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:11px;width:92%;opacity:0;transition:opacity .36s ease;pointer-events:none;text-align:center}
+#iwap-cine .cine-logo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:0;width:94%;opacity:0;transition:opacity .9s cubic-bezier(.22,.7,.25,1);pointer-events:none;text-align:center}
 #iwap-cine .cine-logo.on{opacity:1}
-#iwap-cine .cine-logo b{font-family:var(--disp,inherit);font-size:clamp(40px,7vw,82px);font-weight:800;letter-spacing:.22em;text-indent:.22em;line-height:1;color:rgba(222,250,241,.94);text-shadow:0 0 36px rgba(45,212,191,.30),0 2px 20px rgba(0,0,0,.6)}
-#iwap-cine .cine-logo i{display:block;width:64px;height:1px;background:linear-gradient(90deg,transparent,#2dd4bf,transparent);opacity:.8}
-#iwap-cine .cine-logo span{font-family:var(--mono,ui-monospace,monospace);font-size:clamp(9.5px,1.1vw,12.5px);font-weight:600;letter-spacing:.34em;text-indent:.34em;color:rgba(133,214,190,.9);text-transform:uppercase}
+#iwap-cine.docking .cine-logo{opacity:0;transition:opacity .55s ease}
+#iwap-cine .cine-kick{font-family:'Inter','Pretendard','Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;font-size:clamp(9.5px,1.15vw,15px);font-weight:500;letter-spacing:.36em;text-indent:.36em;line-height:1;color:rgba(236,253,247,.95);text-transform:uppercase;white-space:nowrap;opacity:0;margin-bottom:16px;font-style:normal;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+#iwap-cine .cine-logo.on .cine-kick{animation:iwapKick .85s ease .04s 1 both}
+#iwap-cine .cine-logo b{position:relative;z-index:1;font-family:'Inter','Pretendard','Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;font-size:clamp(52px,9.4vw,126px);font-weight:800;letter-spacing:.14em;text-indent:.14em;line-height:.95;color:#eafff8;background-image:linear-gradient(105deg,rgba(255,255,255,0) 41%,rgba(255,255,255,.60) 47%,rgba(240,255,251,1) 50%,rgba(110,231,183,.50) 53%,rgba(255,255,255,0) 59%),linear-gradient(180deg,#ffffff 0%,#effff9 20%,#c8f9e5 46%,#8ef2cf 66%,#6ee7b7 82%,#2dd4bf 100%);background-size:260% 100%,100% 100%;background-position:-210% 0,0 0;background-repeat:no-repeat,no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 26px rgba(45,212,191,.42)) drop-shadow(0 3px 18px rgba(0,0,0,.55));margin-bottom:34px}
+#iwap-cine .cine-logo.on b{animation:iwapSheen 4.1s linear 0s 1 both,iwapGlow 4.1s ease-in-out 0s 1 both}
+#iwap-cine .cine-logo .cine-sub-en{--ls:.055em;--lse:.08em;font-family:'Inter','Pretendard','Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;font-size:clamp(12px,1.95vw,26px);font-weight:500;letter-spacing:var(--ls);text-indent:var(--ls);line-height:1.1;color:rgba(242,253,249,.97);white-space:nowrap;opacity:0;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+#iwap-cine .cine-logo .cine-sub-kr{--ls:.10em;--lse:.14em;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;font-size:clamp(10px,1.25vw,17px);font-weight:500;letter-spacing:var(--ls);text-indent:var(--ls);line-height:1.1;color:rgba(160,214,197,.94);white-space:nowrap;opacity:0;margin-top:10px;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+#iwap-cine .cine-logo.on .cine-sub-en,#iwap-cine .cine-logo.on .cine-sub-kr{animation:iwapSub .95s cubic-bezier(.2,.7,.25,1) .25s 1 both}
 #iwap-cine .cine-opt{position:absolute;right:22px;bottom:30px;z-index:5;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#a9d8c8;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
 #iwap-cine .cine-opt input{width:14px;height:14px;accent-color:#10b981;cursor:pointer;margin:0}
 #iwap-cine .cine-prog{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:5;background:rgba(52,211,153,.12)}
@@ -2969,16 +2974,68 @@ html[data-theme="light"] .eqai-imgwrap .eqai-badge{color:#0b5f63}
 #iwap-cine.fadeui .cine-top,#iwap-cine.fadeui .cine-opt,#iwap-cine.fadeui .cine-prog{opacity:0!important;transition:opacity .28s ease!important;pointer-events:none!important}
 @media (max-width:700px){
   #iwap-cine .cine-brand .cb-sub{display:none}
-  #iwap-cine .cine-top{padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0 12px;gap:6px}
+  #iwap-cine .cine-top{padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0 12px;gap:6px}
   #iwap-cine .cine-vol{padding:0 5px} #iwap-cine .cine-vol input{width:52px}
   #iwap-cine .cine-volv{display:none}
   #iwap-cine .cine-cap{left:14px;bottom:54px;gap:6px;flex-wrap:wrap;white-space:normal;max-width:calc(100% - 28px)}
   #iwap-cine .cine-cap .s{flex:1 1 100%;margin-left:0;font-size:9.5px;white-space:normal}
-  #iwap-cine .cine-logo span{letter-spacing:.18em;text-indent:.18em;font-size:9px}
+  #iwap-cine .cine-kick{font-size:8px;letter-spacing:.25em;text-indent:.25em;margin-bottom:10px}
+  #iwap-cine .cine-logo b{font-size:48px;letter-spacing:.12em;text-indent:.12em;margin-bottom:12px}
+  #iwap-cine .cine-logo .cine-sub-en{--ls:.025em;--lse:.05em;font-size:11px}
+  #iwap-cine .cine-logo .cine-sub-kr{--ls:.06em;--lse:.09em;font-size:9.5px;margin-top:5px}
   #iwap-cine .cine-cap .t{font-size:11.5px}
   #iwap-cine .cine-opt{right:12px;bottom:20px;font-size:10px}
   #iwap-cine .cine-btn{height:30px;font-size:10.5px;padding:0 9px}
   #iwap-cine .cine-btn.cine-skip{padding:0 10px}
+}
+/* --- [2027-01-01 v2] 시네마스코프 레터박스 · 아나몰픽 플레어 · 스파클 · 쉬머(Act 4 3.0s 스테이) --- */
+@keyframes iwapSheen{0%{background-position:210% 0,0 0;animation-timing-function:linear}12%{background-position:210% 0,0 0;animation-timing-function:linear}28%{background-position:-210% 0,0 0;animation-timing-function:linear}50%{background-position:-210% 0,0 0;animation-timing-function:steps(1,end)}51%{background-position:210% 0,0 0;animation-timing-function:linear}55%{background-position:210% 0,0 0;animation-timing-function:linear}71%{background-position:-210% 0,0 0;animation-timing-function:linear}100%{background-position:-210% 0,0 0}}
+@keyframes iwapGlow{0%{filter:drop-shadow(0 0 5px rgba(45,212,191,.08)) brightness(.92);transform:scale(.972)}12%{filter:drop-shadow(0 0 26px rgba(45,212,191,.46)) drop-shadow(0 2px 18px rgba(0,0,0,.55)) brightness(1.04);transform:scale(1)}32%{filter:drop-shadow(0 0 34px rgba(45,212,191,.52)) drop-shadow(0 2px 18px rgba(0,0,0,.55)) brightness(1.06);transform:scale(1.006)}55%{filter:drop-shadow(0 0 26px rgba(45,212,191,.42)) drop-shadow(0 2px 18px rgba(0,0,0,.55)) brightness(1.03);transform:scale(1.002)}78%{filter:drop-shadow(0 0 30px rgba(45,212,191,.48)) drop-shadow(0 2px 18px rgba(0,0,0,.55)) brightness(1.05);transform:scale(1.004)}100%{filter:drop-shadow(0 0 18px rgba(45,212,191,.30)) drop-shadow(0 2px 16px rgba(0,0,0,.55)) brightness(1);transform:scale(1)}}
+@keyframes iwapHalo{0%{opacity:0;transform:translate(-50%,-50%) scale(.86)}12%{opacity:.9;transform:translate(-50%,-50%) scale(1)}34%{opacity:.68;transform:translate(-50%,-50%) scale(1.05)}58%{opacity:.86;transform:translate(-50%,-50%) scale(1.03)}80%{opacity:.70;transform:translate(-50%,-50%) scale(1.04)}100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}}
+@keyframes iwapSub{0%{opacity:0;letter-spacing:calc(var(--ls) + var(--lse));text-indent:calc(var(--ls) + var(--lse));filter:blur(3px)}60%{opacity:.85}100%{opacity:1;letter-spacing:var(--ls);text-indent:var(--ls);filter:blur(0)}}
+@keyframes iwapKick{0%{opacity:0;transform:translateY(5px)}100%{opacity:.95;transform:none}}
+@keyframes iwapFlare{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.04)}10%{opacity:.95;transform:translate(-50%,-50%) scaleX(.5)}34%{opacity:.62;transform:translate(-50%,-50%) scaleX(1)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.12)}}
+@keyframes iwapSpark{0%,100%{opacity:0;transform:scale(.45) rotate(0deg)}42%{opacity:.95;transform:scale(1) rotate(12deg)}62%{opacity:.55;transform:scale(.82) rotate(20deg)}}
+#iwap-cine .cine-logo::before{content:"";position:absolute;left:50%;top:38%;width:min(720px,94vw);height:min(310px,54vw);transform:translate(-50%,-50%) scale(.86);z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(50% 50% at 50% 50%,rgba(45,212,191,.30) 0%,rgba(110,231,183,.13) 40%,rgba(16,185,129,0) 72%)}
+#iwap-cine .cine-logo.on::before{animation:iwapHalo 4.1s ease-in-out 0s 1 both}
+#iwap-cine .cine-flare{position:absolute;left:50%;top:38%;width:180vw;height:2px;transform:translate(-50%,-50%) scaleX(.04);z-index:2;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(45,212,191,0) 0%,rgba(45,212,191,.10) 18%,rgba(140,240,215,.45) 36%,rgba(236,255,250,.98) 49.6%,#fff 50%,rgba(236,255,250,.98) 50.4%,rgba(140,240,215,.45) 64%,rgba(45,212,191,.10) 82%,rgba(45,212,191,0) 100%);box-shadow:0 0 10px rgba(160,255,235,.55),0 0 26px rgba(45,212,191,.30)}
+#iwap-cine .cine-flare::before{content:"";position:absolute;left:50%;top:50%;width:min(460px,52vw);height:28px;transform:translate(-50%,-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(225,255,248,.60) 0%,rgba(45,212,191,.20) 42%,rgba(45,212,191,0) 76%);filter:blur(2px)}
+#iwap-cine .cine-logo.on .cine-flare{animation:iwapFlare 1.5s cubic-bezier(.16,.72,.28,1) 0s 1 both}
+#iwap-cine .cine-spark{position:absolute;left:-2%;right:-2%;top:8%;bottom:26%;z-index:3;pointer-events:none}
+#iwap-cine .cine-spark i{position:absolute;display:block;background:radial-gradient(circle at 50% 50%,#ffffff 0%,#d9fff4 36%,rgba(120,240,210,0) 72%);clip-path:polygon(50% 0%,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0% 50%,42% 42%);opacity:0;filter:drop-shadow(0 0 6px rgba(170,255,238,.9))}
+#iwap-cine .cine-spark i:nth-child(1){left:32%;top:16%;width:15px;height:15px}
+#iwap-cine .cine-spark i:nth-child(2){right:31%;top:4%;width:11px;height:11px}
+#iwap-cine .cine-spark i:nth-child(3){left:34%;top:82%;width:9px;height:9px}
+#iwap-cine .cine-spark i:nth-child(4){right:33%;top:70%;width:13px;height:13px}
+#iwap-cine .cine-logo.on .cine-spark i{animation:iwapSpark 1.45s ease-in-out infinite}
+#iwap-cine .cine-logo.on .cine-spark i:nth-child(2){animation-delay:.34s}
+#iwap-cine .cine-logo.on .cine-spark i:nth-child(3){animation-delay:.70s}
+#iwap-cine .cine-logo.on .cine-spark i:nth-child(4){animation-delay:1.02s}
+#iwap-cine .cine-lb{position:absolute;left:0;right:0;height:clamp(42px,9vh,92px);z-index:3;pointer-events:none;background:linear-gradient(180deg,#010605 0%,#020a08 60%,#04120e 100%);transition:transform .62s cubic-bezier(.22,.8,.24,1);will-change:transform}
+#iwap-cine .cine-lb-t{top:0;transform:translateY(-101%);box-shadow:0 1px 0 rgba(45,212,191,.16),0 10px 26px -14px rgba(0,0,0,.85)}
+#iwap-cine .cine-lb-b{bottom:0;transform:translateY(101%);box-shadow:0 -1px 0 rgba(45,212,191,.16),0 -10px 26px -14px rgba(0,0,0,.85)}
+#iwap-cine.ready .cine-lb-t{transform:translateY(0)}
+#iwap-cine.ready .cine-lb-b{transform:translateY(0)}
+#iwap-cine.docking .cine-lb-t{transform:translateY(-101%)}
+#iwap-cine.docking .cine-lb-b{transform:translateY(101%)}
+#iwap-cine .cine-veil{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .55s ease;background:radial-gradient(56% 40% at 50% 45%,rgba(2,10,8,.66) 0%,rgba(2,10,8,.46) 40%,rgba(2,10,8,.16) 68%,rgba(2,10,8,0) 84%)}
+#iwap-cine .cine-veil.on{opacity:1}
+#iwap-cine.docking .cine-veil{opacity:0}
+@media (max-width:700px){
+  #iwap-cine .cine-lb{height:clamp(32px,5.5dvh,56px)}
+  #iwap-cine .cine-flare{top:39.5%}
+  #iwap-cine .cine-spark i:nth-child(1){width:11px;height:11px}
+  #iwap-cine .cine-spark i:nth-child(2){width:8px;height:8px}
+  #iwap-cine .cine-spark i:nth-child(3){width:8px;height:8px}
+  #iwap-cine .cine-spark i:nth-child(4){width:10px;height:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  #iwap-cine .cine-logo.on b,#iwap-cine .cine-logo.on::before,#iwap-cine .cine-logo.on .cine-kick,#iwap-cine .cine-logo.on .cine-sub-en,#iwap-cine .cine-logo.on .cine-sub-kr,#iwap-cine .cine-logo.on .cine-flare,#iwap-cine .cine-logo.on .cine-spark i{animation:none!important}
+  #iwap-cine .cine-logo.on::before{opacity:.45;transform:translate(-50%,-50%) scale(1)}
+  #iwap-cine .cine-logo .cine-kick{opacity:.95}
+  #iwap-cine .cine-logo .cine-sub-en,#iwap-cine .cine-logo .cine-sub-kr{opacity:1}
+  #iwap-cine .cine-flare,#iwap-cine .cine-spark{display:none}
+  #iwap-cine .cine-lb{transition:none}
 }
 /* --- 인트로 동안 현황 HUD 숨김 → 도킹 시 2단(≈180ms 간격) 페이드인 --- */
 body.cine-run{overflow:hidden!important}
@@ -19714,7 +19771,7 @@ ACTIONS['opening-replay'] = function () {
 function presentEnterWithIntro() {
   var el = iwapOpeningEl();
   if (!el || S.present) { presentToggle(); return; }
-  /* [2027-01-01] 폐수처리시설 현황 진입 — 실제 Three.js 디지털 트윈 위 6.4초 실시간 카메라 시네마틱
+  /* [2027-01-01 v4] 폐수처리시설 현황 진입 — 실제 Three.js 디지털 트윈 위 9.4초 실시간 카메라 시네마틱(Act 4 opacity 1 로고 3.2초 풀 스테이)
      (INTRO 생략 설정 · WebGL/Three 미지원 · 예외 시에는 위임 함수가 현황 화면으로 바로 진입시킨다) */
   if (typeof iwapCineEnter === 'function') {
     try { if (iwapCineEnter()) return; } catch (eC) { try { if (window.console && console.warn) console.warn('IWAP cine enter', eC); } catch (e0) {} }
@@ -19897,9 +19954,11 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
 </script>
 <script id="iwap-cine3d-script-20270101">/* ============================================================================
    [2027-01-01] IWAP 3D CINEMATIC INTRO 컨트롤러
-   · [폐수처리시설 현황] 클릭 → 실제 Three.js r160 디지털 트윈 씬 위에서 6.4초 카메라 시네마틱
+   · [폐수처리시설 현황] 클릭 → 실제 Three.js r160 디지털 트윈 씬 위에서 9.4초 카메라 시네마틱
      Act1 물의 흐름(파이프 딥 틸 펄스) → Act2 공정 네트워크 → Act3 BL-1601A 클로즈업 →
-     Act4 IWAP 워드마크 → Act5 실제 3D 관제 화면으로 무중단 안착(현황 HUD 2단 페이드인)
+     Act4 IWAP 워드마크 — 페이드인 0.9s → opacity 1 풀 스테이 3.2s(쉬머·아나몰픽 플레어·스파클·호흡) → 0.3초 감속 숨 고르기 →
+     Act5 실제 3D 관제 화면으로 무중단 안착(레터박스 걷힘·현황 HUD 2단 페이드인)
+   · 시네마스코프 레터박스(PC 9vh·모바일 5dvh) · 네 모서리 비네팅 · 중앙 비네팅 베일
    · SKIP ✕ / Esc 즉시 정리·관제 시점 안착 · WebAudio 시그니처 사운드(외부 파일 0)
    · 설정(MUTE · 음량 0~100 기본 35 · 다음부터 INTRO 생략) → localStorage iwap_3d_intro_prefs_v1
    · WebGL/Three.js/오디오 오류 시 즉시 try/catch 폴백 → 현황 화면 그대로 유지
@@ -19908,8 +19967,9 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
 (function () {
   'use strict';
   var PREF_KEY = 'iwap_3d_intro_prefs_v1';
-  var DUR = 6.4, DUR_RED = 1.05;
-  var DOCK_AT = 5.65, DOCK_ANIM = 0.6, DOCK_ANIM_RED = 0.12;
+  var DUR = 9.4, DUR_RED = 1.05;
+  var LOGO_IN = 4.40, LOGO_OUT = 8.50, SETTLE_AT = 8.20;
+  var DOCK_AT = 8.50, DOCK_ANIM = 0.6, DOCK_ANIM_RED = 0.12;
   var PHASE = [
     {key: 'act1', start: 0.00, end: 1.75, n: '01', t: 'INFLOW / S-1101', s: 'HF 폐수 유입 → HF 폐수 집수조'},
     {key: 'act2', start: 1.75, end: 3.30, n: '02', t: 'PROCESS NETWORK', s: '유입·집수조 → 1·2차 반응·중화 → 침전 → 방류(재이용수)'},
@@ -19935,7 +19995,198 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
   }
   function prefsSave() { try { localStorage.setItem(PREF_KEY, JSON.stringify({mute: !!CI.prefs.mute, vol: Math.round(clampN(CI.prefs.vol, 0, 100)), skip: !!CI.prefs.skip})); } catch (e) {} }
 
-  /* ---------------------------------------------------------------- WebAudio 시그니처 사운드 (외부 파일 없음) */
+  /* ---------------------------------------------------------------- WebAudio 시네마틱 오프닝 스코어 (외부 파일 0)
+     [2027-01-01 v3] 단순 효과음이 아닌 미니멀 영화 오프닝 음악 —
+       Act 1~3: 따뜻한 로우 서브(D2→Bb1) + 스테레오 패드 코드(Dm9 → Bbmaj7) + 부드러운 로우패스 오픈 스윕
+       Act 4(4.80s): 묵직하고 절제된 시네마틱 히트(로우 붐+에어 스웰) + 브라스-패드 리프트(Dm9) + 쉬머에 싱크된 크리스탈 틸 벨 아르페지오
+       Act 5: 컨볼루션 리버브·딜레이 테일과 함께 자연스럽게 페이드아웃 → 종료/스킵 시 즉시 정지 + AudioContext close(누수 0)
+     · 기본 볼륨 35% / MUTE·볼륨 슬라이더·차단 시 무음 진행은 기존 prefs(iwap_3d_intro_prefs_v1) 그대로 */
+  var AUDIO_SCORE = {
+    hitAt: 4.80, dockAt: 8.50, endAt: 9.38,
+    chords: [
+      {t: 0.00, dur: 3.62, notes: [146.83, 220.00, 261.63, 329.63, 349.23], amp: 0.050, att: 1.15},
+      {t: 3.30, dur: 1.82, notes: [116.54, 174.61, 220.00, 261.63, 293.66], amp: 0.050, att: 0.85},
+      {t: 4.78, dur: 4.05, notes: [146.83, 220.00, 293.66, 329.63, 349.23], amp: 0.054, att: 0.30}
+    ],
+    lift: {t: 4.78, dur: 3.85, notes: [146.83, 220.00, 293.66, 349.23], amp: 0.042, att: 0.24},
+    bells: [
+      [4.80, 1174.66, 0.050], [4.88, 1760.00, 0.036],
+      [5.20, 880.00, 0.028], [5.43, 1174.66, 0.040], [5.66, 1318.51, 0.030], [5.95, 1760.00, 0.030],
+      [6.40, 1174.66, 0.034], [6.85, 880.00, 0.028], [7.06, 1318.51, 0.030], [7.28, 1760.00, 0.028], [7.52, 2349.32, 0.026],
+      [7.74, 1174.66, 0.030], [7.96, 1760.00, 0.026], [8.18, 1318.51, 0.024], [8.36, 880.00, 0.022]
+    ]
+  };
+
+  function aScoreNoiseBuf(ctx) {
+    var len = Math.floor(ctx.sampleRate * 1.6), buf = ctx.createBuffer(2, len, ctx.sampleRate), ch, i, d;
+    for (ch = 0; ch < 2; ch++) {
+      d = buf.getChannelData(ch);
+      for (i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 0.6);
+    }
+    return buf;
+  }
+  function aScoreImpulse(ctx, sec) {
+    var sr = ctx.sampleRate, len = Math.floor(sr * sec), buf = ctx.createBuffer(2, len, sr), ch, i, d;
+    for (ch = 0; ch < 2; ch++) {
+      d = buf.getChannelData(ch);
+      var lp = 0;
+      for (i = 0; i < len; i++) {
+        var x = i / sr, env = Math.exp(-x * 2.35) * (x < 0.012 ? x / 0.012 : 1);
+        var white = Math.random() * 2 - 1;
+        lp += (white - lp) * (0.34 - 0.26 * Math.min(1, x / sec));
+        d[i] = lp * env * 0.85;
+      }
+    }
+    return buf;
+  }
+  /* 실제 재생(AudioContext)과 오프라인 렌더(OfflineAudioContext)가 공유하는 스코어 그래프 빌더 */
+  function aScoreBuild(ctx, t, volGain) {
+    var nodes = [], i, j, k;
+    function keep(n) { nodes.push(n); return n; }
+    function gain(v) { var g = keep(ctx.createGain()); g.gain.value = v; return g; }
+    function pan(v) { if (!ctx.createStereoPanner) return null; var p = keep(ctx.createStereoPanner()); p.pan.value = v; return p; }
+    function chain() { for (var q = 0; q < arguments.length - 1; q++) { if (arguments[q] && arguments[q + 1]) arguments[q].connect(arguments[q + 1]); } }
+
+    /* 마스터: 믹스 버스 → 컴프레서 → 볼륨 게인 → 출력 */
+    var mix = gain(1);
+    var comp = keep(ctx.createDynamicsCompressor());
+    try { comp.threshold.value = -15; comp.knee.value = 22; comp.ratio.value = 3.2; comp.attack.value = 0.012; comp.release.value = 0.28; } catch (eC) {}
+    var master = gain(0.0001);
+    chain(mix, comp, master, ctx.destination);
+    master.gain.setValueAtTime(0.0001, t);
+    master.gain.linearRampToValueAtTime(volGain, t + 0.6);
+    master.gain.setValueAtTime(volGain, t + 8.45);
+    master.gain.linearRampToValueAtTime(0.0001, t + AUDIO_SCORE.endAt);
+
+    /* 공간계: 컨볼루션 리버브(절차 IR) + 딜레이(하모닉 잔향) */
+    var rev = keep(ctx.createConvolver()); rev.buffer = aScoreImpulse(ctx, 2.6);
+    var revOut = gain(0.42); chain(rev, revOut, mix);
+    var revSendPad = gain(0.34); chain(revSendPad, rev);
+    var revSendBell = gain(0.62); chain(revSendBell, rev);
+    var dly = keep(ctx.createDelay(1.0)); dly.delayTime.value = 0.36;
+    var dfb = gain(0.30), dwt = gain(0.34);
+    chain(dly, dwt, mix); chain(dly, dfb, dly);
+    var dlySend = gain(0.55); chain(dlySend, dly);
+
+    /* 1) 서브 베이스 — 따뜻한 로우 서브 (D2 → Bb1 → D2) + 약한 옥타브 */
+    var subO = keep(ctx.createOscillator()); subO.type = 'sine';
+    subO.frequency.setValueAtTime(73.42, t);
+    subO.frequency.setValueAtTime(73.42, t + 3.0);
+    subO.frequency.linearRampToValueAtTime(58.27, t + 3.45);
+    subO.frequency.setValueAtTime(58.27, t + 4.55);
+    subO.frequency.linearRampToValueAtTime(73.42, t + 4.86);
+    var subLP = keep(ctx.createBiquadFilter()); subLP.type = 'lowpass'; subLP.frequency.value = 150; subLP.Q.value = 0.5;
+    var subG = gain(0.0001);
+    subG.gain.setValueAtTime(0.0001, t); subG.gain.linearRampToValueAtTime(0.30, t + 0.7); subG.gain.linearRampToValueAtTime(0.26, t + 2.6);
+    subG.gain.linearRampToValueAtTime(0.20, t + 3.5); subG.gain.linearRampToValueAtTime(0.24, t + 4.3);
+    subG.gain.linearRampToValueAtTime(0.34, t + 4.95); subG.gain.setValueAtTime(0.30, t + 6.4); subG.gain.linearRampToValueAtTime(0.0001, t + 8.9);
+    chain(subO, subLP, subG, mix);
+    subO.start(t); subO.stop(t + 9.12);
+    var subO2 = keep(ctx.createOscillator()); subO2.type = 'triangle';
+    subO2.frequency.setValueAtTime(146.83, t);
+    subO2.frequency.setValueAtTime(146.83, t + 3.0); subO2.frequency.linearRampToValueAtTime(116.54, t + 3.45);
+    subO2.frequency.setValueAtTime(116.54, t + 4.55); subO2.frequency.linearRampToValueAtTime(146.83, t + 4.86);
+    var subLP2 = keep(ctx.createBiquadFilter()); subLP2.type = 'lowpass'; subLP2.frequency.value = 420;
+    var subG2 = gain(0.0001);
+    subG2.gain.setValueAtTime(0.0001, t); subG2.gain.linearRampToValueAtTime(0.055, t + 1.0); subG2.gain.linearRampToValueAtTime(0.045, t + 4.5); subG2.gain.linearRampToValueAtTime(0.06, t + 5.0); subG2.gain.linearRampToValueAtTime(0.0001, t + 8.9);
+    chain(subO2, subLP2, subG2, mix); subO2.start(t); subO2.stop(t + 9.05);
+
+    /* 2) 스테레오 패드 — 로우패스 오픈 스윕 (Dm9 → Bbmaj7 → Dm9) */
+    var padBus = gain(0.9);
+    var padHp = keep(ctx.createBiquadFilter()); padHp.type = 'highpass'; padHp.frequency.value = 90;
+    var padLP = keep(ctx.createBiquadFilter()); padLP.type = 'lowpass'; padLP.Q.value = 0.8;
+    padLP.frequency.setValueAtTime(360, t);
+    padLP.frequency.exponentialRampToValueAtTime(1500, t + 3.3);
+    padLP.frequency.exponentialRampToValueAtTime(2200, t + 4.8);
+    padLP.frequency.exponentialRampToValueAtTime(2600, t + 5.1);
+    padLP.frequency.exponentialRampToValueAtTime(1100, t + 7.6);
+    padLP.frequency.exponentialRampToValueAtTime(600, t + 9.0);
+    chain(padBus, padHp, padLP, mix); chain(padLP, revSendPad);
+    AUDIO_SCORE.chords.forEach(function (ch, ci) {
+      var tIn = t + ch.t, tEnd = tIn + ch.dur;
+      ch.notes.forEach(function (f, ni) {
+        var g = gain(0.0001), pn = pan(((ni + ci) % 2 === 0 ? -1 : 1) * (0.28 + 0.10 * (ni % 3)));
+        var o1 = keep(ctx.createOscillator()), o2 = keep(ctx.createOscillator());
+        o1.type = 'sawtooth'; o2.type = 'triangle';
+        o1.frequency.setValueAtTime(f, tIn); o2.frequency.setValueAtTime(f * 1.004, tIn);
+        o1.detune.setValueAtTime(-4, tIn); o2.detune.setValueAtTime(6, tIn);
+        o1.connect(g); o2.connect(g);
+        if (pn) { g.connect(pn); pn.connect(padBus); } else g.connect(padBus);
+        var a = ch.amp * [1.0, 0.86, 0.78, 0.72, 0.64][ni % 5];
+        g.gain.setValueAtTime(0.0001, tIn);
+        g.gain.linearRampToValueAtTime(a, tIn + ch.att);
+        g.gain.setValueAtTime(a * (ci === 2 ? 0.82 : 0.9), tEnd - 0.55);
+        g.gain.linearRampToValueAtTime(0.0001, tEnd + 0.28);
+        o1.start(tIn); o2.start(tIn); o1.stop(tEnd + 0.4); o2.stop(tEnd + 0.4);
+      });
+    });
+
+    /* 3) Act 4 브라스-패드 리프트 (4.78s) — 묵직하고 절제된 상승 */
+    var tL = t + AUDIO_SCORE.lift.t;
+    var liftLP = keep(ctx.createBiquadFilter()); liftLP.type = 'lowpass'; liftLP.Q.value = 1.1;
+    liftLP.frequency.setValueAtTime(420, tL);
+    liftLP.frequency.exponentialRampToValueAtTime(1500, tL + 0.55);
+    liftLP.frequency.exponentialRampToValueAtTime(1050, tL + 2.2);
+    liftLP.frequency.exponentialRampToValueAtTime(380, tL + AUDIO_SCORE.lift.dur);
+    var liftBus = gain(0.0001);
+    liftBus.gain.setValueAtTime(0.0001, tL);
+    liftBus.gain.linearRampToValueAtTime(1.0, tL + AUDIO_SCORE.lift.att);
+    liftBus.gain.linearRampToValueAtTime(0.74, tL + 1.4);
+    liftBus.gain.linearRampToValueAtTime(0.52, tL + 2.4);
+    liftBus.gain.linearRampToValueAtTime(0.0001, tL + AUDIO_SCORE.lift.dur);
+    chain(liftBus, liftLP, mix); chain(liftLP, revSendPad);
+    AUDIO_SCORE.lift.notes.forEach(function (f, ni) {
+      var o = keep(ctx.createOscillator()), g = gain(AUDIO_SCORE.lift.amp * [1.0, 0.8, 0.68, 0.6][ni % 4]);
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(f, tL); o.detune.setValueAtTime((ni % 2 ? 5 : -5), tL);
+      var pn = pan((ni % 2 ? 0.34 : -0.34));
+      chain(o, g); if (pn) { g.connect(pn); pn.connect(liftBus); } else g.connect(liftBus);
+      o.start(tL); o.stop(tL + AUDIO_SCORE.lift.dur + 0.15);
+    });
+
+    /* 4) Act 4 히트(4.80s) — 절제된 로우 붐 + 에어 스웰 */
+    var tH = t + AUDIO_SCORE.hitAt;
+    var boom = keep(ctx.createOscillator()); boom.type = 'sine';
+    boom.frequency.setValueAtTime(62, tH); boom.frequency.exponentialRampToValueAtTime(40, tH + 0.42);
+    var boomG = gain(0.0001);
+    boomG.gain.setValueAtTime(0.0001, tH); boomG.gain.linearRampToValueAtTime(0.42, tH + 0.045); boomG.gain.exponentialRampToValueAtTime(0.0004, tH + 1.05);
+    chain(boom, boomG, mix); boom.start(tH); boom.stop(tH + 1.15);
+    var air = keep(ctx.createBufferSource()); air.buffer = aScoreNoiseBuf(ctx);
+    var airBP = keep(ctx.createBiquadFilter()); airBP.type = 'bandpass'; airBP.Q.value = 0.9;
+    airBP.frequency.setValueAtTime(520, tH); airBP.frequency.exponentialRampToValueAtTime(2400, tH + 0.5);
+    var airG = gain(0.0001);
+    airG.gain.setValueAtTime(0.0001, tH); airG.gain.linearRampToValueAtTime(0.055, tH + 0.2); airG.gain.exponentialRampToValueAtTime(0.0004, tH + 1.35);
+    chain(air, airBP, airG, mix); chain(airG, revSendBell);
+    air.start(tH); air.stop(tH + 1.4);
+
+    /* 5) 크리스탈 틸 벨 아르페지오 — 쉬머 스윕(5.4s·6.85s)에 싱크 */
+    AUDIO_SCORE.bells.forEach(function (b, bi) {
+      var at = t + b[0], f = b[1], amp = b[2];
+      var pn = pan(bi % 2 ? 0.38 : -0.38);
+      var outN = pn || gain(1);
+      outN.connect(mix); outN.connect(dlySend); outN.connect(revSendBell);
+      [[f, amp, 1.85], [f * 2.004, amp * 0.30, 0.9]].forEach(function (pr) {
+        var o = keep(ctx.createOscillator()), g = gain(0.0001);
+        o.type = 'sine'; o.frequency.setValueAtTime(pr[0], at);
+        o.connect(g); g.connect(outN);
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.linearRampToValueAtTime(pr[1], at + 0.012);
+        g.gain.exponentialRampToValueAtTime(pr[1] * 0.30, at + 0.34);
+        g.gain.exponentialRampToValueAtTime(0.0003, at + pr[2]);
+        o.start(at); o.stop(at + pr[2] + 0.08);
+      });
+    });
+
+    /* 6) Act 5 착지 — 낮은 피니시 톤 + 리버브 테일 */
+    var tF = t + 8.92;
+    var fin = keep(ctx.createOscillator()); fin.type = 'sine';
+    fin.frequency.setValueAtTime(130.81, tF); fin.frequency.exponentialRampToValueAtTime(98.0, tF + 0.42);
+    var finG = gain(0.0001);
+    finG.gain.setValueAtTime(0.0001, tF); finG.gain.linearRampToValueAtTime(0.075, tF + 0.10); finG.gain.exponentialRampToValueAtTime(0.0003, tF + 0.42);
+    chain(fin, finG, mix); fin.start(tF); fin.stop(tF + 0.48);
+
+    return {master: master, nodes: nodes, mix: mix, rev: rev, dly: dly};
+  }
+
   function audioStart() {
     audioStop();
     if (CI.prefs.mute || CI.prefs.vol <= 0) return;
@@ -19945,38 +20196,8 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
     try {
       if (ctx.state === 'suspended' && ctx.resume) { var pr = ctx.resume(); if (pr && pr.catch) pr.catch(function () {}); }
       var t = ctx.currentTime + 0.03, v0 = Math.max(0.0001, Math.min(1, CI.prefs.vol / 100));
-      var master = ctx.createGain(); master.gain.value = 0.0001; master.connect(ctx.destination);
-      master.gain.setValueAtTime(0.0001, t);
-      master.gain.linearRampToValueAtTime(v0, t + 0.55);
-      master.gain.setValueAtTime(v0, t + 5.2);
-      master.gain.linearRampToValueAtTime(0.0001, t + 6.3);
-      var nodes = [master];
-      /* 1) 저주파 서브 스윕 — 산업용 딥 틸의 묵직한 시작 */
-      var o1 = ctx.createOscillator(), g1 = ctx.createGain(), lp = ctx.createBiquadFilter();
-      o1.type = 'sine';
-      o1.frequency.setValueAtTime(44, t); o1.frequency.exponentialRampToValueAtTime(72, t + 1.9); o1.frequency.exponentialRampToValueAtTime(56, t + 4.7);
-      lp.type = 'lowpass'; lp.frequency.value = 190;
-      g1.gain.setValueAtTime(0.0001, t); g1.gain.linearRampToValueAtTime(0.85, t + 0.6); g1.gain.linearRampToValueAtTime(0.5, t + 2.1); g1.gain.setValueAtTime(0.5, t + 4.4); g1.gain.linearRampToValueAtTime(0.0001, t + 6.2);
-      o1.connect(lp); lp.connect(g1); g1.connect(master); o1.start(t); o1.stop(t + 6.4);
-      nodes.push(o1, g1, lp);
-      /* 2) Act 2 상승 서브 — 공정 네트워크로 올라가는 한 호흡 */
-      var o2 = ctx.createOscillator(), g2 = ctx.createGain();
-      o2.type = 'sine'; o2.frequency.setValueAtTime(58, t + 1.7); o2.frequency.exponentialRampToValueAtTime(92, t + 3.1);
-      g2.gain.setValueAtTime(0.0001, t + 1.7); g2.gain.linearRampToValueAtTime(0.42, t + 2.7); g2.gain.linearRampToValueAtTime(0.0001, t + 4.3);
-      o2.connect(g2); g2.connect(master); o2.start(t + 1.7); o2.stop(t + 4.4);
-      nodes.push(o2, g2);
-      /* 3) Act 4 은은한 크리스탈 톤 — IWAP 워드마크 */
-      [660, 991.2, 1320].forEach(function (f, i) {
-        var oc = ctx.createOscillator(), gc = ctx.createGain();
-        oc.type = 'sine'; oc.frequency.value = f;
-        var amp = [0.06, 0.042, 0.028][i];
-        gc.gain.setValueAtTime(0.0001, t + 4.55 + i * 0.06);
-        gc.gain.linearRampToValueAtTime(amp, t + 5.05 + i * 0.06);
-        gc.gain.linearRampToValueAtTime(0.0001, t + 6.15);
-        oc.connect(gc); gc.connect(master); oc.start(t + 4.5); oc.stop(t + 6.25);
-        nodes.push(oc, gc);
-      });
-      CI.audio = {ctx: ctx, nodes: nodes, master: master, t0: t};
+      var sc = aScoreBuild(ctx, t, v0);
+      CI.audio = {ctx: ctx, nodes: sc.nodes, master: sc.master, t0: t};
     } catch (e) { try { ctx.close(); } catch (e2) {} CI.audio = null; }
   }
   function audioStop() {
@@ -19992,6 +20213,29 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
       a.master.gain.setTargetAtTime(g, now, 0.05);
     } catch (e) {}
   }
+  /* 오프라인 렌더(테스트·데모 영상 음원) — 실제 재생과 같은 그래프를 OfflineAudioContext 로 렌더 → 16bit 스테레오 48kHz WAV base64 */
+  function iwapCineRenderWav(seconds, volPct) {
+    try {
+      var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!OAC) return Promise.reject(new Error('no OfflineAudioContext'));
+      var sec = seconds || 9.6, sr = 48000, off = new OAC(2, Math.ceil(sr * sec), sr);
+      var v = (volPct == null) ? 35 : volPct;
+      aScoreBuild(off, 0.03, Math.max(0.0001, Math.min(1, v / 100)));
+      return off.startRendering().then(function (buf) {
+        var L = buf.getChannelData(0), R = buf.getChannelData(1), n = buf.length, out = new Uint8Array(44 + n * 4), dv = new DataView(out.buffer);
+        function wstr(o, str) { for (var i2 = 0; i2 < str.length; i2++) out[o + i2] = str.charCodeAt(i2); }
+        wstr(0, 'RIFF'); dv.setUint32(4, 36 + n * 4, true); wstr(8, 'WAVE'); wstr(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+        dv.setUint32(24, sr, true); dv.setUint32(28, sr * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); wstr(36, 'data'); dv.setUint32(40, n * 4, true);
+        var o2 = 44;
+        for (var i3 = 0; i3 < n; i3++) {
+          var l = Math.max(-1, Math.min(1, L[i3])), r = Math.max(-1, Math.min(1, R[i3]));
+          dv.setInt16(o2, l < 0 ? l * 32768 : l * 32767, true); dv.setInt16(o2 + 2, r < 0 ? r * 32768 : r * 32767, true); o2 += 4;
+        }
+        var bin = ''; for (var i4 = 0; i4 < out.length; i4 += 0x8000) bin += String.fromCharCode.apply(null, out.subarray(i4, i4 + 0x8000));
+        return btoa(bin);
+      });
+    } catch (e) { return Promise.reject(e); }
+  }
+  window.IWAP_CINE_AUDIO = {score: AUDIO_SCORE, build: aScoreBuild, renderWav: iwapCineRenderWav};
 
   /* ---------------------------------------------------------------- 오버레이 UI */
   function overlayHtml() {
@@ -19999,6 +20243,9 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
     return '<div class="cine-bd" aria-hidden="true"></div>' +
       '<div class="cine-host" id="cineHost"></div>' +
       '<div class="cine-vig" aria-hidden="true"></div>' +
+      '<div class="cine-lb cine-lb-t" id="cineLbT" aria-hidden="true"></div>' +
+      '<div class="cine-lb cine-lb-b" id="cineLbB" aria-hidden="true"></div>' +
+      '<div class="cine-veil" id="cineVeil" aria-hidden="true"></div>' +
       '<div class="cine-load" id="cineLoad" aria-hidden="true"><b>IWAP</b><span>3D DIGITAL TWIN 준비 중…</span></div>' +
       '<div class="cine-top">' +
         '<div class="cine-brand"><span class="cb-dot"></span>IWAP<span class="cb-sub">DIGITAL TWIN · LIVE</span></div>' +
@@ -20010,7 +20257,7 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
         '</div>' +
       '</div>' +
       '<div class="cine-cap" id="cineCap" data-testid="cine-cap" aria-live="off"><span class="n"></span><span class="sep">·</span><span class="t"></span><span class="s"></span></div>' +
-      '<div class="cine-logo" id="cineLogo" data-testid="cine-logo"><b>IWAP</b><i></i><span>Intelligent Wastewater AI Platform</span></div>' +
+      '<div class="cine-logo" id="cineLogo" data-testid="cine-logo"><div class="cine-flare" id="cineFlare" aria-hidden="true"></div><em class="cine-kick">Intelligent Wastewater AI Prediction</em><b>IWAP</b><span class="cine-sub-en">Intelligent Wastewater AI Platform</span><span class="cine-sub-kr">폐수처리장 AI 이상예지 관제</span><div class="cine-spark" id="cineSpark" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>' +
       '<label class="cine-opt" title="다음 방문부터 이 3D 인트로를 생략합니다 (현황 화면 ⚙ 인트로 설정에서 다시 켤 수 있음)"><input type="checkbox" id="cineSkipChk" data-change-check="cine-skipnext" data-testid="cine-skipnext"' + (p.skip ? ' checked' : '') + '><span>다음부터 INTRO 생략</span></label>' +
       '<div class="cine-prog" aria-hidden="true"><i id="cineProg"></i></div>';
   }
@@ -20061,9 +20308,11 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
   function updateIntroUi(t) {
     var prog = document.getElementById('cineProg');
     if (prog) prog.style.transform = 'scaleX(' + Math.max(0, Math.min(1, t / CI.dur)).toFixed(4) + ')';
-    var lg = document.getElementById('cineLogo');
+    var lg = document.getElementById('cineLogo'), ve = document.getElementById('cineVeil');
     if (CI.reduced) {
-      if (lg) lg.classList.toggle('on', t >= 0.06 && t < 0.62);
+      var ron = t >= 0.06 && t < 0.62;
+      if (lg) lg.classList.toggle('on', ron);
+      if (ve) ve.classList.toggle('on', ron);
       return;
     }
     var cap = document.getElementById('cineCap');
@@ -20073,7 +20322,9 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
       if (CI.lastPhase !== ph.key) { CI.lastPhase = ph.key; setCap(ph); }
       if (cap) cap.classList.toggle('on', t < ph.end - 0.26);
     } else if (cap) { cap.classList.remove('on'); }
-    if (lg) lg.classList.toggle('on', t >= 4.76 && t < 5.34);
+    var lon = t >= LOGO_IN && t < LOGO_OUT;
+    if (lg) lg.classList.toggle('on', lon);
+    if (ve) ve.classList.toggle('on', lon);
   }
 
   /* ---------------------------------------------------------------- 도킹(전체화면 3D → 현황 카드로 무중단 안착) */
@@ -20094,9 +20345,10 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
   function beginDock() {
     if (CI.docked) return; CI.docked = true;
     var ov = CI.overlay, stage = CI.stage; if (!ov || !stage) return;
-    var cap = document.getElementById('cineCap'), lg = document.getElementById('cineLogo');
+    var cap = document.getElementById('cineCap'), lg = document.getElementById('cineLogo'), ve = document.getElementById('cineVeil');
     if (cap) cap.classList.remove('on');
     if (lg) lg.classList.remove('on');
+    if (ve) ve.classList.remove('on');
     ov.classList.add('fadeui');
     var from = stage.getBoundingClientRect();
     var tgt = CI.reduced ? null : measureTarget(stage);
@@ -20281,11 +20533,34 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
     var cap = document.getElementById('cineCap'), lg = document.getElementById('cineLogo');
     return {on: CI.on, started: CI.started, docked: CI.docked, dockDone: !!CI.dockDone, done: CI.done, reduced: CI.reduced,
       t: CI.started ? +(((nowMs() - CI.t0) / 1000)).toFixed(2) : 0, dur: CI.dur, phase: CI.lastPhase,
+      logoIn: LOGO_IN, logoOut: LOGO_OUT, dockAt: DOCK_AT,
       capOn: !!(cap && cap.classList.contains('on')), capText: cap ? cap.textContent : null,
-      logoOn: !!(lg && lg.classList.contains('on')), overlay: !!document.getElementById('iwap-cine'),
+      logoOn: !!(lg && lg.classList.contains('on')), veilOn: !!(document.getElementById('cineVeil') && document.getElementById('cineVeil').classList.contains('on')),
+      overlay: !!document.getElementById('iwap-cine'),
       stageInOverlay: !!(CI.host && CI.stage && CI.stage.parentNode === CI.host),
       audio: CI.audio ? {state: CI.audio.ctx ? CI.audio.ctx.state : null, nodes: CI.audio.nodes.length} : null,
-      prefs: {mute: CI.prefs.mute, vol: CI.prefs.vol, skip: CI.prefs.skip}, tw: tw};
+      prefs: {mute: CI.prefs.mute, vol: CI.prefs.vol, skip: CI.prefs.skip},
+      fx: (function () { try {
+        var b = lg ? lg.querySelector('b') : null, fl = lg ? lg.querySelector('.cine-flare') : null;
+        var sps = lg ? lg.querySelectorAll('.cine-spark i') : [], sub = lg ? lg.querySelector('span') : null, dv = lg ? lg.querySelector('i') : null;
+        var csB = b ? getComputedStyle(b) : null, csS = sub ? getComputedStyle(sub) : null, csF = fl ? getComputedStyle(fl) : null;
+        var spOn = 0, spMax = 0; for (var i = 0; i < sps.length; i++) { var so = parseFloat(getComputedStyle(sps[i]).opacity) || 0; if (so > 0.05) spOn++; if (so > spMax) spMax = so; }
+        return {bAnim: b && b.getAnimations ? b.getAnimations().map(function (a) { return a.animationName + ':' + a.playState + '@' + (+(a.currentTime || 0)).toFixed(0); }) : [],
+          flareAnim: fl && fl.getAnimations ? fl.getAnimations().map(function (a) { return a.animationName + ':' + a.playState + '@' + (+(a.currentTime || 0)).toFixed(0); }) : [],
+          flareOp: csF ? +parseFloat(csF.opacity).toFixed(2) : null,
+          bgPos: csB ? csB.backgroundPosition : null, bgClip: csB ? (csB.webkitBackgroundClip || csB.backgroundClip) : null,
+          fill: csB ? csB.webkitTextFillColor : null, sparks: sps.length, sparksOn: spOn, sparkMax: +spMax.toFixed(2),
+          subDelay: csS ? csS.animationDelay : null, subLS: csS ? csS.letterSpacing : null, subOp: csS ? +parseFloat(csS.opacity).toFixed(2) : null,
+          kickOp: (lg && lg.querySelector('.cine-kick')) ? +parseFloat(getComputedStyle(lg.querySelector('.cine-kick')).opacity).toFixed(2) : null,
+          kickTxt: (lg && lg.querySelector('.cine-kick')) ? getComputedStyle(lg.querySelector('.cine-kick')).textTransform : null,
+          krOp: (lg && lg.querySelector('.cine-sub-kr')) ? +parseFloat(getComputedStyle(lg.querySelector('.cine-sub-kr')).opacity).toFixed(2) : null,
+          krTxt: (lg && lg.querySelector('.cine-sub-kr')) ? lg.querySelector('.cine-sub-kr').textContent : null,
+          bFont: csB ? csB.fontFamily : null,
+          divScale: dv ? getComputedStyle(dv).transform : null,
+          haloOp: lg ? +parseFloat(getComputedStyle(lg, '::before').opacity).toFixed(2) : null};
+      } catch (eF) { return {err: String(eF)}; } })(),
+      lb: (function () { try { var t1 = document.getElementById('cineLbT'), b2 = document.getElementById('cineLbB'), v = document.getElementById('cineVeil'); if (!t1 || !b2) return null; var rt = t1.getBoundingClientRect(), rb = b2.getBoundingClientRect(); return {hTop: Math.round(rt.height), hBot: Math.round(rb.height), topY: Math.round(rt.top), botY: Math.round(rb.top), topVis: Math.round(Math.max(0, Math.min(innerHeight, rt.bottom) - Math.max(0, rt.top))), botVis: Math.round(Math.max(0, Math.min(innerHeight, rb.bottom) - Math.max(0, rb.top))), veilOp: v ? +parseFloat(getComputedStyle(v).opacity).toFixed(2) : null}; } catch (eL) { return null; } })(),
+      tw: tw};
   };
 
   /* 전역 위임 액션(data-act / data-input / data-change-check) */

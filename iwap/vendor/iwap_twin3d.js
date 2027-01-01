@@ -4372,7 +4372,7 @@ function envRealityKit(T, renderer){
 
   function t3Dispose() {
     var ctx = T3; if (!ctx) return;
-    if (X.cine) { try { t3CineDisposePulses(ctx); } catch (eCD) {} X.cine = null; }
+    if (X.cine) { try { t3CineDisposePulses(ctx); } catch (eCD) {} try { t3CineDisposeRims(ctx, X.cine); } catch (eCR) {} X.cine = null; }
     T3 = null; X.t3 = null;
     try { if (ctx.m3d && window.Mini3D) Mini3D.dispose('iwap-twin3d'); } catch (eMd) {}
     try { if (ctx.canvasEl && ctx.onLost) ctx.canvasEl.removeEventListener('webglcontextlost', ctx.onLost, false); } catch (e) {}
@@ -6108,17 +6108,19 @@ function envRealityKit(T, renderer){
 
 
   /* ══════════════════════════════════════════════════════════════════════════
-     [2027-01-01] IWAP CINEMATIC 3D INTRO — 실제 Three.js 씬·카메라를 직접 구동하는
-     6.4초 실시간 카메라 시퀀스 (Catmull-Rom 곡선 경로 + 단조 3차 에르미트 감속).
+     [2027-01-01 v2] IWAP CINEMATIC 3D INTRO — 실제 Three.js 씬·카메라를 직접 구동하는
+     9.3초 실시간 카메라 시퀀스 (Catmull-Rom 곡선 경로 + 단조 3차 에르미트 감속).
        Act 1 (0.00–1.75s) 물의 흐름 — 유입·집수조(S-1101) 배관 라인 저고도 스윕
        Act 2 (1.75–3.30s) 공정 네트워크 — 상승·회전 조망
        Act 3 (3.30–4.80s) 설비 클로즈업 — 송풍기 BL-1601A
-       Act 4 (4.80–5.65s) IWAP 워드마크 — 최종 관제 시점으로 감속 접근
-       Act 5 (5.65–6.40s) 무중단 안착 — 기본 관제 카메라(overview)에 정확히 안착
+       Act 4 (4.40–8.50s) IWAP 워드마크 — 페이드인 0.9s(4.40→5.30) → opacity 1 로고 3.2s 풀 스테이(5.30→8.50, 미세 오빗+줌아웃 호흡)
+       Act 4.5 (8.20–8.50s) 안착 직전 0.3초 미세 감속 숨 고르기
+       Act 5 (8.50–9.40s) 페이드아웃/도킹 0.6s(8.50→9.10) → 기본 관제 카메라(overview)에 정확히 안착(9.40)
+     · [v5] 인트로 동안만 딥 틸 림라이트(정면-좌하단 0x2dd4bf · 후면-우상단 0x6ee7b7) 가산 — 종료·스킵 시 즉시 scene.remove+dispose
      · 파이프 펄스 1그룹(Points)은 종료·스킵 시 즉시 scene.remove + dispose (상시 rAF 없음 · t3Frame 에서 구동)
      · 카메라는 월드 좌표(eye/target) 직접 제어 — 스테이지 크기·fitDist 가 바뀌어도 카메라 위치가 튀지 않는다
      ========================================================================== */
-  var CINE_DUR = 6.4;
+  var CINE_DUR = 9.4;
   function cineDefaultOrbit() {
     var narrow = X.W < 620;
     return {yaw: narrow ? -1.2 : 0.72, pitch: 0.54, zoom: narrow ? 0.82 : 1, tx: X.base.tx, ty: X.base.ty, tz: X.base.tz};
@@ -6156,9 +6158,14 @@ function envRealityKit(T, renderer){
         {t: 3.30, tx: -2.5, ty: 1.25, tz: -1.5, yaw: -1.28, pitch: 0.50, df: 0.56},
         {t: 3.95, tx: -5.5, ty: 1.30, tz: -4.2, yaw: -1.78, pitch: 0.40, dist: 34.0},
         {t: 4.60, tx: -6.95, ty: 1.15, tz: -6.6, yaw: -1.90, pitch: 0.28, dist: 15.5},
-        {t: 5.05, tx: -4.2, ty: 1.25, tz: -3.0, yaw: -1.86, pitch: 0.44, dist: 30.0},
-        {t: 5.65, tx: 1.2, ty: 1.18, tz: 0.5, yaw: -1.35, pitch: 0.53, df: 0.93},
-        {t: 6.40, tx: 2.4, ty: 1.15, tz: 0.70, yaw: -1.20, pitch: 0.54, df: 1.00}
+        {t: 4.92, tx: -4.3, ty: 1.25, tz: -3.2, yaw: -1.84, pitch: 0.44, dist: 30.0},
+        {t: 5.45, tx: -0.50, ty: 1.21, tz: 0.10, yaw: -1.50, pitch: 0.50, df: 0.95},
+        {t: 6.45, tx: 0.55, ty: 1.19, tz: 0.40, yaw: -1.41, pitch: 0.522, df: 0.985},
+        {t: 7.50, tx: 1.05, ty: 1.18, tz: 0.50, yaw: -1.37, pitch: 0.53, df: 0.96},
+        {t: 8.20, tx: 1.196, ty: 1.18, tz: 0.50, yaw: -1.351, pitch: 0.533, df: 0.9365},
+        {t: 8.50, tx: 1.20, ty: 1.18, tz: 0.50, yaw: -1.35, pitch: 0.533, df: 0.93},
+        {t: 9.10, tx: 2.00, ty: 1.15, tz: 0.64, yaw: -1.24, pitch: 0.537, df: 0.985},
+        {t: 9.40, tx: 2.40, ty: 1.15, tz: 0.70, yaw: -1.20, pitch: 0.54, df: 1.00}
       ];
       return K;
     }
@@ -6171,9 +6178,14 @@ function envRealityKit(T, renderer){
       {t: 3.30, tx: -1.5, ty: 1.25, tz: -0.6, yaw: 0.34, pitch: 0.52, df: 0.58},
       {t: 3.95, tx: -5.5, ty: 1.30, tz: -3.8, yaw: 0.78, pitch: 0.42, dist: 22.0},
       {t: 4.60, tx: -7.45, ty: 1.15, tz: -6.6, yaw: 1.06, pitch: 0.27, dist: 6.5},
-      {t: 5.05, tx: -4.2, ty: 1.25, tz: -4.0, yaw: 0.92, pitch: 0.44, dist: 20.0},
-      {t: 5.65, tx: 1.2, ty: 1.18, tz: 0.5, yaw: 0.75, pitch: 0.53, df: 0.93},
-      {t: 6.40, tx: 2.4, ty: 1.15, tz: 0.70, yaw: 0.72, pitch: 0.54, df: 1.00}
+      {t: 4.92, tx: -4.4, ty: 1.27, tz: -4.0, yaw: 0.95, pitch: 0.43, dist: 21.0},
+      {t: 5.45, tx: -0.50, ty: 1.24, tz: -0.25, yaw: 0.86, pitch: 0.49, df: 0.95},
+      {t: 6.45, tx: 0.35, ty: 1.215, tz: 0.20, yaw: 0.815, pitch: 0.51, df: 0.985},
+      {t: 7.50, tx: 0.95, ty: 1.19, tz: 0.45, yaw: 0.78, pitch: 0.527, df: 0.96},
+      {t: 8.20, tx: 1.176, ty: 1.18, tz: 0.518, yaw: 0.756, pitch: 0.533, df: 0.9365},
+      {t: 8.50, tx: 1.18, ty: 1.18, tz: 0.52, yaw: 0.755, pitch: 0.533, df: 0.93},
+      {t: 9.10, tx: 2.00, ty: 1.15, tz: 0.64, yaw: 0.73, pitch: 0.537, df: 0.985},
+      {t: 9.40, tx: 2.40, ty: 1.15, tz: 0.70, yaw: 0.72, pitch: 0.54, df: 1.00}
     ];
     return K;
   }
@@ -6259,11 +6271,34 @@ function envRealityKit(T, renderer){
     C.target = [+tgt.x.toFixed(2), +tgt.y.toFixed(2), +tgt.z.toFixed(2)];
     C.u = +u.toFixed(3);
     if (C.pulses) { try { t3CinePulses(C.pulses, t); } catch (eP) {} }
+    if (C.rims) {
+      try {
+        var rEnv = t < 0.5 ? 0 : (t < 1.4 ? (t - 0.5) / 0.9 : (t < 8.5 ? 1 : Math.max(0, 1 - (t - 8.5) / 0.75)));
+        var rAct = (t >= 4.4 && t < 8.5) ? Math.min(1, Math.max(0, (t - 4.4) / 0.9)) : 0;
+        var rBr = 0.84 + 0.10 * Math.sin(t * 1.9) + 0.42 * rAct;
+        if (C.rims.a) C.rims.a.intensity = 1.05 * rEnv * rBr;
+        if (C.rims.b) C.rims.b.intensity = 0.55 * rEnv * rBr;
+      } catch (eRim) {}
+    }
   }
   /* 시네마틱 종료(자연 종료·스킵 공용) — 펄스 즉시 dispose 후 기본 관제 카메라(overview)로 정확히 인계 */
+  /* [v5] 인트로 전용 딥 틸 림라이트 — 1000067750 스타일 금속·설비 윤곽 강조(종료·스킵 시 즉시 제거 → 기본 조명·LIVE/EWMA 무변경) */
+  function t3CineDisposeRims(ctx, C) {
+    try {
+      if (!C || !C.rims) return;
+      var R = C.rims; C.rims = null;
+      [R.a, R.b].forEach(function (rl) {
+        if (!rl) return;
+        try { if (rl.target && ctx && ctx.scene) ctx.scene.remove(rl.target); } catch (e0) {}
+        try { if (ctx && ctx.scene) ctx.scene.remove(rl); } catch (e1) {}
+        try { if (rl.dispose) rl.dispose(); } catch (e2) {}
+      });
+    } catch (e) {}
+  }
   function t3CineFinish() {
     var ctx = T3, C = X.cine; if (!C) return;
     t3CineDisposePulses(ctx);
+    t3CineDisposeRims(ctx, C);
     X.cine = null;
     var cb = C.onDone || null;
     if (ctx) {
@@ -6292,7 +6327,17 @@ function envRealityKit(T, renderer){
     var low = !!(ctx.forceLow || ctx.lowFx || ctx.lowLod || X.W < 620);
     X.cine = {on: true, t0: (opts.t0 != null ? opts.t0 : (window.performance && performance.now ? performance.now() : Date.now())),
       dur: reduced ? 1.05 : CINE_DUR, reduced: reduced, t: 0, u: 0, pulses: null, onDone: opts.onDone || null, eye: null, target: null, low: low};
-    if (!reduced) { try { X.cine.pulses = t3CineBuildPulses(ctx, low); } catch (eP) { X.cine.pulses = null; } }
+    if (!reduced) {
+      try { X.cine.pulses = t3CineBuildPulses(ctx, low); } catch (eP) { X.cine.pulses = null; }
+      /* [v5] 딥 틸 림라이트 2개(정면-좌하단 딥 틸 / 후면-우상단 민트) — 인트로 동안만 가산, 종료 시 제거 */
+      try {
+        var T = window.THREE, sc = ctx.scene;
+        var rimA = new T.DirectionalLight(0x2dd4bf, 0); rimA.position.set(-30, 7, 22); rimA.target.position.set(2.4, 1.4, 0.6); sc.add(rimA); sc.add(rimA.target);
+        var rimB = null;
+        if (!ctx.forceLow) { rimB = new T.DirectionalLight(0x6ee7b7, 0); rimB.position.set(24, 9, -24); rimB.target.position.set(2.4, 1.4, 0.6); sc.add(rimB); sc.add(rimB.target); }
+        X.cine.rims = {a: rimA, b: rimB};
+      } catch (eRL) { try { X.cine.rims = null; } catch (eRL2) {} }
+    }
     else {
       /* 모션 축소 — 카메라는 기본 관제 시점 고정, 로고 페이드만 */
       var def = cineDefaultOrbit();
@@ -6305,6 +6350,7 @@ function envRealityKit(T, renderer){
   function cineState() {
     var C = X.cine, ctx = T3;
     var out = {active: !!(C && C.on), t: 0, dur: C ? C.dur : 0, reduced: !!(C && C.reduced), pulses: (C && C.pulses) ? C.pulses.N : 0,
+      rim: (C && C.rims) ? [C.rims.a ? +C.rims.a.intensity.toFixed(2) : 0, C.rims.b ? +C.rims.b.intensity.toFixed(2) : null] : null,
       low: !!(ctx && (ctx.forceLow || ctx.lowLod || ctx.lowFx)), u: C ? C.u : 0, eye: null, target: null,
       defaultOrbit: cineDefaultOrbit(), fitDist: +X.fitDist.toFixed(1), W: X.W, H: X.H, engine: X.engine};
     if (C) { out.t = +((((window.performance && performance.now ? performance.now() : Date.now()) - C.t0) / 1000)).toFixed(2); out.eye = C.eye; out.target = C.target; }

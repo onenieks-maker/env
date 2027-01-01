@@ -12,12 +12,12 @@
 .heat-map2d{padding:8px 10px 2px}
 .hm-h{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;justify-content:space-between;margin-bottom:5px}
 .hm-h b{font-size:12px}.hm-h span{font-size:10.5px;color:var(--dim2)}
-.hm-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.hm-cell{border:1px solid var(--line);border-radius:8px;padding:5px 6px;background:var(--panel3);color:var(--tx);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px;min-width:0}
+.hm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.hm-cell{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--panel3);color:var(--tx);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0}
 .hm-cell:hover,.hm-cell:focus-visible{outline:2px solid var(--acc,#38bdf8);outline-offset:1px}
-.hm-cell .n{font-size:10.5px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hm-cell .c{font-size:9.5px;color:var(--dim2)}
-.hm-cell .i{font-size:10px;font-weight:800;font-family:var(--mono)}
+.hm-cell .n{font-size:11px;font-weight:800;line-height:1.25;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.hm-cell .c{font-size:10px;color:var(--dim2);line-height:1.3}
+.hm-cell .i{font-size:11px;font-weight:800;font-family:var(--mono)}
 .heat-safety{margin:8px 0 2px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel3)}
 .hs-h{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
 .hs-h b{font-size:12.5px}.hs-h span{font-size:10.5px;color:var(--dim2)}
@@ -79,7 +79,7 @@ html[data-theme="light"] [style*="226, 80, 74"]{color:#b82c2c !important}
 html[data-theme="light"] [style*="246, 146, 59"]{color:#a3540a !important}
 html[data-theme="light"] [style*="138, 169, 201"]{color:#44607a !important}
 
-.heat-grade{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(5,15,27,.82);border:1px solid rgba(191,228,255,.55);color:#e8f4ff;font-size:11px;font-weight:700;line-height:1.2;pointer-events:auto}
+.heat-grade{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(7,20,18,.86);border:1px solid rgba(52,211,153,.40);color:#dff5ee;font-size:11px;font-weight:700;line-height:1.2;pointer-events:auto}
 .heat-grade b{display:inline-flex;align-items:center;justify-content:center;padding:1px 6px;border-radius:6px;background:#f5a524;color:#1b1500;font-family:var(--mono);font-size:11px;font-weight:900}
 .heat-grade-note{margin-top:5px;font-size:11px;line-height:1.5;color:var(--dim2)}
 html[data-theme="light"] .heat-grade-note{color:#44586e}
@@ -1247,7 +1247,7 @@ table.ag-tbl{border-collapse:collapse;width:100%;min-width:1166px;font-size:11px
 .dm-gcard:active{transform:scale(.985)}
 .dm-gcard.on{border-color:var(--gc);box-shadow:0 0 0 1px var(--gc) inset,0 6px 18px rgba(0,0,0,.18);background:var(--panel2)}
 .dm-gcard .top{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.dm-gcard .nm{font-size:12px;font-weight:800;color:var(--gc)}
+.dm-gcard .nm{font-size:12px;font-weight:800;color:var(--gct,var(--gc))}
 .dm-gcard .rg{font-size:9.5px;color:var(--dim2);font-family:var(--mono);white-space:nowrap}
 .dm-gcard .ct{font-family:var(--cond);font-size:24px;line-height:1.15;margin-top:4px}
 .dm-gcard .pc{font-size:10px;color:var(--dim);margin-left:4px}
@@ -1371,27 +1371,30 @@ table.ag-tbl td.edu-cell{padding:4px 4px}
 @media(max-width:640px){ .ag-edu-cards{grid-template-columns:1fr} }
 
 /* =============== IRP v1.8 · 3D 공정 구역 위험 히트맵 =============== */
-.heat-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none;max-width:100%}
-.heat-chips::-webkit-scrollbar{display:none}
-.heat-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.heat-chips{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:2px 1px 8px;max-width:100%}
+.heat-chip{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;max-width:100%}
 .heat-chip i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
 .heat-chip:hover{color:var(--ink);border-color:var(--blue)}
 .heat-chip.on{color:var(--ink);border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-bg);background:var(--panel3)}
 .heat-chip .n{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--dim2)}
 .heat-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:10px;align-items:start}
-.heat-stage{position:relative;min-height:480px;height:min(64vh,600px);border:1px solid var(--line);border-radius:var(--r);background:#6b8dad;overflow:hidden}
+.heat-stage{position:relative;min-height:480px;height:min(64vh,600px);border:1px solid var(--line);border-radius:var(--r);background:#071412;overflow:hidden}
 .heat-stage canvas{display:block;width:100%;height:100%;outline:none;cursor:grab;touch-action:none}
 .heat-stage canvas:active{cursor:grabbing}
 .heat-stage canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
-.heat-ctl{position:absolute;right:10px;top:10px;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px);z-index:3}
-.heat-ctl button{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:8px;border:1px solid rgba(143,167,189,.38);background:rgba(8,19,31,.78);color:#dce9f5;font-size:11.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);white-space:nowrap}
+.heat-ctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:calc(100% - 20px);z-index:4}
+.heat-ctl-main{display:flex;gap:5px;justify-content:flex-end;max-width:100%}
+.heat-ctl button{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:8px;border:1px solid rgba(52,211,153,.30);background:rgba(7,20,18,.82);color:#d9efe8;font-size:11.5px;font-weight:700;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);white-space:nowrap}
 .heat-ctl button:hover{border-color:var(--blue);color:#fff}
-.heat-ctl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.heat-ctl button.on{background:var(--blue);border-color:var(--blue);color:#05221a}
 .heat-ctl button:active{transform:scale(.95)}
 .heat-ctl button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.heat-hint{position:absolute;left:10px;bottom:10px;z-index:3;font-size:10.5px;color:#9fb6cb;background:rgba(8,19,31,.72);border:1px solid rgba(143,167,189,.25);border-radius:8px;padding:5px 8px;pointer-events:none}
-.heat-legend{position:absolute;left:10px;top:10px;z-index:3;display:flex;flex-direction:column;gap:4px;background:rgba(8,19,31,.72);border:1px solid rgba(143,167,189,.25);border-radius:8px;padding:7px 9px;pointer-events:none}
-.heat-legend span{display:flex;align-items:center;gap:6px;font-size:11px;color:#c8d9e8;white-space:nowrap}
+.heat-tools{display:flex;flex-direction:column;gap:5px;padding:7px;border-radius:12px;border:1px solid var(--line2);background:rgba(7,20,18,.95);box-shadow:0 12px 28px rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.heat-tools[hidden]{display:none}
+.heat-tools button{justify-content:flex-start;gap:6px;min-width:176px;padding:0 12px}
+.heat-hint{position:absolute;left:10px;bottom:10px;z-index:3;font-size:10.5px;color:#9cc4b9;background:rgba(7,20,18,.78);border:1px solid rgba(52,211,153,.22);border-radius:8px;padding:5px 8px;pointer-events:none}
+.heat-legend{position:absolute;left:10px;top:10px;z-index:3;display:flex;flex-direction:column;gap:4px;background:rgba(7,20,18,.78);border:1px solid rgba(52,211,153,.22);border-radius:8px;padding:7px 9px;pointer-events:none}
+.heat-legend span{display:flex;align-items:center;gap:6px;font-size:11px;color:#cfe9df;white-space:nowrap}
 .heat-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
 .heat-panel{min-width:0;max-height:min(64vh,600px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
 .heat-panel-in{padding:12px 12px 0}
@@ -1449,6 +1452,9 @@ table.ag-tbl td.edu-cell{padding:4px 4px}
   .heat-stage{height:340px;min-height:300px}
   .heat-2d{grid-template-columns:repeat(2,minmax(0,1fr))}
   .heat-ctl button{min-width:40px;height:40px;font-size:12px}
+  .heat-ctl .lbl{display:none}
+  .heat-ctl-main{gap:4px}
+  .heat-tools button{min-width:156px}
   .heat-hint{display:none}
   .heat-legend{top:auto;bottom:8px;left:8px;flex-direction:row;gap:8px;padding:5px 7px}
   .heat-ctl{right:8px;top:8px}
@@ -1639,13 +1645,15 @@ html[data-theme="dark"] .dm-heat.dash-heat{box-shadow:0 16px 40px rgba(0,0,0,.32
 </style>
 <style id="irp-phase1-css">
 /* ═══ Phase 1: 3D 히트맵 시점 프리셋 · 레이어 토글 · 품질 · 관제음 ═══ */
-.heat-presets{display:flex;flex-direction:column;gap:6px;margin-top:8px;min-width:0}
-.heat-presets .hp-grp{display:flex;gap:5px;flex-wrap:wrap}
-.heat-presets .hp-zones{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.hp-btn{flex:none;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer}
+.heat-presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;min-width:0}
+.heat-presets .hp-grp{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.hp-btn{flex:none;min-height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer}
 .hp-btn:hover{color:var(--ink);border-color:var(--blue)}
-.hp-btn.on{color:#fff;border-color:var(--blue);background:linear-gradient(160deg,#2f7fe0,#1e57b5);box-shadow:0 0 0 2px var(--blue-bg)}
-.hp-z{font-size:11px;padding:0 9px}
+.hp-btn.on{color:#05221a;border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 2px var(--blue-bg)}
+.hp-zsel{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--dim);white-space:nowrap}
+.hp-zsel select{appearance:none;-webkit-appearance:none;width:auto;min-width:138px;max-width:200px;height:32px;min-height:32px;padding:0 28px 0 11px;border-radius:999px;border:1px solid var(--line2);background-color:var(--panel);color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.hp-zsel select:hover{border-color:var(--blue)}
+.hp-zsel select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 @media(max-width:640px){.hp-btn{min-height:38px}}
 </style>
 <script src="vendor/xlsx.full.min.js"></script>
@@ -5659,6 +5667,7 @@ function arcPath(cx,cy,r,a0,a1){
 }
 function pctOf(v){ const n=Number(v); return isFinite(n)?Math.max(0,Math.min(100,n)):0; }
 const GRADE_HEX=['#2fa06d','#dfb229','#ef8a2b','#e2504a'];
+const GRADE_TXT=['#2fa06d','#dfb229','#ef8a2b','#ff6b6b'];
 
 /* 반원형 아크 게이지: 굵은 호 = 전체 안전지수, 얇은 호 = 개선완료율 */
 function deckGauge(mainPct, subPct, mainLbl, subLbl){
@@ -5887,9 +5896,9 @@ const HEAT_ZONE_SPEC = {
 };
 const HEAT_SHORT = { INLET:'유입수조', AER:'반응조', CLAR:'침전조', FILT:'여과기', DEW:'탈수기', PUMP:'방류펌프(재이용)', TANKS:'폐수 약품탱크', CHEM:'화학물질 저장소', AIR:'대기시설', GASCAB:'가스저장소', LN2:'LN2탱크', SCRUB:'스크러버', UTIL:'유틸리티' };
 const HEAT_LV = [
-  { name:'저위험', color:'#22c59a', soft:'rgba(34,197,154,.16)' },
-  { name:'중위험', color:'#f5a524', soft:'rgba(245,165,36,.16)' },
-  { name:'고위험', color:'#ef4d4d', soft:'rgba(239,77,77,.20)' }
+  { name:'저위험', color:'#22c59a', text:'#22c59a', soft:'rgba(34,197,154,.16)' },
+  { name:'중위험', color:'#f5a524', text:'#f5a524', soft:'rgba(245,165,36,.16)' },
+  { name:'고위험', color:'#ef4d4d', text:'#ff6b6b', soft:'rgba(239,77,77,.20)' }
 ];
 const HEAT = { renderer:null, scene:null, camera:null, canvas:null, stage:null, target:null, raf:0, yaw:0.62, pitch:0.78, dist:44, baseDist:44,
   spin:false, ptrs:new Map(), drag:null, pinch0:0, dist0:0, moved:0, meshes:[], zoneObjs:{}, sel:'', t0:0, last:0, ro:null, limit:30, _gl:null, lost:false,
@@ -5927,16 +5936,20 @@ function heatGroupGoal(key){
 }
 function heatPresetBarHtml(){
   const cur = HEAT.preset || 'all';
+  const zcur = (HEAT_ZONES.some(z=>z.id===cur)) ? cur : '';
   let h = '<div class="heat-presets" role="group" aria-label="3D 카메라 시점 프리셋" data-testid="heat-presets">';
   h += '<div class="hp-grp" role="group" aria-label="구역 묶음 프리셋">';
   [['all','전체'],['ww','폐수'],['nonww','비폐수'],['chem','화학·가스']].forEach(g=>{
     h += '<button type="button" class="hp-btn'+(cur===g[0]?' on':'')+'" data-act="heatPreset" data-p="'+g[0]+'" aria-pressed="'+(cur===g[0]?'true':'false')+'" data-testid="heat-preset-'+g[0]+'">'+g[1]+'</button>';
   });
-  h += '</div><div class="hp-grp hp-zones" role="group" aria-label="13개 구역 시점 프리셋">';
+  h += '</div>';
+  /* 구역 시점 프리셋(13개) — 상단 구역 필터 칩과 중복되던 칩 줄을 하나의 셀렉트로 정리(모든 구역 시점 접근 유지) */
+  h += '<label class="hp-zsel"><span>구역 시점</span><select data-act="heatPresetZoneSel" data-testid="heat-preset-zone-select" aria-label="구역으로 카메라 이동 — 13개 구역 시점 프리셋">';
+  h += '<option value="">구역 선택…</option>';
   HEAT_ZONES.forEach(z=>{
-    h += '<button type="button" class="hp-btn hp-z'+(cur===z.id?' on':'')+'" data-act="heatPresetZone" data-z="'+z.id+'" aria-pressed="'+(cur===z.id?'true':'false')+'" data-testid="heat-preset-zone-'+z.id+'" title="'+esc(z.name)+' 구역으로 카메라 이동">'+esc(HEAT_SHORT[z.id]||z.name)+'</button>';
+    h += '<option value="'+z.id+'"'+(zcur===z.id?' selected':'')+'>'+esc(z.name)+'</option>';
   });
-  h += '</div></div>';
+  h += '</select></label></div>';
   return h;
 }
 function heatPresetZone(zid){
@@ -5970,12 +5983,14 @@ function heatApplyLayers(){
 }
 function heatSyncPresetUI(){
   try {
-    document.querySelectorAll('[data-act="heatPreset"]').forEach(b=>{ const on = (b.dataset.p === (HEAT.preset||'all')); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
-    document.querySelectorAll('[data-act="heatPresetZone"]').forEach(b=>{ const on = (b.dataset.z === HEAT.preset); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
-    document.querySelectorAll('[data-act="heatLayer"]').forEach(b=>{ const on = !!(HEAT.layers && HEAT.layers[b.dataset.l]); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
-    const qb = document.getElementById('heatQualityBtn');
+    const hs = (typeof heatScope==='function') ? heatScope() : document;
+    hs.querySelectorAll('[data-act="heatPreset"]').forEach(b=>{ const on = (b.dataset.p === (HEAT.preset||'all')); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    hs.querySelectorAll('[data-act="heatPresetZone"]').forEach(b=>{ const on = (b.dataset.z === HEAT.preset); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    hs.querySelectorAll('select[data-act="heatPresetZoneSel"]').forEach(s=>{ s.value = (HEAT.preset && !HEAT_GROUPS[HEAT.preset]) ? HEAT.preset : ''; });
+    hs.querySelectorAll('[data-act="heatLayer"]').forEach(b=>{ const on = !!(HEAT.layers && HEAT.layers[b.dataset.l]); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    const qb = hs.querySelector('#heatQualityBtn');
     if (qb && window.Mini3D) { const m = Mini3D.getMetrics(); qb.textContent = '품질 ' + (m.qualityMode==='auto'?'자동 ':'수동 ') + m.qualityLabel; qb.dataset.quality = m.quality || ''; }
-    if (window.SuviolAudio) { const ab = document.getElementById('heatAudioBtn'); if (ab) SuviolAudio.bindButton(ab); }
+    if (window.SuviolAudio) { const ab = hs.querySelector('#heatAudioBtn'); if (ab) SuviolAudio.bindButton(ab); }
   } catch(e) {}
 }
 function heatCycleQuality(){
@@ -6114,11 +6129,11 @@ function heatZoneMapHtml(agg) {
   HEAT_MAP_ROWS.forEach(row => row.forEach(id => {
     const e = agg.zones.find(x => x.z.id === id); if (!e) return;
     const lv = HEAT_LV[e.lv], empty = e.hs.length === 0;
-    const short = (HEAT_SHORT[id] || e.z.name);
+    const short = e.z.name;
     h += '<button type="button" class="hm-cell" data-act="heatSel" data-z="' + id + '" title="' + esc(e.z.name + ' · ' + (empty ? '항목 없음' : lv.name + ' · ' + e.hs.length + '건 · 위험지수 ' + e.idx)) + '" style="border-left:4px solid ' + (empty ? '#41566b' : lv.color) + '">'
       + '<span class="n">' + esc(short) + '</span>'
       + '<span class="c">' + (empty ? '해당 없음' : lv.name + ' · ' + e.hs.length + '건') + '</span>'
-      + '<span class="i" style="color:' + (empty ? 'var(--dim2)' : lv.color) + '">' + (empty ? '–' : '#' + e.idx) + '</span></button>';
+      + '<span class="i" style="color:' + (empty ? 'var(--dim2)' : (lv.text || lv.color)) + '">' + (empty ? '–' : '#' + e.idx) + '</span></button>';
   }));
   h += '</div><div class="hs-note" style="padding:0 0 4px">색 = 위험등급(초록 저 · 주황 중 · 빨강 고) · 위험지수는 평균 위험도 60% + 중·고위험 비중 40%</div></div>';
   return h;
@@ -6177,7 +6192,7 @@ function heatPanelInner(agg, selId){
         return '<button type="button" class="heat-zrow'+(empty?' empty':'')+'" data-act="heatSel" data-z="'+e.z.id+'">'
           +'<i class="zi" style="background:'+(empty?'#41566b':lv.color)+'"></i>'
           +'<span class="zn">'+esc(e.z.name)+'<br><span style="font-weight:500;font-size:10px;color:var(--dim2)">'+(empty?'해당 대분류 항목 없음':(lv.name+' · '+e.hs.length.toLocaleString()+'건 · 평균 '+e.avg.toFixed(1)))+'</span></span>'
-          +'<span class="zv" style="color:'+(empty?'var(--dim2)':lv.color)+'">'+(empty?'–':e.idx)+'</span></button>';
+          +'<span class="zv" style="color:'+(empty?'var(--dim2)':(lv.text||lv.color))+'">'+(empty?'–':e.idx)+'</span></button>';
       }).join('') : emptyBox('해당 등급 구역이 없습니다','다른 위험등급 배지를 선택하세요'))
       +'</div>'
       +'<div class="heat-panel-f"><span>위험지수 = 평균 위험도 60% + 중·고위험 항목 비중 40%</span></div>';
@@ -6777,40 +6792,40 @@ function heatBubble(group, x, y0, y1, z, ph, sp){
 
 /* ---------- 3D 환경 (그리드·플랫폼·도로·펜스·조명·파티클) ---------- */
 function heatBuildEnv(scene){
-  /* v2.1 주간 관제 톤 — 밝은 블루그레이/슬레이트 하늘·안개 + 자연광 채광(Ambient)·하늘/바닥 반사(Hemisphere) 상향 */
-  scene.background = new THREE.Color(0x6b8dad);
-  scene.fog = new THREE.Fog(0x6b8dad, 70, 200);
-  scene.add(new THREE.AmbientLight(0xdbeeff, 0.72));
-  scene.add(new THREE.HemisphereLight(0xf2faff, 0x8fb2cf, 1.45));
-  /* 주 DirectionalLight(태양광) + 반대편 보조 DirectionalLight(fill) 상향 — 탱크·배관·보관소 간판·드럼·가스·대기·스크러버 디테일 선명하게 */
-  const dir = new THREE.DirectionalLight(0xfff7e6, 2.05); dir.position.set(16, 30, 18); scene.add(dir);
-  const dir2 = new THREE.DirectionalLight(0xb8d8ff, 0.95); dir2.position.set(-20, 14, -16); scene.add(dir2);
-  const pl = new THREE.PointLight(0x3d86f7, 110, 72); pl.position.set(-12, 9, 2); scene.add(pl);
-  const pl2 = new THREE.PointLight(0x22c59a, 75, 62); pl2.position.set(14, 6, 8); scene.add(pl2);
+  /* v2.3 딥 포레스트 & 틸 관제 톤 — IRP 테마 CSS 변수(--bg #071412 · --panel #0d211e · --line #1d453e · --blue #34d399)와 같은 계열 */
+  scene.background = new THREE.Color(0x071412);
+  scene.fog = new THREE.Fog(0x071412, 70, 200);
+  scene.add(new THREE.AmbientLight(0xcfe9df, 0.58));
+  scene.add(new THREE.HemisphereLight(0xbfe8da, 0x123028, 1.18));
+  /* 키 라이트(상면광) + 반대편 틸 필(fill) — 탱크·배관·보관소 간판·드럼·가스·대기·스크러버 디테일 선명하게 */
+  const dir = new THREE.DirectionalLight(0xeafff7, 1.85); dir.position.set(16, 30, 18); scene.add(dir);
+  const dir2 = new THREE.DirectionalLight(0x8fd8c8, 0.72); dir2.position.set(-20, 14, -16); scene.add(dir2);
+  const pl = new THREE.PointLight(0x2fbf9a, 70, 72); pl.position.set(-12, 9, 2); scene.add(pl);
+  const pl2 = new THREE.PointLight(0x34d399, 60, 62); pl2.position.set(14, 6, 8); scene.add(pl2);
   const KIT = HEAT.kit || null;
-  const groundMat = new THREE.MeshStandardMaterial({ color:0x53728f, roughness:1, metalness:0 });
+  const groundMat = new THREE.MeshStandardMaterial({ color:0x0a1c18, roughness:1, metalness:0 });
   if (KIT) { try { groundMat.map = KIT.cloneTex(KIT.concrete.map, 30, 20); groundMat.bumpMap = KIT.cloneTex(KIT.concrete.bump, 30, 20); groundMat.bumpScale = 0.5; groundMat.roughnessMap = KIT.cloneTex(KIT.concrete.rough, 30, 20); groundMat.envMapIntensity = 0.35; } catch(eG0){} }
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(170, 120), groundMat);
   ground.rotation.x = -Math.PI/2; ground.position.y = -0.08; scene.add(ground);
-  /* v2.1 주간 그리드 — 밝은 하늘색 라인(중심선 0xcfe9ff / 격자 0x9cc6e6) */
-  const grid = new THREE.GridHelper(116, 58, 0xcfe9ff, 0x9cc6e6); grid.position.set(0, -0.03, 4.2);
-  grid.material.transparent = true; grid.material.opacity = 0.62; scene.add(grid);
-  const gridFine = new THREE.GridHelper(48, 96, 0xb0d6f0, 0x86b2d2); gridFine.position.set(0, -0.015, 4.2);
-  gridFine.material.transparent = true; gridFine.material.opacity = 0.42; scene.add(gridFine);
+  /* v2.3 딥 포레스트 그리드 — 틸 라인(중심선 0x2f8f7c / 격자 0x1c5247) */
+  const grid = new THREE.GridHelper(116, 58, 0x2f8f7c, 0x1c5247); grid.position.set(0, -0.03, 4.2);
+  grid.material.transparent = true; grid.material.opacity = 0.5; scene.add(grid);
+  const gridFine = new THREE.GridHelper(48, 96, 0x2a7f6e, 0x18463d); gridFine.position.set(0, -0.015, 4.2);
+  gridFine.material.transparent = true; gridFine.material.opacity = 0.36; scene.add(gridFine);
   /* v2.0 플랜트 기초 slab (38 × 24.6, 중심 z=4.2 — 앞줄 폐수 라인 + 간격 확장한 뒷줄 독립 설비 6구역) + 통로 + 외곽 프레임 */
   const SL = { x0:-19.0, x1:19.0, z0:-8.1, z1:16.5, cz:4.2, w:38.0, d:24.6 };
-  /* v2.1 밝은 슬레이트 주간 관제 바닥(먹색 0x0b2033 → 0x3d5f7e) */
-  const slabMat = new THREE.MeshStandardMaterial({ color:0x3d5f7e, roughness:.92, metalness:.06 });
+  /* v2.3 딥 포레스트 슬래브(플랜트 기초) — 페이지 패널(--panel2 #112a26)과 같은 계열 */
+  const slabMat = new THREE.MeshStandardMaterial({ color:0x123029, roughness:.92, metalness:.06 });
   if (KIT) { try { slabMat.map = KIT.cloneTex(KIT.concrete.map, 10, 7); slabMat.bumpMap = KIT.cloneTex(KIT.concrete.bump, 10, 7); slabMat.bumpScale = 0.4; slabMat.roughnessMap = KIT.cloneTex(KIT.concrete.rough, 10, 7); slabMat.envMapIntensity = 0.45; } catch(eG1){} }
   const slab = new THREE.Mesh(new THREE.BoxGeometry(SL.w, 0.3, SL.d), slabMat); slab.position.set(0, -0.15, SL.cz); scene.add(slab);
-  const slabEdge = heatAddEdges(slab, 0xbfe4ff, 0.6); if(slabEdge) slabEdge.position.copy(slab.position);
-  const alleyMat = new THREE.MeshStandardMaterial({ color:0x6a90b2, roughness:.9, metalness:.06 });
+  const slabEdge = heatAddEdges(slab, 0x2fbf9a, 0.55); if(slabEdge) slabEdge.position.copy(slab.position);
+  const alleyMat = new THREE.MeshStandardMaterial({ color:0x1a3f37, roughness:.9, metalness:.06 });
   if (KIT) { try { alleyMat.map = KIT.cloneTex(KIT.concrete.map, 10, 1); alleyMat.envMapIntensity = 0.4; } catch(eG2){} }
   const alley = new THREE.Mesh(new THREE.BoxGeometry(SL.w, 0.05, 1.5), alleyMat);
   alley.position.set(0, 0.005, 0.7); scene.add(alley);
   /* 통로 점선 (앞줄 폐수 라인 ↔ 뒷줄 독립 설비 사이) */
   for(let x=-18; x<=18; x+=1.6){
-    const d = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.012, 0.07), new THREE.MeshBasicMaterial({ color:0xf2fbff, transparent:true, opacity:0.8 }));
+    const d = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.012, 0.07), new THREE.MeshBasicMaterial({ color:0x34d399, transparent:true, opacity:0.55 }));
     d.position.set(x, 0.035, 0.7); scene.add(d);
   }
   /* 외곽 프레임 라인 (반투명 홀로그램 경계) */
@@ -6818,16 +6833,16 @@ function heatBuildEnv(scene){
   const pt = [
     [FX0,0.02,FZ0],[FX1,0.02,FZ0],[FX1,0.02,FZ1],[FX0,0.02,FZ1],[FX0,0.02,FZ0]
   ].map(p=>new THREE.Vector3(p[0],p[1],p[2]));
-  const bline = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pt), new THREE.LineBasicMaterial({ color:0xe4f4ff, transparent:true, opacity:0.78 }));
+  const bline = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pt), new THREE.LineBasicMaterial({ color:0x34d399, transparent:true, opacity:0.5 }));
   scene.add(bline);
   /* 코너 브래킷 */
   [[FX0,FZ0,1,1],[FX1,FZ0,-1,1],[FX1,FZ1,-1,-1],[FX0,FZ1,1,-1]].forEach(c=>{
-    heatBar(scene, new THREE.MeshBasicMaterial({ color:0xf0faff }), [c[0],0.03,c[1]], [c[0]+1.2*c[2],0.03,c[1]], 0.035);
-    heatBar(scene, new THREE.MeshBasicMaterial({ color:0xf0faff }), [c[0],0.03,c[1]], [c[0],0.03,c[1]+1.2*c[3]], 0.035);
-    heatBar(scene, new THREE.MeshBasicMaterial({ color:0xf0faff }), [c[0],0.03,c[1]], [c[0],1.1,c[1]], 0.035);
+    heatBar(scene, new THREE.MeshBasicMaterial({ color:0x34d399 }), [c[0],0.03,c[1]], [c[0]+1.2*c[2],0.03,c[1]], 0.035);
+    heatBar(scene, new THREE.MeshBasicMaterial({ color:0x34d399 }), [c[0],0.03,c[1]], [c[0],0.03,c[1]+1.2*c[3]], 0.035);
+    heatBar(scene, new THREE.MeshBasicMaterial({ color:0x34d399 }), [c[0],0.03,c[1]], [c[0],1.1,c[1]], 0.035);
   });
   /* 외곽 펜스 (뒤·좌·우) */
-  const fenceMat = new THREE.MeshBasicMaterial({ color:0x9fc9e6, transparent:true, opacity:0.68 });
+  const fenceMat = new THREE.MeshBasicMaterial({ color:0x2a8a72, transparent:true, opacity:0.55 });
   const fenceLine = (x0,z0,x1,z1)=>{ const len=Math.hypot(x1-x0,z1-z0), n=Math.max(1,Math.round(len/2));
     for(let k=0;k<=n;k++){ const t=k/n, x=x0+(x1-x0)*t, z=z0+(z1-z0)*t; heatBar(scene, fenceMat, [x,0,z], [x,0.95,z], 0.03); }
     heatBar(scene, fenceMat, [x0,0.9,z0],[x1,0.9,z1],0.03); heatBar(scene, fenceMat, [x0,0.5,z0],[x1,0.5,z1],0.02);
@@ -6836,7 +6851,7 @@ function heatBuildEnv(scene){
   fenceLine(FX0-1.1, FZ0-0.6, FX0-1.1, FZ1+0.6);
   fenceLine(FX1+1.1, FZ0-0.6, FX1+1.1, FZ1+0.6);
   /* 조명 타워 */
-  const poleMat = new THREE.MeshStandardMaterial({ color:0x86a6c0, roughness:.55, metalness:.35 });
+  const poleMat = new THREE.MeshStandardMaterial({ color:0x3f7f70, roughness:.55, metalness:.35 });
   if (KIT) { try { poleMat.map = KIT.cloneTex(KIT.steel.map, 2, 1); poleMat.roughnessMap = KIT.cloneTex(KIT.steel.rough, 2, 1); poleMat.envMapIntensity = 1.15; poleMat.metalness = 0.55; poleMat.roughness = 0.4; } catch(eG3){} }
   const lampMat = new THREE.MeshBasicMaterial({ color:0xfff3cf, transparent:true, opacity:0.95, blending:THREE.AdditiveBlending });
   [[FX0-0.6,FZ0-0.2],[-6.7,FZ0-0.2],[6.7,FZ0-0.2],[FX1+0.6,FZ0-0.2],[FX0-0.6,FZ1+0.2],[FX1+0.6,FZ1+0.2]].forEach(p=>{
@@ -6849,7 +6864,7 @@ function heatBuildEnv(scene){
     const N=170, arr=new Float32Array(N*3);
     for(let i=0;i<N;i++){ arr[i*3]=(Math.random()-0.5)*46; arr[i*3+1]=0.3+Math.random()*7.5; arr[i*3+2]=(Math.random()-0.5)*36+4.2; }
     const pg=new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(arr, 3));
-    const pm=new THREE.PointsMaterial({ color:0xffffff, size:0.07, transparent:true, opacity:0.34, depthWrite:false, blending:THREE.AdditiveBlending });
+    const pm=new THREE.PointsMaterial({ color:0x9ff0d8, size:0.07, transparent:true, opacity:0.28, depthWrite:false, blending:THREE.AdditiveBlending });
     const dust=new THREE.Points(pg, pm); scene.add(dust); HEAT.dust = dust;
   }catch(e){}
   /* v2.2 — 외곽 펜스·조명·통로 표시 등 환경 정적 메시 병합 */
@@ -7969,15 +7984,20 @@ function heatSectionHtml(opts){
             +'<span><i style="background:'+HEAT_LV[1].color+'"></i>중위험 13–21</span>'
             +'<span><i style="background:'+HEAT_LV[0].color+'"></i>저위험 0–12</span>'
           +'</div>'
-          +'<div class="heat-ctl">'
-            +'<button type="button" data-act="heatSpin" id="heatSpinBtn" aria-pressed="false" title="자동 회전 켜기/끄기">↻ 회전</button>'
-            +'<button type="button" data-act="heatZoom" data-d="1" aria-label="확대" title="확대">＋</button>'
-            +'<button type="button" data-act="heatZoom" data-d="-1" aria-label="축소" title="축소">－</button>'
-            +'<button type="button" data-act="heatReset" title="시점 초기화">⟲ 초기화</button>'
-            +'<button type="button" data-act="heatLayer" data-l="pipes" id="heatLayerPipes" aria-pressed="true" title="배관·유체 흐름 레이어 ON/OFF">🧵 배관</button>'
-            +'<button type="button" data-act="heatLayer" data-l="units" id="heatLayerUnits" aria-pressed="true" title="설비 레이어 ON/OFF">🏭 설비</button>'
-            +'<button type="button" data-act="heatQuality" id="heatQualityBtn" title="3D 품질 자동/High/Medium/Low 순환">품질 자동</button>'
-            +'<button type="button" data-act="heatAudio" id="heatAudioBtn" data-suviol-mute aria-pressed="false" title="관제 효과음 음소거">🔊 관제음 소리 끄기</button>'
+          +'<div class="heat-ctl" role="toolbar" aria-label="3D 보기 도구">'
+            +'<div class="heat-ctl-main">'
+              +'<button type="button" data-act="heatSpin" id="heatSpinBtn" aria-pressed="false" aria-label="자동 회전 켜기/끄기" title="자동 회전 켜기/끄기">↻<span class="lbl"> 회전</span></button>'
+              +'<button type="button" data-act="heatZoom" data-d="1" aria-label="확대" title="확대">＋</button>'
+              +'<button type="button" data-act="heatZoom" data-d="-1" aria-label="축소" title="축소">－</button>'
+              +'<button type="button" data-act="heatReset" aria-label="시점 초기화" title="시점 초기화">⟲<span class="lbl"> 초기화</span></button>'
+              +'<button type="button" class="heat-tools-btn" data-act="heatTools" id="heatToolsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="heatToolsMenu" aria-label="3D 도구 더보기" title="3D 도구 더보기 — 배관·설비 레이어 · 품질 · 관제음">⋯<span class="lbl"> 도구</span></button>'
+            +'</div>'
+            +'<div class="heat-tools" id="heatToolsMenu" role="group" aria-label="3D 표시 도구" hidden>'
+              +'<button type="button" data-act="heatLayer" data-l="pipes" id="heatLayerPipes" aria-pressed="true" title="배관·유체 흐름 레이어 ON/OFF">🧵 배관</button>'
+              +'<button type="button" data-act="heatLayer" data-l="units" id="heatLayerUnits" aria-pressed="true" title="설비 레이어 ON/OFF">🏭 설비</button>'
+              +'<button type="button" data-act="heatQuality" id="heatQualityBtn" title="3D 품질 자동/High/Medium/Low 순환">품질 자동</button>'
+              +'<button type="button" data-act="heatAudio" id="heatAudioBtn" data-suviol-mute aria-pressed="false" title="관제 효과음 음소거">🔊 관제음 소리 끄기</button>'
+            +'</div>'
           +'</div>'
           +'<div class="heat-hint">드래그 회전 · 휠/핀치 확대 · 구역 클릭 · 더블클릭 초기화</div>'
           +'<div class="heat-grade" data-testid="heat-3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L3</b> 사진·자료 기반 개략 배치 모델</div>'
@@ -16436,6 +16456,7 @@ const CLICK_ACTS={
   heatGrade:(el)=>heatSetGrade(el.dataset.g||''),
   heatClearAll:()=>heatClearAll(),
   heatReset:()=>{ HEAT.preset='all'; heatResetView(); heatSyncPresetUI(); },
+  heatTools:(el)=>{ const c=(el&&el.closest)?el.closest('.heat-ctl'):null; const m=c?c.querySelector('.heat-tools'):document.getElementById('heatToolsMenu'); const b=c?c.querySelector('.heat-tools-btn'):document.getElementById('heatToolsBtn'); if(!m) return; const open=!!m.hidden; m.hidden=!open; if(b){ b.setAttribute('aria-expanded', open?'true':'false'); b.classList.toggle('on', open); } },
   heatPreset:(el)=>heatSetPreset(el.dataset.p||'all'),
   heatPresetZone:(el)=>heatPresetZone(el.dataset.z||''),
   heatLayer:(el)=>heatToggleLayer(el.dataset.l||''),
@@ -17332,7 +17353,7 @@ function renderDashMode(scrollFilter){
     const gradeCards=D.grades.map((g,i)=>{
       const n=D.gc[i]||0, pc=D.scored.length?Math.round(1000*n/D.scored.length)/10:0;
       const on=(d.grade!=null&&Number(d.grade)===i);
-      return '<button type="button" class="dm-gcard'+(on?' on':'')+'" style="--gc:'+GRADE_HEX[i]+'" data-act="dmGrade" data-lv="'+i+'" aria-pressed="'+(on?'true':'false')+'">'
+      return '<button type="button" class="dm-gcard'+(on?' on':'')+'" style="--gc:'+GRADE_HEX[i]+';--gct:'+(GRADE_TXT[i]||GRADE_HEX[i])+'" data-act="dmGrade" data-lv="'+i+'" aria-pressed="'+(on?'true':'false')+'">'
         +'<span class="top"><span class="nm">'+esc(g.name)+'</span><span class="rg">'+esc(g.min)+'~'+esc(g.max)+'</span></span>'
         +'<span class="ct">'+n.toLocaleString()+'</span><span class="pc">('+pc+'%)</span>'
         +'<span class="bar"><i style="width:'+pc+'%"></i></span></button>';
@@ -18635,6 +18656,7 @@ function bindEvents(){
   document.addEventListener('click',(e)=>{
     const closer=e.target.closest('[data-close]');
     if(closer){ closeSheet(); if(e.target.id==='scrim') closeDrawer(); return; }
+    try{ if(e.target.closest && !e.target.closest('.heat-ctl')){ document.querySelectorAll('.heat-tools').forEach(tm=>{ if(tm.hidden) return; tm.hidden=true; const tb=tm.parentElement?tm.parentElement.querySelector('.heat-tools-btn'):null; if(tb){ tb.setAttribute('aria-expanded','false'); tb.classList.remove('on'); } }); } }catch(eC){}
     const t=e.target.closest('[data-act]');
     if(!t) return;
     const name=t.getAttribute('data-act');
@@ -18685,6 +18707,7 @@ function bindEvents(){
       else if(name==='devSel'){ const m=devSelMap(); if(t.checked) m[t.dataset.id]=1; else delete m[t.dataset.id]; rerender(); }
       else if(name==='devSelAll'){ const m=devSelMap(); const ids=S._devPageIds||[]; if(t.checked) ids.forEach(id=>m[id]=1); else ids.forEach(id=>delete m[id]); rerender(); }
       else if(name==='dmScope'){ const d=dashState(); d.scope=t.value||'all'; d.grade=null; d.processId=null; d.limit=24; renderDashMode(); }
+      else if(name==='heatPresetZoneSel'){ if(t.value) heatPresetZone(t.value); else heatSetPreset('all'); }
       else if(name==='mapField'){ mapSetField(t.dataset.k, t.value); }
       else if(name==='mapFile'){ const f=t.files&&t.files[0]; try{ t.value=''; }catch(e){} if(f) mapPickFile(f); }
       else if(name==='mapSkipDup'){ if(S.mapImp) S.mapImp.skipDup=!!t.checked; }
@@ -18741,7 +18764,7 @@ function bindEvents(){
     try{ const _de=document.documentElement,_sb=_de.style.scrollBehavior; _de.style.scrollBehavior='auto'; window.scrollTo(0,0); _de.scrollTop=0; if(document.body) document.body.scrollTop=0; const _v=document.getElementById('view'); if(_v) _v.scrollTop=0; _de.style.scrollBehavior=_sb||''; }catch(e){}
   });
   document.getElementById('scrim')&&document.getElementById('scrim').addEventListener('click',closeDrawer);
-  document.addEventListener('keydown',(e)=>{ if((e.ctrlKey||e.metaKey)&&String(e.key||'').toLowerCase()==='s'){ e.preventDefault(); saveNow(); return; } if(e.key==='Enter'&&e.target&&e.target.getAttribute&&e.target.getAttribute('data-enter')){ e.preventDefault(); const _b=document.querySelector('[data-act="'+e.target.getAttribute('data-enter')+'"][data-id="'+e.target.dataset.id+'"]'); if(_b) _b.click(); return; } if(e.key==='Escape'){ if(S.sheet){ closeSheet(); } else if(S.focus3d){ closeFocus3d(); } else if(S.dashMode){ closeDashMode(); } closeDrawer(); } });
+  document.addEventListener('keydown',(e)=>{ if((e.ctrlKey||e.metaKey)&&String(e.key||'').toLowerCase()==='s'){ e.preventDefault(); saveNow(); return; } if(e.key==='Enter'&&e.target&&e.target.getAttribute&&e.target.getAttribute('data-enter')){ e.preventDefault(); const _b=document.querySelector('[data-act="'+e.target.getAttribute('data-enter')+'"][data-id="'+e.target.dataset.id+'"]'); if(_b) _b.click(); return; } if(e.key==='Escape'){ const tmo=[...document.querySelectorAll('.heat-tools')].filter(x=>!x.hidden); if(tmo.length){ tmo.forEach(tm=>{ tm.hidden=true; const tb=tm.parentElement?tm.parentElement.querySelector('.heat-tools-btn'):null; if(tb){ tb.setAttribute('aria-expanded','false'); tb.classList.remove('on'); } }); return; } if(S.sheet){ closeSheet(); } else if(S.focus3d){ closeFocus3d(); } else if(S.dashMode){ closeDashMode(); } closeDrawer(); } });
   const rs=document.getElementById('roleSel');
   if(rs) rs.addEventListener('change',(e)=>setRole(e.target.value));
   window.addEventListener('resize',()=>{ const bm=document.getElementById('btnMenu'); if(bm) bm.style.display=window.innerWidth>=1024?'none':'grid';

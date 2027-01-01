@@ -1249,6 +1249,7 @@ html[data-theme="dark"] .pres-top{background:linear-gradient(180deg,rgba(13,33,3
 .phm:hover{border-color:var(--acc2);background:var(--acc-soft)}
 .phm.on{border-color:var(--acc2);background:var(--acc-soft);box-shadow:0 0 0 2px var(--acc-soft)}
 .pres-exit-btn{flex:0 0 auto;min-height:34px;border-radius:10px;background:var(--panel);margin-left:auto}
+.pres-exit-btn .pe-short{display:none}
 
 /* --- 현황창 이상알람 패널(IWAP LIVE 잠금 해제 후) · 발동 경보 배너 --- */
 .pres-dock{display:flex;flex-direction:column;gap:7px;min-width:0}
@@ -1424,7 +1425,7 @@ body.present .gather-card{position:fixed;right:12px;top:66px;width:min(470px,cal
 }
 @media(max-width:760px){
   /* 모바일 현황 보기 — 상단 컨트롤 컴팩트화(가로 스크롤 1줄)로 3D 캔버스 비중 확대 */
-  .pres-top{padding:3px 6px;gap:3px 6px;border-radius:12px;min-height:34px}
+  .pres-top{padding:3px 6px;gap:3px 4px;border-radius:12px;min-height:34px}
   .pres-brand{width:auto;flex:0 1 auto;gap:4px}
   .pres-brand h1{font-size:13px}
   .pres-brand .badge{display:none}
@@ -1433,9 +1434,12 @@ body.present .gather-card{position:fixed;right:12px;top:66px;width:min(470px,cal
   .pres-verdict{flex:1 1 0;order:0;gap:4px;min-width:0}
   .pres-verdict .pres-head{font-size:10.5px}
   .pres-ts{display:none}
-  .pres-hms{order:2;flex:1 1 100%;gap:4px;padding-top:2px;border-top:1px dashed var(--line)}
+  .pres-hms{order:2;flex:1 1 auto;min-width:0;gap:4px;padding-top:2px;border-top:1px dashed var(--line)}
   .pres-hms .lbl{display:none}
-  .pres-exit-btn{margin-left:0;display:none}
+  /* [2027-01-01] 모바일 현황 종료 버튼 — 우하단 플로팅(태그 N개 재생바를 가림) 대신 헤더 2행(상태 칩 옆) 인라인으로 정리 — 1행의 판정 문구를 가리지 않는다 */
+  .pres-exit-btn{order:2;margin-left:auto;min-height:28px;padding:1px 7px;font-size:10px;border-radius:8px;gap:2px;flex:0 0 auto}
+  .pres-exit-btn .pe-full{display:none}
+  .pres-exit-btn .pe-short{display:inline}
   .phm{min-height:24px;padding:1px 6px;font-size:9.5px}
   .phm b{font-size:11px}
   .pres-stage-card{padding:5px;border-radius:14px}
@@ -1454,7 +1458,6 @@ body.present .gather-card{position:fixed;right:12px;top:66px;width:min(470px,cal
   .pres-replay-row .btn.sm{min-height:26px;padding:2px 6px;font-size:10px;border-radius:7px}
   .pres-replay-row input[type=range]{flex:1 1 90px;min-width:70px;height:18px}
   .pres-replay-row .chip{font-size:9.5px;padding:1px 5px}
-  body.present .present-exit{display:inline-flex;bottom:calc(10px + var(--safe-b));right:10px;font-size:11px;padding:6px 10px}
   body.present .gather-card{right:8px;left:8px;top:auto;bottom:calc(8px + var(--safe-b));width:auto;max-height:62vh}
   .pres-kpi .v{font-size:19px}
 }
@@ -2878,6 +2881,21 @@ html[data-theme="light"] .opening-pill{background:rgba(255,255,255,.88)}
 .opening-ab.pri:hover{filter:brightness(1.06);color:#02110e}
 body.opening-open{overflow:hidden}
 @media (max-width:700px){ .opening-card{padding:10px 10px 12px;border-radius:16px} .opening-kick{display:none} .opening-acts{margin-left:0;width:100%} .opening-ab{flex:1 1 auto;justify-content:center} .open-banner-thumb{width:92px;height:52px} }
+/* [2027-01-01] 현황 진입 인트로 — 전체화면급(100vw × 100dvh) 재생: 영상은 다크 배경에 비율 유지(object-fit: contain)로 잘리지 않고, 컨트롤은 영상 위 오버레이 */
+.opening-ov.full{padding:0;background:#000}
+.opening-ov.full .opening-bd{background:#000;backdrop-filter:none}
+.opening-ov.full .opening-card{width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0;background:#000;box-shadow:none;padding:0;overflow:hidden;opacity:1;transform:none}
+.opening-ov.full .opening-frame{position:absolute;inset:0;aspect-ratio:auto;max-height:none;border:0;border-radius:0;background:#000}
+.opening-ov.full .opening-video{width:100%;height:100%;object-fit:contain;background:#000}
+.opening-ov.full .opening-top{position:absolute;left:0;right:0;top:0;z-index:3;margin:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 22px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));align-items:flex-start}
+.opening-ov.full .opening-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;margin:0;padding:24px 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(0,0,0,.80),rgba(0,0,0,0))}
+.opening-ov.full .opening-cap b{font-size:15px}
+.opening-ov.full .opening-cap span{color:#a7c8bf}
+.opening-ov.full .opening-x,.opening-ov.full .opening-ab{background:rgba(4,18,16,.78)}
+.opening-ov.full .opening-ab.pri{background:linear-gradient(135deg,#10b981,#0d9488)}
+@media (max-width:700px){ .opening-ov.full .opening-top{padding:calc(8px + env(safe-area-inset-top,0px)) 8px 18px} .opening-ov.full .opening-foot{padding:18px 8px calc(10px + env(safe-area-inset-bottom,0px))} .opening-ov.full .opening-cap span{font-size:10px} }
+/* [2027-01-01] 현황 모드 — L3 등급 배지는 3D 하단 HUD(스파크라인·범례) 위로 올려 숫자를 가리지 않게 한다 (높이는 iwapGradeSync 가 --tw-grade-b 로 실측 반영) */
+body.present .tw-grade{bottom:var(--tw-grade-b,44px)}
 /* 설비 모델 뷰 (설비이력 갤러리·상세·3D 인스펙터) — 현장 실물 사진(.eqphoto)과 시각적으로 분리 */
 .eqai{margin:8px 0 4px;border:1px dashed var(--acc-line);border-radius:12px;background:linear-gradient(160deg,rgba(52,211,153,.06),transparent 60%),var(--panel2);overflow:hidden}
 .eqai-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 9px;border-bottom:1px dashed var(--line);font-size:11.5px;font-weight:800;color:var(--tx)}
@@ -2978,17 +2996,17 @@ html[data-theme="light"] .eqai-imgwrap .eqai-badge{color:#0b5f63}
       <span class="opening-kick">IWAP · INTELLIGENT WASTEWATER AI PLATFORM</span>
       <span class="opening-top-act">
         <button type="button" class="opening-x opening-snd" id="openingMuteBtn" data-act="opening-mute" data-testid="opening-mute" aria-pressed="false" title="소리 끄기" aria-label="소리 끄기"><span id="openingMuteIco" aria-hidden="true">🔊</span> <span class="op-mute-lbl">소리 끄기</span></button>
-        <button type="button" class="opening-x" data-act="opening-close" data-testid="opening-close" title="닫기 (Esc) — 대시보드로 바로 진입" aria-label="오프닝 닫기 — 대시보드로 바로 진입">건너뛰기 ✕</button>
+        <button type="button" class="opening-x" data-act="opening-close" data-testid="opening-close" title="닫기 (Esc) — 영상 건너뛰고 바로 진입" aria-label="오프닝 건너뛰기 — 바로 진입">건너뛰기 ✕</button>
       </span>
     </div>
     <div class="opening-frame">
-      <video id="openingVideo" class="opening-video" playsinline loop preload="metadata" poster="assets/open/iwap-opening-poster.webp" data-src="assets/open/iwap-opening-web.mp4" aria-label="IWAP 브랜드 인트로 영상 — 6.5초, 사운드 포함"></video>
+      <video id="openingVideo" class="opening-video" playsinline preload="metadata" poster="assets/open/iwap-opening-poster.webp" data-src="assets/open/iwap-opening-web.mp4" aria-label="IWAP 브랜드 인트로 영상 — 6.5초, 사운드 포함"></video>
     </div>
     <div class="opening-foot">
       <div class="opening-cap"><b id="openingTitle">IWAP — 폐수처리장 AI 이상예지시스템</b><span>6.5초 · 16:9 · 사운드 포함 · 폐수처리장 → AI 통합관제 브랜드 인트로</span></div>
       <div class="opening-acts">
         <button type="button" class="opening-ab" data-act="opening-replay" data-testid="opening-replay">↻ 다시 재생</button>
-        <button type="button" class="opening-ab pri" data-act="opening-close" data-testid="opening-go">대시보드로 바로가기 →</button>
+        <button type="button" class="opening-ab pri" data-act="opening-close" data-testid="opening-go">현황으로 바로가기 →</button>
       </div>
     </div>
   </div>
@@ -6791,7 +6809,7 @@ function renderPresent() {
     '<div class="pres-hms" aria-label="센서 태그 상태 분포 — 눌러서 모아보기"><span class="lbl">태그</span>' +
       presHmHtml('normal', c.normal, '정상') + presHmHtml('caution', c.caution, '주의') + presHmHtml('warning', c.warning, '경고') + presHmHtml('danger', c.danger, '위험') +
     '</div>' +
-    '<button type="button" class="btn sm pres-exit-btn" data-act="present-toggle" aria-label="폐수처리시설 현황 보기 종료">✕ 현황 보기 종료</button>' +
+    '<button type="button" class="btn sm pres-exit-btn" data-act="present-toggle" aria-label="폐수처리시설 현황 보기 종료" title="폐수처리시설 현황 보기 종료"><span aria-hidden="true">✕</span><span class="pe-lbl pe-full"> 현황 보기 종료</span><span class="pe-lbl pe-short"> 종료</span></button>' +
   '</header>';
 
   /* 핵심 KPI 5종 */
@@ -9117,6 +9135,7 @@ function render() {
   /* 1단계 — EWMA 이상 설비 3D 마커 맵을 마운트 전에 주입 */
   if (window.TW && (S.tab === 'dash' || S.tab === 'twin' || S.present)) { try { hmiSyncEwma(); } catch (eEW) {} }
   if (window.TW) { try { var _twOn = S.present || (S.tab === 'twin' && S.twinMode !== 'overview') || (S.tab === 'dash' && S.hmiMode !== 'overview'); if (_twOn) { if (!_twReused) TW.mount(); else { try { TW.onLiveTick(); TW.refreshBar(); if (TW.refreshChips) TW.refreshChips(); } catch (eLr) {} } } else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
+  try { if (S.present) { iwapGradeSync(); setTimeout(iwapGradeSync, 150); setTimeout(iwapGradeSync, 700); } } catch (eG) {} 
   if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') {
     try { hmiSyncZone(); } catch (eZ1) {}
     setTimeout(function () { try { if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') hmiSyncZone(); } catch (eZ2) {} }, 800);
@@ -11767,7 +11786,7 @@ function renderDev() {
 }
 
 /* ------------------------------------------------------------------ 액션 */
-ACTIONS['present-toggle'] = function () { presentToggle(); };
+ACTIONS['present-toggle'] = function () { if (!S.present) presentEnterWithIntro(); else presentToggle(); };
 ACTIONS['replay-slide'] = function (v) {
   var times = replayTimes(); if (!times.length) return;
   S.replay.idx = Math.max(0, Math.min(times.length - 1, parseInt(v, 10) || 0));
@@ -19476,7 +19495,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
    · IWAP 브랜드 인트로: 헤더 [▶ 오프닝] 토글 모달 + 첫 진입 배너(비차단 · 닫기 기억)
    ========================================================================== */
 var IWAP_OPENING_KEY = 'iwap.opening.banner_closed.v1';
-var IWAP_OPENING = {open: false};
+var IWAP_OPENING = {open: false, after: null, tid: null};
+/* [2027-01-01] 오프닝 영상 기본 음량 0.35 — 회의실·사무실에서도 놀라지 않는 은은한 크기(다시 재생·소리 켜기에도 동일 유지) */
+var IWAP_OPENING_VOL = 0.35;
 function iwapOpeningBannerClosed() { try { return localStorage.getItem(IWAP_OPENING_KEY) === '1'; } catch (e) { return false; } }
 function iwapOpeningEl() { return document.getElementById('iwap-opening'); }
 function iwapOpeningIsOpen() { var el = iwapOpeningEl(); return !!(el && !el.hidden && el.classList.contains('on')); }
@@ -19501,7 +19522,7 @@ function iwapOpeningPlay(forceMute) {
   var v = iwapOpeningVideo(); if (!v) return;
   try {
     v.muted = !!forceMute;
-    try { v.volume = 0.9; } catch (eV) {}
+    try { v.volume = IWAP_OPENING_VOL; } catch (eV) {}
     iwapOpeningSyncMute();
     v.currentTime = 0;
     var p = v.play();
@@ -19510,20 +19531,42 @@ function iwapOpeningPlay(forceMute) {
     });
   } catch (e) {}
 }
-function iwapOpeningOpen() {
+/* [2027-01-01] mode='present' — 폐수처리시설 현황 진입: 전체화면급(100vw × 100dvh) 인트로를 재생하고,
+   영상 종료(ended) · 건너뛰기 ✕ · 현황으로 바로가기 → · Esc 어느 쪽으로 닫아도 현황 화면을 연다.
+   mode 가 없으면(상단 ▶ 오프닝 버튼) 기존 카드 모달 그대로 — 닫거나 영상이 끝나면 현재 화면을 유지한다. */
+function iwapOpeningOpen(mode) {
   var el = iwapOpeningEl(); if (!el) return;
+  var full = (mode === 'present');
+  IWAP_OPENING.after = full ? 'present' : null;
+  try { el.classList.toggle('full', full); } catch (eF) {}
+  try {
+    var go = el.querySelector('[data-testid="opening-go"]');
+    if (go) go.textContent = full ? '현황으로 바로가기 →' : '대시보드로 바로가기 →';
+    var sk = el.querySelector('[data-testid="opening-close"]');
+    if (sk) {
+      sk.setAttribute('title', full ? '닫기 (Esc) — 현황 화면으로 바로 이동' : '닫기 (Esc) — 현재 화면으로 복귀');
+      sk.setAttribute('aria-label', full ? '오프닝 건너뛰기 — 현황 화면으로 바로 이동' : '오프닝 닫기 — 현재 화면으로 복귀');
+    }
+  } catch (eL) {}
   el.hidden = false;
   try { el.classList.add('on'); } catch (e) {}
   try { document.body.classList.add('opening-open'); } catch (e) {}
+  try { clearTimeout(IWAP_OPENING.tid); IWAP_OPENING.tid = null; } catch (eT) {}
+  /* 재생이 막히거나(자동재생 차단·코덱 미지원) 영상이 끝나지 않아도 9.5초 뒤 현황 화면은 열리도록 안전 타이머 */
+  if (full) { try { IWAP_OPENING.tid = setTimeout(function () { try { if (iwapOpeningIsOpen() && IWAP_OPENING.after === 'present') iwapOpeningClose(); } catch (e1) {} }, 9500); } catch (eT2) {} }
   iwapOpeningPlay(false);
   try { var c = el.querySelector('.opening-x'); if (c) c.focus({preventScroll: true}); } catch (e) {}
 }
 function iwapOpeningClose() {
   var el = iwapOpeningEl(); if (!el) return;
+  try { clearTimeout(IWAP_OPENING.tid); IWAP_OPENING.tid = null; } catch (eT) {}
   try { var v = document.getElementById('openingVideo'); if (v) { try { v.pause(); } catch (e) {} } } catch (e0) {}
   el.classList.remove('on'); el.hidden = true;
+  try { el.classList.remove('full'); } catch (eF) {}
   try { document.body.classList.remove('opening-open'); } catch (e1) {}
   try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e2) {}
+  var after = IWAP_OPENING.after; IWAP_OPENING.after = null;
+  if (after === 'present') { try { if (typeof S !== 'undefined' && !S.present) presentToggle(); } catch (e3) {} }
 }
 ACTIONS['opening-open'] = function () { iwapOpeningOpen(); };
 ACTIONS['opening-close'] = function () { iwapOpeningClose(); };
@@ -19531,6 +19574,7 @@ ACTIONS['opening-banner-close'] = function () { iwapOpeningCloseBanner(); };
 ACTIONS['opening-mute'] = function () {
   var v = iwapOpeningVideo(); if (!v) return;
   v.muted = !v.muted;
+  try { v.volume = IWAP_OPENING_VOL; } catch (eV) {}
   if (!v.muted && v.paused) {
     try { var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; iwapOpeningSyncMute(); }); } catch (e) {}
   }
@@ -19541,6 +19585,7 @@ ACTIONS['opening-replay'] = function () {
   var keepMute = !!v.muted;
   try {
     v.currentTime = 0;
+    try { v.volume = IWAP_OPENING_VOL; } catch (eV) {}
     var p = v.play();
     if (p && p.catch) p.catch(function () {
       try { v.muted = true; iwapOpeningSyncMute(); var p2 = v.play(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e2) {}
@@ -19548,6 +19593,45 @@ ACTIONS['opening-replay'] = function () {
   } catch (e) {}
   iwapOpeningSyncMute();
 };
+/* [2027-01-01] 영상이 끝나면(ended) 모달을 닫는다 — 현황 진입이면 현황 화면이 열리고, ▶ 오프닝이면 현재 화면 유지.
+   재생 불가(error) 시에도 현황 진입은 막지 않는다. */
+(function () {
+  var v = document.getElementById('openingVideo'); if (!v) return;
+  v.addEventListener('ended', function () { try { if (iwapOpeningIsOpen()) iwapOpeningClose(); } catch (e) {} });
+  v.addEventListener('error', function () { try { if (iwapOpeningIsOpen() && IWAP_OPENING.after === 'present') iwapOpeningClose(); } catch (e) {} });
+})();
+/* 폐수처리시설 현황 진입 — 전체화면 인트로를 먼저 재생하고, 닫히면 현황 화면을 연다 (전체 화면 요청은 클릭 시점에 시도) */
+function presentEnterWithIntro() {
+  var el = iwapOpeningEl();
+  if (!el || S.present) { presentToggle(); return; }
+  try {
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      var pr = document.documentElement.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {});
+    }
+  } catch (e0) {}
+  iwapOpeningOpen('present');
+}
+/* [2027-01-01] 현황 모드 — L3 등급 배지를 3D 하단 HUD(스파크라인·범례) 위로 올린다: HUD 높이를 실측해 --tw-grade-b 로 반영 */
+var _IWAP_GRADE_EL = null, _IWAP_GRADE_OBS = null, _IWAP_GRADE_TID = null;
+function iwapGradeSync() {
+  var stage = document.getElementById('tw-stage'); if (!stage) return;
+  var sh = stage.querySelector('.tw-oshud');
+  if (sh && _IWAP_GRADE_EL !== sh && window.MutationObserver) {
+    _IWAP_GRADE_EL = sh;
+    try { if (_IWAP_GRADE_OBS) _IWAP_GRADE_OBS.disconnect(); } catch (e0) {}
+    try {
+      _IWAP_GRADE_OBS = new MutationObserver(function () { try { if (_IWAP_GRADE_TID) clearTimeout(_IWAP_GRADE_TID); _IWAP_GRADE_TID = setTimeout(iwapGradeSync, 30); } catch (eM) {} });
+      _IWAP_GRADE_OBS.observe(sh, {childList: true, subtree: true});
+    } catch (e1) { _IWAP_GRADE_OBS = null; }
+  }
+  var bot = stage.querySelector('.tw-oshud .tw-oh-bot');
+  if (!S.present || !bot || !bot.getClientRects().length) { try { stage.style.removeProperty('--tw-grade-b'); stage.removeAttribute('data-grade-b'); } catch (e2) {} return; }
+  var sr = stage.getBoundingClientRect(), br = bot.getBoundingClientRect();
+  var b = Math.round(sr.bottom - br.top + 8);
+  if (b < 20) b = 20;
+  if (stage.getAttribute('data-grade-b') !== String(b)) { stage.setAttribute('data-grade-b', String(b)); stage.style.setProperty('--tw-grade-b', b + 'px'); }
+}
+if (window.addEventListener) { window.addEventListener('resize', function () { try { iwapGradeSync(); } catch (eR) {} }); }
 function openingBannerHtml() {
   if (iwapOpeningBannerClosed()) return '';
   return '<div class="open-banner" data-testid="opening-banner" role="region" aria-label="IWAP 브랜드 인트로">' +

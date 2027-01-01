@@ -2773,6 +2773,8 @@ html[data-theme="light"] .hero-leftdock .hld-ph figcaption{background:rgba(10,30
 }
 /* hero A안 — IES HUD(개발자 시나리오)가 열리면 이벤트 로그 위로 비켜 배치 */
 body.hero-idt:not(.demo-mode) .hero-stage .tw-ieshud{left:10px;top:auto;bottom:106px;max-width:min(430px,calc(100% - 20px))}
+/* 상단 음성 경보 ON 배지 — 다크 테마 대비 보정(#fff→#04241b on #34D399) */
+html[data-theme="dark"] .audio-btn.on .audio-lbl b{background:var(--acc);color:#04241b}
 /* A안 — 인스펙터(#tw-hud)가 열리면 L3 등급 배지가 가리지 않게 잠시 숨김(닫으면 즉시 복원 · 등급 고지는 도구 드로어에 상시 표기) */
 body.hero-idt:not(.demo-mode) .hero-stage:has(#tw-hud:not(.empty)) .tw-grade{display:none}
 /* 시연 모드(B안)에서는 A안 전용 오버레이 숨김 — 기존 HUD 구조 100% 보존 */

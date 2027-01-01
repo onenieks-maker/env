@@ -6006,6 +6006,8 @@ function heatSetLowFx(low){
   try { Object.values(HEAT.zoneObjs).forEach(o=>{ if(o.edges) o.edges.forEach(e=>{ e.visible = !HEAT.lowQ; }); }); } catch(e) {}
 }
 window.__IRP_HEAT = {
+  /* [2027-01-01] 3D 브리핑 오프닝(assets/irp-intro3d.js)용 카메라 API — HEAT 궤도 파라미터 get/set */
+  cam: (o)=>{ try{ if(!HEAT.camera) return null; if(o){ HEAT.spin=false; try{ heatSyncSpinBtn(); }catch(eS){} HEAT.goal=null; if(o.tx!=null) HEAT.target.x=o.tx; if(o.ty!=null) HEAT.target.y=o.ty; if(o.tz!=null) HEAT.target.z=o.tz; if(o.dist!=null) HEAT.dist=o.dist; if(o.yaw!=null) HEAT.yaw=o.yaw; if(o.pitch!=null) HEAT.pitch=o.pitch; } return { tx:HEAT.target.x, ty:HEAT.target.y, tz:HEAT.target.z, dist:HEAT.dist, yaw:HEAT.yaw, pitch:HEAT.pitch, baseDist:HEAT.baseDist||58, aspect:(HEAT.camera?HEAT.camera.aspect:1.6) }; }catch(e){ return null; } },
   metrics: ()=> (window.Mini3D ? Mini3D.getMetrics() : null),
   setPreset: (k)=>heatSetPreset(k),
   focusZone: (z)=>heatPresetZone(z),
@@ -7839,6 +7841,7 @@ function heatInit3D(){
   HEAT.last = HEAT.t0;
   heatResize();
   heatLoop(HEAT.t0);
+  try{ if(window.__IRPIntro3D && window.__IRPIntro3D.onHeatReady) window.__IRPIntro3D.onHeatReady(); }catch(eI){}
 }
 function heatDispose3D(){
   try { if (window.Mini3D) { Mini3D.dispose('irp-heat3d'); if (typeof S !== 'undefined' && S && S.tab && S.tab.heatmap === '2d') Mini3D.activateScene('irp-heat2d'); } } catch (eM) {}
@@ -7986,6 +7989,7 @@ function heatSectionHtml(opts){
           +'</div>'
           +'<div class="heat-ctl" role="toolbar" aria-label="3D 보기 도구">'
             +'<div class="heat-ctl-main">'
+              +'<button type="button" id="heatIntroBtn" data-irpintro="play" data-testid="heat-brief-open" title="IRP 브리핑 오프닝 — 3D 위험성평가 브리핑 인트로 재생">▶<span class="lbl"> 브리핑 오프닝</span></button>'
               +'<button type="button" data-act="heatSpin" id="heatSpinBtn" aria-pressed="false" aria-label="자동 회전 켜기/끄기" title="자동 회전 켜기/끄기">↻<span class="lbl"> 회전</span></button>'
               +'<button type="button" data-act="heatZoom" data-d="1" aria-label="확대" title="확대">＋</button>'
               +'<button type="button" data-act="heatZoom" data-d="-1" aria-label="축소" title="축소">－</button>'
@@ -19214,6 +19218,7 @@ if(typeof document!=='undefined'){
       +'</div>'
       +'<div class="hmi-stagebar" id="hmiStageBar">'
         +'<div class="hmi-ctl">'
+          +'<button type="button" id="hmiIntroBtn" data-irpintro="play" data-testid="irp-brief-open" title="IRP 브리핑 오프닝 — 3D 위험성평가 4~5초 브리핑 인트로 재생">▶<span class="lbl-long"> 브리핑 오프닝</span></button>'
           +'<button type="button" data-act="hmiSpin" id="hmiSpinBtn" aria-pressed="false" title="자동 회전">↻ 회전</button>'
           +'<button type="button" data-act="hmiZoom" data-d="1" title="확대">＋</button>'
           +'<button type="button" data-act="hmiZoom" data-d="-1" title="축소">－</button>'
@@ -20960,5 +20965,6 @@ if(typeof document!=='undefined'){
   } catch (e) {}
 })();
 </script>
+<script src="./assets/irp-intro3d.js"></script>
 </body>
 </html>

@@ -988,6 +988,7 @@ a{color:var(--cyan)}
         </div>
       </div>
       <div class="tb-right">
+        <button class="tb-brief" id="btnIntroTop" type="button" data-act="ee-intro" data-testid="tb-intro" title="E-ENGINE 3D 시네마틱 오프닝 — 마곡 DP2 3D 공정 트윈 6초 인트로 재생">▶ 오프닝</button>
         <button class="tb-brief tb-eq" id="btnEqSearchTop" type="button" data-act="eq-search-open" data-testid="tb-eq-search" title="설비 통합 검색(바로찾기) — 설비명 · TAG · 호실 · 물질명 검색">🔍 설비 검색</button>
         <button class="tb-brief" id="btnBriefTop" type="button" data-act="nav" data-arg="brief" data-testid="tb-brief" title="운영 현황 보고 — 한 화면 요약 · 인쇄 · 요약 복사">🎯 현황 브리핑</button>
         <button class="tb-sys" id="btnSysCenter" type="button" data-act="sys-open" data-testid="ee-sys-open" title="시스템 센터 — 무결성 · 권한 · 감사 · 3D 격리 · 백업 · 성능 · 자체 진단">🛡 시스템 센터</button>
@@ -4493,6 +4494,7 @@ function init3D(){
     canvas.addEventListener('webglcontextlost', function(ev){ ev.preventDefault(); if(T3 && T3.canvas === canvas){ T3.lost = true; setBadge('WebGL 컨텍스트 복구 중…'); } }, false);
     /* [Phase B-1 · G-04] webglcontextrestored 는 기본 restore=false — 자동 3D 복귀 없이 2D 폴백 유지(Mini3D 가 fallback('restore-failed') 호출) */
     try{ T3.ro = new ResizeObserver(function(){ if(!T3 || T3.renderer !== renderer) return; var ww = Math.max(300, stage.clientWidth), hh = Math.max(240, stage.clientHeight); renderer.setSize(ww, hh, false); camera.aspect = ww / hh; camera.updateProjectionMatrix(); }); T3.ro.observe(stage); }catch(e){}
+    try{ if(window.__EEIntro3D && window.__EEIntro3D.onReady) window.__EEIntro3D.onReady(); }catch(eI){}
   }
 
   function focusZone(key, fromTour){
@@ -4516,6 +4518,17 @@ function init3D(){
   start3D(true);
   window.__EE_3D = {
     toggle: function(){ if(FB2D){ stop3D(); start3D(true); } else { stop3D(); drawFallback(); } },
+    /* [2027-01-01] 3D 시네마틱 오프닝(modules/ee-intro3d.js)용 카메라 API — T3 궤도 파라미터 get/set */
+    cam: function(o){
+      if(!T3) return null;
+      if(o){
+        try{ eeStopTour(); }catch(eT){} T3.tour = 0; T3.spin = false; try{ eeSyncSpinBtn(false); }catch(eS){} T3.goal = null;
+        if(o.tx != null) T3.tx = o.tx; if(o.ty != null) T3.ty = o.ty; if(o.tz != null) T3.tz = o.tz;
+        if(o.dist != null) T3.dist = o.dist; if(o.yaw != null) T3.yaw = o.yaw; if(o.pitch != null) T3.pitch = o.pitch;
+      }
+      return { tx:T3.tx, ty:T3.ty, tz:T3.tz, dist:T3.dist, yaw:T3.yaw, pitch:T3.pitch, aspect:(T3.camera ? T3.camera.aspect : 1.7) };
+    },
+    home: function(){ try{ return focusScaled(zkey(), T3 && T3.camera ? T3.camera.aspect : 1.7); }catch(e){ return null; } },
     is2d: function(){ return FB2D; },
     isLost: function(){ return !!(T3 && T3.lost); },
     info: function(){ return T3 ? { dist: T3.dist, yaw: T3.yaw, pitch: T3.pitch, meshes: T3.meshes.length, tris: T3.renderer.info.render.triangles, calls: T3.renderer.info.render.calls, zone: zkey(), goal: !!T3.goal, pr: T3.pr, aspect: T3.camera.aspect, reality: !!(T3.kit && T3.kit.envRT), env: !!(T3.scene && T3.scene.environment) } : null; },
@@ -7451,5 +7464,6 @@ ACTS['lab-new-day'] = ACTS['lab-new'];
   } catch (e) {}
 })();
 </script>
+<script src="./modules/ee-intro3d.js"></script>
 </body>
 </html>

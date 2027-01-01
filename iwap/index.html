@@ -12479,6 +12479,16 @@ function renderHeroHead() {
     '<span class="hero-pill hint">드래그 회전 · 휠/핀치 확대 · 설비 탭</span>';
   if (el.getAttribute('data-sig') !== h) { el.innerHTML = h; el.setAttribute('data-sig', h); }
 }
+/* 창 폭이 PC/모바일 경계(1080px)를 넘나들면 다시 그린다 — 히어로 3D ↔ 기존 트윈 화면 전환 */
+var _HERO_W = (window.innerWidth || 0);
+function heroResizeGuard() {
+  try {
+    var w = window.innerWidth || 0, prev = _HERO_W || w; _HERO_W = w;
+    if ((prev >= HERO_BP) === (w >= HERO_BP)) return;
+    if (S.tab === 'twin' && !S.present) { try { render(); } catch (e) {} }
+  } catch (e0) {}
+}
+if (window.addEventListener) { window.addEventListener('resize', heroResizeGuard); window.addEventListener('orientationchange', heroResizeGuard); }
 var _HERO_TID = null;
 function heroTickStart() {
   if (_HERO_TID) return;

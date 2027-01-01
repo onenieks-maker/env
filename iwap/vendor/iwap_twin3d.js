@@ -5960,7 +5960,7 @@ function envRealityKit(T, renderer){
     return {units: u, flows: fls, wave: wave, halo: halo, ewma: ewma, flowTotal: ctx.flows.length};
   }
 
-  return {viewHtml: viewHtml, barHtml: barHtml, mount: function () { mount(false); }, unmount: unmount, isActive: function () { return X.active; }, unitsRaw: unitDefsRaw,
+  return {viewHtml: viewHtml, barHtml: barHtml, chipsHtml: chipsHtml, refreshChips: refreshChips, findingsSummaryHtml: findingsSummaryHtml, mount: function () { mount(false); }, unmount: unmount, isActive: function () { return X.active; }, unitsRaw: unitDefsRaw,
     setEwma: setEwma, setHmiView: setHmiView, hmiView: function () { return X.hmiView; }, sensorPins: sensorPinList,
     setEquipLive: function (map) { X.eqLive = (map && typeof map === 'object') ? map : null; if (X.active) { try { sync(); } catch (e) {} } try { if (X.eqSel) renderHud(null); } catch (eH) {} },
     equipDebug: equipDebug, selectEquip: selectEquip, pickAt: function (sx, sy) { try { return pick(sx, sy); } catch (e) { return null; } }, projAt: function (x, y, z) { try { var c = (X.engine === 'three' && X.t3) ? X.t3 : null; if (c && c.projCb && c.projCb.proj) { var q = c.projCb.proj(x, y, z); return [q[0], q[1], q[2]]; } var q2 = camBasis().proj(x, y, z); return [q2[0], q2[1], q2[2]]; } catch (e) { return null; } }, eqDefs: function () { return T3_EQ.map(function (e) { return {tag: e.tag, kind: e.kind, x: e.x, z: e.z, y0: e.y0 || 0, unit: e.unit}; }); },

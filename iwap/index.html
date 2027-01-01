@@ -2403,6 +2403,193 @@ details.hmi-more>summary small{margin-left:auto;font-weight:600;font-size:11px;c
 .eqx-modal .eqx-tl{font-size:11px;line-height:1.6;color:var(--tx2)}
 @media (prefers-reduced-motion:reduce){ .eqx-b.anom,.eqx-b.anom .eqx-dot,.eqx-a.anom,.eqx-k.anom,.eqx-b.nodata,.eqx-b.nodata .eqx-dot,.eqx-legend .lg-anom{animation:none!important} .eqx-b.anom{border-style:dashed} }
 
+/* ══════════════════════════════════════════════════════════════════════
+   IWAP · HERO 3D (A안 기본) + 시연 모드 풀스크린 (B안) — 2027-01-01
+   PC 1280px+ 16:9 한 화면(스크롤 0) · 모바일(<1080px)은 기존 트윈 화면 유지
+   ══════════════════════════════════════════════════════════════════════ */
+.hero-chips,.rail-btn,.demo-btn{display:none}
+.hero-wrap{min-width:0;height:100%}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:minmax(0,1fr) 88px;gap:10px;height:100%;min-height:0;min-width:0}
+.hero-stage{grid-column:1;grid-row:1;position:relative;min-width:0;min-height:0}
+.hero-stage .hero-stagewrap{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;min-height:0}
+.hero-stage .tw-stage{flex:1;height:auto;min-height:0;width:100%;border-radius:14px}
+.hero-stage .tw-badge,.hero-stage .tw-hint,.hero-stage .tw-oshud{display:none!important}
+.hero-stage .tw-hud{left:auto;right:10px;top:48px;bottom:10px;width:318px;max-height:none}
+.hero-ctop{position:absolute;left:12px;top:12px;z-index:8;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px)}
+.hero-mode{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:rgba(7,20,18,.74);backdrop-filter:blur(8px)}
+html[data-theme="light"] .hero-mode{background:rgba(255,255,255,.86)}
+.hero-mode button{border:none;background:transparent;padding:0 10px;height:28px;font-size:11px;font-weight:800;color:var(--tx3);cursor:pointer;font-family:inherit;white-space:nowrap}
+.hero-mode button.on{background:var(--acc-soft);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc-line)}
+.hero-cbtn{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:rgba(7,20,18,.74);backdrop-filter:blur(8px);color:var(--tx2);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+html[data-theme="light"] .hero-cbtn{background:rgba(255,255,255,.86)}
+.hero-cbtn:hover{color:var(--acc);border-color:var(--acc-line)}
+.hero-bottom{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0;min-height:0}
+.hero-spark{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 12px 6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0;overflow:hidden}
+.hero-spark .hs-h{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--tx2);line-height:1.2;white-space:nowrap;min-width:0}
+.hero-spark .hs-h em{font-style:normal;font-weight:700;color:var(--tx3);font-size:9.5px;letter-spacing:.05em}
+.hero-spark .hs-h i{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+.hero-spark.caution .hs-h i{background:var(--cau)} .hero-spark.warning .hs-h i{background:var(--warn)} .hero-spark.danger .hs-h i{background:var(--dan)} .hero-spark.unknown .hs-h i{background:var(--unk)}
+.hero-spark .hs-r{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.hero-spark .hs-v{display:flex;align-items:baseline;gap:3px;flex:0 0 auto;white-space:nowrap}
+.hero-spark .hs-v b{font-family:var(--mono);font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--tx)}
+.hero-spark .hs-v span{font-size:10.5px;color:var(--tx3);font-weight:700}
+.hero-spark .hs-sp{flex:1;min-width:0;height:30px}
+.hero-spark .hs-sp svg{width:100%;height:30px;display:block}
+.hero-spark.caution .hs-v b{color:var(--cau-tx)} .hero-spark.warning .hs-v b{color:var(--warn-tx)} .hero-spark.danger .hs-v b{color:var(--dan-tx)}
+.hero-dock{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:7px;min-width:0;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:9px 10px 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.22)}
+.hero-dock::-webkit-scrollbar{width:4px}
+.hero-dock-h{display:flex;align-items:baseline;gap:6px;flex:0 0 auto;white-space:nowrap}
+.hero-dock-h b{font-size:12.5px;font-weight:900;letter-spacing:.06em;color:var(--tx);font-family:var(--disp),'Pretendard',sans-serif}
+.hero-dock-h span{font-size:11px;color:var(--tx3);font-weight:600}
+.hero-dock-h em{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:800;font-family:var(--mono);color:var(--ok-tx);border:1px solid var(--ok-line);background:var(--ok-bg);border-radius:4px;padding:1px 5px;letter-spacing:.04em}
+.hero-dock-h em.off{color:var(--tx3);border-color:var(--line2);background:transparent}
+.hero-kpis{display:flex;flex-direction:column;gap:7px;flex:0 0 auto}
+.hero-kpi{border:1px solid var(--line);border-radius:11px;padding:7px 9px 6px;background:var(--panel2);min-width:0}
+.hero-kpi[data-act]{cursor:pointer}
+.hero-kpi[data-act]:hover{border-color:var(--acc-line)}
+.hero-kpi .hk-h{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--tx2);line-height:1.25;white-space:nowrap;min-width:0}
+.hero-kpi .hk-h em{font-style:normal;font-size:9px;letter-spacing:.04em;color:var(--tx3);font-weight:700;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+.hero-kpi .hk-st{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:9px;font-weight:800;padding:1px 5px;border-radius:4px;border:1px solid var(--line2);color:var(--tx3);letter-spacing:.03em;line-height:1.4}
+.hero-kpi .hk-st.normal,.hero-kpi .hk-st.live{color:var(--ok-tx);border-color:var(--ok-line);background:var(--ok-bg)}
+.hero-kpi .hk-st.caution{color:var(--cau-tx);border-color:var(--cau-line);background:var(--cau-bg)}
+.hero-kpi .hk-st.warning{color:var(--warn-tx);border-color:var(--warn-line);background:var(--warn-bg)}
+.hero-kpi .hk-st.danger{color:var(--dan-tx);border-color:var(--dan-line);background:var(--dan-bg)}
+.hero-kpi .hk-mid{display:flex;align-items:center;gap:8px;margin-top:1px;min-width:0}
+.hero-kpi .hk-v{display:flex;align-items:baseline;gap:3px;white-space:nowrap;flex:0 0 auto}
+.hero-kpi .hk-v b{font-family:var(--mono);font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--tx)}
+.hero-kpi .hk-v span{font-size:11px;color:var(--tx3);font-weight:700}
+.hero-kpi .hk-sp{flex:1;min-width:0;height:28px}
+.hero-kpi .hk-sp svg{width:100%;height:28px;display:block}
+.hero-kpi .hk-sub{font-size:10px;color:var(--tx3);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.hero-kpi.caution .hk-v b{color:var(--cau-tx)} .hero-kpi.warning .hk-v b{color:var(--warn-tx)} .hero-kpi.danger .hk-v b{color:var(--dan-tx)}
+.hero-alerts{flex:1 1 auto;min-height:112px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:7px 9px 7px;min-width:0;overflow:hidden}
+.hero-alerts .ha-h{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--tx2);line-height:1.25;white-space:nowrap;margin-bottom:3px}
+.hero-alerts .ha-h b{font-family:var(--disp),'Pretendard',sans-serif;letter-spacing:.05em;font-size:12px;color:var(--tx)}
+.hero-alerts .ha-h em{font-style:normal;font-size:10px;color:var(--tx3);font-weight:600}
+.hero-alerts .ha-h .ha-warn{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:800;color:var(--warn-tx);border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:4px;padding:0 5px;line-height:1.5}
+.hero-alerts .ha-h .ha-warn.ok{color:var(--ok-tx);border-color:var(--ok-line);background:var(--ok-bg)}
+.hero-alerts .ha-counts{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:10px;font-weight:700;color:var(--tx2);padding-bottom:5px;border-bottom:1px dashed var(--line);margin-bottom:5px}
+.hero-alerts .ha-counts span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.hero-alerts .ha-counts i{width:6px;height:6px;border-radius:50%;display:inline-block}
+.hero-alerts .ha-counts b{font-family:var(--mono);font-weight:800;color:var(--tx)}
+.hero-alerts .ha-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin}
+.hero-alert{display:flex;align-items:flex-start;gap:6px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-align:left;font-family:inherit;color:inherit;cursor:pointer;min-width:0;width:100%}
+.hero-alert:hover{border-color:var(--acc-line)}
+.hero-alert .ha-ico{flex:0 0 auto;width:16px;height:16px;border-radius:5px;display:grid;place-items:center;font-size:10px;font-weight:800;line-height:1;margin-top:1px}
+.hero-alert.warning .ha-ico,.hero-alert.danger .ha-ico{background:var(--dan-bg);color:var(--dan-tx);border:1px solid var(--dan-line)}
+.hero-alert.caution .ha-ico{background:var(--cau-bg);color:var(--cau-tx);border:1px solid var(--cau-line)}
+.hero-alert.info .ha-ico{background:var(--acc-soft);color:var(--acc);border:1px solid var(--acc-line)}
+.hero-alert .ha-tx{flex:1;min-width:0;font-size:11px;font-weight:700;color:var(--tx);line-height:1.35;word-break:keep-all}
+.hero-alert .ha-tx small{display:block;font-weight:500;font-size:10px;color:var(--tx3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-alert .ha-lv{flex:0 0 auto;font-family:var(--mono);font-size:9px;font-weight:800;padding:0 4px;border-radius:4px;margin-top:1px;line-height:1.6}
+.hero-alert.warning .ha-lv,.hero-alert.danger .ha-lv{color:var(--dan-tx);background:var(--dan-bg)}
+.hero-alert.caution .ha-lv{color:var(--cau-tx);background:var(--cau-bg)}
+.hero-alert.info .ha-lv{color:var(--acc);background:var(--acc-soft)}
+.hero-alerts .ha-empty{font-size:11px;color:var(--tx2);line-height:1.5;padding:2px 0}
+.hero-alerts .ha-empty b{color:var(--ok-tx)}
+.hero-drawer{position:fixed;top:52px;right:0;bottom:0;width:min(460px,92vw);z-index:78;background:var(--bg2);border-left:1px solid var(--line2);box-shadow:-16px 0 40px -18px rgba(0,0,0,.7);transform:translateX(104%);visibility:hidden;transition:transform .2s ease,visibility .2s;overflow-y:auto;padding:10px 12px 28px}
+body.hero-tools .hero-drawer{transform:none;visibility:visible}
+.hero-drawer-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;font-weight:800;color:var(--tx)}
+.hero-drawer .tw-bar{margin-bottom:0}
+/* ── 시연 모드 (B안) HUD 글래스 오버레이 ── */
+.demo-hud{display:none}
+.demo-hud{position:fixed;inset:0;z-index:60;pointer-events:none;color:#D7F2E8}
+.demo-hud>div{pointer-events:auto}
+.demo-top{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;height:38px;padding:0 8px 0 14px;border-radius:999px;border:1px solid rgba(52,211,153,.38);background:rgba(7,20,18,.62);backdrop-filter:blur(10px);font-size:11px;font-weight:700;white-space:nowrap;max-width:calc(100vw - 24px)}
+.demo-top b{font-family:var(--mono);letter-spacing:.09em;font-size:10.5px;color:#8FE3CC;font-weight:800}
+.demo-top small{font-size:10px;color:#94B8AD;font-weight:600}
+.demo-top .dt-sep{color:rgba(148,184,173,.55)}
+.demo-top .dt-live{display:inline-flex;align-items:center;gap:4px;color:#94B8AD;font-family:var(--mono);font-size:10.5px;font-weight:800;border:1px solid rgba(148,184,173,.4);border-radius:999px;padding:2px 8px}
+.demo-top .dt-live.on{color:#8FE3CC;border-color:rgba(52,211,153,.5)}
+.demo-top .dt-live i{width:6px;height:6px;border-radius:50%;background:var(--unk);display:inline-block}
+.demo-top .dt-live.on i{background:var(--ok);animation:beat 1.6s ease-in-out infinite}
+.demo-top .dt-live [data-hero-fps]{text-transform:uppercase}
+.demo-top .dt-hint{color:#94B8AD;font-size:10.5px}
+.demo-top .dt-admin{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.04em;border:1px solid rgba(52,211,153,.5);background:rgba(52,211,153,.14);color:#8FE3CC;border-radius:999px;height:26px;padding:0 10px;cursor:pointer}
+.demo-top .dt-exit{font-family:inherit;font-size:10.5px;font-weight:800;border:1px solid rgba(244,183,75,.55);background:rgba(244,183,75,.14);color:#F7D89B;border-radius:999px;height:26px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.demo-top .dt-exit small{color:inherit;opacity:.8}
+.demo-left{position:absolute;left:16px;top:16px;display:flex;flex-direction:column;gap:9px;width:222px}
+.demo-kpi{border:1px solid rgba(52,211,153,.28);background:rgba(7,20,18,.6);backdrop-filter:blur(10px);border-radius:12px;padding:8px 11px 8px}
+.demo-kpi .dk-h{display:flex;align-items:baseline;gap:5px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.07em;color:#8FE3CC;white-space:nowrap}
+.demo-kpi .dk-h em{margin-left:auto;font-style:normal;font-family:'Pretendard',sans-serif;font-size:10px;font-weight:600;color:#94B8AD;letter-spacing:0}
+.demo-kpi .dk-m{display:flex;align-items:center;gap:8px;margin-top:2px;min-width:0}
+.demo-kpi .dk-v{display:flex;align-items:baseline;gap:3px;flex:0 0 auto;white-space:nowrap}
+.demo-kpi .dk-v b{font-family:var(--mono);font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:#EAF9F3}
+.demo-kpi .dk-v span{font-size:10.5px;color:#94B8AD;font-weight:700}
+.demo-kpi .dk-sp{flex:1;min-width:0;height:26px}
+.demo-kpi .dk-sp svg{width:100%;height:26px;display:block}
+.demo-right{position:absolute;right:16px;top:16px;width:286px;border:1px solid rgba(244,183,75,.45);background:rgba(7,20,18,.6);backdrop-filter:blur(10px);border-radius:12px;padding:9px 12px 10px}
+.demo-right .dw-h{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#F7D89B;white-space:nowrap}
+.demo-right .dw-ok{font-size:10.5px;font-weight:700;color:#8FE3CC;line-height:1.4}
+.demo-right .dw-row{display:flex;align-items:flex-start;gap:5px;font-size:10.5px;font-weight:700;color:#F7D89B;line-height:1.4;margin-top:4px;min-width:0}
+.demo-right .dw-row small{color:#94B8AD;font-weight:600}
+.demo-bottom{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(52,211,153,.38);background:rgba(7,20,18,.62);backdrop-filter:blur(10px);font-size:10.5px;font-weight:700;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden}
+.demo-bottom .db-leg{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;font-weight:800;color:#CDEFE3}
+.demo-bottom .db-leg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.demo-bottom .db-leg i.n{background:#23C99A} .demo-bottom .db-leg i.c{background:#F4B74B} .demo-bottom .db-leg i.w{background:#F05260}
+.demo-bottom .db-sep{width:1px;height:18px;background:rgba(52,211,153,.28)}
+.demo-bottom .db-wave{display:inline-flex;align-items:center;gap:4px;color:#94B8AD;font-family:var(--mono);font-size:10px;font-weight:800}
+.demo-bottom .db-wv{display:inline-block;width:64px;height:18px}
+.demo-bottom .db-wv svg{width:100%;height:18px;display:block}
+.demo-bottom .db-brand{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.05em;color:#8FE3CC}
+.demo-bottom .db-brand i{width:6px;height:6px;border-radius:50%;background:#52E3B0;display:inline-block}
+.demo-ies-dock{position:absolute;left:50%;bottom:68px;transform:translateX(-50%);width:min(900px,calc(100vw - 32px));max-height:62vh;overflow:auto;pointer-events:auto}
+.demo-ies-dock:empty{display:none}
+@media (max-width:1499px){.demo-top .dt-hint{display:none}}
+@media (max-width:1439px){.demo-top .dt-plant{display:none}}
+body.hero-idt.demo-mode #toast{bottom:calc(72px + var(--safe-b))}
+@media (min-width:1080px){
+  .hero-chips{align-items:center;gap:5px;min-width:0;overflow:hidden;flex:0 1 auto}
+  .hero-pill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--line2);background:rgba(52,211,153,.06);color:var(--tx2);font-size:10.5px;font-weight:700;white-space:nowrap;flex:0 0 auto;line-height:1}
+  .hero-pill i{width:6px;height:6px;border-radius:50%;background:var(--unk);display:inline-block;flex:0 0 auto}
+  .hero-pill.live.on{color:var(--ok-tx);border-color:var(--ok-line);background:var(--ok-bg)}
+  .hero-pill.live.on i{background:var(--ok);animation:beat 1.6s ease-in-out infinite}
+  button.hero-pill{cursor:pointer;font-family:inherit}
+  .hero-pill.hero-col{color:var(--acc);border-color:var(--acc-line);background:var(--acc-soft)}
+  .hero-pill.hero-col.on{color:var(--ok-tx);border-color:var(--ok-line);background:var(--ok-bg)}
+  .hero-pill.eng,.hero-pill.fps{font-family:var(--mono);font-size:10px}
+  .hero-pill.hint{color:var(--tx3);background:transparent}
+  body.hero-idt{overflow:hidden}
+  body.hero-idt .app{height:100vh;overflow:hidden}
+  body.hero-idt .main{margin-left:64px;height:100vh;min-height:0;overflow:hidden}
+  body.hero-idt .topbar{min-height:52px;height:52px;padding:0 12px;gap:8px;flex-wrap:nowrap;overflow:hidden;background:rgba(7,20,18,.94)}
+  html[data-theme="light"] body.hero-idt .topbar{background:rgba(255,255,255,.95)}
+  body.hero-idt .hmi-head-left{display:flex}
+  body.hero-idt .hmi-tabs,body.hero-idt .hmi-mon,body.hero-idt .t-ttl,body.hero-idt .menu-btn{display:none}
+  body.hero-idt .hero-chips{display:flex}
+  body.hero-idt .rail-btn,body.hero-idt .demo-btn{display:inline-flex}
+  body.hero-idt .tb-right{gap:4px;flex:0 0 auto;margin-left:auto}
+  body.hero-idt .topbar .btn.sm{min-height:28px;padding:3px 8px}
+  body.hero-idt .iconbtn{width:30px;height:30px}
+  body.hero-idt .audio-btn{height:30px}
+  body.hero-idt .sribbon,body.hero-idt .cmdb,body.hero-idt .mobile-tabs,body.hero-idt .foot{display:none!important}
+  body.hero-idt .view{max-width:none;height:calc(100vh - 52px);padding:10px 12px 12px;overflow:hidden}
+  body.hero-idt .sidebar{width:64px;flex-basis:64px;transition:width .18s ease;overflow:hidden;z-index:74}
+  body.hero-idt .sidebar:hover,body.hero-idt.rail-open .sidebar{width:228px;box-shadow:10px 0 34px -12px rgba(0,0,0,.7)}
+  body.hero-idt:not(.rail-open) .sidebar:not(:hover) .sb-brand,body.hero-idt:not(.rail-open) .sidebar:not(:hover) .sb-plant,body.hero-idt:not(.rail-open) .sidebar:not(:hover) .sb-foot{display:none}
+  body.hero-idt:not(.rail-open) .sidebar:not(:hover) .sb-nav{padding:8px 8px 10px}
+  body.hero-idt:not(.rail-open) .sidebar:not(:hover) .nav-item{width:46px;height:46px;padding:0;justify-content:center;gap:0;margin:4px auto;position:relative}
+  body.hero-idt:not(.rail-open) .sidebar:not(:hover) .nav-item>span:not(.ic):not(.bdg){display:none}
+  body.hero-idt:not(.rail-open) .sidebar:not(:hover) .nav-item .ic{width:auto;font-size:18px}
+  body.hero-idt:not(.rail-open) .sidebar:not(:hover) .nav-item .bdg{position:absolute;top:4px;right:3px;margin:0;padding:0 4px;font-size:8.5px;line-height:14px;min-width:14px;text-align:center}
+  /* B안 — 시연 모드 풀스크린 */
+  body.hero-idt.demo-mode .topbar,body.hero-idt.demo-mode .sidebar,body.hero-idt.demo-mode .sb-backdrop{display:none!important}
+  body.hero-idt.demo-mode .main{margin-left:0}
+  body.hero-idt.demo-mode .view{height:100vh;padding:0}
+  body.hero-idt.demo-mode .hero-grid{display:block;height:100vh;width:100%}
+  body.hero-idt.demo-mode .hero-dock,body.hero-idt.demo-mode .hero-bottom,body.hero-idt.demo-mode .hero-ctop,body.hero-idt.demo-mode .hero-drawer{display:none!important}
+  body.hero-idt.demo-mode .hero-stage{position:fixed;inset:0;z-index:40}
+  body.hero-idt.demo-mode .hero-stage .tw-stage{border-radius:0;border:none}
+  body.hero-idt.demo-mode .hero-stage .tw-hud{top:auto;left:auto;right:14px;bottom:72px;width:330px;max-height:calc(100vh - 320px)}
+  body.hero-idt.demo-mode .demo-hud{display:block}
+}
+@media (max-width:1699px){ body.hero-idt .hero-pill.eng{display:none} }
+@media (max-width:1899px){ body.hero-idt .hero-pill.hint{display:none} }
+@media (max-width:1560px){ body.hero-idt .audio-btn .audio-lbl{display:none} body.hero-idt .audio-btn{width:32px;padding:0;gap:0} }
+@media (max-width:1480px){ body.hero-idt .present-lbl,body.hero-idt .hub-top-lbl{display:none} }
+@media (max-width:1400px){ body.hero-idt .home-pill-lbl{display:none} body.hero-idt .home-pill{width:32px!important;padding:0!important;gap:0!important} body.hero-idt .hmi-plant b small{display:none} }
+@media (max-width:1180px){ body.hero-idt .hmi-plant{display:none} }
+
 </style>
 
 </head>
@@ -2430,6 +2617,7 @@ details.hmi-more>summary small{margin-left:auto;font-weight:600;font-size:11px;c
   <div class="sb-backdrop" id="sb-backdrop" data-act="toggle-nav" aria-hidden="true"></div>
   <div class="main">
     <header class="topbar">
+      <button class="iconbtn rail-btn" type="button" data-act="rail-toggle" id="rail-btn" title="메뉴 레일 펼치기/접기" aria-label="메뉴 레일 펼치기/접기" aria-expanded="false">☰</button>
       <div class="hmi-head-left">
         <span class="hmi-logo" data-act="go-dash-top" role="button" tabindex="0" aria-label="IWAP — 종합 관제 최상단으로 이동" title="종합 관제 최상단으로">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5c6.5 8.2 12.5 15.4 12.5 23.2A12.5 12.5 0 0 1 24 40.7 12.5 12.5 0 0 1 11.5 28.2C11.5 20.4 17.5 13.2 24 5Z" fill="currentColor" style="color:var(--acc)"/><path d="M16.5 29.5c2.4 0 3.2-3.2 5.5-3.2 2.2 0 3 2.2 5 2.2 1.7 0 2.6-1.4 4.5-1.4" stroke="#071412" stroke-width="2.6" stroke-linecap="round"/></svg>
@@ -2440,6 +2628,7 @@ details.hmi-more>summary small{margin-left:auto;font-weight:600;font-size:11px;c
       </div>
       <nav class="hmi-tabs" id="hmi-tabs" aria-label="주요 뷰 탭"></nav>
       <span class="hmi-mon" id="hmi-mon" title="현재 수신 상태 — 실시간 SCADA 연동 여부를 표시합니다"><i></i><span id="hmi-mon-tx">MONITORING · SNAPSHOT DATA</span></span>
+      <span class="hero-chips" id="hero-chips" aria-label="수집 · 3D 엔진 상태"></span>
       <button class="menu-btn" data-act="toggle-nav" aria-label="메뉴 열기">☰</button>
       <div class="t-ttl" data-act="go-dash-top" role="button" tabindex="0" title="종합 관제 최상단으로" aria-label="IWAP — 종합 관제 최상단으로 이동">
         <span class="eyebrow" id="page-eyebrow">IWAP · Intelligent Wastewater AI Prediction</span>
@@ -2453,6 +2642,7 @@ details.hmi-more>summary small{margin-left:auto;font-weight:600;font-size:11px;c
         <span id="tb-mode"></span>
         <button class="audio-btn on" type="button" data-act="audio-toggle" id="audio-btn" title="관제 음성 경보 ON — 누르면 끕니다" aria-label="관제 음성 경보 ON — 누르면 끕니다" aria-pressed="true"><span class="ico" aria-hidden="true">🔊</span><span class="audio-lbl">음성 경보 <b>ON</b></span></button>
         <div class="tb-sync" id="tb-sync"></div>
+        <button class="btn sm demo-btn" type="button" data-act="demo-toggle" id="demo-btn" data-testid="demo-mode-btn" title="시연 모드 — 3D 디지털 트윈을 화면 가득 풀스크린으로 (ESC로 해제)" aria-pressed="false">⛶ 시연 모드</button>
         <button class="iconbtn" data-act="toggle-theme" title="라이트/다크 전환" aria-label="테마 전환">◐</button>
         <button class="iconbtn" data-act="refresh" title="다시 계산" aria-label="새로고침">↻</button>
       </div>
@@ -4765,11 +4955,12 @@ var TABS = [
   {k: 'guide', n: '안내', i: '?', en: 'GUIDE', desc: '산식·기준·데이터 출처·한계'}
 ];
 var S = {
-  tab: 'dash', theme: 'dark', twinMode: 'twin', povSel: null, selTag: null, dashChart: null, liveModule: 'all', hmiMode: 'twin', hmiZone: 'all', hmiMoreOpen: false, hmiView: 'overall',
+  tab: 'twin', theme: 'dark', twinMode: 'twin', povSel: null, selTag: null, dashChart: null, liveModule: 'all', hmiMode: 'twin', hmiZone: 'all', hmiMoreOpen: false, hmiView: 'overall',
   dataTab: 'status', period: 'daily', date: '', report: null, alertFilter: 'all',
   navOpen: false, diagOpen: {}, modalAction: null, engineMode: true, lastSaved: null,
   up: {preview: null, file: null, msg: null, busy: false, replace: 'sim', sel: {}, ovr: {}, local: null},
   present: false, presStrip: false, iesPanel: false, lockSrc: '', replay: {idx: null, playing: false, tid: null},
+  demo: false, heroTools: false, railOpen: false,
   gatherStatus: null
 };
 var CFG = null, READINGS = [], ALERTS = [], A = null, ST_DATA = null, SERIES_MAP = {};
@@ -5809,7 +6000,7 @@ function bindEvents() {
     var inp = el.getAttribute('data-input');
     if (inp && ACTIONS[inp]) ACTIONS[inp](el.value, el, e);
   });
-  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (iesBigIsOpen()) return; if (document.getElementById('overlay').classList.contains('on')) closeModal(); else if (window.IES && IES.id && IES.id !== 'none' && window.TW && TW.hudOn && TW.hudOn() && !(TW.isHudMin && TW.isHudMin())) { try { TW.hudMin(); } catch (eH) {} try { audRepStop(); } catch (eA) {} } else if (S.present) presentToggle(); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (iesBigIsOpen()) return; if (document.getElementById('overlay').classList.contains('on')) closeModal(); else if (window.IES && IES.id && IES.id !== 'none' && window.TW && TW.hudOn && TW.hudOn() && !(TW.isHudMin && TW.isHudMin())) { try { TW.hudMin(); } catch (eH) {} try { audRepStop(); } catch (eA) {} } else if (S.demo) { try { ACTIONS['demo-toggle'](); } catch (eD) {} } else if (S.present) presentToggle(); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var el = e.target && e.target.closest ? e.target.closest('[role="button"][data-act]') : null;
@@ -6227,6 +6418,9 @@ function presAlarmDockHtml() {
 function presAlarmDockPaint() {
   var d = document.getElementById('pres-ies-dock');
   if (d) d.innerHTML = presAlarmDockHtml();
+  /* 시연 모드(B안 풀스크린)에서도 IWAP LIVE → 관리자모드 → 이상알람 패널이 열리도록 같은 도크를 그린다 */
+  var d2 = document.getElementById('demo-ies-dock');
+  if (d2) d2.innerHTML = (devModeOn() && S.iesPanel) ? presAlarmDockHtml() : '';
 }
 function presAlarmSync() {
   presAlarmDockPaint();
@@ -8548,7 +8742,15 @@ function render() {
   document.body.classList.toggle('present', !!S.present);
   if (!visibleTabs().some(function (t) { return t.k === S.tab; })) S.tab = 'dash';
   try { document.body.classList.toggle('hmi-dash', S.tab === 'dash' && !S.present); } catch (eHD) {}
+  /* 2027-01-01 — IDT 히어로 3D(A안) + 시연 모드(B안) */
+  var _heroOn = (S.tab === 'twin' && !S.present && S.twinMode !== 'overview' && twinHeroOn());
+  if (!_heroOn && S.demo) S.demo = false;
+  try { document.body.classList.toggle('hero-idt', !!_heroOn); } catch (eH1) {}
+  try { document.body.classList.toggle('demo-mode', !!(_heroOn && S.demo)); } catch (eH2) {}
+  try { document.body.classList.toggle('hero-tools', !!(_heroOn && S.heroTools && !S.demo)); } catch (eH3) {}
+  try { document.body.classList.toggle('rail-open', !!(_heroOn && S.railOpen)); } catch (eH4) {}
   try { renderHmiHead(); } catch (eHH) {}
+  if (_heroOn) { try { renderHeroHead(); heroTickStart(); } catch (eH5) {} }
   var tab = TABS.find(function (t) { return t.k === S.tab; }) || TABS[0];
   var pt = document.getElementById('page-title'); if (pt) pt.textContent = S.present ? '폐수처리시설 현황' : tab.n;
   var pe = document.getElementById('page-eyebrow'); if (pe) pe.innerHTML = S.present ? 'IWAP LIVE · 폐수처리시설 현황' : ('IWAP · Intelligent Wastewater AI Prediction<span class="tab-en"> · ' + esc(tab.en) + '</span>');
@@ -8573,8 +8775,8 @@ function render() {
   try { enhanceStepperIw(); } catch (eRS) {}
   if (S.tab === 'dev' && !S.present) bindTuneInputs();
   /* 1단계 — EWMA 이상 설비 3D 마커 맵을 마운트 전에 주입 */
-  if (window.TW && (S.tab === 'dash' || S.present)) { try { hmiSyncEwma(); } catch (eEW) {} }
-  if (window.TW) { try { var _twOn = S.present || (S.tab === 'twin' && S.twinMode !== 'overview') || (S.tab === 'dash' && S.hmiMode !== 'overview'); if (_twOn) { if (!_twReused) TW.mount(); else { try { TW.onLiveTick(); TW.refreshBar(); } catch (eLr) {} } } else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
+  if (window.TW && (S.tab === 'dash' || S.tab === 'twin' || S.present)) { try { hmiSyncEwma(); } catch (eEW) {} }
+  if (window.TW) { try { var _twOn = S.present || (S.tab === 'twin' && S.twinMode !== 'overview') || (S.tab === 'dash' && S.hmiMode !== 'overview'); if (_twOn) { if (!_twReused) TW.mount(); else { try { TW.onLiveTick(); TW.refreshBar(); if (TW.refreshChips) TW.refreshChips(); } catch (eLr) {} } } else TW.unmount(); } catch (e) { if (window.console && console.warn) console.warn('TW mount', e); } }
   if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') {
     try { hmiSyncZone(); } catch (eZ1) {}
     setTimeout(function () { try { if (S.tab === 'dash' && !S.present && S.hmiMode !== 'overview') hmiSyncZone(); } catch (eZ2) {} }, 800);
@@ -8636,7 +8838,7 @@ async function _download(data, name) { downloadBlob(data instanceof Blob ? data 
 ACTIONS['go'] = function (k) {
   exitPresent();
   var wasNav = S.navOpen && history.state && history.state.iw === 1 && history.state.nav;
-  S.tab = k; S.navOpen = false; S.gatherStatus = null; clearHashTab();
+  S.tab = k; S.navOpen = false; S.railOpen = false; S.heroTools = false; S.gatherStatus = null; clearHashTab();
   if (wasNav) { try { IWH.replaceNext = true; } catch (eN) {} }
   render(); try { window.scrollTo({top: 0, behavior: 'auto'}); } catch (e) {}
 };
@@ -9344,7 +9546,7 @@ function saveTune() { lsSet(TUNE_KEY, TUNE); applyTune(); }
    src === 'pres' : 현황창 IWAP LIVE 경로 — 잠금 해제 후 개발자 탭으로 보내지 않고 현황창 위에 이상알람 패널을 연다 */
 function devTrigger(src) {
   if (S.dev) {
-    if (src === 'pres' && S.present) {
+    if (src === 'pres' && (S.present || S.demo)) {
       S.iesPanel = !S.iesPanel;
       presAlarmDockPaint();
       toast(S.iesPanel ? '이상알람 패널을 열었습니다' : '이상알람 패널을 닫았습니다', 'ok');
@@ -9379,7 +9581,7 @@ function devUnlock() {
   var pw = devPw();
   if ((S.pwBuf || '') === pw) {
     S.dev = true; S.devFails = 0; S.pwBuf = '';
-    var fromPres = (S.lockSrc === 'pres') && S.present; S.lockSrc = '';
+    var fromPres = (S.lockSrc === 'pres') && (S.present || S.demo); S.lockSrc = '';
     closeModalRaw();
     if (fromPres) {
       /* 현황창 IWAP LIVE 경로 — 개발자 탭으로 이동하지 않고 현황창을 그대로 둔 채 이상알람 패널을 연다 */
@@ -12220,9 +12422,298 @@ ACTIONS['pov-to3d'] = function (uid, el) {
   render();
   setTimeout(function () { try { if (window.TW && TW.select) TW.select(uid); } catch (e) {} }, 500);
 };
+/* ============================================================================
+   IWAP HERO 3D (A안) + 시연 모드 (B안) — 2027-01-01
+   · A안(평상시): 슬림 1줄 헤더(52px) + 좌측 아이콘 레일(64px, 호버/클릭 펼침)
+     + 중앙 히어로 3D + 우측 도크(핵심 KPI 4 + 활성 알람) + 하단 미니 트렌드 3종
+   · B안([시연 모드]): 레일·도크·하단 도크를 숨기고 3D를 화면 가득 확장 +
+     모서리 반투명 다크틸 글래스 HUD(상단 타이틀·좌측 KPI 3·우측 경고·하단 스파크/범례)
+   · 기존 기능(과거 재생·IES·3D 도구·설비 인스펙터·관리자모드·EWMA !)은
+     스테이지/도구 드로어에 그대로 보존한다. 모바일(<1080px)은 기존 트윈 화면 유지.
+   ========================================================================== */
+var HERO_BP = 1080;
+function twinHeroOn() { try { return (window.innerWidth || 0) >= HERO_BP; } catch (e) { return false; } }
+function heroTwState() { try { return (window.TW && TW.state) ? TW.state() : null; } catch (e) { return null; } }
+function heroEngineLabel(st) {
+  if (!st) return '3D';
+  if (st.engine === 'three') return st.style === 'cad' ? 'Three.js 3D · CAD' : 'Three.js 3D · 홀로그램';
+  if (st.engine === 'webgl') return 'WebGL 3D';
+  return '2.5D 등각';
+}
+function heroSparkVals(sen, n) {
+  if (!sen) return [];
+  var arr = (sen.series || []).map(function (p) { return p[1]; }).filter(function (v) { return v != null && isFinite(v); });
+  return arr.slice(-(n || 24));
+}
+function heroSparkSvg(sen, st, w, h) {
+  var vals = heroSparkVals(sen, 24);
+  if (vals.length < 2) return '';
+  return svgSpark(vals, hexOf((st && st !== 'unknown') ? st : 'normal'), w || 150, h || 28);
+}
+function heroStatusBadge(st) {
+  var t = {normal: 'NORMAL', caution: 'CAUTION', warning: 'WARNING', danger: 'DANGER', unknown: 'NO DATA'}[st] || 'N/A';
+  return '<span class="hk-st ' + esc(st || 'unknown') + '">' + t + '</span>';
+}
+function heroCollectPillHtml() {
+  var c; try { c = commsInfo(); } catch (e) { c = null; }
+  if (!c || !c.on) return '<button type="button" class="hero-pill hero-col" data-act="collector-toggle" data-testid="hero-collector-btn" title="현장 수집기(CIMON) 실시간 수신 연결">◉ 수집기 연결</button>';
+  if (c.st === 'ok') return '<button type="button" class="hero-pill hero-col on" data-act="collector-toggle" data-testid="hero-collector-btn" title="수신 중 — 누르면 연결 끊기">◉ 수신 중</button>';
+  if (c.st === 'fail') return '<button type="button" class="hero-pill hero-col on" data-act="collector-retry" data-testid="hero-collector-btn" title="수집기 응답 없음 — 재연결">↻ 재연결</button>';
+  return '<button type="button" class="hero-pill hero-col" data-act="collector-toggle" data-testid="hero-collector-btn" title="수집기 연결 확인 중 — 취소">◌ 연결 중</button>';
+}
+function heroHeadSync() {
+  var st = heroTwState(); if (!st) return;
+  var eng = heroEngineLabel(st), fps = (st.fps || 0) + ' fps';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hero-eng]'), function (el) { if (el.textContent !== eng) el.textContent = eng; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hero-fps]'), function (el) { if (el.textContent !== fps) el.textContent = fps; });
+}
+function renderHeroHead() {
+  var el = document.getElementById('hero-chips'); if (!el) return;
+  var c; try { c = commsInfo(); } catch (e) { c = null; }
+  var live = !!(c && c.on && c.st === 'ok');
+  var st = heroTwState();
+  var h = '<span class="hero-pill live' + (live ? ' on' : '') + '" data-testid="hero-live-pill" title="' + (live ? '현장 수집기(CIMON) 수신 중 — LIVE' : '현장 수집기 미연결 — 저장된 실측/업로드 스냅샷 기준(OFFLINE)') + '"><i></i>' + (live ? 'LIVE' : 'OFFLINE') + '</span>' +
+    heroCollectPillHtml() +
+    '<span class="hero-pill eng" data-hero-eng title="현재 3D 엔진">' + esc(heroEngineLabel(st)) + '</span>' +
+    '<span class="hero-pill fps" data-hero-fps title="3D 렌더링 프레임">' + esc(((st && st.fps) ? st.fps : 0) + ' fps') + '</span>' +
+    '<span class="hero-pill hint">드래그 회전 · 휠/핀치 확대 · 설비 탭</span>';
+  if (el.getAttribute('data-sig') !== h) { el.innerHTML = h; el.setAttribute('data-sig', h); }
+}
+var _HERO_TID = null;
+function heroTickStart() {
+  if (_HERO_TID) return;
+  _HERO_TID = setInterval(function () {
+    try { if (!document.body.classList.contains('hero-idt')) return; } catch (e) { return; }
+    try { heroHeadSync(); renderHeroHead(); } catch (e1) {}
+  }, 900);
+}
+function heroKpiCardHtml(o) {
+  var act = o.act ? ' data-act="' + esc(o.act) + '"' + (o.arg ? ' data-arg="' + esc(o.arg) + '"' : '') + ' role="button" tabindex="0" style="cursor:pointer"' : '';
+  return '<div class="hero-kpi ' + esc(o.st || 'unknown') + '" data-testid="' + esc(o.testid) + '"' + act + '>' +
+    '<div class="hk-h"><span>' + esc(o.lb) + '</span><em>' + esc(o.en) + '</em>' + (o.badge || '') + '</div>' +
+    '<div class="hk-mid"><div class="hk-v"><b' + (o.lv ? ' data-lv="' + esc(o.lv) + '" data-lv-dec="' + o.dec + '"' : '') + '>' + esc(String(o.val)) + '</b><span>' + esc(o.unit || '') + '</span></div>' +
+      (o.spark ? '<div class="hk-sp">' + o.spark + '</div>' : '') + '</div>' +
+    '<div class="hk-sub">' + (o.sub || '&nbsp;') + '</div></div>';
+}
+function heroSparkCardHtml(o) {
+  return '<div class="hero-spark ' + esc(o.st || 'unknown') + '" data-testid="' + esc(o.testid) + '" title="' + esc(o.title || o.lb) + '">' +
+    '<div class="hs-h"><i></i><span>' + esc(o.lb) + '</span><em>' + esc(o.en) + '</em><span style="margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--tx3);font-weight:700">' + esc(o.tag || '') + '</span></div>' +
+    '<div class="hs-r"><div class="hs-v"><b' + (o.lv ? ' data-lv="' + esc(o.lv) + '" data-lv-dec="' + o.dec + '"' : '') + '>' + esc(String(o.val)) + '</b><span>' + esc(o.unit || '') + '</span></div>' +
+      (o.spark ? '<div class="hs-sp">' + o.spark + '</div>' : '') + '</div></div>';
+}
+function heroAlarmList() { try { return hmiAlarmItems() || []; } catch (e) { return []; } }
+function heroAlertRowHtml(a) {
+  var lv = a.lv || 'info';
+  var ico = (lv === 'warning' || lv === 'danger') ? '⚠' : (lv === 'caution' ? '!' : 'i');
+  var lvt = {danger: '위험', warning: '경고', caution: '주의', info: '정보'}[lv] || lv;
+  var act = a.unit ? ' data-act="tw-sel" data-arg="' + esc(a.unit) + '"' : ' data-act="go" data-arg="' + esc(a.act || 'diag') + '"';
+  return '<button type="button" class="hero-alert ' + esc(lv) + '"' + act + ' title="' + esc(a.tx + (a.sub ? ' — ' + a.sub : '') + ' · 눌러서 3D 위치/상세 확인') + '">' +
+    '<span class="ha-ico">' + ico + '</span><span class="ha-tx">' + esc(a.tx) + (a.sub ? '<small>' + esc(a.sub) + '</small>' : '') + '</span>' +
+    '<span class="ha-lv">' + lvt + '</span></button>';
+}
+function renderTwinHero() {
+  var s = (A && A.sensors) || {}, roles = (A && A.roles) || {};
+  var inq = roles.in_q ? s[roles.in_q] : null, outph = roles.out_ph ? s[roles.out_ph] : null;
+  var hl = ((A && A.tanks) || []).filter(function (t) { return t.level != null; });
+  var topTank = hl.slice().sort(function (a, b) { return (b.pct || 0) - (a.pct || 0); })[0] || hl[0] || null;
+  var lvSen = (topTank && topTank.level_tag) ? s[topTank.level_tag] : null;
+  var tws = heroTwState();
+  var holo = (tws && tws.style === 'cad') ? '0' : '1';
+  var c; try { c = commsInfo(); } catch (e0) { c = null; }
+  var isLive = !!(c && c.on && c.st === 'ok');
+  var cnts = (A && A.counts) || {}, f = (A && A.findings) || [], w = (A && A.watch) || [];
+
+  /* ── 우측 도크 — 핵심 KPI 4종 ── */
+  var eqc = {cnt: {run: 0, stop: 0, fault: 0, anom: 0, nodata: 0, total: 0}, mode: 'offline'};
+  try { eqc = eqxCtx(); } catch (eE) {}
+  var ec = eqc.cnt || {};
+  var eqBad = (ec.fault || 0) > 0 ? 'danger' : (((ec.anom || 0) + (ec.nodata || 0)) > 0 ? 'caution' : ((ec.run || 0) > 0 ? 'normal' : 'unknown'));
+  var eqModeTxt = eqc.mode === 'live' ? 'LIVE' : (eqc.mode === 'offline' ? 'OFFLINE' : '통신두절');
+  var kpis = '';
+  kpis += heroKpiCardHtml({testid: 'hero-kpi-flow', lb: '유입유량', en: 'Influent Flow', lv: inq ? inq.tag : '', dec: 2,
+    val: (inq && inq.value != null) ? fmt(inq.value, 2) : '—', unit: inq ? (inq.unit || 'm³/h') : 'm³/h', st: inq ? inq.status : 'unknown',
+    badge: heroStatusBadge(inq ? inq.status : 'unknown'), spark: heroSparkSvg(inq, inq && inq.status, 150, 28),
+    sub: inq ? (esc(inq.tag) + ' · 정상 0~' + fmt((inq.limits && inq.limits.normal) ? inq.limits.normal[1] : 40, 0) + ' m³/h') : '데이터 없음',
+    act: inq ? 'pick-tag' : '', arg: inq ? inq.tag : ''});
+  kpis += heroKpiCardHtml({testid: 'hero-kpi-ph', lb: '방류 pH', en: 'Effluent pH', lv: outph ? outph.tag : '', dec: 2,
+    val: (outph && outph.value != null) ? fmt(outph.value, 2) : '—', unit: 'pH', st: outph ? outph.status : 'unknown',
+    badge: heroStatusBadge(outph ? outph.status : 'unknown'), spark: heroSparkSvg(outph, outph && outph.status, 150, 28),
+    sub: outph ? (esc(outph.tag) + ' · 기준 5.8~8.6 (TMS)') : '데이터 없음',
+    act: outph ? 'pick-tag' : '', arg: outph ? outph.tag : ''});
+  kpis += heroKpiCardHtml({testid: 'hero-kpi-level', lb: '최고 수위', en: 'Max Level', lv: lvSen ? lvSen.tag : '', dec: 1,
+    val: (topTank && topTank.level != null) ? fmt(topTank.level, 1) : '—', unit: '%', st: topTank ? (topTank.status || 'unknown') : 'unknown',
+    badge: heroStatusBadge(topTank ? (topTank.status || 'unknown') : 'unknown'), spark: heroSparkSvg(lvSen, topTank && topTank.status, 150, 28),
+    sub: topTank ? (esc(topTank.id) + ' ' + esc(String(topTank.name || '').replace('HF 폐수 ', '')) + ' · 정상 25~80%') : '수위계 없음',
+    act: lvSen ? 'pick-tag' : '', arg: lvSen ? lvSen.tag : ''});
+  kpis += heroKpiCardHtml({testid: 'hero-kpi-equip', lb: '가동 설비', en: 'Active Equipment', lv: '', dec: 0,
+    val: (ec.run || 0) + ' / ' + (ec.total || 0), unit: '대', st: eqBad,
+    badge: '<span class="hk-st ' + (eqc.mode === 'live' ? 'live' : '') + '">' + eqModeTxt + '</span>', spark: '',
+    sub: '정지 ' + (ec.stop || 0) + ' · 고장 ' + (ec.fault || 0) + ' · 통신두절·이상 ' + ((ec.anom || 0) + (ec.nodata || 0)),
+    act: 'hero-tools', arg: ''});
+
+  /* ── 우측 도크 — 활성 알람 ── */
+  var alItems = heroAlarmList();
+  var nWarn = f.length + w.length;
+  var alertsH = '<div class="hero-alerts" data-testid="hero-alerts">' +
+    '<div class="ha-h"><b>ACTIVE ALERTS</b><em>활성 알람</em><span class="ha-warn' + (nWarn ? '' : ' ok') + '">' + (nWarn ? ('⚠ ' + nWarn + '건') : '✓ 정상') + '</span></div>' +
+    '<div class="ha-counts">' +
+      '<span><i style="background:var(--ok)"></i>정상 <b>' + (cnts.normal || 0) + '</b></span>' +
+      '<span><i style="background:var(--cau)"></i>주의 <b>' + (cnts.caution || 0) + '</b></span>' +
+      '<span><i style="background:var(--warn)"></i>경고 <b>' + (cnts.warning || 0) + '</b></span>' +
+      '<span><i style="background:var(--dan)"></i>위험 <b>' + (cnts.danger || 0) + '</b></span>' +
+      ((cnts.unknown || 0) ? '<span><i style="background:var(--unk)"></i>미확인 <b>' + cnts.unknown + '</b></span>' : '') +
+    '</div>' +
+    '<div class="ha-list">' +
+      (alItems.length ? alItems.slice(0, 10).map(heroAlertRowHtml).join('') :
+        '<div class="ha-empty"><b>✓ System Healthy</b> — 경고·위험 이상 징후 없음<br><span class="tiny">' + esc((A && A.composite && A.composite.summary) || '') + '</span></div>') +
+    '</div></div>';
+
+  /* ── 하단 도크 — 스파크라인 3종 ── */
+  var bottom = '<div class="hero-bottom" data-testid="hero-bottom">' +
+    heroSparkCardHtml({testid: 'hero-spark-flow', lb: '유입유량', en: 'Flow', tag: inq ? inq.tag : '—', lv: inq ? inq.tag : '', dec: 2,
+      val: (inq && inq.value != null) ? fmt(inq.value, 2) : '—', unit: inq ? (inq.unit || 'm³/h') : 'm³/h', st: inq ? inq.status : 'unknown',
+      spark: heroSparkSvg(inq, inq && inq.status, 180, 30), title: inq ? inq.name : '유입유량'}) +
+    heroSparkCardHtml({testid: 'hero-spark-ph', lb: '방류 pH', en: 'pH', tag: outph ? outph.tag : '—', lv: outph ? outph.tag : '', dec: 2,
+      val: (outph && outph.value != null) ? fmt(outph.value, 2) : '—', unit: 'pH', st: outph ? outph.status : 'unknown',
+      spark: heroSparkSvg(outph, outph && outph.status, 180, 30), title: outph ? outph.name : '방류 pH'}) +
+    heroSparkCardHtml({testid: 'hero-spark-level', lb: (topTank ? String(topTank.id || '') + ' 수위' : '수위'), en: 'Level', tag: lvSen ? lvSen.tag : '—', lv: lvSen ? lvSen.tag : '', dec: 1,
+      val: (topTank && topTank.level != null) ? fmt(topTank.level, 1) : '—', unit: '%', st: topTank ? (topTank.status || 'unknown') : 'unknown',
+      spark: heroSparkSvg(lvSen, topTank && topTank.status, 180, 30), title: topTank ? topTank.name : '수위'}) +
+    '</div>';
+
+  /* ── 중앙 히어로 3D 스테이지 ── */
+  var stage = '<section class="hero-stage" data-testid="hero-stage" aria-label="IDT 3D 디지털 트윈 히어로 스테이지">' +
+    '<div class="hero-ctop" data-testid="hero-ctop">' +
+      '<div class="hero-mode" role="tablist" aria-label="스테이지 모드">' +
+        '<button type="button" role="tab" class="on" data-act="twin-mode" data-arg="twin" data-testid="twin-mode-twin" aria-pressed="true" title="3D Digital Twin — 기본 3D 관제">3D Digital Twin</button>' +
+        '<button type="button" role="tab" data-act="twin-mode" data-arg="overview" data-testid="twin-mode-overview" aria-pressed="false" title="Process Overview — 6대 공정 흐름 개요">Process Overview</button>' +
+      '</div>' +
+      '<button type="button" class="hero-cbtn" id="hero-tools-btn" data-act="hero-tools" data-testid="hero-tools-btn" aria-expanded="' + (S.heroTools ? 'true' : 'false') + '" title="3D 도구 · 과거 재생 · 설비 상태 · 진단 요약">⚙ 도구</button>' +
+    '</div>' +
+    '<div class="tw-stagewrap hero-stagewrap">' +
+      '<div class="tw-stage" id="tw-stage" data-engine="" data-holo="' + holo + '" data-ies="' + esc((typeof IES !== 'undefined' && IES && IES.id) || 'none') + '">' +
+        '<canvas id="tw-canvas" class="tw-canvas"></canvas>' +
+        '<div class="tw-labels" id="tw-labels"></div>' +
+        '<div class="tw-oshud" id="tw-oshud" aria-hidden="true"></div>' +
+        '<div class="tw-badge" id="tw-badge"><b>3D</b><span>초기화 중…</span></div>' +
+        '<div class="tw-hint">드래그 회전 · 휠/핀치 확대 · 설비 탭 → 인스펙터</div>' +
+        '<div class="tw-grade" data-testid="iwap-3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L3</b> 사진·자료 기반 개략 배치 모델</div>' +
+      '</div>' +
+      '<div class="tw-ieshud" id="tw-ieshud" aria-live="polite"></div>' +
+      '<div class="tw-hud empty" id="tw-hud"></div>' +
+    '</div>' +
+  '</section>';
+
+  /* ── 도구 드로어 — 기존 트윈 기능 100% 보존 (3D 도구·매핑·과거 재생·IES·설비 상태·진단 요약) ── */
+  var drawer = '<aside class="hero-drawer" id="hero-drawer" aria-label="3D 도구 · 과거 재생 · 설비 상태 · 진단 요약">' +
+    '<div class="hero-drawer-h"><span>⚙ 3D 도구 · 과거 재생 · 설비 상태 · 진단 요약</span><button type="button" class="btn sm" data-act="hero-tools-close" data-testid="hero-tools-close" style="margin-left:auto">✕ 닫기</button></div>' +
+    '<div class="card" style="padding:10px 10px 8px;margin-bottom:8px">' +
+      '<div class="tw-bar" id="tw-bar">' + ((window.TW && TW.barHtml) ? TW.barHtml() : '') + '</div>' +
+      '<div class="tw-legend" style="margin-top:4px"><span><i class="n"></i>정상 (청록)</span><span><i class="c"></i>주의 (황색)</span><span><i class="w"></i>경고·위험 · 임계 도달 임박 (적색 점멸)</span><span><i class="u"></i>계측 없음</span></div>' +
+      '<div class="tw-grade-note" data-testid="iwap-3d-notice" style="margin-top:4px">본 화면은 운영정보 이해를 위한 시각화 모델입니다. 별도 표기된 실측 자료가 없는 형상과 배치는 개략 표현이며, 실제 치수·시공 위치·배관 경로를 보증하지 않습니다.</div>' +
+    '</div>' +
+    '<div style="margin-bottom:8px">' + idtHeaderHtml() + '</div>' +
+    '<div class="alertbar normal" style="margin-bottom:8px"><span>◈</span><span><b>IDT 3D 공정 관제 — 운영 데이터 연계형 3D 공정 모델</b> (도식 배치 · 실측 디지털 트윈 아님 · Intelligent Digital Twin) — 실제 SCADA 공정 구성(유입·집수조 S-1101 → 1차 반응·중화 S-1102·1103 → 2차 반응·중화 S-1104·1105 → 응집·침전 S-1106·1107 → 여과시설 C-1401/1402 → 방류수조(재이용수) S-1401, 약품 D-1701~1704, 슬러지 S-1501 → DH-1501)을 입체로 표시하고 IWAP 적재 센서·EWMA/AI 예측·13종 시나리오 이상예지·IES 10종·과거 재생과 연동합니다. <b>실측/업로드 데이터와 시뮬레이션(LIVE 데모·IES)을 구분 표기</b>하며, <b>현재값(태그 최신값)과 누적(기간 집계)을 혼용하지 않습니다</b>. PLC/SCADA 실시간 연결은 되어 있지 않습니다.</span></div>' +
+    ((typeof idtReplayCardHtml === 'function') ? idtReplayCardHtml() : '') +
+    ((typeof iesMechPanelHtml === 'function') ? '<div style="margin-bottom:8px">' + iesMechPanelHtml() + '</div>' : '') +
+    '<div class="card" style="margin-bottom:8px"><div class="ch"><span>공정 설비 상태</span><small>설비를 누르면 3D에서 선택됩니다 · 계측 데이터 연동</small></div><div class="tw-chips" id="tw-chips">' + ((window.TW && TW.chipsHtml) ? TW.chipsHtml() : '') + '</div></div>' +
+    ((window.TW && TW.findingsSummaryHtml) ? TW.findingsSummaryHtml() : '') +
+  '</aside>';
+
+  /* ── 시연 모드(B안) HUD 오버레이 ── */
+  var demoKpi = function (tid, en, lb, tag, val, dec, unit, st, sp) {
+    return '<div class="demo-kpi" data-testid="' + tid + '"><div class="dk-h"><span>' + esc(en) + '</span><em>' + esc(lb) + '</em></div>' +
+      '<div class="dk-m"><div class="dk-v"><b' + (tag ? ' data-lv="' + esc(tag) + '" data-lv-dec="' + dec + '"' : '') + '>' + esc(String(val)) + '</b><span>' + esc(unit) + '</span></div>' +
+      '<div class="dk-sp">' + (sp || '') + '</div></div></div>';
+  };
+  var demoWarn = '';
+  if (alItems.length) {
+    demoWarn = alItems.slice(0, 4).map(function (a) {
+      var lv = a.lv || 'info';
+      return '<div class="dw-row"><span>' + ((lv === 'warning' || lv === 'danger') ? '⚠' : (lv === 'caution' ? '!' : 'i')) + '</span><span><b>' + esc(a.tx) + '</b>' + (a.sub ? ' <small>' + esc(String(a.sub).slice(0, 46)) + '</small>' : '') + '</span></div>';
+    }).join('') + (alItems.length > 4 ? '<div class="dw-row"><span>+</span><span><small>외 ' + (alItems.length - 4) + '건 — 활성 알람 도크에서 확인</small></span></div>' : '');
+  } else {
+    demoWarn = '<div class="dw-ok">✓ SYSTEM HEALTHY — 경고·위험 0건</div>';
+  }
+  var demoHud = '<div class="demo-hud" id="demo-hud" aria-label="시연 모드 HUD">' +
+    '<div class="demo-top" data-testid="demo-top">' +
+      '<b>IWAP · SCADA DIGITAL MAP · HOLOGRAM</b><span class="dt-sep">|</span>' +
+      '<span class="dt-plant">HF 폐수처리장 200 <small>m³/day</small></span>' +
+      '<span class="dt-live' + (isLive ? ' on' : '') + '"><i></i>' + (isLive ? 'LIVE' : 'OFFLINE') + ' · <span data-hero-fps>' + ((tws && tws.fps) ? tws.fps : 0) + ' fps</span></span>' +
+      '<span class="dt-hint">드래그 회전 · 휠/핀치 확대 · 설비 탭</span>' +
+      '<button type="button" class="dt-admin" data-act="pres-admin" data-testid="demo-iwap-live" title="IWAP LIVE — 클릭하면 관리자모드(비상 시연) 잠금 해제">IWAP LIVE</button>' +
+      '<button type="button" class="dt-exit" data-act="demo-toggle" data-testid="demo-exit-btn" title="시연 모드 종료 (ESC)">✕ 종료 <small>ESC</small></button>' +
+    '</div>' +
+    '<div class="demo-left" data-testid="demo-left">' +
+      demoKpi('demo-kpi-flow', 'INFLOW RATE', '유입유량', inq ? inq.tag : '', (inq && inq.value != null) ? fmt(inq.value, 2) : '—', 2, inq ? (inq.unit || 'm³/h') : 'm³/h', inq && inq.status, heroSparkSvg(inq, inq && inq.status, 120, 26)) +
+      demoKpi('demo-kpi-ph', 'DISCHARGE pH', '방류 pH', outph ? outph.tag : '', (outph && outph.value != null) ? fmt(outph.value, 2) : '—', 2, 'pH', outph && outph.status, heroSparkSvg(outph, outph && outph.status, 120, 26)) +
+      demoKpi('demo-kpi-level', 'TANK LEVEL', '수위', lvSen ? lvSen.tag : '', (topTank && topTank.level != null) ? fmt(topTank.level, 1) : '—', 1, '%', topTank && topTank.status, heroSparkSvg(lvSen, topTank && topTank.status, 120, 26)) +
+    '</div>' +
+    '<div class="demo-right" data-testid="demo-right"><div class="dw-h"><span>⚠</span><span>SYSTEM WARNINGS: ' + alItems.length + '</span></div>' + demoWarn + '</div>' +
+    '<div class="demo-bottom" data-testid="demo-bottom">' +
+      '<span class="db-leg"><i class="n"></i>정상 ' + (cnts.normal || 0) + '</span>' +
+      '<span class="db-leg"><i class="c"></i>주의 ' + (cnts.caution || 0) + '</span>' +
+      '<span class="db-leg"><i class="w"></i>경고 ' + (cnts.warning || 0) + '</span>' +
+      '<span class="db-sep"></span>' +
+      '<span class="db-wave"><span class="db-wv">' + heroSparkSvg(inq, inq && inq.status, 80, 18) + '</span>Flow</span>' +
+      '<span class="db-wave"><span class="db-wv">' + heroSparkSvg(outph, outph && outph.status, 80, 18) + '</span>pH</span>' +
+      '<span class="db-wave"><span class="db-wv">' + heroSparkSvg(lvSen, topTank && topTank.status, 80, 18) + '</span>Level</span>' +
+      '<span class="db-sep"></span>' +
+      '<span class="db-brand"><i></i>3D DIGITAL TWIN · REALTIME</span>' +
+    '</div>' +
+    '<div class="demo-ies-dock" id="demo-ies-dock">' + ((devModeOn() && S.iesPanel) ? presAlarmDockHtml() : '') + '</div>' +
+  '</div>';
+
+  return '<div class="hero-wrap" data-testid="hero-idt">' +
+    '<div class="hero-grid">' + stage + bottom +
+      '<aside class="hero-dock" data-testid="hero-dock" aria-label="실시간 주요 지표 · 활성 알람">' +
+        '<div class="hero-dock-h"><b>PLANT METRICS</b><span>실시간 주요 지표</span><em class="' + (isLive ? '' : 'off') + '">' + (isLive ? 'LIVE' : 'SNAPSHOT') + '</em></div>' +
+        '<div class="hero-kpis">' + kpis + '</div>' + alertsH +
+      '</aside>' +
+    '</div>' + drawer + demoHud +
+  '</div>';
+}
+ACTIONS['demo-toggle'] = function () {
+  S.demo = !S.demo;
+  if (S.demo) { try { if (S.present) exitPresent(); } catch (e0) {} S.tab = 'twin'; S.twinMode = 'twin'; S.navOpen = false; S.heroTools = false; }
+  else { S.iesPanel = false; }
+  document.body.classList.toggle('demo-mode', !!S.demo);
+  render();
+  try { if (window.TW && TW.isActive && TW.isActive()) { TW.onLiveTick(); TW.refreshBar(); } } catch (e1) {}
+  try { var b = document.getElementById('demo-btn'); if (b) b.setAttribute('aria-pressed', S.demo ? 'true' : 'false'); } catch (e3) {}
+  try { toast(S.demo ? '시연 모드 — 3D 풀스크린 (ESC 또는 종료 버튼으로 해제)' : '시연 모드 해제 — 기본 히어로 화면', 'ok'); } catch (e2) {}
+};
+ACTIONS['hero-tools'] = function () {
+  S.heroTools = !S.heroTools;
+  try { document.body.classList.toggle('hero-tools', !!(S.heroTools && !S.demo)); } catch (e) {}
+  try { var b = document.getElementById('hero-tools-btn'); if (b) b.setAttribute('aria-expanded', S.heroTools ? 'true' : 'false'); } catch (e2) {}
+};
+ACTIONS['hero-tools-close'] = function () {
+  S.heroTools = false;
+  try { document.body.classList.remove('hero-tools'); } catch (e) {}
+  try { var b = document.getElementById('hero-tools-btn'); if (b) b.setAttribute('aria-expanded', 'false'); } catch (e2) {}
+};
+ACTIONS['rail-toggle'] = function () {
+  S.railOpen = !S.railOpen;
+  try { document.body.classList.toggle('rail-open', !!S.railOpen); } catch (e) {}
+  try { var b = document.getElementById('rail-btn'); if (b) b.setAttribute('aria-expanded', S.railOpen ? 'true' : 'false'); } catch (e2) {}
+};
+/* 레일 펼침(고정) 상태에서 바깥(3D·도크)을 클릭하면 다시 접는다 — 레일이 ☰ 버튼 위를 덮으므로 바깥 클릭으로 닫는다 */
+try {
+  document.addEventListener('click', function (e) {
+    try {
+      if (!document.body.classList.contains('rail-open')) return;
+      var t = e.target;
+      if (t && t.closest && (t.closest('#sidebar') || t.closest('#rail-btn'))) return;
+      S.railOpen = false; document.body.classList.remove('rail-open');
+      var b = document.getElementById('rail-btn'); if (b) b.setAttribute('aria-expanded', 'false');
+    } catch (eR) {}
+  });
+} catch (eRL) {}
 function renderTwin() {
   var bar = twinModeBar();
   if (S.twinMode === 'overview') return bar + procOverviewHtml();
+  if (twinHeroOn()) { try { return renderTwinHero(); } catch (eHero) { try { console.warn('hero', eHero); } catch (eL) {} } }
   return bar + TW.viewHtml();
 }
 

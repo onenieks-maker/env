@@ -4558,6 +4558,130 @@ function envRealityKit(T, renderer){
     box.innerHTML = html;
     X.lblEls = {};
     Array.prototype.forEach.call(box.children, function (el) { X.lblEls[el.getAttribute('data-tw-lbl')] = el; });
+    try { t3EnsureLeaderSvg(); } catch (eLS) {}
+  }
+  /* ---- [2027-01-01] LG 검토용 HMI 고도화 — 3D 리더 라인 콜아웃(꺾인 지시선 + 2줄 카드) · A안 히어로 PC 전용 ---- */
+  function t3CalloutOn() {
+    var now = performance.now();
+    if (X._coT && (now - X._coT) < 250) return !!X._co;
+    X._coT = now;
+    var on = false;
+    try { on = document.body.classList.contains('hero-idt') && !!X.stage && !!X.stage.closest('.hero-stage') && (window.innerWidth || 0) >= 1080; } catch (e) { on = false; }
+    X._co = on;
+    return on;
+  }
+  function t3TextPx(s, fs) {
+    s = String(s == null ? '' : s); var w = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      var wide = (c >= 0x1100 && c <= 0x11FF) || (c >= 0x2E80 && c <= 0xA4CF) || (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0xF900 && c <= 0xFAFF) || (c >= 0xFF00 && c <= 0xFFEF);
+      w += wide ? fs * 1.0 : fs * 0.6;
+    }
+    return w;
+  }
+  function t3CalloutName(id) {
+    var u = (X.model && X.model.units) ? X.model.units[id] : null; if (!u) return id;
+    var d = u.def || {}, sh = d.sh ? String(d.sh) : '';
+    if (sh && sh !== id) return sh;
+    var nm = String(d.nm || '').split('(')[0].trim();
+    return nm ? (id + ' ' + nm) : id;
+  }
+  function t3HeroValTxt(u) {
+    try {
+      var tx = u.direct.length ? LV(u.direct[0]) : (u.indirect.length ? LV(u.indirect[0]) : null);
+      if (tx && tx.value != null) { var un = (tx.unit === '—' ? '' : (tx.unit || '')); return fmt(tx.value, tx.decimals) + (un ? ' ' + un : ''); }
+      var d = u.def;
+      if (d.kind === 'chem') {
+        var c = (A.chemicals || []).filter(function (x) { return x.id === d.chem; })[0];
+        if (c && c.level_pct != null) return fmt(c.level_pct, 1) + ' %';
+      }
+    } catch (e) {}
+    return '—';
+  }
+  function t3EnsureLeaderSvg() {
+    var box = document.getElementById('tw-labels'); if (!box) return null;
+    var svg = null;
+    for (var i = 0; i < box.children.length; i++) { var ch = box.children[i]; if (ch && ch.tagName && String(ch.tagName).toLowerCase() === 'svg') { svg = ch; break; } }
+    if (!svg) {
+      svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'tw-leaders'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+      box.insertBefore(svg, box.firstChild);
+    }
+    return svg;
+  }
+  function t3CalloutAvoid() {
+    var now = performance.now();
+    if (X._caT && (now - X._caT) < 350) return X._ca || [];
+    X._caT = now;
+    var out = [];
+    try {
+      var box = document.getElementById('tw-labels'), fn = window.__iwapCalloutAvoid;
+      if (box && typeof fn === 'function') {
+        var br = box.getBoundingClientRect(), els = fn() || [];
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i]; if (!el || !el.getBoundingClientRect) continue;
+          if (el.getClientRects && el.getClientRects().length === 0) continue;
+          var r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+          out.push([r.left - br.left - 3, r.top - br.top - 3, r.right - br.left + 3, r.bottom - br.top + 3]);
+        }
+      }
+    } catch (e) {}
+    X._ca = out;
+    return out;
+  }
+  function t3HeroPlace(ax, ay, w, h, placed, avoid, W, H, sidePref) {
+    var dx1 = 18, gap = 9;
+    var dys = [24, 68, 112, 156, -36, -76];
+    var sides = [sidePref, -sidePref];
+    for (var di = 0; di < dys.length; di++) {
+      for (var si = 0; si < 2; si++) {
+        var dy = dys[di], sd = sides[si];
+        var cx0 = (sd > 0) ? (ax + dx1 + gap) : (ax - dx1 - gap - w);
+        var cy0 = ay - dy - h / 2;
+        if (cx0 < 2 || cy0 < 2 || cx0 + w > W - 2 || cy0 + h > H - 2) continue;
+        var hit = false, k;
+        for (k = 0; k < placed.length; k++) { var q = placed[k]; if (cx0 < q[2] && cx0 + w > q[0] && cy0 < q[3] && cy0 + h > q[1]) { hit = true; break; } }
+        if (!hit) for (k = 0; k < avoid.length; k++) { var a = avoid[k]; if (cx0 < a[2] && cx0 + w > a[0] && cy0 < a[3] && cy0 + h > a[1]) { hit = true; break; } }
+        if (hit) continue;
+        return {x: cx0, y: cy0, ex: ax + sd * dx1, ey: ay - dy, edgeX: (sd > 0) ? cx0 : (cx0 + w)};
+      }
+    }
+    return null;
+  }
+  function t3UpdateCalloutsHero(p) {
+    var m = X.model, W = X.W, H = X.H; if (!m || !p) return;
+    var svg = t3EnsureLeaderSvg(); if (!svg) return;
+    if (svg._w !== W || svg._h !== H) { svg._w = W; svg._h = H; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H); }
+    var avoid = t3CalloutAvoid();
+    var ids = m.order.slice().sort(function (a, b) {
+      if (a === X.sel) return -1; if (b === X.sel) return 1;
+      return (m.units[a].def.major ? 0 : 1) - (m.units[b].def.major ? 0 : 1);
+    });
+    var placed = [], parts = [], maxD = 150, i;
+    for (i = 0; i < ids.length; i++) {
+      var id = ids[i], u = m.units[id], d = u.def, el = X.lblEls[id]; if (!el) continue;
+      var isSel = id === X.sel;
+      if (!d.major && !isSel) { if (el._vis !== false) { el.style.display = 'none'; el._vis = false; } continue; }
+      var q6 = p(d.x, d.h + 0.85, d.z), dist = q6[2];
+      if (!(dist > 1) || q6[0] < -40 || q6[0] > W + 40 || q6[1] < -10 || q6[1] > H + 30) { if (el._vis !== false) { el.style.display = 'none'; el._vis = false; } continue; }
+      var w = Math.round(el._w || 112), h = 40;
+      var ax = Math.round(q6[0] * 10) / 10, ay = Math.round(q6[1] * 10) / 10;
+      var sidePref = (ax < W * 0.5) ? -1 : 1;
+      var pl = t3HeroPlace(ax, ay, w, h, placed, avoid, W, H, sidePref);
+      if (!pl) { if (el._vis !== false) { el.style.display = 'none'; el._vis = false; } continue; }
+      placed.push([pl.x, pl.y, pl.x + w, pl.y + h]);
+      if (el._vis !== true) { el.style.display = ''; el._vis = true; }
+      var px = Math.round(pl.x), py = Math.round(pl.y);
+      if (el._px !== px || el._py !== py) { el._px = px; el._py = py; el.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0)'; }
+      var op = (dist > maxD * 0.6) ? Math.max(0.3, Math.min(1, 1 - (dist - maxD * 0.6) / (maxD * 0.85 - maxD * 0.6))) : 1;
+      if (el._op !== op) { el._op = op; el.style.opacity = (op >= 0.999) ? '' : String(Math.round(op * 100) / 100); }
+      var cs = (u.ewma === 'over') ? 'danger' : (u.ewma === 'near' ? 'caution' : (u.sev || 'normal'));
+      if (['normal', 'caution', 'warning', 'danger', 'unknown'].indexOf(cs) < 0) cs = 'normal';
+      parts.push('<path class="tw-ld' + (isSel ? ' sel' : '') + ' ld-' + cs + '" d="M' + ax + ' ' + ay + ' L' + pl.ex + ' ' + pl.ey + ' L' + pl.edgeX + ' ' + pl.ey + '"/>');
+      parts.push('<circle class="tw-ld-dot ld-' + cs + (isSel ? ' sel' : '') + '" cx="' + ax + '" cy="' + ay + '" r="2.7"/>');
+    }
+    var sig = parts.join('');
+    if (svg._sig !== sig) { svg.innerHTML = sig; svg._sig = sig; }
   }
   function unitPrimaryValue(u) {
     var tx = u.direct.length ? LV(u.direct[0]) : (u.indirect.length ? LV(u.indirect[0]) : null);
@@ -4572,20 +4696,32 @@ function envRealityKit(T, renderer){
   function updateLabelTexts() {
     var m = X.model; if (!m) return;
     var iesc = (typeof IES !== 'undefined' && IES.id && IES.id !== 'none' && IES_SCEN[IES.id]) ? IES_SCEN[IES.id] : null;
+    var heroOn = t3CalloutOn();
     for (var i = 0; i < m.order.length; i++) {
       var id = m.order[i], u = m.units[id], el = X.lblEls[id]; if (!el) continue;
-      var val = unitPrimaryValue(u);
+      var span = el.querySelector('span');
+      var nmTxt = heroOn ? t3CalloutName(id) : ((u.def && u.def.sh) || id);
+      if (span && span._txt !== nmTxt) { span.textContent = nmTxt; span._txt = nmTxt; }
       var showVal = (X.sel === id) || (X.style !== 'cad' && u.def.major);
-      var em = el.querySelector('em'); if (em) em.textContent = (showVal && val) ? (' ' + val) : '';
+      var em = el.querySelector('em');
+      var emTxt;
+      if (heroOn) { var hv = t3HeroValTxt(u); emTxt = showVal ? (' ' + hv) : ''; }
+      else { var val = unitPrimaryValue(u); emTxt = (showVal && val) ? (' ' + val) : ''; }
+      if (em && em._txt !== emTxt) { em.textContent = emTxt; em._txt = emTxt; }
       var cls = 'tw-lbl ' + u.sev + (u.def.major ? '' : ' minor') + (X.sel === id ? ' on' : '') + (u.ewma ? ' ewma-' + u.ewma : '');
       if (iesc && iesc.units && iesc.units.indexOf(id) >= 0) cls += (IES.applied ? ' iesdone' : ' ieshit');
       if (el.className !== cls) el.className = cls;
-      /* 라벨 폭 캐시 — 값이 바뀔 때만 textContent 읽기(매 프레임 레이아웃 강제 제거) */
+      /* 라벨 폭 캐시 — 값이 바뀔 때만 갱신(매 프레임 레이아웃 강제 제거) */
       var _ewTip = (u.ewma && X.ewmaInfo && X.ewmaInfo[id] && X.ewmaInfo[id].tip) ? X.ewmaInfo[id].tip : '';
       if (el._ewTip !== _ewTip) { el._ewTip = _ewTip; try { el.title = ((u.def && u.def.nm) || id) + (_ewTip ? ' — ' + _ewTip : ''); } catch (eTip) {} }
-      var sv = (showVal && val) ? val : '';
-      if (el._emRef !== em || el._shownVal !== sv) {
-        el._emRef = em; el._shownVal = sv;
+      var sv = emTxt || '';
+      if (heroOn) {
+        if (el._emRef !== em || el._shownVal !== sv || el._heroName !== nmTxt || el._heroOn !== true) {
+          el._emRef = em; el._shownVal = sv; el._heroName = nmTxt; el._heroOn = true;
+          el._w = Math.max(96, Math.round(Math.max(t3TextPx(nmTxt, 11), t3TextPx(sv, 10.5)) + 31));
+        }
+      } else if (el._emRef !== em || el._shownVal !== sv || el._heroOn !== false) {
+        el._emRef = em; el._shownVal = sv; el._heroOn = false; el._heroName = '';
         el._w = Math.max(32, (el.textContent || '').length * 6.1 + 20);
       }
     }
@@ -4616,6 +4752,7 @@ function envRealityKit(T, renderer){
     var _lb = document.getElementById('tw-labels');
     if (_lb && _lb._hd !== _hide) { _lb._hd = _hide; _lb.style.display = _hide ? 'none' : ''; }
     if (_hide) { try { updatePins(cb); } catch (ep0) {} return; }
+    if (t3CalloutOn() && cb && cb.proj) { try { t3UpdateCalloutsHero(cb.proj); } catch (eHC) {} try { updatePins(cb); } catch (epH) {} return; }
     var p = cb.proj, narrow = window.innerWidth < 900;
     var placed = [], i, k;
     var ids = m.order.slice().sort(function (a, b) {
@@ -5190,6 +5327,7 @@ function envRealityKit(T, renderer){
     } else if (X.active) { try { sync(); } catch (e2) {} }
     try { refreshChips(); } catch (e3) {}
     refreshBar(); renderHud(null);
+    try { window.dispatchEvent(new CustomEvent('iwap-tw-select', {detail: {id: null, eq: tag}})); } catch (eSel2) {}
     return tag;
   }
   function equipDebug() {
@@ -5860,6 +5998,7 @@ function envRealityKit(T, renderer){
     refreshChips();
     renderHud(id);
     refreshBar();
+    try { window.dispatchEvent(new CustomEvent('iwap-tw-select', {detail: {id: id, eq: null}})); } catch (eSel) {}
   }
   function onLiveTick() { if (X.active) sync(); }
   function refreshBar() { var b = document.getElementById('tw-bar'); if (b) b.innerHTML = barHtml(); }

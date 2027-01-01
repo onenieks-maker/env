@@ -27,7 +27,7 @@ window.iwapEnsureXlsx = function () {
 </script>
 <script src="./assets/mini3d-runtime.js"></script>
 <script src="./assets/suviol-control-audio.js"></script>
-<script src="vendor/iwap_twin3d.js?v=20261231c"></script>
+<script src="vendor/iwap_twin3d.js?v=20270101a"></script>
 <script src="assets/photos/photos_data.js"></script>
 <script>
 try { var t0 = localStorage.getItem('iwap.v2.theme'); document.documentElement.setAttribute('data-theme', t0 === 'light' ? 'light' : 'dark'); } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
@@ -2599,6 +2599,185 @@ body.hero-idt.demo-mode #toast{bottom:calc(72px + var(--safe-b))}
   body.hero-idt.demo-mode:has(#demo-ies-dock:not(:empty)):has(#tw-ieshud.on:not(.min)):has(#tw-hud:not(.empty)) .demo-ies-dock{left:458px;right:auto;transform:none;width:min(560px,calc(100vw - 814px))}
   body.hero-idt.demo-mode .demo-hud{display:block}
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   [2027-01-01] LG 검토용 HMI 고도화 — 5대 요소 (A안 히어로 전용 · 읽기 전용)
+   ① 3D 리더 라인 콜아웃(꺾인 지시선 + 2줄 카드)
+   ② 좌측 미니 공정 흐름도(P&ID) + SITE PHOTO · 현장 실물 사진 2장
+   ③ 우측 핵심 설비 상태 타일 그리드 (LIVE 연동 시에만 4색 표준 배색)
+   ④ 우하단 AI 건강도 반원 게이지 (EWMA·활성 알람 기반 산출식 표기)
+   ⑤ 하단 이벤트 로그 3줄 + 리포트 내보내기
+   ══════════════════════════════════════════════════════════════════════ */
+/* ① 3D 리더 라인(꺾인 지시선) + 2줄 콜아웃 카드 — hero PC 전용 */
+.tw-leaders{position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;overflow:visible;z-index:0}
+body.hero-idt .tw-leaders{display:block}
+.tw-leaders path{fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.tw-leaders path.sel{stroke-width:1.7;opacity:1}
+.tw-leaders path.ld-normal{stroke:rgba(52,211,153,.62)}
+.tw-leaders path.ld-caution{stroke:var(--cau)}
+.tw-leaders path.ld-warning,.tw-leaders path.ld-danger{stroke:var(--dan)}
+.tw-leaders path.ld-unknown{stroke:var(--unk);stroke-dasharray:3 3}
+.tw-leaders circle{stroke:none}
+.tw-leaders circle.ld-normal{fill:var(--acc)}
+.tw-leaders circle.ld-caution{fill:var(--cau)}
+.tw-leaders circle.ld-warning,.tw-leaders circle.ld-danger{fill:var(--dan)}
+.tw-leaders circle.ld-unknown{fill:var(--unk)}
+body.hero-idt .hero-stage .tw-lbl{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:5px;row-gap:0;align-items:center;align-content:center;justify-items:start;padding:2px 8px 2px 7px;border-radius:6px;border:1px solid var(--line2);background:rgba(7,22,19,.88);backdrop-filter:blur(6px);color:var(--tx);font-size:11px;font-weight:800;line-height:1.2;letter-spacing:-.01em;box-shadow:0 8px 20px -10px rgba(0,0,0,.75);min-height:40px!important;min-width:0!important;width:auto;text-align:left;z-index:2;will-change:transform}
+html[data-theme="light"] body.hero-idt .hero-stage .tw-lbl{background:rgba(255,255,255,.93)}
+body.hero-idt .hero-stage .tw-lbl>i{grid-column:1;grid-row:1;width:6px;height:6px;margin:0}
+body.hero-idt .hero-stage .tw-lbl>span{grid-column:2;grid-row:1;white-space:nowrap}
+body.hero-idt .hero-stage .tw-lbl>em{grid-column:1/3;grid-row:2;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--tx2);white-space:nowrap;letter-spacing:-.01em;line-height:1.25}
+body.hero-idt .hero-stage .tw-lbl.caution{border-color:var(--cau-line)}
+body.hero-idt .hero-stage .tw-lbl.caution em,body.hero-idt .hero-stage .tw-lbl.ewma-near em{color:var(--cau-tx)}
+body.hero-idt .hero-stage .tw-lbl.warning,body.hero-idt .hero-stage .tw-lbl.danger,body.hero-idt .hero-stage .tw-lbl.ewma-over{border-color:var(--dan-line)}
+body.hero-idt .hero-stage .tw-lbl.warning em,body.hero-idt .hero-stage .tw-lbl.danger em,body.hero-idt .hero-stage .tw-lbl.ewma-over em{color:var(--dan-tx)}
+body.hero-idt .hero-stage .tw-lbl.ewma-near{border-color:var(--cau-line);box-shadow:inset 2px 0 0 var(--cau),0 8px 20px -10px rgba(0,0,0,.75)}
+body.hero-idt .hero-stage .tw-lbl.ewma-over{box-shadow:inset 2px 0 0 var(--dan),0 8px 20px -10px rgba(0,0,0,.75)}
+body.hero-idt .hero-stage .tw-lbl.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft),0 8px 20px -10px rgba(0,0,0,.75)}
+body.hero-idt .hero-stage .tw-lbl:hover{border-color:var(--acc)}
+
+/* ② 좌측 미니 P&ID + SITE PHOTO — 3D 스테이지 좌상단 오버레이(3D 시야 축소 없음) */
+.hero-leftdock{position:absolute;left:10px;top:58px;width:224px;z-index:9;display:flex;flex-direction:column;gap:4px;padding:7px 8px 8px;border:1px solid var(--line);border-radius:12px;background:rgba(7,20,18,.82);backdrop-filter:blur(9px);box-shadow:0 10px 26px -14px rgba(0,0,0,.7);color:var(--tx);min-width:0}
+html[data-theme="light"] .hero-leftdock{background:rgba(255,255,255,.92)}
+.hero-leftdock .hld-h,.hero-leftdock .hld-phh{display:flex;align-items:baseline;gap:5px;white-space:nowrap;min-width:0}
+.hero-leftdock .hld-h b,.hero-leftdock .hld-phh b{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--acc)}
+.hero-leftdock .hld-h span,.hero-leftdock .hld-phh span{font-size:10.5px;color:var(--tx2);font-weight:700}
+.hero-leftdock .hld-phh em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--tx3);overflow:hidden;text-overflow:ellipsis}
+.hero-leftdock .hld-pid{display:block;width:100%;height:auto;overflow:visible}
+.hld-pid .pid-b{fill:rgba(52,211,153,.08);stroke:rgba(52,211,153,.42);stroke-width:1}
+.hld-pid .pid-n.aux .pid-b{fill:transparent;stroke-dasharray:2.5 2.5;stroke:rgba(52,211,153,.3)}
+.hld-pid .pid-n.caution .pid-b{stroke:var(--cau);fill:rgba(244,183,75,.12)}
+.hld-pid .pid-n.warning .pid-b,.hld-pid .pid-n.danger .pid-b{stroke:var(--dan);fill:rgba(240,82,96,.14)}
+.hld-pid .pid-n.unknown .pid-b{stroke:var(--unk);stroke-dasharray:2.5 2.5;fill:transparent}
+.hld-pid .pid-n.sel .pid-b{stroke:var(--acc);fill:rgba(52,211,153,.3);stroke-width:1.7}
+.hld-pid .pid-t{font-family:var(--mono);font-size:10px;font-weight:700;fill:#D3ECE3;text-anchor:middle;pointer-events:none;letter-spacing:-.02em}
+.hld-pid .pid-n.aux .pid-t{fill:#9CBDB2}
+.hld-pid .pid-n.caution .pid-t{fill:var(--cau-tx)}
+.hld-pid .pid-n.warning .pid-t,.hld-pid .pid-n.danger .pid-t{fill:var(--dan-tx)}
+.hld-pid .pid-n.sel .pid-t{fill:#F2FFF9;font-weight:800}
+.hld-pid .pid-n{cursor:pointer}
+.hld-pid .pid-n:hover .pid-b{stroke:var(--acc);fill:rgba(52,211,153,.22)}
+.hld-pid .pid-ar{stroke:rgba(52,211,153,.55);stroke-width:1.1;fill:none}
+.hld-pid .pid-ah{fill:rgba(52,211,153,.75)}
+.hero-leftdock .hld-photos{display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:0}
+.hero-leftdock .hld-ph{position:relative;margin:0;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#0a1a17;cursor:zoom-in;min-width:0;min-height:40px!important;padding:0}
+.hero-leftdock .hld-ph img{display:block;width:100%;height:56px;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.hero-leftdock .hld-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:2px 5px;background:rgba(4,14,12,.86);font-family:var(--mono);font-size:10px;font-weight:800;color:#EAF9F3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.hero-leftdock .hld-ph:hover{border-color:var(--acc)}
+.hero-leftdock .hld-ph .hld-zoom{position:absolute;right:4px;top:4px;font-size:10px;font-weight:700;background:rgba(4,14,12,.78);color:#CFE9DF;border-radius:99px;padding:0 5px;line-height:1.5;pointer-events:none}
+
+/* ⑤ 하단 이벤트 로그 3줄 + 리포트 내보내기 — 3D 스테이지 좌하단 오버레이 */
+.hero-evlog{position:absolute;left:10px;bottom:10px;width:min(540px,calc(100% - 344px));z-index:9;display:flex;align-items:stretch;gap:8px;padding:5px 8px 6px;border:1px solid var(--line);border-radius:12px;background:rgba(7,20,18,.85);backdrop-filter:blur(9px);box-shadow:0 10px 26px -14px rgba(0,0,0,.7);min-width:0}
+html[data-theme="light"] .hero-evlog{background:rgba(255,255,255,.93)}
+.hero-evlog .hev-list{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:0}
+.hero-evlog .hev-h{display:flex;align-items:baseline;gap:5px;white-space:nowrap;line-height:1.2}
+.hero-evlog .hev-h b{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.07em;color:var(--acc)}
+.hero-evlog .hev-h span{font-size:10px;color:var(--tx3);font-weight:700}
+.hero-evlog .hev-row{display:flex;align-items:center;gap:5px;min-width:0;line-height:1.4;height:17px;white-space:nowrap}
+.hero-evlog .hev-ts{flex:0 0 auto;width:64px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--tx3)}
+.hero-evlog .hev-tag{flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:800;padding:0 4px;border-radius:4px;border:1px solid var(--line2);line-height:1.45;color:var(--tx2)}
+.hero-evlog .hev-row.warn .hev-tag{color:var(--cau-tx);border-color:var(--cau-line);background:var(--cau-bg)}
+.hero-evlog .hev-row.warn .hev-tx{color:var(--tx)}
+.hero-evlog .hev-row.info .hev-tag{color:var(--acc);border-color:var(--acc-line);background:var(--acc-soft)}
+.hero-evlog .hev-row.system .hev-tag{color:var(--tx2)}
+.hero-evlog .hev-tx{flex:1;min-width:0;font-size:10.5px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis}
+.hero-evlog .hev-btn{flex:0 0 auto;align-self:center;display:inline-flex;align-items:center;gap:4px;padding:0 11px;border:1px solid var(--acc-line);border-radius:9px;background:var(--acc-soft);color:var(--acc);font-size:11px;font-weight:800;font-family:inherit;white-space:nowrap;cursor:pointer;min-height:40px}
+.hero-evlog .hev-btn:hover{background:var(--acc);color:#04241b}
+
+/* ③ 우측 핵심 설비 타일 그리드 */
+.hero-tiles{display:flex;flex-direction:column;gap:3px;flex:0 0 auto;min-width:0}
+.hero-tiles .ht-h{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.hero-tiles .ht-h b{font-family:var(--disp),'Pretendard',sans-serif;font-size:12px;font-weight:900;letter-spacing:.05em;color:var(--tx)}
+.hero-tiles .ht-h span{font-size:10.5px;color:var(--tx3);font-weight:600}
+.hero-tiles .ht-h em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.03em;color:var(--tx3);border:1px solid var(--line2);border-radius:4px;padding:0 5px;line-height:1.45}
+.hero-tiles .ht-h em.live{color:var(--ok-tx);border-color:var(--ok-line);background:var(--ok-bg)}
+.hero-tiles .ht-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.hero-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:40px!important;min-width:0!important;padding:2px 2px 2px;border:1px solid var(--line2);border-radius:7px;background:var(--panel2);color:var(--tx2);font-family:inherit;cursor:pointer;overflow:hidden;line-height:1.1}
+.hero-tile .ht-ic{display:block;width:13px;height:13px;line-height:0;margin-bottom:1px}
+.hero-tile .ht-ic svg{width:13px;height:13px;display:block}
+.hero-tile b{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:-.03em;color:var(--tx2);white-space:nowrap}
+.hero-tile .ht-st{font-size:10px;font-weight:800;color:var(--tx3);white-space:nowrap}
+.hero-tile:hover{border-color:var(--acc-line)}
+.hero-tile.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc-line)}
+.hero-tile.t-off{border-style:dashed;color:var(--tx3)}
+/* LIVE 실시간 연동 시에만 현장 표준 4색: 적색=정상 가동 · 회색=정상 정지 · 노란색 고정=고장(FAULT) · 노란색 점멸=그 밖의 이상 */
+.hero-tile.t-run{border-color:#F05260;background:rgba(240,82,96,.16)}
+.hero-tile.t-run b,.hero-tile.t-run .ht-st{color:#FFB7BD}
+.hero-tile.t-stop{border-color:#94A3B8;background:rgba(148,163,184,.14)}
+.hero-tile.t-stop b,.hero-tile.t-stop .ht-st{color:#CBD5E1}
+.hero-tile.t-fault{border-color:#FACC15;background:rgba(250,204,21,.18)}
+.hero-tile.t-fault b,.hero-tile.t-fault .ht-st{color:#FDE68A}
+.hero-tile.t-anom{border-color:#FACC15;background:rgba(250,204,21,.18);animation:htblink 1s steps(1,end) infinite}
+.hero-tile.t-anom b,.hero-tile.t-anom .ht-st{color:#FDE68A}
+@keyframes htblink{0%,49%{border-color:#FACC15;background:rgba(250,204,21,.2)}50%,100%{border-color:rgba(250,204,21,.32);background:rgba(250,204,21,.05)}}
+@media (prefers-reduced-motion:reduce){.hero-tile.t-anom{animation:none;border-style:dashed}}
+.hero-tiles .ht-ft{font-size:10px;color:var(--tx3);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.hero-tiles .ht-ft b{font-family:var(--mono);color:var(--tx2)}
+
+/* ④ 우하단 AI 건강도 반원 게이지 */
+.hero-health{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;padding:5px 9px 5px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);min-width:0}
+.hero-health .hh-h{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.hero-health .hh-h b{font-family:var(--disp),'Pretendard',sans-serif;font-size:12px;font-weight:900;letter-spacing:.05em;color:var(--tx)}
+.hero-health .hh-h span{font-size:10.5px;color:var(--tx3);font-weight:600}
+.hero-health .hh-h em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10px;font-weight:800;padding:0 6px;border-radius:4px;border:1px solid var(--ok-line);color:var(--ok-tx);background:var(--ok-bg);line-height:1.45}
+.hero-health.caution .hh-h em{color:var(--cau-tx);border-color:var(--cau-line);background:var(--cau-bg)}
+.hero-health.warning .hh-h em{color:var(--warn-tx);border-color:var(--warn-line);background:var(--warn-bg)}
+.hero-health.danger .hh-h em{color:var(--dan-tx);border-color:var(--dan-line);background:var(--dan-bg)}
+.hero-health .hh-b{position:relative;display:flex;align-items:flex-end;justify-content:center;height:58px}
+.hero-health .hh-svg{width:148px;height:58px;display:block;overflow:visible}
+.hero-health .hh-trk{fill:none;stroke:rgba(52,211,153,.16);stroke-width:8;stroke-linecap:round}
+html[data-theme="light"] .hero-health .hh-trk{stroke:rgba(13,115,119,.14)}
+.hero-health .hh-val{fill:none;stroke:var(--ok);stroke-width:8;stroke-linecap:round}
+.hero-health.caution .hh-val{stroke:var(--cau)}
+.hero-health.warning .hh-val{stroke:var(--warn)}
+.hero-health.danger .hh-val{stroke:var(--dan)}
+.hero-health .hh-tk{font-family:var(--mono);font-size:10px;font-weight:700;fill:var(--tx3)}
+.hero-health .hh-v{position:absolute;left:50%;bottom:1px;transform:translateX(-50%);display:flex;align-items:baseline;gap:2px;white-space:nowrap}
+.hero-health .hh-v b{font-family:var(--mono);font-size:21px;font-weight:800;line-height:1;color:var(--tx)}
+.hero-health .hh-v span{font-size:10px;color:var(--tx3);font-weight:700}
+.hero-health.caution .hh-v b{color:var(--cau-tx)}
+.hero-health.warning .hh-v b{color:var(--warn-tx)}
+.hero-health.danger .hh-v b{color:var(--dan-tx)}
+.hero-health .hh-f{font-size:10px;color:var(--tx3);line-height:1.3;white-space:normal;word-break:keep-all;font-weight:600}
+
+/* 라이트 테마 보정 — P&ID 도식·리더 라인·사진 캡션 가독성 */
+html[data-theme="light"] .hld-pid .pid-b{fill:rgba(13,115,119,.08);stroke:rgba(13,115,119,.55)}
+html[data-theme="light"] .hld-pid .pid-n.aux .pid-b{stroke:rgba(13,115,119,.42)}
+html[data-theme="light"] .hld-pid .pid-n.sel .pid-b{stroke:#0D7377;fill:rgba(13,115,119,.22)}
+html[data-theme="light"] .hld-pid .pid-t{fill:#123B37}
+html[data-theme="light"] .hld-pid .pid-n.aux .pid-t{fill:#45606F}
+html[data-theme="light"] .hld-pid .pid-n.sel .pid-t{fill:#06302C}
+html[data-theme="light"] .hld-pid .pid-ar{stroke:rgba(13,115,119,.65)}
+html[data-theme="light"] .hld-pid .pid-ah{fill:rgba(13,115,119,.85)}
+html[data-theme="light"] .tw-leaders path.ld-normal{stroke:rgba(13,115,119,.7)}
+html[data-theme="light"] .hero-leftdock .hld-ph{background:#E7EEF5}
+html[data-theme="light"] .hero-leftdock .hld-ph figcaption{background:rgba(10,30,26,.82);color:#F2FBF7}
+/* 1280×800 등 짧은 PC 화면 — 우측 도크 5블록(지표·타일·알람·게이지) 도크 스크롤 0 압축 */
+@media (min-width:1080px) and (max-height:840px){
+  .hero-dock{gap:3px;padding:6px 9px 7px}
+  .hero-kpis{gap:4px}
+  .hero-kpi{padding:3px 8px 3px}
+  .hero-kpi .hk-v b{font-size:21px}
+  .hero-kpi .hk-sp{height:22px}
+  .hero-kpi .hk-sp svg{height:22px}
+  .hero-alerts .ha-counts{gap:2px 5px;line-height:1.25}
+  .hero-alerts{padding:7px 8px}
+  .hero-tile{padding:1px 2px}
+  .hero-tile .ht-ic,.hero-tile .ht-ic svg{width:11px;height:11px}
+  .hero-health{padding:4px 9px}
+  .hero-health .hh-b{height:50px}
+  .hero-health .hh-svg{height:50px}
+  .hero-health .hh-v b{font-size:18px}
+  .hero-alerts .ha-counts{padding-bottom:4px;margin-bottom:4px}
+  .hero-alert{padding:3px 6px}
+}
+/* hero A안 — IES HUD(개발자 시나리오)가 열리면 이벤트 로그 위로 비켜 배치 */
+body.hero-idt:not(.demo-mode) .hero-stage .tw-ieshud{left:10px;top:auto;bottom:106px;max-width:min(430px,calc(100% - 20px))}
+/* A안 — 인스펙터(#tw-hud)가 열리면 L3 등급 배지가 가리지 않게 잠시 숨김(닫으면 즉시 복원 · 등급 고지는 도구 드로어에 상시 표기) */
+body.hero-idt:not(.demo-mode) .hero-stage:has(#tw-hud:not(.empty)) .tw-grade{display:none}
+/* 시연 모드(B안)에서는 A안 전용 오버레이 숨김 — 기존 HUD 구조 100% 보존 */
+body.hero-idt.demo-mode .hero-leftdock,body.hero-idt.demo-mode .hero-evlog{display:none!important}
+
 @media (max-width:1699px){ body.hero-idt .hero-pill.eng{display:none} }
 @media (max-width:1899px){ body.hero-idt .hero-pill.hint{display:none} }
 @media (max-width:1560px){ body.hero-idt .audio-btn .audio-lbl{display:none} body.hero-idt .audio-btn{width:32px;padding:0;gap:0} }
@@ -12511,6 +12690,7 @@ function heroTickStart() {
   _HERO_TID = setInterval(function () {
     try { if (!document.body.classList.contains('hero-idt')) return; } catch (e) { return; }
     try { heroHeadSync(); renderHeroHead(); } catch (e1) {}
+    try { heroExtrasSync(false); } catch (eES) {}
   }, 900);
 }
 function heroKpiCardHtml(o) {
@@ -12528,6 +12708,278 @@ function heroSparkCardHtml(o) {
       (o.spark ? '<div class="hs-sp">' + o.spark + '</div>' : '') + '</div></div>';
 }
 function heroAlarmList() { try { return hmiAlarmItems() || []; } catch (e) { return []; } }
+
+/* ============================================================================
+   [2027-01-01] LG 검토용 HMI 고도화 — 5대 요소 (A안 히어로 전용 · 읽기 전용)
+   ② 좌측 미니 P&ID + SITE PHOTO ③ 우측 핵심 설비 타일 그리드
+   ④ 우하단 AI 건강도 반원 게이지 ⑤ 하단 이벤트 로그 3줄 + 리포트 내보내기
+   · 실제 적재 데이터(센서·EWMA·활성 알람·37대 회전기계·설비이력·현장 사진)만 사용
+   · 허구 수치·제어 버튼(EMERGENCY STOP 등)·CCTV 표기 없음 — Advisory Only
+   ========================================================================== */
+var HERO_TILE_DEFS = [
+  {tag: 'BL-1601A', unit: 'BL-1601', grp: 'blower', nm: '블로워 A'},
+  {tag: 'BL-1601B', unit: 'BL-1601', grp: 'blower', nm: '블로워 B'},
+  {tag: 'G-1101A', unit: 'S-1101', grp: 'pump', nm: 'HF 폐수 이송펌프 A'},
+  {tag: 'PU-1701A', unit: 'D-1701', grp: 'pump', nm: '황산 주입펌프 A'},
+  {tag: 'G-1401A', unit: 'OUTLET', grp: 'pump', nm: '방류 펌프 A'},
+  {tag: 'PU-1707A', unit: 'S-1106', grp: 'pump', nm: 'POLYMER 주입펌프 A'},
+  {tag: 'AG-1101', unit: 'S-1102', grp: 'agitator', nm: '1차 pH 조정조 교반기'},
+  {tag: 'RD-1101', unit: 'S-1107', grp: 'reducer', nm: 'HF 침전조 스크레이퍼'}
+];
+var HERO_TILE_ICON = {
+  blower: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.1" fill="currentColor"/><path d="M12 9.9c-.5-3.4.7-5.9 3.2-5.9 1.9 0 2.9 1.5 2.9 3.2 0 2.1-1.9 3-4 3M14.1 12c3.4-.5 5.9.7 5.9 3.2 0 1.9-1.5 2.9-3.2 2.9-2.1 0-3-1.9-3-4M9.9 12c.5 3.4-.7 5.9-3.2 5.9-1.9 0-2.9-1.5-2.9-3.2 0-2.1 1.9-3 4-3M12 14.1c-3.4.5-5.9-.7-5.9-3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  pump: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.2l4.4 7.6H7.6z" fill="currentColor"/></svg>',
+  agitator: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9.3" y="2.6" width="5.4" height="3.4" rx="1" fill="currentColor"/><path d="M12 6v15M5.5 10.5h13M5.5 17h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.5 10.5v3M18.5 10.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  reducer: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+var HERO_UNIT_PHOTO = {
+  'INLET': ['FT-1101', 'G-1101A'], 'S-1101': ['LT-1101', 'G-1101A'], 'S-1102': ['AG-1101', 'AT-1102A'],
+  'S-1103': ['AG-1102', 'BL-1601A'], 'S-1104': ['AG-1103', 'BL-1601A'], 'S-1105': ['AG-1104', 'AT-1102C'],
+  'S-1106': ['AG-1105', 'PU-1707A'], 'S-1107': ['RD-1101', 'G-1102A'], 'C-1401': ['C-1401', 'G-1103A'],
+  'C-1402': ['C-1402', 'G-1203A'], 'S-1401': ['AT-1402', 'G-1401A'], 'OUTLET': ['G-1401A', 'FT-1401'],
+  'D-1701': ['D-1701', 'PU-1701A'], 'D-1702': ['D-1702', 'PU-1702A'], 'D-1703': ['D-1703', 'PU-1703A'],
+  'D-1704': ['D-1704', 'PU-1704A'], 'BL-1601': ['BL-1601A', 'BL-1601B'], 'S-1501': ['LT-1501', 'G-1102A'],
+  'DH-1501': ['DH-1501', 'G-1503A']
+};
+var HERO_PID_ROWS = [
+  ['INLET', 'S-1101', 'S-1102', 'S-1103'],
+  ['S-1104', 'S-1105', 'S-1106', 'S-1107'],
+  ['C-1401', 'C-1402', 'S-1401', 'OUTLET'],
+  ['D-1701', 'D-1702', 'D-1703', 'D-1704'],
+  ['BL-1601', 'S-1501', 'DH-1501']
+];
+var HERO_PID_LINKS = [['INLET', 'S-1101'], ['S-1101', 'S-1102'], ['S-1102', 'S-1103'], ['S-1103', 'S-1104'], ['S-1104', 'S-1105'], ['S-1105', 'S-1106'], ['S-1106', 'S-1107'], ['S-1107', 'C-1401'], ['C-1401', 'C-1402'], ['C-1402', 'S-1401'], ['S-1401', 'OUTLET']];
+var HERO_EX = {left: '', tiles: '', health: '', evlog: ''};
+var HERO_PID_POS = (function () {
+  var pos = {};
+  HERO_PID_ROWS.forEach(function (row, r) { row.forEach(function (id, c) { pos[id] = {c: c, r: r, x: c * 52 + 2, y: r * 32 + 3, w: 44, h: 18}; }); });
+  return pos;
+})();
+
+function heroSitePhotos(selId) {
+  var keys = (selId && HERO_UNIT_PHOTO[selId]) ? HERO_UNIT_PHOTO[selId] : HERO_UNIT_PHOTO['S-1101'];
+  var out = [], seen = {};
+  function take(k) {
+    try {
+      var its = equipPhotoItems(k, 3) || [];
+      for (var j = 0; j < its.length; j++) { if (seen[its[j].id]) continue; seen[its[j].id] = 1; out.push(its[j]); return; }
+    } catch (e) {}
+  }
+  for (var i = 0; i < keys.length && out.length < 2; i++) take(keys[i]);
+  if (out.length < 2) { ['G-1101A', 'D-1701', 'BL-1601A'].forEach(function (k) { if (out.length < 2) take(k); }); }
+  return out;
+}
+function heroPhotoFig(it) {
+  var title = ((it.tag || '') + ' ' + (it.name || '')).trim();
+  return '<figure class="hld-ph" role="button" tabindex="0" data-act="photo-open" data-photo-url="' + esc(it.url) + '" data-photo-tag="' + esc(it.tag || '') + '" data-photo-name="' + esc(it.name || '') + '" data-photo-loc="' + esc(it.loc || '') + '" title="현장 실물 사진 확대 — ' + esc(title) + '" aria-label="' + esc(title) + ' 현장 실물 사진 확대 보기">' +
+    '<img src="' + esc(it.url) + '" alt="' + esc(title) + ' 현장 실물 사진" decoding="async" draggable="false"><span class="hld-zoom">⤢</span><figcaption>' + esc(it.tag || '') + '</figcaption></figure>';
+}
+function heroPidName(id) {
+  try { var u = TW.model().units[id]; if (u && u.def && u.def.nm) return u.def.nm; } catch (e) {}
+  return id;
+}
+function heroPidSvgHtml(selId, states) {
+  var W = 208, h = '<svg class="hld-pid" viewBox="0 0 ' + W + ' 152" role="img" aria-label="공정 흐름 개요 도식 — 설비 노드를 누르면 3D에서 선택됩니다">';
+  /* 흐름 화살표 */
+  HERO_PID_LINKS.forEach(function (l) {
+    var a = HERO_PID_POS[l[0]], b = HERO_PID_POS[l[1]]; if (!a || !b) return;
+    var x1, y1, x2, y2, px, py, qx, qy;
+    if (a.r === b.r) {
+      var dir = b.c > a.c ? 1 : -1;
+      y1 = y2 = a.y + a.h / 2;
+      if (dir > 0) { x1 = a.x + a.w; x2 = b.x; px = x2 - 4; qx = x2; } else { x1 = a.x; x2 = b.x + b.w; px = x2 + 4; qx = x2; }
+      h += '<path class="pid-ar" d="M' + x1 + ' ' + y1 + ' L' + (dir > 0 ? px : px) + ' ' + y2 + '"/><path class="pid-ah" d="M' + qx + ' ' + y2 + ' L' + px + ' ' + (y2 - 2.6) + ' L' + px + ' ' + (y2 + 2.6) + ' Z"/>';
+    } else {
+      var dy = b.r > a.r ? 1 : -1;
+      x1 = x2 = a.x + a.w / 2;
+      if (dy > 0) { y1 = a.y + a.h; y2 = b.y; py = y2 - 4; qy = y2; } else { y1 = a.y; y2 = b.y + b.h; py = y2 + 4; qy = y2; }
+      h += '<path class="pid-ar" d="M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + py + '"/><path class="pid-ah" d="M' + x2 + ' ' + qy + ' L' + (x2 - 2.6) + ' ' + py + ' L' + (x2 + 2.6) + ' ' + py + ' Z"/>';
+    }
+  });
+  /* 설비 노드 */
+  HERO_PID_ROWS.forEach(function (row, r) {
+    row.forEach(function (id, c) {
+      var p = HERO_PID_POS[id], st = states[id] || 'normal', aux = r >= 3;
+      var cls = 'pid-n' + (aux ? ' aux' : '') + (st !== 'normal' ? ' ' + st : '') + (selId === id ? ' sel' : '');
+      var nm = heroPidName(id);
+      h += '<g class="' + cls + '" data-act="tw-sel" data-arg="' + esc(id) + '" data-pid="' + esc(id) + '">' +
+        '<title>' + esc(id + ' · ' + nm + ' — 눌러서 3D에서 선택') + '</title>' +
+        '<rect class="pid-b" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="4"/>' +
+        '<text class="pid-t" x="' + (p.x + p.w / 2) + '" y="' + (p.y + p.h / 2) + '" dy=".35em">' + esc(id) + '</text></g>';
+    });
+  });
+  h += '</svg>';
+  return h;
+}
+function heroLeftDockInner(selId) {
+  var states = {};
+  try { var m = TW.model(); Object.keys(m.units).forEach(function (id) { states[id] = m.units[id].sev || 'normal'; }); } catch (e) {}
+  var sel = (selId && HERO_PID_POS[selId]) ? selId : null;
+  var photoKey = sel || 'S-1101';
+  var photos = heroSitePhotos(photoKey);
+  var h = '<div class="hld-h"><b>PROCESS FLOW</b><span>공정 흐름 (도식)</span></div>' + heroPidSvgHtml(sel, states) +
+    '<div class="hld-phh"><b>SITE PHOTO</b><span>현장 실물 사진</span><em>' + esc(photoKey) + '</em></div>' +
+    '<div class="hld-photos" data-photo-gallery="hero-site">' + photos.map(heroPhotoFig).join('') + '</div>';
+  HERO_EX.left = (selId || '') + '|' + photoKey + '|' + photos.map(function (p) { return p.id; }).join(',') + '|' + Object.keys(states).map(function (k) { return states[k]; }).join('');
+  return h;
+}
+function heroTilesCtx() {
+  var cx = {cat: [], st: {}, cnt: {run: 0, stop: 0, fault: 0, anom: 0, nodata: 0, total: 0}, mode: 'offline'};
+  try { cx = eqxCtx(); } catch (e) {}
+  var live = cx.mode === 'live';
+  var tiles = HERO_TILE_DEFS.map(function (t) {
+    var s = cx.st ? cx.st[t.tag] : null;
+    var cls = 'off', lbl = '미수신';
+    if (live && s) {
+      cls = s.cls || 'anom';
+      lbl = (cls === 'run') ? '가동' : (cls === 'stop') ? '정지' : (cls === 'fault') ? '고장' : '이상';
+    }
+    return {tag: t.tag, unit: t.unit, grp: t.grp, nm: t.nm, cls: cls, lbl: lbl};
+  });
+  return {cx: cx, live: live, tiles: tiles};
+}
+function heroTilesInner() {
+  var r = heroTilesCtx(), cx = r.cx, cnt = cx.cnt || {};
+  var gcnt = {blower: 0, pump: 0, agitator: 0, reducer: 0};
+  (cx.cat || []).forEach(function (c) { if (gcnt[c.group] != null) gcnt[c.group]++; });
+  var nT = (cx.cat || []).length || 37;
+  var selId = null; try { selId = TW.state().sel; } catch (e) {}
+  var modeTxt = r.live ? 'LIVE' : (cx.mode === 'offline' ? 'OFFLINE' : '통신두절');
+  var h = '<div class="ht-h"><b>EQUIPMENT</b><span>핵심 설비 상태</span><em class="' + (r.live ? 'live' : '') + '" title="' + esc(r.live ? 'LIVE 실시간 연동 중 — 현장 4색 표준 배색: 적색=정상 가동 · 회색=정상 정지 · 노란색 고정=고장(FAULT) · 노란색 점멸=그 밖의 이상' : '실시간 연동 대기 — 37대 회전기계 상태 미수신(추정값 표시 없음). LIVE 연동 시에만 4색 표준 배색 적용') + '">' + esc(modeTxt) + '</em></div>' +
+    '<div class="ht-grid" data-testid="hero-tile-grid">';
+  r.tiles.forEach(function (t) {
+    h += '<button type="button" class="hero-tile' + (t.cls !== 'off' ? ' t-' + t.cls : ' t-off') + (selId === t.unit ? ' on' : '') + '" data-act="tw-sel" data-arg="' + esc(t.unit) + '" data-testid="hero-tile-' + esc(t.tag) + '" data-eq="' + esc(t.tag) + '" data-cls="' + esc(t.cls) + '" title="' + esc(t.tag + ' ' + t.nm + ' — ' + t.lbl + (r.live ? ' · LIVE 4색 표준' : ' · 실시간 연동 대기(미수신)') + ' · 눌러서 3D에서 보기') + '">' +
+      '<span class="ht-ic">' + (HERO_TILE_ICON[t.grp] || '') + '</span><b>' + esc(t.tag) + '</b><span class="ht-st">' + esc(t.lbl) + '</span></button>';
+  });
+  h += '</div><div class="ht-ft" title="37대 회전기계 그룹 구성 — 블로워 2 · 펌프 ' + gcnt.pump + ' · 교반기 ' + gcnt.agitator + ' · 감속기 ' + gcnt.reducer + '">블로워 <b>' + gcnt.blower + '</b> · 펌프 <b>' + gcnt.pump + '</b> · 교반기 <b>' + gcnt.agitator + '</b> · 감속기 <b>' + gcnt.reducer + '</b> = ' + nT + '대' + (r.live ? '' : ' · 미수신') + '</div>';
+  HERO_EX.tiles = [cx.mode, cnt.run, cnt.stop, cnt.fault, cnt.anom, cnt.nodata, selId, r.tiles.map(function (t) { return t.cls + t.lbl; }).join(',')].join('|');
+  return h;
+}
+function heroHealthCtx() {
+  var cnts = (A && A.counts) || {};
+  var nC = cnts.caution || 0, nW = cnts.warning || 0, nD = cnts.danger || 0, nU = cnts.unknown || 0;
+  var ew = {}; try { ew = TW.state().ewma || {}; } catch (e) {}
+  var near = 0, over = 0;
+  Object.keys(ew).forEach(function (k) { if (ew[k] === 'over') over++; else if (ew[k] === 'near') near++; });
+  var als = heroAlarmList(), aW = 0, aC = 0;
+  als.forEach(function (a) { if (a.lv === 'warning' || a.lv === 'danger') aW++; else if (a.lv === 'caution') aC++; });
+  var parts = [], ded = 0;
+  function add(n, k, lb) { if (!n) return; ded += n * k; parts.push(lb + ' ' + n + '×' + k); }
+  add(nD, 20, '위험'); add(nW, 10, '경고'); add(nC, 4, '주의'); add(nU, 2, '미수신');
+  add(over, 6, 'EWMA초과'); add(near, 3, 'EWMA접근'); add(aW, 5, '활성경고'); add(aC, 2, '활성주의');
+  var score = Math.max(0, Math.min(100, 100 - ded));
+  var lvl = score >= 85 ? 'normal' : (score >= 65 ? 'caution' : (score >= 40 ? 'warning' : 'danger'));
+  return {score: score, lvl: lvl, ded: ded, parts: parts, nC: nC, nW: nW, nD: nD, nU: nU, near: near, over: over, aW: aW, aC: aC};
+}
+function heroHealthInner() {
+  var hc = heroHealthCtx();
+  var lvlTxt = {normal: '정상', caution: '주의', warning: '경고', danger: '위험'}[hc.lvl];
+  var R = 54, LEN = Math.PI * R, frac = Math.max(0, Math.min(1, hc.score / 100));
+  var dash = (frac * LEN).toFixed(1) + ' ' + LEN.toFixed(1);
+  var formula = '산출 100' + hc.parts.map(function (p) { return ' − ' + p; }).join('') + ' = ' + hc.score;
+  var title = 'AI 건강도 ' + hc.score + ' / 100 (' + lvlTxt + ') — ' + formula + ' · 기준: 적재 센서 상태(정상 ' + ((A && A.counts && A.counts.normal) || 0) + ' · 주의 ' + hc.nC + ' · 경고 ' + hc.nW + ' · 위험 ' + hc.nD + ' · 미수신 ' + hc.nU + ') · EWMA 접근 ' + hc.near + ' · EWMA 초과 ' + hc.over + ' · 활성 알람 경고 ' + hc.aW + ' · 주의 ' + hc.aC + ' — Advisory Only(참고 지표 · 자동 제어·인터락에 사용하지 않음)';
+  var h = '<div class="hh-h"><b>AI HEALTH</b><span>AI 건강도</span><em title="' + esc(title) + '">' + lvlTxt + '</em></div>' +
+    '<div class="hh-b" title="' + esc(title) + '">' +
+      '<svg class="hh-svg" viewBox="0 0 148 70" aria-hidden="true">' +
+        '<path class="hh-trk" d="M20 62 A54 54 0 0 1 128 62"/>' +
+        '<path class="hh-val ' + hc.lvl + '" d="M20 62 A54 54 0 0 1 128 62" stroke-dasharray="' + dash + '"/>' +
+        '<text class="hh-tk" x="8" y="69" text-anchor="start">0</text><text class="hh-tk" x="140" y="69" text-anchor="end">100</text>' +
+      '</svg>' +
+      '<div class="hh-v"><b>' + hc.score + '</b><span>/100</span></div>' +
+    '</div>' +
+    '<div class="hh-f" title="' + esc(title) + '">' + esc(formula) + '</div>';
+  HERO_EX.health = [hc.score, hc.lvl, hc.ded, hc.parts.join('+')].join('|');
+  return h;
+}
+function heroEvTsFmt(ts) {
+  ts = String(ts || '').replace('T', ' ').trim();
+  if (!ts) return '—';
+  if (ts.length >= 16) return ts.slice(5, 16);
+  if (ts.length >= 10) return ts.slice(5, 10);
+  return ts;
+}
+function heroEvItems() {
+  var items = [];
+  var now = nowStr();
+  /* [SYSTEM] 현재 수집·연동 상태 (실제 상태값만) */
+  var c; try { c = commsInfo(); } catch (e0) { c = null; }
+  var live = !!(c && c.on && c.st === 'ok');
+  var eqm = 'offline'; try { eqm = eqxCtx().mode || 'offline'; } catch (e1) {}
+  var ew = {}; try { ew = TW.state().ewma || {}; } catch (e2) {}
+  var ewN = Object.keys(ew).length;
+  var sysTxt;
+  if (live) sysTxt = '수집기 LIVE 수신 중 — 실시간 값 기준' + (eqm === 'live' ? ' · 회전기계 37대 연동' : '');
+  else if (c && c.on) sysTxt = '수집기 응답 없음 — 저장된 실측 스냅샷 기준';
+  else sysTxt = '현장 수집기(CIMON) 미연결 — 저장된 실측 스냅샷 기준' + (ewN ? ' · EWMA 접근 ' + ewN + '개소' : '');
+  items.push({ts: now, lv: 'system', tag: '[SYSTEM]', tx: sysTxt, rank: 2});
+  /* [WARN] 최신 활성 이상알람 (진단·관찰 엔진) */
+  var al = []; try { al = heroAlarmList() || []; } catch (e3) { al = []; }
+  if (al.length) {
+    var a0 = al[0], sub = String(a0.sub || '').replace(/\s+/g, ' ').trim();
+    items.push({ts: a0.ts || (A.data_status && A.data_status.last_ts) || now, lv: 'warn', tag: '[WARN]', tx: a0.tx + (sub ? ' — ' + sub : '') + (al.length > 1 ? ' (+' + (al.length - 1) + '건)' : ''), rank: 0});
+  } else {
+    items.push({ts: (A.data_status && A.data_status.last_ts) || now, lv: 'info', tag: '[INFO]', tx: '활성 경고·위험 알람 없음 — 진단 엔진 13+1 모듈 정상 범위', rank: 1});
+  }
+  /* [INFO] 최신 스냅샷 · 설비이력 점검 */
+  var ds = (A && A.data_status) || {};
+  var infoTxt = '실측·업로드 스냅샷 반영 — ' + fmtInt(ds.count || 0) + '값 · ' + (ds.tags || 0) + '태그';
+  try {
+    var recs = (typeof EQUIP !== 'undefined' && EQUIP && EQUIP.records) ? EQUIP.records : [];
+    if (recs.length) {
+      var latest = ''; recs.forEach(function (r) { if (r && r.date && r.date > latest) latest = r.date; });
+      var cntL = recs.filter(function (r) { return r && r.date === latest; }).length;
+      if (latest) infoTxt += ' · 설비이력 점검 ' + cntL + '건 (' + latest + ')';
+    }
+  } catch (e4) {}
+  items.push({ts: ds.last_ts || now, lv: 'info', tag: '[INFO]', tx: infoTxt, rank: 1});
+  /* 최신순 정렬 — 같은 시각이면 WARN → INFO → SYSTEM */
+  items.sort(function (a, b) { return a.ts < b.ts ? 1 : (a.ts > b.ts ? -1 : (a.rank - b.rank)); });
+  return items.slice(0, 3);
+}
+function heroEvlogInner() {
+  var items = heroEvItems();
+  var h = '<div class="hev-list" data-testid="hero-evlog-list"><div class="hev-h"><b>EVENT LOG</b><span>최근 이벤트 3건</span></div>';
+  items.forEach(function (it) {
+    h += '<div class="hev-row ' + it.lv + '" data-ev="' + it.lv + '"><span class="hev-ts">' + esc(heroEvTsFmt(it.ts)) + '</span><span class="hev-tag">' + esc(it.tag) + '</span><span class="hev-tx" title="' + esc(it.ts + ' ' + it.tag + ' ' + it.tx) + '">' + esc(it.tx) + '</span></div>';
+  });
+  h += '</div>';
+  h += '<button type="button" class="hev-btn" data-act="hero-report" data-testid="hero-report-btn" title="운영보고서를 생성하고 보고서 탭으로 이동 — A4 인쇄 · 공개 리포트 HTML · 엑셀(.xlsx) 내보내기">⎙ 리포트 내보내기</button>';
+  HERO_EX.evlog = items.map(function (it) { return it.lv + ':' + it.tag + ':' + it.ts + ':' + it.tx; }).join('|');
+  return h;
+}
+function heroExtrasSync(force) {
+  try { if (!document.querySelector('.hero-wrap')) return; } catch (e) { return; }
+  var selId = null; try { selId = TW.state().sel; } catch (e1) {}
+  var el, html;
+  el = document.getElementById('hero-leftdock');
+  if (el) { html = heroLeftDockInner(selId); if (force || el.getAttribute('data-sig') !== HERO_EX.left) { el.innerHTML = html; el.setAttribute('data-sig', HERO_EX.left); } }
+  el = document.getElementById('hero-tiles');
+  if (el) { html = heroTilesInner(); if (force || el.getAttribute('data-sig') !== HERO_EX.tiles) { el.innerHTML = html; el.setAttribute('data-sig', HERO_EX.tiles); } }
+  el = document.getElementById('hero-health');
+  if (el) { html = heroHealthInner(); if (force || el.getAttribute('data-sig') !== HERO_EX.health) { el.innerHTML = html; el.setAttribute('data-sig', HERO_EX.health); } }
+  el = document.getElementById('hero-evlog');
+  if (el) { html = heroEvlogInner(); if (force || el.getAttribute('data-sig') !== HERO_EX.evlog) { el.innerHTML = html; el.setAttribute('data-sig', HERO_EX.evlog); } }
+}
+try { window.addEventListener('iwap-tw-select', function () { try { heroExtrasSync(true); } catch (eS) {} }); } catch (eEvL) {}
+window.__iwapCalloutAvoid = function () {
+  var out = [];
+  function add(sel) { var e = document.querySelector(sel); if (e && e.getClientRects().length) out.push(e); }
+  add('#hero-leftdock'); add('#hero-evlog'); add('#hero-ctop');
+  var demo = false; try { demo = document.body.classList.contains('demo-mode'); } catch (e) {}
+  if (demo) {
+    add('.demo-top'); add('.demo-left'); add('.demo-right'); add('.demo-bottom');
+    var dk = document.getElementById('demo-ies-dock'); if (dk && dk.innerHTML.trim().length) out.push(dk);
+  }
+  var hud = document.getElementById('tw-hud'); if (hud && !hud.classList.contains('empty')) out.push(hud);
+  var ih = document.getElementById('tw-ieshud'); if (ih && ih.classList.contains('on')) out.push(ih);
+  add('.hero-stage .tw-grade');
+  return out;
+};
+ACTIONS['hero-report'] = function () {
+  try { if (!S.report) S.report = buildReport(); } catch (e0) {}
+  try { ACTIONS['go']('report'); } catch (e1) { S.tab = 'report'; render(); }
+  try { toast('운영보고서를 생성했습니다 — 보고서 탭에서 A4 인쇄 · 공개 리포트 HTML · 엑셀(.xlsx) 내보내기', 'ok'); } catch (e2) {}
+};
 function heroAlertRowHtml(a) {
   var lv = a.lv || 'info';
   var ico = (lv === 'warning' || lv === 'danger') ? '⚠' : (lv === 'caution' ? '!' : 'i');
@@ -12607,6 +13059,13 @@ function renderTwinHero() {
       spark: heroSparkSvg(lvSen, topTank && topTank.status, 180, 30), title: topTank ? topTank.name : '수위'}) +
     '</div>';
 
+  /* ── [2027-01-01] LG 검토용 HMI 고도화 — 5대 요소 (좌측 P&ID+SITE PHOTO · 설비 타일 · AI 건강도 · 이벤트 로그) ── */
+  var heroSel = null; try { heroSel = (window.TW && TW.state) ? TW.state().sel : null; } catch (eHS) { heroSel = null; }
+  var leftHtml = heroLeftDockInner(heroSel);
+  var evlogHtml = heroEvlogInner();
+  var tilesHtml = heroTilesInner();
+  var healthHtml = heroHealthInner();
+
   /* ── 중앙 히어로 3D 스테이지 ── */
   var stage = '<section class="hero-stage" data-testid="hero-stage" aria-label="IDT 3D 디지털 트윈 히어로 스테이지">' +
     '<div class="hero-ctop" data-testid="hero-ctop">' +
@@ -12628,6 +13087,8 @@ function renderTwinHero() {
       '<div class="tw-ieshud" id="tw-ieshud" aria-live="polite"></div>' +
       '<div class="tw-hud empty" id="tw-hud"></div>' +
     '</div>' +
+    '<div class="hero-leftdock" id="hero-leftdock" data-testid="hero-leftdock" data-sig="' + esc(HERO_EX.left) + '">' + leftHtml + '</div>' +
+    '<div class="hero-evlog" id="hero-evlog" data-testid="hero-evlog" data-sig="' + esc(HERO_EX.evlog) + '">' + evlogHtml + '</div>' +
   '</section>';
 
   /* ── 도구 드로어 — 기존 트윈 기능 100% 보존 (3D 도구·매핑·과거 재생·IES·설비 상태·진단 요약) ── */
@@ -12694,7 +13155,10 @@ function renderTwinHero() {
     '<div class="hero-grid">' + stage + bottom +
       '<aside class="hero-dock" data-testid="hero-dock" aria-label="실시간 주요 지표 · 활성 알람">' +
         '<div class="hero-dock-h"><b>PLANT METRICS</b><span>실시간 주요 지표</span><em class="' + (isLive ? '' : 'off') + '">' + (isLive ? 'LIVE' : 'SNAPSHOT') + '</em></div>' +
-        '<div class="hero-kpis">' + kpis + '</div>' + alertsH +
+        '<div class="hero-kpis">' + kpis + '</div>' +
+        '<div class="hero-tiles" id="hero-tiles" data-testid="hero-tiles" data-sig="' + esc(HERO_EX.tiles) + '">' + tilesHtml + '</div>' +
+        alertsH +
+        '<div class="hero-health" id="hero-health" data-testid="hero-health" data-sig="' + esc(HERO_EX.health) + '">' + healthHtml + '</div>' +
       '</aside>' +
     '</div>' + drawer + demoHud +
   '</div>';

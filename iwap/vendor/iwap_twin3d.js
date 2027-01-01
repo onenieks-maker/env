@@ -4298,7 +4298,7 @@ function envRealityKit(T, renderer){
         if (sx < minx) minx = sx; if (sx > maxx) maxx = sx;
         if (sy2 < miny) miny = sy2; if (sy2 > maxy) maxy = sy2;
       }
-      return (maxx - minx) <= W * 0.94 && (maxy - miny) <= H * 0.92;
+      return (maxx - minx) <= W * 0.965 && (maxy - miny) <= H * 0.945;
     }
     var lo = 10, hi = 420;
     for (var it = 0; it < 18; it++) { var mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; }
@@ -4603,10 +4603,13 @@ function envRealityKit(T, renderer){
   /* ---- [2027-01-01] LG 검토용 HMI 고도화 — 3D 리더 라인 콜아웃(꺾인 지시선 + 2줄 카드) · A안 히어로 PC 전용 ---- */
   function t3CalloutOn() {
     var now = performance.now();
+    /* [2027-01-02] 히어로 A안을 벗어나면(현황 B안 등) 캐시가 남아 긴 콜아웃 이름이 유지되지 않도록 body 클래스를 먼저 확인 */
+    var isHero = false; try { isHero = document.body.classList.contains('hero-idt'); } catch (e0) { isHero = false; }
+    if (!isHero) { X._co = false; X._coT = now; return false; }
     if (X._coT && (now - X._coT) < 250) return !!X._co;
     X._coT = now;
     var on = false;
-    try { on = document.body.classList.contains('hero-idt') && !!X.stage && !!X.stage.closest('.hero-stage') && (window.innerWidth || 0) >= 1080; } catch (e) { on = false; }
+    try { on = !!X.stage && !!X.stage.closest('.hero-stage') && (window.innerWidth || 0) >= 1080; } catch (e) { on = false; }
     X._co = on;
     return on;
   }
@@ -4763,6 +4766,7 @@ function envRealityKit(T, renderer){
       } else if (el._emRef !== em || el._shownVal !== sv || el._heroOn !== false) {
         el._emRef = em; el._shownVal = sv; el._heroOn = false; el._heroName = '';
         el._w = Math.max(32, (el.textContent || '').length * 6.1 + 20);
+        el._mDirty = true;
       }
     }
   }
@@ -4795,6 +4799,7 @@ function envRealityKit(T, renderer){
     if (t3CalloutOn() && cb && cb.proj) { try { t3UpdateCalloutsHero(cb.proj); } catch (eHC) {} try { updatePins(cb); } catch (epH) {} return; }
     var p = cb.proj, narrow = window.innerWidth < 900;
     var placed = [], i, k;
+    var avoid = []; try { avoid = t3CalloutAvoid(); } catch (eAv) { avoid = []; }
     var ids = m.order.slice().sort(function (a, b) {
       if (a === X.sel) return -1; if (b === X.sel) return 1;
       return (m.units[a].def.major ? 0 : 1) - (m.units[b].def.major ? 0 : 1);
@@ -4810,19 +4815,36 @@ function envRealityKit(T, renderer){
       var maxD = narrow ? 95 : 150;
       if (!isSel && ((_low && !d.major) || (dist > maxD && !d.major) || dist > maxD * 1.7)) { if (el._vis !== false) { el.style.display = 'none'; el._vis = false; } continue; }
       var vis = dist > 1 && q6[0] > -60 && q6[0] < X.W + 60 && q6[1] > -10 && q6[1] < X.H + 40;
+      var off = 0;
       if (vis) {
-        var w = el._w || 32, h = 19;
-        var x0 = q6[0] - w / 2, x1 = q6[0] + w / 2, y0 = q6[1] - h, y1 = q6[1];
-        for (k = 0; k < placed.length; k++) {
-          if (x0 < placed[k][2] && x1 > placed[k][0] && y0 < placed[k][3] && y1 > placed[k][1]) { vis = false; break; }
+        /* [2027-01-02] 라벨 실측 크기(width·height)로 충돌 판정 — 겹치면 은폐 대신 위로 쌓아 올려 인접 라벨 겹침 0 */
+        if (el._mDirty || !el._w || !el._h) {
+          var _wasVis = (el._vis === true);
+          el.style.display = '';
+          el._w = el.offsetWidth || Math.max(32, (el.textContent || '').length * 6.1 + 20);
+          el._h = el.offsetHeight || 19;
+          el._mDirty = false;
+          if (!_wasVis) { el.style.display = 'none'; el._vis = false; }
         }
-        if (vis) placed.push([x0, y0, x1, y1]);
+        var w = el._w, h = el._h;
+        var bx0 = q6[0] - w / 2, bx1 = q6[0] + w / 2, bBase = q6[1] - h;
+        var steps = [0, -(h + 4), -(h + 4) * 2, -(h + 4) * 3, (h + 4), -(h + 4) * 4];
+        var picked = false;
+        for (var si = 0; si < steps.length && !picked; si++) {
+          var yy0 = bBase + steps[si], yy1 = yy0 + h;
+          if (yy0 < 2 || yy1 > X.H - 2 || bx0 < 2 || bx1 > X.W - 2) continue;
+          var hitL = false;
+          for (k = 0; k < placed.length; k++) { var pq = placed[k]; if (bx0 < pq[2] + 2 && bx1 > pq[0] - 2 && yy0 < pq[3] + 2 && yy1 > pq[1] - 2) { hitL = true; break; } }
+          if (!hitL) for (k = 0; k < avoid.length; k++) { var av = avoid[k]; if (bx0 < av[2] + 2 && bx1 > av[0] - 2 && yy0 < av[3] + 2 && yy1 > av[1] - 2) { hitL = true; break; } }
+          if (!hitL) { off = steps[si]; picked = true; placed.push([bx0, yy0, bx1, yy1]); }
+        }
+        vis = picked;
       }
       if (!vis) { if (el._vis !== false) { el.style.display = 'none'; el._vis = false; } continue; }
       if (el._vis !== true) { el.style.display = ''; el._vis = true; }
       var _op = (dist > maxD * 0.6) ? Math.max(0.22, Math.min(1, 1 - (dist - maxD * 0.6) / (maxD * 0.85 - maxD * 0.6))) : 1;
       if (el._op !== _op) { el._op = _op; el.style.opacity = (_op >= 0.999) ? '' : String(Math.round(_op * 100) / 100); }
-      var px = Math.round(q6[0] * 10) / 10, py = Math.round(q6[1] * 10) / 10;
+      var px = Math.round(q6[0] * 10) / 10, py = Math.round((q6[1] + off) * 10) / 10;
       if (el._px !== px || el._py !== py) {
         el._px = px; el._py = py;
         el.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0) translate(-50%,-100%)';
@@ -4900,8 +4922,16 @@ function envRealityKit(T, renderer){
     var st = document.getElementById('tw-stage'); if (!st) return;
     var e = X.engine;
     st.setAttribute('data-engine', e);
-    if (e === 'three') b.innerHTML = '<b>Three.js 3D</b><span>' + (X.style === 'cad' ? '표준 CAD' : '관제실 홀로그램') + '</span><span style="font-family:var(--mono)">· ' + X.fps + ' fps</span>';
-    else b.innerHTML = '<b>' + (e === 'webgl' ? 'WebGL 3D' : '2.5D 등각') + '</b><span>' + (X.style === 'cad' ? '표준 CAD' : (e === 'webgl' ? '관제실 홀로그램' : '홀로그램 2.5D')) + '</span><span style="font-family:var(--mono)">· ' + X.fps + ' fps</span>';
+    var pres = false; try { pres = document.body.classList.contains('present'); } catch (ePr) {}
+    var snap = '';
+    if (pres) {
+      /* [2027-01-02] 현황 모드 — 3D 좌상단을 가리던 큰 정보 박스(tw-oh-tl) 대신 이 배지 한 줄에 스냅샷 날짜까지 표시 */
+      var ds = (typeof A !== 'undefined' && A && A.data_status) || {};
+      var onLive = (typeof LIVE !== 'undefined' && LIVE && LIVE.on);
+      snap = '<span class="tb-snap" title="IWAP · SCADA DIGITAL MAP · HF 폐수처리장 200 m³/day — 마지막 실측 데이터 시각(업로드 실측 기준)"><i class="tw-oh-live' + (onLive ? '' : ' off') + '" style="font-style:normal">' + (onLive ? 'LIVE' : '스냅샷') + '</i> 실측 최신 ' + esc(String(ds.last_ts || '—').slice(5, 16)) + '</span>';
+    }
+    if (e === 'three') b.innerHTML = '<b>Three.js 3D</b><span class="tb-eng">' + (X.style === 'cad' ? '표준 CAD' : '관제실 홀로그램') + '</span><span class="tb-fps" style="font-family:var(--mono)">· ' + X.fps + ' fps</span>' + snap;
+    else b.innerHTML = '<b>' + (e === 'webgl' ? 'WebGL 3D' : '2.5D 등각') + '</b><span class="tb-eng">' + (X.style === 'cad' ? '표준 CAD' : (e === 'webgl' ? '관제실 홀로그램' : '홀로그램 2.5D')) + '</span><span class="tb-fps" style="font-family:var(--mono)">· ' + X.fps + ' fps</span>' + snap;
   }
 
   /* ------------------------------------------------------------ v3.3 SCADA HUD · 관제실 홀로그램 · IES */
@@ -5416,7 +5446,7 @@ function envRealityKit(T, renderer){
     X.model = model();
     var _replayCard = idtReplayCardHtml();
     var h = idtHeaderHtml();
-    h += '<div class="alertbar normal"><span>◈</span><span><b>IDT 3D 공정 관제 — 운영 데이터 연계형 3D 공정 모델</b> (도식 배치 · 실측 디지털 트윈 아님 · Intelligent Digital Twin) — 실제 SCADA 공정 구성(유입·집수조 S-1101 → 1차 반응·중화 S-1102·1103 → 2차 반응·중화 S-1104·1105 → 응집·침전 S-1106·1107 → 여과시설 C-1401/1402 → 방류수조(재이용수) S-1401, 약품 D-1701~1704, 슬러지 S-1501 → DH-1501)을 입체로 표시하고 IWAP 적재 센서·EWMA/AI 예측·13종 시나리오 이상예지·IES 10종·과거 재생과 연동합니다. <b>실측/업로드 데이터와 시뮬레이션(LIVE 데모·IES)을 구분 표기</b>하며, <b>현재값(태그 최신값)과 누적(기간 집계)을 혼용하지 않습니다</b>. PLC/SCADA 실시간 연결은 되어 있지 않습니다.</span></div>';
+    h += '<div class="alertbar normal"><span>◈</span><span><b>IDT 3D 공정 관제 — 운영 데이터 연계형 3D 공정 모델</b> (Intelligent Digital Twin) — 실제 SCADA 공정 구성(유입·집수조 S-1101 → 1차 반응·중화 S-1102·1103 → 2차 반응·중화 S-1104·1105 → 응집·침전 S-1106·1107 → 여과시설 C-1401/1402 → 방류수조(재이용수) S-1401, 약품 D-1701~1704, 슬러지 S-1501 → DH-1501)을 입체로 표시하고 IWAP 적재 센서·EWMA/AI 예측·13종 시나리오 이상예지·IES 10종·과거 재생과 연동합니다. <b>실측/업로드 데이터와 AI 예측·시뮬레이션을 구분 표기</b>하며, <b>현재값(태그 최신값)과 누적(기간 집계)을 혼용하지 않습니다</b>.</span></div>';
     h += '<section class="sec"><div class="card tw-card">' +
       '<div class="tw-bar" id="tw-bar">' + barHtml() + '</div>' +
       '<div class="tw-stagewrap">' +
@@ -5736,15 +5766,18 @@ function envRealityKit(T, renderer){
     onEv(st, 'pointermove', function (e) {
       if (!(X.engine === 'three' && X.t3)) return;
       var rc = st.getBoundingClientRect(), sx = e.clientX - rc.left, sy = e.clientY - rc.top;
+      /* [2027-01-02 P2-1] EWMA ! 마커를 DOM 라벨 hit보다 먼저 검사 — D-1702 마커가 D-1701 라벨 박스와 겹쳐 있어도 정확히 D-1702 툴팁 표시 */
+      if (e.pointerType !== 'touch') {
+        var mm = t3FindEwmaMark(sx, sy);
+        if (mm) { t3EwmaTipShow(mm, false); try { st.style.cursor = 'help'; } catch (eC) {} return; }
+      }
       var lb = e.target && e.target.closest ? e.target.closest('[data-tw-lbl]') : null;
       if (lb) {
         var lid = lb.getAttribute('data-tw-lbl');
         if (X.ewma && (X.ewma[lid] === 'over' || X.ewma[lid] === 'near') && X.ewScr && X.ewScr[lid]) { t3EwmaTipShow({key: lid, x: X.ewScr[lid][0], y: X.ewScr[lid][1], isEq: false}, false); return; }
       }
       if (e.pointerType === 'touch') return;
-      var mm = t3FindEwmaMark(sx, sy);
-      if (mm) { t3EwmaTipShow(mm, false); try { st.style.cursor = 'help'; } catch (eC) {} }
-      else { t3EwmaTipHide(true); try { st.style.cursor = ''; } catch (eC2) {} }
+      t3EwmaTipHide(true); try { st.style.cursor = ''; } catch (eC2) {}
     });
     onEv(st, 'pointerleave', function () { t3EwmaTipHide(true); });
 
@@ -6157,7 +6190,7 @@ function envRealityKit(T, renderer){
      · 파이프 펄스 1그룹(Points)은 종료·스킵 시 즉시 scene.remove + dispose (상시 rAF 없음 · t3Frame 에서 구동)
      · 카메라는 월드 좌표(eye/target) 직접 제어 — 스테이지 크기·fitDist 가 바뀌어도 카메라 위치가 튀지 않는다
      ========================================================================== */
-  var CINE_DUR = 9.4;
+  var CINE_DUR = 9.55;
   function cineDefaultOrbit() {
     var narrow = X.W < 620;
     return {yaw: narrow ? -1.2 : 0.72, pitch: 0.54, zoom: narrow ? 0.82 : 1, tx: X.base.tx, ty: X.base.ty, tz: X.base.tz};
@@ -6199,10 +6232,10 @@ function envRealityKit(T, renderer){
         {t: 5.45, tx: -0.50, ty: 1.21, tz: 0.10, yaw: -1.50, pitch: 0.50, df: 0.95},
         {t: 6.45, tx: 0.55, ty: 1.19, tz: 0.40, yaw: -1.41, pitch: 0.522, df: 0.985},
         {t: 7.50, tx: 1.05, ty: 1.18, tz: 0.50, yaw: -1.37, pitch: 0.53, df: 0.96},
-        {t: 8.20, tx: 1.196, ty: 1.18, tz: 0.50, yaw: -1.351, pitch: 0.533, df: 0.9365},
-        {t: 8.50, tx: 1.20, ty: 1.18, tz: 0.50, yaw: -1.35, pitch: 0.533, df: 0.93},
-        {t: 9.10, tx: 2.00, ty: 1.15, tz: 0.64, yaw: -1.24, pitch: 0.537, df: 0.985},
-        {t: 9.40, tx: 2.40, ty: 1.15, tz: 0.70, yaw: -1.20, pitch: 0.54, df: 1.00}
+        {t: 8.35, tx: 1.196, ty: 1.18, tz: 0.50, yaw: -1.351, pitch: 0.533, df: 0.9365},
+        {t: 8.65, tx: 1.20, ty: 1.18, tz: 0.50, yaw: -1.35, pitch: 0.533, df: 0.93},
+        {t: 9.25, tx: 2.00, ty: 1.15, tz: 0.64, yaw: -1.24, pitch: 0.537, df: 0.985},
+        {t: 9.55, tx: 2.40, ty: 1.15, tz: 0.70, yaw: -1.20, pitch: 0.54, df: 1.00}
       ];
       return K;
     }
@@ -6219,10 +6252,10 @@ function envRealityKit(T, renderer){
       {t: 5.45, tx: -0.50, ty: 1.24, tz: -0.25, yaw: 0.86, pitch: 0.49, df: 0.95},
       {t: 6.45, tx: 0.35, ty: 1.215, tz: 0.20, yaw: 0.815, pitch: 0.51, df: 0.985},
       {t: 7.50, tx: 0.95, ty: 1.19, tz: 0.45, yaw: 0.78, pitch: 0.527, df: 0.96},
-      {t: 8.20, tx: 1.176, ty: 1.18, tz: 0.518, yaw: 0.756, pitch: 0.533, df: 0.9365},
-      {t: 8.50, tx: 1.18, ty: 1.18, tz: 0.52, yaw: 0.755, pitch: 0.533, df: 0.93},
-      {t: 9.10, tx: 2.00, ty: 1.15, tz: 0.64, yaw: 0.73, pitch: 0.537, df: 0.985},
-      {t: 9.40, tx: 2.40, ty: 1.15, tz: 0.70, yaw: 0.72, pitch: 0.54, df: 1.00}
+      {t: 8.35, tx: 1.176, ty: 1.18, tz: 0.518, yaw: 0.756, pitch: 0.533, df: 0.9365},
+      {t: 8.65, tx: 1.18, ty: 1.18, tz: 0.52, yaw: 0.755, pitch: 0.533, df: 0.93},
+      {t: 9.25, tx: 2.00, ty: 1.15, tz: 0.64, yaw: 0.73, pitch: 0.537, df: 0.985},
+      {t: 9.55, tx: 2.40, ty: 1.15, tz: 0.70, yaw: 0.72, pitch: 0.54, df: 1.00}
     ];
     return K;
   }

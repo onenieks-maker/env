@@ -1962,6 +1962,16 @@ html[data-theme="light"] .hmi-ctl button{background:rgba(255,255,255,.9)}
 .hmi-feed{margin-top:10px}
 .hmi-feed .hmi-item{border-left:3px solid var(--hmi-red)}
 .hmi-note{font-size:10.5px;color:var(--dim2);line-height:1.5;padding:8px 2px 0}
+/* [2027-01-02] 통합 안전 관제 — 상단 액션 바 + 하단 운영 섹션(통합 대시보드 고유 기능 이관) */
+.hmi-head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;position:relative;z-index:1;min-width:0}
+.hmi-actbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.hmi-actbar .hmi-pjsel{width:auto;max-width:220px;height:36px;min-height:36px;font-size:12px;padding:0 8px;background:var(--panel);border:1px solid var(--hmi-line);border-radius:9px;color:var(--ink)}
+.hmi-actbar .btn{min-height:36px;font-size:12px;border-radius:9px;white-space:nowrap}
+.hmi-ops{margin-top:14px;padding-top:2px}
+.hmi-ops .hero{margin-top:0}
+.hmi-ops .sec-h{margin-top:16px}
+@media(max-width:980px){ .hmi-head-right{width:100%;justify-content:flex-start} .hmi-actbar{justify-content:flex-start} .hmi-actbar .hmi-pjsel{max-width:100%} .hmi-clock{text-align:left} }
+
 .hmi-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;border:1px solid var(--line2);background:var(--panel2);white-space:nowrap}
 .hmi-chip.r{color:#ff8590;border-color:rgba(240,82,96,.45);background:rgba(240,82,96,.12)}
 .hmi-chip.o{color:var(--hmi-amber);border-color:rgba(244,183,75,.45);background:rgba(244,183,75,.12)}
@@ -2174,7 +2184,7 @@ html[data-theme="light"] .hmi-ctl button{background:rgba(255,255,255,.9)}
       <div class="grow"><span class="devmode-chip" id="devModeChip"><span class="devmode-badge">DEV MODE</span><button type="button" class="devlockbtn" id="btnDevLock" data-act="devLock" title="개발자 모드 잠금 — 메뉴를 다시 숨깁니다" aria-label="개발자 모드 잠금"><span aria-hidden="true">🔒</span> 잠금</button></span></div>
       <span class="offbadge" id="offBadgeTop" data-off-badge title="네트워크 없이 이 화면 하나로 모든 조회·편집·저장·인쇄·내보내기가 동작합니다">● 오프라인 단독 실행 가능</span>
       <button class="iconbtn tb-pill focus3dbtn" id="btnFocus3d" data-act="focus3dOpen" title="3D 위험성 히트맵 — 3D 구역 히트맵을 전체 화면으로" aria-label="3D 위험성 히트맵 보기" aria-pressed="false">🧊<span class="lbl">3D 위험성 히트맵</span></button>
-      <button class="iconbtn tb-pill dashbtn" id="btnDashMode" data-act="dashToggle" title="통합대시 모드 — 발표용 전체 화면 현황" aria-label="통합대시 모드" aria-pressed="false">📊<span class="lbl">통합대시 모드</span></button>
+      <button class="iconbtn tb-pill dashbtn" id="btnDashMode" data-act="dashToggle" title="통합 안전 관제 — 발표용 전체 화면 현황" aria-label="통합 안전 관제" aria-pressed="false">📊<span class="lbl">통합 안전 관제</span></button>
       <button class="iconbtn tb-pill savebtn" id="btnSaveNow" data-act="saveNow" title="지금 저장 — IndexedDB·localStorage에 즉시 기록 (Ctrl+S)" aria-label="지금 저장">💾<span class="lbl">저장</span></button>
       <button class="iconbtn tb-pill devbtn" id="btnDevMode" data-act="devToggle" title="개발자 모드 — 전체 필드 자유 편집" aria-label="개발자 모드" style="display:none">🔧<span class="lbl">개발자</span></button>
       <a class="iconbtn" id="btnPortalHome" href="../" aria-label="Portal HOME" title="Portal HOME — ECO INTELLIGENCE 업무 포털로 이동" style="display:none;text-decoration:none">
@@ -5007,7 +5017,6 @@ const NAV = [
   { id:'bowtie',     n:'', name:'BowTie 위험 시각화',  grp:'개요',   icon:'shield' },
   { id:'fieldwork',  n:'', name:'현장 작업 · TBM',     grp:'운영',   icon:'wrench' },
   { id:'aix',        n:'', name:'AI 분석 (유사·누락·대책)', grp:'운영', icon:'spark' },
-  { id:'dashboard',  n:1,  name:'통합 대시보드',        grp:'개요',   icon:'grid' },
   { id:'prep',       n:2,  name:'위험성평가 사전준비',  grp:'평가',   icon:'file' },
   { id:'opinions',   n:3,  name:'근로자 의견청취',      grp:'평가',   icon:'chat' },
   { id:'hazards',    n:4,  name:'유해·위험요인 파악',   grp:'평가',   icon:'alert' },
@@ -5040,7 +5049,7 @@ const VIEW_CAPS = {
 };
 
 const S = {
-  view:'dashboard', tab:{}, q:'', filter:{}, sel:null, aiResult:null, aiInput:null, focus3d:false,
+  view:'control', tab:{}, q:'', filter:{}, sel:null, aiResult:null, aiInput:null, focus3d:false,
   doc:null, kbImport:null, sheet:null, expanded:{}, matrixSelect:null, page:{},
   quickSel:null, quickHint:'',
   aiStatus:null, aiBusy:false, aiTest:null, quickBusy:false, aiPhotos:null,
@@ -5595,9 +5604,9 @@ function navVisible(n){
   if(n.id==='quick') return true;
   if(n.id==='autogen') return role!=='worker';
   if(n.id==='legal') return role!=='worker';
-  if(role==='worker') return ['control','fieldwork','dashboard','heatmap','opinions','incidents','share'].includes(n.id);
-  if(role==='ceo') return ['control','bowtie','dashboard','heatmap','assessment','approvals','reportS','share'].includes(n.id) || n.id==='reports';
-  if(role==='admin') return ['control','bowtie','dashboard','heatmap','settings','reports','knowledge','library','laws'].includes(n.id);
+  if(role==='worker') return ['control','fieldwork','heatmap','opinions','incidents','share'].includes(n.id);
+  if(role==='ceo') return ['control','bowtie','heatmap','assessment','approvals','reportS','share'].includes(n.id) || n.id==='reports';
+  if(role==='admin') return ['control','bowtie','heatmap','settings','reports','knowledge','library','laws'].includes(n.id);
   return true;
 }
 function gradeCounts(list){
@@ -5649,7 +5658,7 @@ function roleTasks(){
     T({tone:'r',icon:'check',title:'최종 승인 대기',sub:'필수 항목 검증 후 승인',n:db.projects.filter(p=>p.status==='승인 대기').length,view:'approvals'});
     T({tone:'r',icon:'alert',title:'고위험 작업',sub:'위험도 10 이상 · 우선 확인',n:high,view:'assessment'});
     T({tone:'o',icon:'wrench',title:'기한 초과 개선',sub:'미완료 개선조치 현황',n:overdue,view:'actions'});
-    T({tone:'',icon:'grid',title:'전체 통계',sub:'사업장 위험 분포·참여율',n:0,view:'dashboard'});
+    T({tone:'',icon:'grid',title:'전체 통계',sub:'사업장 위험 분포·참여율',n:0,view:'control'});
     return out;
   }
   T({tone:'',icon:'users',title:'사용자·권한',sub:'역할과 부서 관리',n:db.users.length,view:'settings'});
@@ -9810,7 +9819,7 @@ async function handlePhotos(input, onDone){
 
 /* ---------- 화면 이동/공통 ---------- */
 function go(view, target){
-  if(view==='heatmap') view='dashboard'; /* v2.3: 3D 위험 히트맵 메뉴 제거 — 01 통합 대시보드로 연결 */
+  if(view==='dashboard'||view==='heatmap') view='control'; /* [2027-01-02] 01 통합 대시보드 제거 — 통합 안전 관제로 단일화(기존 링크 안전 연결) */
   closeDrawerRaw(); /* 드로어는 화면 이동 전에 바로 닫아 히스토리 스냅샷을 깨끗하게 유지 */
   if(S.focus3d){ try{ closeFocus3dRaw(); }catch(e){} }
   S.view=view; S.q=''; S.filter={}; S.page={}; S.devSel=null;
@@ -9884,7 +9893,8 @@ function applyHistState(st){
     else if(!st.focus && S.focus3d){ closeFocus3dRaw(); }
     /* 4) 화면(view) · 탭(tab) — 한 단계씩 복귀 */
     let need = false;
-    if(st.view && typeof Views[st.view] === 'function' && st.view !== S.view){ S.view = st.view; need = true; }
+    var _sv = (st.view === 'dashboard') ? 'control' : st.view;
+    if(_sv && typeof Views[_sv] === 'function' && _sv !== S.view){ S.view = _sv; need = true; }
     if(st.tab != null && S.tab && st.tab !== (S.tab[S.view] || '')){ S.tab[S.view] = st.tab; need = true; }
     if(need) render();
   } finally { HIST.silent = false; }
@@ -9899,7 +9909,7 @@ window.addEventListener('popstate', function(ev){
    · 🏠 Portal HOME(#btnPortalHome · 드로어 Portal HOME)은 클릭을 가로채지 않는다 — 항상 href="../" = env 메인 포털(/env/)로 같은 탭에서 바로 이동(2026-12-29) */
 function irpAtRoot(){
   const st = history.state;
-  return !!(st && st.irp === 1 && st.view === 'dashboard' && !st.tab && !st.sheet && !st.drawer && !st.dash && !st.focus);
+  return !!(st && st.irp === 1 && (st.view === 'control' || st.view === 'dashboard') && !st.tab && !st.sheet && !st.drawer && !st.dash && !st.focus);
 }
 function renderChrome(){
   const db=Store.db;
@@ -9936,8 +9946,8 @@ function renderChrome(){
   const bn=document.getElementById('bottomnav');
   if(bn){
     const items=Store.role()==='worker'
-      ? [{id:'dashboard',n:'안전홈',i:'grid'},{id:'opinions',n:'내 신고',i:'chat'},{id:'incidents',n:'아차사고',i:'siren'},{id:'share',n:'교육',i:'book'},{id:'menu',n:'전체',i:'file'}]
-      : [{id:'autogen',n:'자동생성',i:'spark'},{id:'quick',n:'간편',i:'bolt'},{id:'dashboard',n:'대시보드',i:'grid'},{id:'assessment',n:'평가표',i:'table'},{id:'menu',n:'전체',i:'file'}];
+      ? [{id:'control',n:'관제',i:'cube'},{id:'opinions',n:'내 신고',i:'chat'},{id:'incidents',n:'아차사고',i:'siren'},{id:'share',n:'교육',i:'book'},{id:'menu',n:'전체',i:'file'}]
+      : [{id:'autogen',n:'자동생성',i:'spark'},{id:'quick',n:'간편',i:'bolt'},{id:'control',n:'관제',i:'cube'},{id:'assessment',n:'평가표',i:'table'},{id:'menu',n:'전체',i:'file'}];
     bn.innerHTML=items.map(it=>'<button class="'+(S.view===it.id?'on':'')+'" data-act="'+(it.id==='menu'?'openDrawer':'go')+'" '+(it.id!=='menu'?'data-v="'+it.id+'"':'')+'>'+ico(it.i,20)+'<span>'+it.n+'</span></button>').join('');
   }
   const rs=document.getElementById('roleSel');
@@ -9981,7 +9991,7 @@ function renderChrome(){
   const dstrip=document.getElementById('devStrip'); if(dstrip) dstrip.classList.toggle('on', devOn());
   const dashBtn=document.getElementById('btnDashMode');
   if(dashBtn){ dashBtn.classList.toggle('on', !!S.dashMode); dashBtn.setAttribute('aria-pressed', S.dashMode?'true':'false');
-    dashBtn.title=S.dashMode?'통합대시 모드 ON — ✕ 통합대시 종료 또는 Esc':'통합대시 모드 — 발표용 전체 화면 현황'; }
+    dashBtn.title=S.dashMode?'통합 안전 관제 ON — ✕ 종료 또는 Esc':'통합 안전 관제 — 발표용 전체 화면 현황'; }
   const f3dBtn=document.getElementById('btnFocus3d');
   if(f3dBtn){ f3dBtn.classList.toggle('on', !!S.focus3d); f3dBtn.setAttribute('aria-pressed', S.focus3d?'true':'false');
     f3dBtn.title=S.focus3d?'3D 위험성 히트맵 ON — ✕ 닫기 또는 Esc':'3D 위험성 히트맵 — 3D 구역 히트맵을 전체 화면으로'; }
@@ -10006,7 +10016,7 @@ function morphKeepSearch(oldEl, newEl, keep){
   }
 }
 function render(keepSearch){
-  if(S.view==='heatmap') S.view='dashboard'; /* v2.3: 3D 위험 히트맵 단독 메뉴 제거 — 통합 대시보드로 안전 연결 */
+  if(S.view==='dashboard') S.view='control'; /* [2027-01-02] 통합 대시보드 제거 — 통합 안전 관제 단일화 */
   const host=document.getElementById('view');
   if(!host) return;
   try{
@@ -15488,7 +15498,7 @@ function devLockedNoticeHtml(){
     +'<div class="lockish">🔒</div>'
     +'<div class="devlock-t">개발자 모드 잠금 해제가 필요합니다</div>'
     +'<div class="devlock-s">좌측 사이드바 하단(모바일은 <b>전체 메뉴</b> 드로어 하단)의 버전 배지 <span class="ver-badge" data-act="devTap" role="button" title="두 번 탭 — 개발자 모드 잠금 해제">v'+esc(APP.version)+'</span>를 <b>두 번 탭</b>하고 4자리 비밀번호를 입력하세요.</div>'
-    +'<div class="acts" style="justify-content:center;margin-top:14px"><button type="button" class="btn pri" data-act="devLockOpen">🔓 비밀번호 입력</button><button type="button" class="btn gh" data-act="go" data-v="dashboard">대시보드로</button></div>'
+    +'<div class="acts" style="justify-content:center;margin-top:14px"><button type="button" class="btn pri" data-act="devLockOpen">🔓 비밀번호 입력</button><button type="button" class="btn gh" data-act="go" data-v="control">통합 안전 관제로</button></div>'
     +'</div>';
 }
 function nowSecStr(){
@@ -16537,7 +16547,7 @@ const CLICK_ACTS={
   quickXlsx:()=>quickXlsx('all'),
   quickXlsxSel:()=>quickXlsx('sel'),
   printLegalCheck:()=>printLegalCheck(),
-  tab:(el)=>{ const v=el.dataset.v||S.view; if(S.focus3d && v==='heatmap'){ S.tab.heatmap=el.dataset.t; S.page=S.page||{}; S.page.heatTable=0; renderFocus3d(); try{ histPush(); }catch(e){} return; } if(S.dashMode && (v==='heatmap'||v===S.view)){ S.tab.heatmap=el.dataset.t; S.page=S.page||{}; S.page.heatTable=0; renderDashMode(); return; } if(v==='heatmap' && S.view==='dashboard'){ S.tab.heatmap=el.dataset.t; render(); return; } if(v!==S.view){ S.view=v; S.q=''; S.filter={}; } S.tab[v]=el.dataset.t; S.q=''; render(); },
+  tab:(el)=>{ const v=el.dataset.v||S.view; if(S.focus3d && v==='heatmap'){ S.tab.heatmap=el.dataset.t; S.page=S.page||{}; S.page.heatTable=0; renderFocus3d(); try{ histPush(); }catch(e){} return; } if(S.dashMode && (v==='heatmap'||v===S.view)){ S.tab.heatmap=el.dataset.t; S.page=S.page||{}; S.page.heatTable=0; renderDashMode(); return; } if(v!==S.view){ S.view=v; S.q=''; S.filter={}; } S.tab[v]=el.dataset.t; S.q=''; render(); },
   pickProject:(el)=>{ S.filter.projectId=el.value; rerender(); },
   roleMenu:()=>roleSheet(),
   closeDrawer:()=>closeDrawer(),
@@ -17433,12 +17443,12 @@ function renderDashMode(scrollFilter){
       +'<div class="dm-kpi"><div class="lb">고위험 (높음 이상)</div><div class="vl '+(D.high.length?'hot':'ok')+'">'+D.high.length.toLocaleString()+'</div><div class="ft">허용초과 '+D.over.length.toLocaleString()+' · 잔여 '+D.resid.length.toLocaleString()+'</div></div>'
       +'<div class="dm-kpi"><div class="lb">개선 이행률</div><div class="vl '+(D.impRate==null?'':D.impRate>=80?'ok':D.impRate>=50?'warn':'hot')+'">'+(D.impRate==null?'—':D.impRate+'<span style="font-size:14px">%</span>')+'</div><div class="ft">허용초과 '+D.over.length.toLocaleString()+'건 중 개선 후 허용 '+D.doneImp.toLocaleString()+'건 · 재평가 '+D.reassessed.length.toLocaleString()+'건'+(D.acts.length?' · 조치 완료 '+D.actDone+'/'+D.acts.length:'')+'</div></div>';
     const projOpts='<option value="all" '+(D.scope==='all'?'selected':'')+'>전체 프로젝트</option>'+db.projects.map(p=>'<option value="'+p.id+'" '+(D.scope===p.id?'selected':'')+'>'+esc(p.name)+'</option>').join('');
-    const html='<div class="dashmode" role="dialog" aria-modal="true" aria-label="통합 대시 모드">'
+    const html='<div class="dashmode" role="dialog" aria-modal="true" aria-label="통합 안전 관제 (발표 모드)">'
       +'<div class="dm-top">'
-        +'<div class="dm-brand">📊 통합 대시 모드 <span class="dm-badge">발표용</span></div>'
+        +'<div class="dm-brand">📊 통합 안전 관제 <span class="dm-badge">발표 모드</span></div>'
         +'<div class="grow"></div>'
         +'<select class="in" data-act="dmScope" aria-label="프로젝트 범위">'+projOpts+'</select>'
-        +'<button type="button" class="btn sm gh dm-exit" data-act="dmExit" title="통합대시 종료 (Esc)">✕ 통합대시 종료</button>'
+        +'<button type="button" class="btn sm gh dm-exit" data-act="dmExit" title="통합 안전 관제 종료 (Esc)">✕ 통합 안전 관제 종료</button>'
       +'</div>'
       +'<div class="dm-body">'
         +'<div class="dm-hero">'
@@ -17471,7 +17481,7 @@ function renderDashMode(scrollFilter){
     try{ heatAfterRender(); }catch(e){ console.error(e); }
     if(scrollFilter){ setTimeout(()=>{ const f=document.getElementById('dmFilter'); if(f&&f.scrollIntoView) f.scrollIntoView({block:'start',behavior:'smooth'}); },40); }
   }catch(e){
-    root.innerHTML='<div class="dashmode"><div class="dm-body"><div class="dm-empty">통합대시 화면 오류: '+esc(e.message)+'</div></div></div>';
+    root.innerHTML='<div class="dashmode"><div class="dm-body"><div class="dm-empty">통합 안전 관제 화면 오류: '+esc(e.message)+'</div></div></div>';
     console.error(e);
   }
 }
@@ -18008,7 +18018,7 @@ function mapImportApply(){
   S.mapImp=null;
   S.filter=createdNew?{projectId:pj2.id}:{}; S.page={}; S.q='';
   S.tab=S.tab||{}; S.tab.heatmap='3d';
-  S.view='dashboard';
+  S.view='control';
   closeSheetRaw();
   rerender();
   try{ window.scrollTo({top:0}); }catch(e){}
@@ -18632,10 +18642,10 @@ function eduShowBrief(c, doSpeak){
 function eduGo3d(el){
   const st=eduState();
   const c=eduCourse((el&&el.dataset&&el.dataset.id) || st.id); if(!c) return;
-  if(S.view!=='dashboard') st.origin={ view:S.view||'', tab:(S.tab && S.tab[S.view])||'' };
+  if(S.view!=='heatmap') st.origin={ view:S.view||'', tab:(S.tab && S.tab[S.view])||'' };
   S.eduBrief={ id:c.id };
   try{ if(S.sheet) closeSheetRaw(); }catch(e){}
-  S.view='dashboard'; S.q=''; S.page={};
+  S.view='heatmap'; S.q=''; S.page={};
   S.tab=S.tab||{}; S.tab.heatmap='3d';
   S.filter={ heatZone:c.zone };
   render();
@@ -18647,7 +18657,7 @@ function eduGo3d(el){
 }
 function eduAfterRender(){
   const el=document.getElementById('eduBriefCard'); if(!el) return;
-  const onHeat = !!(S.eduBrief && S.view==='dashboard' && ((S.tab&&S.tab.heatmap)||'3d')==='3d');
+  const onHeat = !!(S.eduBrief && (S.view==='heatmap' || S.view==='dashboard') && ((S.tab&&S.tab.heatmap)||'3d')==='3d');
   if(!onHeat || S.sheet){
     el.classList.remove('on');
     try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
@@ -18989,13 +18999,13 @@ if(typeof document!=='undefined'){
   var MAXPINS=420;
 
   var HMI={
-    control:{ zone:'', proc:'', lv:'', sel:'', spin:false, ar:true },
+    control:{ zone:'', proc:'', lv:'', sel:'', spin:false, ar:false },
     bt:{ sel:'', cell:'', q:'', all:false },
     fw:{ sel:'' },
     ax:{ q:'', sel:'' }
   };
 
-  try{ HMI.control.ar = (localStorage.getItem('irp_ar_overlay_v1') !== '0'); }catch(eArP){}
+  try{ HMI.control.ar = (localStorage.getItem('irp_ar_overlay_v1') === '1'); }catch(eArP){} /* [2027-01-02 P2-2] 기본 OFF — 저장된 '1' 일 때만 ON */
   function db(){ return (typeof Store!=='undefined' && Store && Store.db) ? Store.db : null; }
   function HAZ(){ var d=db(); return (d && d.hazards) || []; }
   function risk(h){ try{ return hazardRisk(h); }catch(e){ return null; } }
@@ -19224,6 +19234,11 @@ if(typeof document!=='undefined'){
     var k=ctlKpis();
     var list=ctlList();
     var st=HMI.control;
+    var pj=activeProject();
+    var role=Store.role(), isWorker=(role==='worker');
+    var hs=(d.hazards||[]).filter(function(h){ return !pj||h.projectId===pj.id; });
+    var roleName=(ROLES.find(function(r){ return r.id===role; })||{}).name||'';
+    var tasks=roleTasks();
     var html='';
     html+='<div class="hmi-wrap">';
     html+='<div class="hmi-head"><div class="hmi-brand"><span class="hmi-logo">IRP</span><div>'
@@ -19231,7 +19246,14 @@ if(typeof document!=='undefined'){
       +'<h1>통합 안전 관제</h1>'
       +'<div class="hmi-sub">'+esc((settingsOf(d).site)||'')+' · 위험성평가 '+k.total.toLocaleString()+'건 실데이터 · 고위험 '+k.high+'건 · 실작업 '+k.nTask+'건 · '+k.nEdu+'대 안전교육</div>'
       +'</div></div>'
-      +'<div class="hmi-clock"><span class="dot"></span>LIVE · <span data-hmi-clock>'+todayStr()+' '+nowStr().slice(11)+'</span><b id="hmiClockBig">'+nowStr().slice(11)+'</b></div></div>';
+      +'<div class="hmi-head-right">'
+        +'<div class="hmi-actbar" role="group" aria-label="통합 안전 관제 바로가기">'
+          +'<button type="button" class="btn acc sm" data-act="mapImport" data-testid="ctl-map-import" title="기존 위험성평가 양식(Excel·CSV)을 올려 머리글·열을 자동 매핑한 뒤 평가표·3D 히트맵에 바로 반영">📥 위험성평가 양식 매핑 가져오기</button>'
+          +(d.projects.length&&!isWorker?'<select class="in hmi-pjsel" data-act="pickProject" data-testid="ctl-project-sel" aria-label="프로젝트 선택">'+projectOptions(pj&&pj.id)+'</select>':'')
+          +'<button type="button" class="btn pri sm" data-act="newOpinion" data-testid="ctl-new-opinion">'+ico('plus',14)+' 의견 등록</button>'
+        +'</div>'
+        +'<div class="hmi-clock"><span class="dot"></span>LIVE · <span data-hmi-clock>'+todayStr()+' '+nowStr().slice(11)+'</span><b id="hmiClockBig">'+nowStr().slice(11)+'</b></div>'
+      +'</div></div>';
     html+='<div class="hmi-kpis">'
       +'<div class="hmi-kpi"><div class="lb">전체 위험성평가</div><div class="vl">'+k.total.toLocaleString()+'<small>건</small></div><div class="ft">실제 DB 항목 전량</div></div>'
       +'<button class="hmi-kpi r" data-act="hmiLv" data-l="2"><div class="lb">고위험 (10↑)</div><div class="vl">'+k.high.toLocaleString()+'<small>건</small></div><div class="ft">허용기준 초과 · 클릭 필터</div></button>'
@@ -19256,7 +19278,7 @@ if(typeof document!=='undefined'){
           +'<button type="button" data-act="hmiZoom" data-d="-1" title="축소">－</button>'
           +'<button type="button" data-act="hmiReset" title="시점 초기화">⟲ 초기화</button>'
           +'<button type="button" data-act="hmiFocusLv" data-l="2" title="고위험 핀(70건)만 보기">고위험 핀</button>'
-          +'<button type="button" data-act="hmiAr" id="hmiArBtn" aria-pressed="true" class="on" data-testid="hmi-ar-toggle" title="AR 위험구역 오버레이 — 선택 구역·위험등급 필터에 바닥 해칭·경계 라이트 링·부유 경고 마커 표시">◈ AR</button>'
+          +'<button type="button" data-act="hmiAr" id="hmiArBtn" aria-pressed="'+(HMI.control.ar?'true':'false')+'" class="'+(HMI.control.ar?'on':'')+'" data-testid="hmi-ar-toggle" title="AR 위험구역 오버레이 — 선택 구역·위험등급 필터에 바닥 해칭·경계 라이트 링·부유 경고 마커 표시">◈ AR</button>'
         +'</div>'
         +'<div class="hmi-pincount" id="hmiPinCount"></div>'
         +'<div class="hmi-hint">드래그 회전 · 휠/핀치 확대 · 핀 클릭 → 상세 · 구역 클릭 → 필터</div>'
@@ -19265,6 +19287,16 @@ if(typeof document!=='undefined'){
     +'</section>';
     html+='<aside class="hmi-panel hmi-detail" id="hmiDetail">'+ctlDetailHtml()+'</aside>';
     html+='</div>';
+    /* [2027-01-02] 01 통합 대시보드 고유 알짜 섹션 이관 — 원터치 위험·아차사고 신고 · 내 역할 처리 항목 · 공정별 위험 신호등 */
+    html+='<section class="hmi-ops" aria-label="운영 현황 — 원터치 신고 · 내 역할 처리 항목 · 공정별 위험 신호등">';
+    html+='<div class="hero"><div class="hg">🚨</div><div class="ht"><b>현장 원터치 위험·아차사고 신고</b>'
+      +'<span>공정 선택 + 사진 + 한 줄 설명이면 끝. AI가 위험요인·감소대책을 자동 매칭합니다 (약 10초).</span></div>'
+      +'<button type="button" class="btn acc" data-act="quickReport" data-testid="ctl-quick-report" style="padding:10px 14px">바로 신고</button></div>';
+    html+='<div class="sec-h"><h2>내 역할에서 지금 바로 처리할 항목</h2><span class="line"></span><span class="hint">'+esc(roleName)+'</span><button type="button" class="btn xs gh" data-act="roleMenu">역할 전환</button></div>';
+    html+='<div class="qtasks" data-testid="ctl-role-tasks">'+tasks.map(function(t){ return '<div class="qtask '+(t.n>0?t.tone:'')+'" data-act="go" data-v="'+t.view+'"><div class="qi">'+ico(t.icon,16)+'</div><div class="qc"><b>'+esc(t.title)+'</b><span>'+esc(t.sub)+'</span></div>'+(t.n?'<span class="qn">'+t.n+'</span>':ico('check',14))+'</div>'; }).join('')+'</div>';
+    html+='<div class="sec-h"><h2>공정별 위험 신호등 · 개선 전/후</h2><span class="line"></span><span class="hint">누르면 해당 공정 평가표로 이동</span></div>';
+    html+='<div data-testid="ctl-signal-board">'+processSignalBoard(d,hs)+'</div>';
+    html+='</section>';
     html+='<div class="hmi-note" style="margin-top:8px">※ 3D 디지털 트윈은 IRP 13개 공정 구역의 실제 배치 좌표에 구역별 설비(케미컬 탱크·수조·스크러버·가스캐비닛·LN2 탱크·대기방지시설·유틸리티 등)를 입체 모델링한 개략 트윈입니다(로컬 Three.js r160 · 외부 요청 0). 핀은 실제 위험성평가 항목(빈도×강도)을 설비 위에 띄운 것이며, 표시 상한 '+MAXPINS+'건을 넘으면 고위험 우선으로 표시하고 상단 캡션에 실제 표시 수를 적습니다.</div>';
     html+='</div>';
     return html;
@@ -21077,30 +21109,18 @@ if(typeof document!=='undefined'){
     }
   };
 
-  /* ===== 통합 대시보드에도 같은 입체 3D 디지털 트윈을 최상단에 — 기존 KPI·차트·검증은 아래에 유지 ===== */
-  var _hmiLegacyDash=(typeof Views!=='undefined' && Views.dashboard) ? Views.dashboard : null;
-  if(_hmiLegacyDash){
-    Views.dashboard=function(){
-      window.__HMI_UNIFIED_3D=true;
-      var legacy='';
-      try{ legacy=_hmiLegacyDash(); }catch(e){ console.error(e); }
-      window.__HMI_UNIFIED_3D=false;
-      var h=ctlHtml();
-      if(legacy){
-        h+='<div class="hmi-dash-more">'
-          +'<div class="hmi-dash-h"><span class="k">DASHBOARD</span><b>통합 대시보드 · 운영 현황</b><span class="hint">핵심 지표 · 차트 · 조치 · 자동 검증</span></div>'
-          +legacy+'</div>';
-      }
-      return h;
-    };
-  }
+  /* ===== [2027-01-02] 01 통합 대시보드 제거 — 통합 안전 관제(control) 단일화 =====
+     기존 dashboard 링크·히스토리는 control 로 안전 연결하고, Views.dashboard 는 호환용 별칭만 남긴다.
+     통합 대시보드 고유 기능(양식 매핑 가져오기·프로젝트 선택·원터치 신고·내 역할 처리 항목·공정별 위험 신호등)은
+     ctlHtml() 상단 액션 바와 하단 운영 섹션으로 이관했다. */
+  if(typeof Views!=='undefined' && Views.control) Views.dashboard = function(){ return ctlHtml(); };
   /* PC 상단 「3D 위험성 히트맵」 버튼 — 같은 입체 3D 트윈이 첫 화면에 바로 뜨는 통합 대시보드로 연결 */
   try{
     window.openFocus3d=function(){
       try{ if(typeof S!=='undefined' && S.focus3d && typeof closeFocus3dRaw==='function') closeFocus3dRaw(); }catch(e){}
       var cv=document.getElementById('hmiCanvas');
-      if(typeof S!=='undefined' && S.view==='dashboard' && cv){ try{ render(); }catch(e){} }
-      else { try{ go('dashboard'); }catch(e){} }
+      if(typeof S!=='undefined' && S.view==='control' && cv){ try{ render(); }catch(e){} }
+      else { try{ go('control'); }catch(e){} }
       try{ window.scrollTo(0,0); }catch(e2){}
     };
   }catch(eF){}

@@ -2963,7 +2963,7 @@ html[data-theme="light"] .eqai-imgwrap .eqai-badge{color:#0b5f63}
 #iwap-cine .cine-kick{font-family:'Inter','Pretendard','Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;font-size:clamp(9.5px,1.15vw,15px);font-weight:500;letter-spacing:.36em;text-indent:.36em;line-height:1;color:rgba(236,253,247,.95);text-transform:uppercase;white-space:nowrap;opacity:0;margin-bottom:16px;font-style:normal;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 #iwap-cine .cine-logo.on .cine-kick{animation:iwapKick .85s ease .04s 1 both}
 #iwap-cine .cine-logo b{position:relative;z-index:1;font-family:'Inter','Pretendard','Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;font-size:clamp(52px,9.4vw,126px);font-weight:800;letter-spacing:.14em;text-indent:.14em;line-height:.95;color:#eafff8;background-image:linear-gradient(105deg,rgba(255,255,255,0) 41%,rgba(255,255,255,.60) 47%,rgba(240,255,251,1) 50%,rgba(110,231,183,.50) 53%,rgba(255,255,255,0) 59%),linear-gradient(180deg,#ffffff 0%,#effff9 20%,#c8f9e5 46%,#8ef2cf 66%,#6ee7b7 82%,#2dd4bf 100%);background-size:260% 100%,100% 100%;background-position:-210% 0,0 0;background-repeat:no-repeat,no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 26px rgba(45,212,191,.42)) drop-shadow(0 3px 18px rgba(0,0,0,.55));margin-bottom:34px}
-#iwap-cine .cine-logo.on b{animation:iwapSheen 4.1s linear 0s 1 both,iwapGlow 4.1s ease-in-out 0s 1 both}
+#iwap-cine .cine-logo.on b{animation:iwapSheen 4.3s linear 0s 1 both,iwapGlow 4.3s ease-in-out 0s 1 both}
 #iwap-cine .cine-logo .cine-sub-en{--ls:.055em;--lse:.08em;font-family:'Inter','Pretendard','Apple SD Gothic Neo','Segoe UI',system-ui,sans-serif;font-size:clamp(12px,1.95vw,26px);font-weight:500;letter-spacing:var(--ls);text-indent:var(--ls);line-height:1.1;color:rgba(242,253,249,.97);white-space:nowrap;opacity:0;text-shadow:0 1px 14px rgba(0,0,0,.6)}
 #iwap-cine .cine-logo .cine-sub-kr{--ls:.10em;--lse:.14em;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;font-size:clamp(10px,1.25vw,17px);font-weight:500;letter-spacing:var(--ls);text-indent:var(--ls);line-height:1.1;color:rgba(160,214,197,.94);white-space:nowrap;opacity:0;margin-top:10px;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 #iwap-cine .cine-logo.on .cine-sub-en,#iwap-cine .cine-logo.on .cine-sub-kr{animation:iwapSub .95s cubic-bezier(.2,.7,.25,1) .25s 1 both}
@@ -2997,7 +2997,7 @@ html[data-theme="light"] .eqai-imgwrap .eqai-badge{color:#0b5f63}
 @keyframes iwapFlare{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.04)}10%{opacity:.95;transform:translate(-50%,-50%) scaleX(.5)}34%{opacity:.62;transform:translate(-50%,-50%) scaleX(1)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.12)}}
 @keyframes iwapSpark{0%,100%{opacity:0;transform:scale(.45) rotate(0deg)}42%{opacity:.95;transform:scale(1) rotate(12deg)}62%{opacity:.55;transform:scale(.82) rotate(20deg)}}
 #iwap-cine .cine-logo::before{content:"";position:absolute;left:50%;top:38%;width:min(720px,94vw);height:min(310px,54vw);transform:translate(-50%,-50%) scale(.86);z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(50% 50% at 50% 50%,rgba(45,212,191,.30) 0%,rgba(110,231,183,.13) 40%,rgba(16,185,129,0) 72%)}
-#iwap-cine .cine-logo.on::before{animation:iwapHalo 4.1s ease-in-out 0s 1 both}
+#iwap-cine .cine-logo.on::before{animation:iwapHalo 4.3s ease-in-out 0s 1 both}
 #iwap-cine .cine-flare{position:absolute;left:50%;top:38%;width:180vw;height:2px;transform:translate(-50%,-50%) scaleX(.04);z-index:2;opacity:0;pointer-events:none;background:linear-gradient(90deg,rgba(45,212,191,0) 0%,rgba(45,212,191,.10) 18%,rgba(140,240,215,.45) 36%,rgba(236,255,250,.98) 49.6%,#fff 50%,rgba(236,255,250,.98) 50.4%,rgba(140,240,215,.45) 64%,rgba(45,212,191,.10) 82%,rgba(45,212,191,0) 100%);box-shadow:0 0 10px rgba(160,255,235,.55),0 0 26px rgba(45,212,191,.30)}
 #iwap-cine .cine-flare::before{content:"";position:absolute;left:50%;top:50%;width:min(460px,52vw);height:28px;transform:translate(-50%,-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(225,255,248,.60) 0%,rgba(45,212,191,.20) 42%,rgba(45,212,191,0) 76%);filter:blur(2px)}
 #iwap-cine .cine-logo.on .cine-flare{animation:iwapFlare 1.5s cubic-bezier(.16,.72,.28,1) 0s 1 both}
@@ -3083,6 +3083,93 @@ body.cine-dock .pres-stagewrap .tw-ieshud,body.cine-dock .pres-stagewrap .tw-hud
   #iwap-cine-pop .cp-btn{min-height:32px!important}
   #iwap-cine-pop .cp-x{min-width:28px!important;min-height:28px!important}
 }
+
+/* ══ [2027-01-02] 현황(B안) 상단 3줄 툴바 → 44px 슬림 바 + 우측 ⚙ 보기/제어 드로어 (3D 풀확장) ══ */
+.pres-slimbar{flex:0 0 auto;display:flex;align-items:center;gap:5px;min-height:44px;height:44px;padding:3px 6px;margin-bottom:6px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel2));box-shadow:0 8px 22px -18px rgba(15,36,51,.5);position:relative;z-index:9;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;white-space:nowrap}
+.pres-slimbar::-webkit-scrollbar{display:none}
+.pres-slimbar>*{flex:0 0 auto}
+.pres-slimbar .pres-sel{height:36px;min-height:36px!important;border-radius:9px;border:1px solid var(--line2);background:var(--panel);color:var(--tx);font-size:12.5px;font-weight:800;padding:0 8px;max-width:190px;font-family:inherit;cursor:pointer}
+.pres-slimbar .btn{min-height:36px!important;height:36px;padding:0 10px;border-radius:9px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.pres-slimbar .pres-zoom-btn{min-width:36px!important;padding:0 8px;font-family:var(--mono);font-size:14px}
+.pres-slimbar .pres-tools-btn{margin-left:auto;background:var(--panel);border-color:var(--acc-line);color:var(--tx)}
+.pres-slimbar .pres-tools-btn.on{background:var(--grad);border-color:transparent;color:#fff}
+.pres-slimbar .pres-slim-sep{width:1px;height:22px;background:var(--line);flex:0 0 auto;margin:0 1px}
+.pres-tools-scrim{position:absolute;inset:0;z-index:11;background:rgba(3,12,10,.30);border-radius:14px}
+.pres-tools-scrim[hidden]{display:none!important}
+.pres-tools-drawer{position:absolute;top:0;right:0;bottom:0;width:min(320px,100%);z-index:12;display:flex;flex-direction:column;border-radius:0 14px 14px 0;border:1px solid var(--acc-line);border-right:0;background:var(--panel);box-shadow:-26px 0 50px -30px rgba(0,0,0,.75);transform:translateX(103%);visibility:hidden;transition:transform .22s cubic-bezier(.22,.8,.24,1),visibility .22s;overflow:hidden}
+.pres-stage-card.pres-tools-open .pres-tools-drawer{transform:none;visibility:visible}
+.pres-tools-drawer .ptd-h{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:9px 10px 8px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.pres-tools-drawer .ptd-h b{font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:var(--tx);white-space:nowrap}
+.pres-tools-drawer .ptd-h small{font-size:10.5px;color:var(--tx3);font-weight:600;margin-left:auto;white-space:nowrap}
+.pres-tools-drawer .ptd-x{width:30px;min-width:30px!important;height:30px;min-height:30px!important;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--tx2);font-size:12px;cursor:pointer;font-family:inherit;padding:0}
+.pres-tools-drawer .ptd-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px 9px 14px}
+.pres-tools-drawer .pres-stage-tools{flex-direction:column;align-items:stretch;gap:6px;margin:0;min-width:0}
+.pres-tools-drawer .tw-bar{flex:1;min-width:0;margin:0;gap:6px;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;display:flex!important}
+.pres-tools-drawer .tw-bar .tw-grp,
+.pres-tools-drawer .tw-bar .tw-tools,
+.pres-tools-drawer .tw-bar .tw-tools>.tw-grp{flex:0 0 auto!important;flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;max-width:100%}
+.pres-tools-drawer .tw-bar .tw-tools{flex:1 0 100%!important;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pres-tools-drawer .tw-bar .tw-tools>.tw-grp{width:100%}
+.pres-tools-drawer .tw-bar .btn.sm{min-height:32px!important;padding:3px 9px;font-size:12px;border-radius:8px}
+.pres-tools-drawer .tw-bar .tw-ies-sel{min-height:32px;font-size:12px;max-width:150px}
+.pres-tools-drawer .tw-bar .tw-ies-lb{display:inline}
+.pres-tools-drawer .pres-mapbtn{flex:0 0 auto;align-self:flex-start;min-height:34px;padding:4px 10px;border-radius:9px;font-size:13px}
+@media (max-width:760px){
+  .pres-tools-drawer{left:0;width:100%;border-radius:14px;border-right:1px solid var(--acc-line)}
+  .pres-slimbar .pres-sel{max-width:128px;font-size:11.5px;padding:0 5px}
+  .pres-slimbar .pres-tools-btn{padding:0 8px}
+  .pres-slimbar .pts-lbl{display:none}
+}
+.pres-set-btn{flex:0 0 auto;min-height:34px;border-radius:10px;background:var(--panel);padding:0 9px;font-size:12px}
+.pres-set-btn.on{background:var(--grad);border-color:transparent;color:#fff}
+@media (max-width:1366px){
+  .pres-exit-btn .pe-full{display:none}
+  .pres-exit-btn .pe-short{display:inline}
+  .pres-set-btn .ps-lbl,.pres-cine-btn .pc-lbl{display:none}
+}
+@media (max-width:760px){
+  .pres-set-btn{display:none!important}
+  .pres-cine-btn{margin-left:auto}
+  .pres-exit-btn{margin-left:0;order:2}
+  .pres-slimbar .pres-zoom-btn,.pres-slimbar .pres-slim-sep{display:none!important}
+  .pres-slimbar .pres-sel{flex:1 1 0;max-width:none;min-width:0}
+  .pres-slimbar .pres-tools-btn{margin-left:0}
+}
+/* ── [2027-01-02] 현황 모드 — 회전기계 카드 TV 가독성 (2~3m 거리) : 핵심 숫자 · 4색 범례 확대 ── */
+body.present .pres-eq .eqx{font-size:13px}
+body.present .pres-eq .eqx-h{gap:7px;margin-bottom:6px}
+body.present .pres-eq .eqx-t{font-size:15px}
+body.present .pres-eq .eqx-mode{font-size:11.5px;padding:2px 8px}
+body.present .pres-eq .eqx-kpis{gap:5px;margin-bottom:7px}
+body.present .pres-eq .eqx-k{font-size:13px!important;padding:3px 9px;border-radius:8px;gap:4px}
+body.present .pres-eq .eqx-k b{font-size:20px!important;line-height:1.05;letter-spacing:-.02em}
+body.present .pres-eq .eqx-groups{gap:5px;margin-bottom:7px}
+body.present .pres-eq .eqx-g{padding:5px 8px;border-radius:9px}
+body.present .pres-eq .eqx-g .n{font-size:13px!important}
+body.present .pres-eq .eqx-g .n b{font-size:12.5px!important}
+body.present .pres-eq .eqx-g .s{font-size:11.5px!important;color:var(--tx2)}
+body.present .pres-eq .eqx-legend{font-size:13px;gap:5px 12px;color:var(--tx2);margin:4px 0 6px}
+body.present .pres-eq .eqx-legend i{width:11px;height:11px;border-radius:3px}
+body.present .pres-eq .eqx-wait{font-size:12px;color:var(--tx2)}
+body.present .pres-eq .eqx-det>summary{font-size:12.5px}
+body.present .pres-eq .eqx-det>summary small{font-size:11.5px}
+body.present .pres-eq .eqx-3dnote{font-size:11px}
+.eqx-info{flex:0 0 auto;width:24px;min-width:24px!important;height:24px;min-height:24px!important;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--tx2);font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;padding:0;line-height:1}
+.eqx-info:hover,.eqx-info.on{border-color:var(--acc-line);color:var(--acc)}
+.eqx-help{margin:4px 0 5px;padding:7px 9px;border:1px dashed var(--line2);border-radius:9px;background:var(--panel2);font-size:11.5px;line-height:1.45;color:var(--tx2)}
+.eqx-help[hidden]{display:none!important}
+.eqx-help div+div{margin-top:5px}
+/* ── [2027-01-02] 현황 모드 — 3D 좌상단 1줄 미니 배지(엔진+스냅샷 날짜)만 유지, 큰 정보 박스 숨김 ── */
+body.present .pres-stagewrap .tw-oh-tl{display:none!important}
+body.present .pres-stagewrap .tw-badge{top:8px;left:8px;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;z-index:5}
+body.present .pres-stage-card{overflow:hidden}
+body.present .pres-stagewrap .tw-lbl{font-size:11px}
+body.present .pres-stagewrap .tw-lbl em{font-size:11px!important}
+body.present .pres-stagewrap .tw-badge .tb-snap{font-weight:700}
+body.present .pres-stagewrap .tw-badge .tw-oh-live{display:inline-flex;align-items:center;gap:3px;color:#34d399;font-weight:800}
+body.present .pres-stagewrap .tw-badge .tw-oh-live.off{color:#fbbf24}
+body.present .pres-stagewrap .tw-badge .tw-oh-live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+@media (max-width:640px){ body.present .pres-stagewrap .tw-badge .tb-eng, body.present .pres-stagewrap .tw-badge .tb-fps{display:none} }
 
 </style>
 </head>
@@ -5477,7 +5564,7 @@ var S = {
   dataTab: 'status', period: 'daily', date: '', report: null, alertFilter: 'all',
   navOpen: false, diagOpen: {}, modalAction: null, engineMode: true, lastSaved: null,
   up: {preview: null, file: null, msg: null, busy: false, replace: 'sim', sel: {}, ovr: {}, local: null},
-  present: false, presStrip: false, iesPanel: false, lockSrc: '', replay: {idx: null, playing: false, tid: null},
+  present: false, presStrip: false, presTools: false, iesPanel: false, lockSrc: '', replay: {idx: null, playing: false, tid: null},
   demo: false, heroTools: false, railOpen: false,
   gatherStatus: null
 };
@@ -6518,7 +6605,7 @@ function bindEvents() {
     var inp = el.getAttribute('data-input');
     if (inp && ACTIONS[inp]) ACTIONS[inp](el.value, el, e);
   });
-  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (typeof iwapCineIsOn === 'function' && iwapCineIsOn()) { e.preventDefault(); try { iwapCineSkip(); } catch (eC) {} return; } var _cp = document.getElementById('iwap-cine-pop'); if (_cp && !_cp.hidden) { _cp.hidden = true; e.preventDefault(); return; } if (typeof iwapOpeningIsOpen === 'function' && iwapOpeningIsOpen()) { e.preventDefault(); iwapOpeningClose(); return; } if (iesBigIsOpen()) return; if (document.getElementById('overlay').classList.contains('on')) closeModal(); else if (window.IES && IES.id && IES.id !== 'none' && window.TW && TW.hudOn && TW.hudOn() && !(TW.isHudMin && TW.isHudMin())) { try { TW.hudMin(); } catch (eH) {} try { audRepStop(); } catch (eA) {} } else if (S.demo) { try { ACTIONS['demo-toggle'](); } catch (eD) {} } else if (S.present) presentToggle(); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (typeof iwapCineIsOn === 'function' && iwapCineIsOn()) { e.preventDefault(); try { iwapCineSkip(); } catch (eC) {} return; } var _cp = document.getElementById('iwap-cine-pop'); if (_cp && !_cp.hidden) { _cp.hidden = true; e.preventDefault(); return; } if (typeof iwapOpeningIsOpen === 'function' && iwapOpeningIsOpen()) { e.preventDefault(); iwapOpeningClose(); return; } if (iesBigIsOpen()) return; if (document.getElementById('overlay').classList.contains('on')) closeModal(); else if (window.IES && IES.id && IES.id !== 'none' && window.TW && TW.hudOn && TW.hudOn() && !(TW.isHudMin && TW.isHudMin())) { try { TW.hudMin(); } catch (eH) {} try { audRepStop(); } catch (eA) {} } else if (S.present && S.presTools) { e.preventDefault(); try { ACTIONS['pres-tools'](); } catch (ePT) {} } else if (S.demo) { try { ACTIONS['demo-toggle'](); } catch (eD) {} } else if (S.present) presentToggle(); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var el = e.target && e.target.closest ? e.target.closest('[role="button"][data-act]') : null;
@@ -6868,6 +6955,49 @@ function presReplayHtml() {
     '</div>' +
   '</div>';
 }
+/* ══ [2027-01-02] 현황(B안) 44px 슬림 바 — 자주 쓰는 컨트롤만 노출, 나머지는 ⚙ 보기/제어 드로어 ══ */
+var PRES_VIEW_OPTS = [['overview','전체 공정'],['inlet','유입·집수조'],['equal','HF 집수조'],['react','1·2차 반응·중화'],['clarify','침전조'],['filter','여과시설'],['outlet','방류시설'],['aux','보조설비']];
+var PRES_CAM_OPTS = [['iso','사선 Iso'],['front','정면 Front'],['side','측면 Side'],['top','상부 Top']];
+function presSlimBarHtml() {
+  var st = null; try { st = (window.TW && TW.state) ? TW.state() : null; } catch (e) {}
+  var curProc = (st && st.proc) ? st.proc : 'overview';
+  var curView = (st && st.view) || 'iso';
+  var camVal = (curView === 'front' || curView === 'side' || curView === 'top') ? curView : 'iso';
+  var po = PRES_VIEW_OPTS.map(function (o) { return '<option value="' + o[0] + '"' + (curProc === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
+  var co = PRES_CAM_OPTS.map(function (o) { return '<option value="' + o[0] + '"' + (camVal === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
+  return '<div class="pres-slimbar" id="pres-slimbar" role="toolbar" aria-label="3D 보기 빠른 제어">' +
+    '<select class="pres-sel" id="pres-proc-sel" data-change="pres-sel-view" aria-label="공정 보기 선택" title="공정 보기 — 전체 공정 또는 개별 공정으로 이동">' + po + '</select>' +
+    '<select class="pres-sel" id="pres-cam-sel" data-change="pres-sel-view" aria-label="카메라 시점 선택" title="카메라 시점 — 사선·정면·측면·상부">' + co + '</select>' +
+    '<span class="pres-slim-sep" aria-hidden="true"></span>' +
+    '<button type="button" class="btn sm pres-zoom-btn" data-act="tw-view" data-arg="in" title="확대" aria-label="확대">＋</button>' +
+    '<button type="button" class="btn sm pres-zoom-btn" data-act="tw-view" data-arg="out" title="축소" aria-label="축소">−</button>' +
+    '<button type="button" class="btn sm pres-zoom-btn" data-act="tw-view" data-arg="reset" title="시점 초기화" aria-label="시점 초기화">↺</button>' +
+    '<button type="button" class="btn sm pres-tools-btn' + (S.presTools ? ' on' : '') + '" id="pres-tools-btn" data-act="pres-tools" aria-expanded="' + (S.presTools ? 'true' : 'false') + '" aria-controls="pres-tools-drawer" aria-label="보기/제어 드로어 열기" title="보기/제어 — 구역·시점·엔진·스타일·투명도·레이어·데이터 표기"><span aria-hidden="true">⚙</span><span class="pts-lbl"> 보기/제어</span></button>' +
+  '</div>';
+}
+function presSlimSync() {
+  try {
+    var st = (window.TW && TW.state) ? TW.state() : null; if (!st) return;
+    var ps = document.getElementById('pres-proc-sel');
+    if (ps) { var pv = st.proc || 'overview'; if (ps.value !== pv) ps.value = pv; }
+    var cs = document.getElementById('pres-cam-sel');
+    if (cs) { var v = (st.view === 'front' || st.view === 'side' || st.view === 'top') ? st.view : 'iso'; if (cs.value !== v) cs.value = v; }
+  } catch (e) {}
+}
+function presToolsApply() {
+  var card = document.querySelector('.pres-stage-card');
+  if (card) card.classList.toggle('pres-tools-open', !!S.presTools);
+  var dr = document.getElementById('pres-tools-drawer'); if (dr) dr.setAttribute('aria-hidden', S.presTools ? 'false' : 'true');
+  var sc = document.getElementById('pres-tools-scrim'); if (sc) sc.hidden = !S.presTools;
+  ['pres-set-btn', 'pres-tools-btn'].forEach(function (id) {
+    var b = document.getElementById(id); if (!b) return;
+    b.classList.toggle('on', !!S.presTools);
+    b.setAttribute('aria-expanded', S.presTools ? 'true' : 'false');
+  });
+  try { if (S.presTools && dr) { var fb = dr.querySelector('.ptd-x'); if (fb) fb.focus({preventScroll: true}); } } catch (e) {}
+}
+ACTIONS['pres-tools'] = function () { if (!S.present) return; S.presTools = !S.presTools; presToolsApply(); };
+ACTIONS['pres-sel-view'] = function (val) { try { ACTIONS['tw-view'](val); } catch (e0) {} presSlimSync(); };
 function presStageHtml() {
   var st = {style: 'holo', ies: 'none'};
   try { if (window.TW && TW.state) st = TW.state(); } catch (e) {}
@@ -6970,6 +7100,7 @@ function renderPresent() {
     '<div class="pres-hms" aria-label="센서 태그 상태 분포 — 눌러서 모아보기"><span class="lbl">태그</span>' +
       presHmHtml('normal', c.normal, '정상') + presHmHtml('caution', c.caution, '주의') + presHmHtml('warning', c.warning, '경고') + presHmHtml('danger', c.danger, '위험') +
     '</div>' +
+    '<button type="button" class="btn sm pres-set-btn' + (S.presTools ? ' on' : '') + '" id="pres-set-btn" data-act="pres-tools" data-testid="pres-set-btn" aria-expanded="' + (S.presTools ? 'true' : 'false') + '" aria-controls="pres-tools-drawer" aria-label="보기 설정 — 3D 제어 도구 열기" title="보기 설정 — 구역·시점·표시 도구 열기"><span aria-hidden="true">⚙</span><span class="ps-lbl"> 보기 설정</span></button>' +
     '<button type="button" class="btn sm pres-cine-btn" id="cine-settings-btn" data-act="cine-settings" data-testid="cine-settings-btn" aria-label="3D 인트로 설정" title="3D 인트로 설정 — 소리 · 음량 · 다음부터 INTRO 생략"><span aria-hidden="true">⚙</span><span class="pc-lbl"> 인트로</span></button>' +
     '<button type="button" class="btn sm pres-exit-btn" data-act="present-toggle" aria-label="폐수처리시설 현황 보기 종료" title="폐수처리시설 현황 보기 종료"><span aria-hidden="true">✕</span><span class="pe-lbl pe-full"> 현황 보기 종료</span><span class="pe-lbl pe-short"> 종료</span></button>' +
   '</header>';
@@ -7019,12 +7150,20 @@ function renderPresent() {
       '<div class="tw-chips" id="tw-chips"></div></details>' +
   '</aside>';
 
-  var stageCard = '<section class="pres-stage-card" aria-label="IDT 3D 디지털 트윈">' +
-    '<div class="pres-stage-tools">' +
-      '<div class="tw-bar" id="tw-bar">' + (window.TW && TW.barHtml ? TW.barHtml() : '') + '</div>' +
-      '<button type="button" class="btn sm pres-mapbtn" data-act="idt-edit" title="공정·태그 매핑 편집" aria-label="공정·태그 매핑 편집">⚙️</button>' +
+  var stageCard = '<section class="pres-stage-card' + (S.presTools ? ' pres-tools-open' : '') + '" aria-label="IDT 3D 디지털 트윈">' +
+    presSlimBarHtml() +
+    '<div class="tw-stagewrap pres-stagewrap">' + presStageHtml() +
+      '<div class="pres-tools-scrim" id="pres-tools-scrim" data-act="pres-tools" aria-hidden="true"' + (S.presTools ? '' : ' hidden') + '></div>' +
+      '<aside class="pres-tools-drawer" id="pres-tools-drawer" role="dialog" aria-label="보기 · 제어" aria-hidden="' + (S.presTools ? 'false' : 'true') + '">' +
+        '<div class="ptd-h"><b>⚙ 보기 / 제어</b><small>구역 · 시점 · 표시 도구</small><button type="button" class="ptd-x" id="pres-tools-close" data-act="pres-tools" aria-label="보기 설정 닫기" title="닫기 (Esc)">✕</button></div>' +
+        '<div class="ptd-body">' +
+          '<div class="pres-stage-tools">' +
+            '<div class="tw-bar" id="tw-bar">' + (window.TW && TW.barHtml ? TW.barHtml() : '') + '</div>' +
+            '<button type="button" class="btn sm pres-mapbtn" data-act="idt-edit" title="공정·태그 매핑 편집" aria-label="공정·태그 매핑 편집">⚙️ 매핑 편집</button>' +
+          '</div>' +
+        '</div>' +
+      '</aside>' +
     '</div>' +
-    '<div class="tw-stagewrap pres-stagewrap">' + presStageHtml() + '</div>' +
     presReplayHtml() +
   '</section>';
 
@@ -7037,7 +7176,7 @@ function presentToggle() {
   /* [2027-01-01] 3D 시네마틱 인트로 진행 중 — 이 요청은 인트로를 건너뛰어 현황 화면을 유지한다 */
   if (S.present && typeof iwapCineIsOn === 'function' && iwapCineIsOn()) { try { iwapCineSkip(); } catch (eC0) {} return; }
   S.present = !S.present;
-  if (!S.present) S.iesPanel = false;
+  if (!S.present) { S.iesPanel = false; S.presTools = false; }
   try {
     if (S.present && document.documentElement.requestFullscreen && !document.fullscreenElement) {
       var pr = document.documentElement.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {});
@@ -7055,7 +7194,7 @@ function presentToggle() {
 function exitPresent() {
   if (!S.present) return false;
   if (window.IWAP_CINE && IWAP_CINE.on && typeof iwapCineSkip === 'function') { try { iwapCineSkip(); } catch (eCx) {} }
-  S.present = false; S.iesPanel = false;
+  S.present = false; S.iesPanel = false; S.presTools = false;
   try { S.gatherStatus = null; } catch (e0) {}
   try { idtReplayStopTimer(); } catch (e1) {}
   try { document.body.classList.remove('present'); } catch (e2) {}
@@ -10426,6 +10565,7 @@ function collectorCardHtml() {
    ============================================================================ */
 var EQX = {
   histKey: 'iwap.v4.equip_hist',   /* 신규 전용 키 — 기존 세이브 키는 건드리지 않는다 */
+  helpOn: false,                   /* [2027-01-02] 현황 모드 회전기계 카드 ⓘ 안내 펼침 */
   staleMs: 180000,                 /* 마지막 정상 수신 후 3분(폴링 60초 × 3주기) 초과 → 통신두절·갱신 지연 */
   ampOnMin: 0.05,                  /* 전류 ON 추론 임계(A) — 보수적 기준: 0.05 A 초과 */
   hzOnMin: 0.5,                    /* 주파수 ON 추론 임계(Hz) — 0.5 Hz 초과 */
@@ -10970,6 +11110,7 @@ function eqxBlowerExtHtml() {
 }
 function eqxCardHtml(ctxId) {
   var cx = eqxCtx(), st = cx.st, cat = cx.cat, cnt = cx.cnt;
+  var isPres = (ctxId === 'pres');
   var mode = cx.mode;
   var modeLbl = mode === 'live' ? '● LIVE 실시간' : (mode === 'offline' ? '○ OFFLINE 대기' : '◌ 통신두절');
   var modeCls = mode === 'live' ? 'live' : (mode === 'offline' ? 'off' : 'sim');
@@ -10977,7 +11118,9 @@ function eqxCardHtml(ctxId) {
   var nAnom = cnt.anom + cnt.nodata;
   var h = '<div class="eqx" data-testid="eqx-card" data-eq-mode="' + esc(mode) + '">';
   var simOn = (typeof LIVE !== 'undefined' && LIVE && LIVE.on);
-  h += '<div class="eqx-h"><span class="eqx-t">⚙ 회전기계 가동 상태</span>' + (simOn ? '<span class="eqx-mode sim" data-testid="eqx-mode-sim" title="개발자 시연(가상) 스트림 — 회전기계 가동 상태는 실제 수신값만 사용하며 시뮬레이션과 섞지 않습니다">SIMULATION</span>' : '') + '<span class="eqx-mode ' + modeCls + '" data-testid="eqx-mode">' + modeLbl + '</span></div>';
+  h += '<div class="eqx-h"><span class="eqx-t">⚙ 회전기계 가동 상태</span>' + (simOn ? '<span class="eqx-mode sim" data-testid="eqx-mode-sim" title="개발자 시연(가상) 스트림 — 회전기계 가동 상태는 실제 수신값만 사용하며 시뮬레이션과 섞지 않습니다">SIMULATION</span>' : '') + '<span class="eqx-mode ' + modeCls + '" data-testid="eqx-mode">' + modeLbl + '</span>'
+    + (isPres ? '<button type="button" class="eqx-info' + (EQX.helpOn ? ' on' : '') + '" data-act="eqx-info" data-testid="eqx-info" aria-expanded="' + (EQX.helpOn ? 'true' : 'false') + '" aria-controls="eqx-help-pres" aria-label="회전기계 카드 안내 보기" title="안내 보기 — 수신 규칙 · 4색 배색 · Advisory Only">ⓘ</button>' : '')
+    + '</div>';
   /* 상단 요약 KPI — 전체 / 가동(적색) / 정지(회색) / 고장(노란색 고정) / 통신두절·이상(노란색 점멸) */
   h += '<div class="eqx-kpis" data-testid="eqx-kpis">' +
     '<span class="eqx-k">전체 <b>' + cnt.total + '</b></span>' +
@@ -10998,6 +11141,12 @@ function eqxCardHtml(ctxId) {
   });
   h += '</div>';
   h += eqxLegendHtml();
+  if (isPres) {
+    h += '<div class="eqx-help" id="eqx-help-pres" data-testid="eqx-help"' + (EQX.helpOn ? '' : ' hidden') + '>' +
+      '<div>수집기(CIMON) 실시간 수신이 연결되면 37대 회전기계의 <b>DI RUN(실제 운전)</b> · <b>DO CMD(운전 명령)</b> · FAULT · MODE · A · Hz · kW 값을 받아 위 4색으로 표시합니다. 수신값이 없을 때는 추정하지 않고 <b>미수신</b>으로 표기합니다.</div>' +
+      '<div>읽기 전용 관제 — PLC 제어 명령(ON/OFF) 없음 · Advisory Only. 적색=정상 가동 · 회색=정상 정지 · 노란색 고정=고장(FAULT) · 노란색 점멸=그 밖의 이상.</div>' +
+    '</div>';
+  }
   /* 실시간 이상 알림 목록 */
   if (alerts.length) {
     var shown = alerts.slice().sort(function (a, b) { return (a.sev === 'fault' ? 0 : 1) - (b.sev === 'fault' ? 0 : 1); }).slice(0, 4);
@@ -11006,7 +11155,9 @@ function eqxCardHtml(ctxId) {
     }).join('') + (alerts.length > 4 ? '<div class="eqx-wait">외 ' + (alerts.length - 4) + '건 — 설비별 상세에서 확인</div>' : '') + '</div>';
   }
   if (mode === 'offline' && !cnt.run && !cnt.stop && !cnt.fault) {
-    h += '<div class="eqx-wait" data-testid="eqx-wait">실시간 연동 대기 · 미수신 — 수집기 연결 시 37대 가동 상태가 표시됩니다 (추정값 표시 없음).</div>';
+    h += isPres
+      ? '<div class="eqx-wait" data-testid="eqx-wait" title="실시간 연동 대기 · 미수신 — 수집기 연결 시 37대 가동 상태가 표시됩니다 (추정값 표시 없음)">실시간 연동 대기 · 미수신 <span style="color:var(--tx3)">(추정값 없음)</span></div>'
+      : '<div class="eqx-wait" data-testid="eqx-wait">실시간 연동 대기 · 미수신 — 수집기 연결 시 37대 가동 상태가 표시됩니다 (추정값 표시 없음).</div>';
   }
   if (EQUIP_LIVE.unmapped && EQUIP_LIVE.unmapped.length) {
     h += '<div class="eqx-wait" data-testid="eqx-unmapped" style="color:#facc15">태그 매핑 실패 ' + EQUIP_LIVE.unmapped.length + '건 — ' + esc(EQUIP_LIVE.unmapped.slice(0, 5).map(function (u) { return u.key; }).join(', ')) + '</div>';
@@ -11049,7 +11200,7 @@ function eqxCardHtml(ctxId) {
       return '<div><span class="ts">' + esc(String(a.ts).slice(5, 16)) + '</span><span class="tg">' + esc(a.tag) + '</span><span>' + esc(a.text) + (a.resolvedTs ? ' · 복구 ' + esc(String(a.resolvedTs).slice(11, 16)) : ' · 진행 중') + '</span></div>';
     }).join('') + '</div>' : '') +
     '</details>';
-  h += '<div class="eqx-3dnote">읽기 전용 관제 — PLC 제어 명령(ON/OFF) 없음 · Advisory Only</div>';
+  if (!isPres) h += '<div class="eqx-3dnote">읽기 전용 관제 — PLC 제어 명령(ON/OFF) 없음 · Advisory Only</div>';
   h += '</div>';
   return h;
 }
@@ -11116,6 +11267,7 @@ function eqxModalHtml(tag) {
   return hh;
 }
 ACTIONS['eqx-open'] = function (tag) { EQX.modalTag = String(tag || ''); openModal(eqxModalHtml(EQX.modalTag)); };
+ACTIONS['eqx-info'] = function () { EQX.helpOn = !EQX.helpOn; try { eqLivePaint(); } catch (e0) {} };
 ACTIONS['eqx-grp'] = function (g) {
   EQX.filt = (EQX.filt === g) ? null : g;
   eqLivePaint();
@@ -11790,7 +11942,11 @@ function commsLiveHtml() {
       '<div><div class="k">데이터 상태</div><div class="v"><b class="' + c.dcls + '" style="color:inherit">' + esc(c.dtext) + '</b>' + ((c.findings || c.watch) ? ' <span class="tiny">(경고 ' + c.findings + ' · 관찰 ' + c.watch + ')</span>' : '') + '</div></div>' +
       '<div><div class="k">마지막 수신 시각</div><div class="v mono">' + esc(c.lastTs || '—') + '</div></div>' +
       '<div><div class="k">마지막 통신 확인</div><div class="v mono">' + esc(c.lastOk ? ('성공 ' + c.lastOk) : (c.lastTry ? ('시도 ' + c.lastTry) : '—')) + '</div></div>' +
-      '<div><div class="k">수신 태그 수</div><div class="v"><b>' + c.tagN + '</b>개 / 전체 ' + c.totalTags + '태그' + (c.on && c.st === 'ok' ? ' <span class="tiny">(' + fmtInt(c.count) + '값 수신)</span>' : '') + '</div></div>' +
+      (function () {
+        var eqT = 37, eqR = 0;
+        try { var ec = (typeof eqxCtx === 'function') ? eqxCtx() : null; if (ec && ec.cnt) { eqT = ec.cnt.total || 37; eqR = (ec.cnt.run || 0) + (ec.cnt.stop || 0) + (ec.cnt.fault || 0); } } catch (e0) {}
+        return '<div><div class="k">수신 태그 수</div><div class="v">공정 <b>' + c.tagN + '</b> / ' + c.totalTags + ' · 회전기계 <b>' + eqR + '</b> / ' + eqT + (eqR === 0 ? ' <span class="tiny">(미수신)</span>' : (eqR < eqT ? ' <span class="tiny">(일부 미수신)</span>' : '')) + (c.on && c.st === 'ok' ? ' <span class="tiny">(' + fmtInt(c.count) + '값 수신)</span>' : '') + '</div></div>';
+      })() +
       '<div><div class="k">갱신 주기</div><div class="v">' + c.period + '초' + (c.stale ? ' · <b class="warn">수집기 파일 오래됨(stale)</b>' : '') + '</div></div>' +
       '<div style="grid-column:1/-1"><div class="k">수집기 주소</div><div class="v mono" style="font-size:11px">' + esc(c.url || (c.backend ? 'api/live (미니앱 백엔드 프록시)' : '미설정 — OFFLINE')) + '</div></div>' +
     '</div>' +
@@ -13428,6 +13584,11 @@ window.__iwapCalloutAvoid = function () {
   var hud = document.getElementById('tw-hud'); if (hud && !hud.classList.contains('empty')) out.push(hud);
   var ih = document.getElementById('tw-ieshud'); if (ih && ih.classList.contains('on')) out.push(ih);
   add('.hero-stage .tw-grade');
+  try {
+    if (document.body.classList.contains('present')) {
+      add('.pres-stagewrap .tw-badge'); add('.pres-stagewrap .tw-hint'); add('.pres-stagewrap .tw-oh-tr'); add('.pres-stagewrap .tw-oh-bot'); add('.pres-stagewrap .tw-grade');
+    }
+  } catch (ePA) {}
   return out;
 };
 ACTIONS['hero-report'] = function () {
@@ -13556,7 +13717,7 @@ function renderTwinHero() {
       '<div class="tw-grade-note" data-testid="iwap-3d-notice" style="margin-top:4px">본 화면은 운영정보 이해를 위한 시각화 모델입니다. 별도 표기된 실측 자료가 없는 형상과 배치는 개략 표현이며, 실제 치수·시공 위치·배관 경로를 보증하지 않습니다.</div>' +
     '</div>' +
     '<div style="margin-bottom:8px">' + idtHeaderHtml() + '</div>' +
-    '<div class="alertbar normal" style="margin-bottom:8px"><span>◈</span><span><b>IDT 3D 공정 관제 — 운영 데이터 연계형 3D 공정 모델</b> (도식 배치 · 실측 디지털 트윈 아님 · Intelligent Digital Twin) — 실제 SCADA 공정 구성(유입·집수조 S-1101 → 1차 반응·중화 S-1102·1103 → 2차 반응·중화 S-1104·1105 → 응집·침전 S-1106·1107 → 여과시설 C-1401/1402 → 방류수조(재이용수) S-1401, 약품 D-1701~1704, 슬러지 S-1501 → DH-1501)을 입체로 표시하고 IWAP 적재 센서·EWMA/AI 예측·13종 시나리오 이상예지·IES 10종·과거 재생과 연동합니다. <b>실측/업로드 데이터와 시뮬레이션(LIVE 데모·IES)을 구분 표기</b>하며, <b>현재값(태그 최신값)과 누적(기간 집계)을 혼용하지 않습니다</b>. PLC/SCADA 실시간 연결은 되어 있지 않습니다.</span></div>' +
+    '<div class="alertbar normal" style="margin-bottom:8px"><span>◈</span><span><b>IDT 3D 공정 관제 — 운영 데이터 연계형 3D 공정 모델</b> (Intelligent Digital Twin) — 실제 SCADA 공정 구성(유입·집수조 S-1101 → 1차 반응·중화 S-1102·1103 → 2차 반응·중화 S-1104·1105 → 응집·침전 S-1106·1107 → 여과시설 C-1401/1402 → 방류수조(재이용수) S-1401, 약품 D-1701~1704, 슬러지 S-1501 → DH-1501)을 입체로 표시하고 IWAP 적재 센서·EWMA/AI 예측·13종 시나리오 이상예지·IES 10종·과거 재생과 연동합니다. <b>실측/업로드 데이터와 AI 예측·시뮬레이션을 구분 표기</b>하며, <b>현재값(태그 최신값)과 누적(기간 집계)을 혼용하지 않습니다</b>.</span></div>' +
     ((typeof idtReplayCardHtml === 'function') ? idtReplayCardHtml() : '') +
     ((typeof iesMechPanelHtml === 'function') ? '<div style="margin-bottom:8px">' + iesMechPanelHtml() + '</div>' : '') +
     '<div class="card" style="margin-bottom:8px"><div class="ch"><span>공정 설비 상태</span><small>설비를 누르면 3D에서 선택됩니다 · 계측 데이터 연동</small></div><div class="tw-chips" id="tw-chips">' + ((window.TW && TW.chipsHtml) ? TW.chipsHtml() : '') + '</div></div>' +
@@ -13715,6 +13876,7 @@ ACTIONS['tw-view'] = function (arg) {
   else if (arg === 'audio') { if (window.SuviolAudio) { var _mu = SuviolAudio.toggleMute(); if (!_mu) SuviolAudio.play('confirm'); } }
   else TW.setView(arg);
   TW.refreshBar();
+  try { if (typeof presSlimSync === 'function') presSlimSync(); } catch (eSlim) {}
 };
 ACTIONS['tw-opac'] = function (v) { TW.setOpacity(v); };
 ACTIONS['tw-layer'] = function (arg) { TW.toggleLayer(arg); };
@@ -19967,9 +20129,9 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
 (function () {
   'use strict';
   var PREF_KEY = 'iwap_3d_intro_prefs_v1';
-  var DUR = 9.4, DUR_RED = 1.05;
-  var LOGO_IN = 4.40, LOGO_OUT = 8.50, SETTLE_AT = 8.20;
-  var DOCK_AT = 8.50, DOCK_ANIM = 0.6, DOCK_ANIM_RED = 0.12;
+  var DUR = 9.55, DUR_RED = 1.05;
+  var LOGO_IN = 4.40, LOGO_OUT = 8.65, SETTLE_AT = 8.35;
+  var DOCK_AT = 8.65, DOCK_ANIM = 0.6, DOCK_ANIM_RED = 0.12;
   var PHASE = [
     {key: 'act1', start: 0.00, end: 1.75, n: '01', t: 'INFLOW / S-1101', s: 'HF 폐수 유입 → HF 폐수 집수조'},
     {key: 'act2', start: 1.75, end: 3.30, n: '02', t: 'PROCESS NETWORK', s: '유입·집수조 → 1·2차 반응·중화 → 침전 → 방류(재이용수)'},
@@ -20002,13 +20164,13 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
        Act 5: 컨볼루션 리버브·딜레이 테일과 함께 자연스럽게 페이드아웃 → 종료/스킵 시 즉시 정지 + AudioContext close(누수 0)
      · 기본 볼륨 35% / MUTE·볼륨 슬라이더·차단 시 무음 진행은 기존 prefs(iwap_3d_intro_prefs_v1) 그대로 */
   var AUDIO_SCORE = {
-    hitAt: 4.80, dockAt: 8.50, endAt: 9.38,
+    hitAt: 4.80, dockAt: 8.65, endAt: 9.53,
     chords: [
       {t: 0.00, dur: 3.62, notes: [146.83, 220.00, 261.63, 329.63, 349.23], amp: 0.050, att: 1.15},
       {t: 3.30, dur: 1.82, notes: [116.54, 174.61, 220.00, 261.63, 293.66], amp: 0.050, att: 0.85},
-      {t: 4.78, dur: 4.05, notes: [146.83, 220.00, 293.66, 329.63, 349.23], amp: 0.054, att: 0.30}
+      {t: 4.78, dur: 4.30, notes: [146.83, 220.00, 293.66, 329.63, 349.23], amp: 0.054, att: 0.30}
     ],
-    lift: {t: 4.78, dur: 3.85, notes: [146.83, 220.00, 293.66, 349.23], amp: 0.042, att: 0.24},
+    lift: {t: 4.78, dur: 4.05, notes: [146.83, 220.00, 293.66, 349.23], amp: 0.042, att: 0.24},
     bells: [
       [4.80, 1174.66, 0.050], [4.88, 1760.00, 0.036],
       [5.20, 880.00, 0.028], [5.43, 1174.66, 0.040], [5.66, 1318.51, 0.030], [5.95, 1760.00, 0.030],

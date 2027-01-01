@@ -2581,6 +2581,22 @@ body.hero-idt.demo-mode #toast{bottom:calc(72px + var(--safe-b))}
   body.hero-idt.demo-mode .hero-stage{position:fixed;inset:0;z-index:40}
   body.hero-idt.demo-mode .hero-stage .tw-stage{border-radius:0;border:none}
   body.hero-idt.demo-mode .hero-stage .tw-hud{top:auto;left:auto;right:14px;bottom:72px;width:330px;max-height:calc(100vh - 320px)}
+  /* B안 시연 모드 — IES 상세(인스펙터)·이상알람 도크가 열려도 HUD와 서로 가리지 않게 자리를 비킨다(닫으면 즉시 원복) */
+  body.hero-idt.demo-mode .demo-left{transition:opacity .16s ease,transform .16s ease}
+  body.hero-idt.demo-mode .demo-right{max-height:224px;overflow:auto}
+  body.hero-idt.demo-mode .demo-ies-dock{max-height:min(62vh,calc(100vh - 304px));container-type:inline-size}
+  @container (max-width:640px){ .demo-ies-dock .pa-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @container (max-width:440px){ .demo-ies-dock .pa-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  /* 좌측 IES 상세 카드 — 상단 타이틀·하단 범례·좌측 KPI와 겹치지 않는 자리(좌하단)에 고정 */
+  body.hero-idt.demo-mode .hero-stage .tw-ieshud.on{left:16px;bottom:66px;top:auto;max-width:430px;max-height:calc(100vh - 132px)}
+  /* IES HUD 접힘 배지(.min)는 상단 타이틀 아래로 내려 겹치지 않게 */
+  body.hero-idt.demo-mode .hero-stage .tw-ieshud.min{left:50%;right:auto;top:60px;bottom:auto;transform:translateX(-50%);max-width:min(430px,calc(100% - 20px));max-height:none}
+  /* IES 상세 카드가 펼쳐진 동안 좌측 KPI HUD는 깔끔히 슬라이드 아웃(접히면 즉시 복원) */
+  body.hero-idt.demo-mode:has(#tw-ieshud.on:not(.min)) .demo-left{opacity:0;transform:translateX(-14px);pointer-events:none}
+  /* 이상알람 도크 — 열린 인스펙터(좌: IES 상세, 우: 설비 상세)를 피해 남는 가로 공간에 배치 */
+  body.hero-idt.demo-mode:has(#demo-ies-dock:not(:empty)):has(#tw-ieshud.on:not(.min)):not(:has(#tw-hud:not(.empty))) .demo-ies-dock{left:auto;right:16px;transform:none;width:min(560px,calc(100vw - 474px))}
+  body.hero-idt.demo-mode:has(#demo-ies-dock:not(:empty)):has(#tw-hud:not(.empty)):not(:has(#tw-ieshud.on:not(.min))) .demo-ies-dock{left:16px;right:auto;transform:none;width:min(560px,calc(100vw - 372px))}
+  body.hero-idt.demo-mode:has(#demo-ies-dock:not(:empty)):has(#tw-ieshud.on:not(.min)):has(#tw-hud:not(.empty)) .demo-ies-dock{left:458px;right:auto;transform:none;width:min(560px,calc(100vw - 814px))}
   body.hero-idt.demo-mode .demo-hud{display:block}
 }
 @media (max-width:1699px){ body.hero-idt .hero-pill.eng{display:none} }

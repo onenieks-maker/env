@@ -3,7 +3,7 @@
 환경안전 AI 실무 **시연용** 공개 포털 — https://onenieks-maker.github.io/env/
 
 > **시연용 3종 · 비밀번호 없이 바로 열람**: `E-ENGINE` · `IWAP` · `IRP`
-> 로그인(ADMIN / ADMIN1)이 필요한 전체본(`SUVIOL E-SUPERVISION` · `AI RULES` · `ECO-CALC` · `EIS` · `briefing/` 포함)은
+> 관리자 계정 로그인이 필요한 전체본(`SUVIOL E-SUPERVISION` · `AI RULES` · `ECO-CALC` · `EIS` · `briefing/` 포함)은
 > **`onenieks-maker/env7`** 저장소(https://onenieks-maker.github.io/env7/)에 그대로 보존되어 있습니다.
 
 ## 구성

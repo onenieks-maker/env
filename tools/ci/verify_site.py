@@ -4,7 +4,7 @@
 
 env(시연용) 구성: E-ENGINE(e-engine/) · IWAP(iwap/) · IRP(irp/) 3종만 남긴 공개 데모.
   · 대문 index.html · 하위 3앱 모두 로그인/비밀번호 없이 바로 열린다(env-auth-guard.js 는 no-op).
-  · 전체본(로그인 ADMIN/ADMIN1 · SUVIOL E-SUPERVISION · AI RULES · ECO-CALC · EIS · briefing)은
+  · 전체본(관리자 계정 로그인 · SUVIOL E-SUPERVISION · AI RULES · ECO-CALC · EIS · briefing)은
     `onenieks-maker/env7` 저장소에서 관리한다.
 
 검사 항목

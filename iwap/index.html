@@ -47,7 +47,7 @@ try { var t0 = localStorage.getItem('iwap.v2.theme'); document.documentElement.s
   --ok:#047857; --ok-bg:#ECFDF5; --ok-line:#6EE7B7; --ok-tx:#065F46;
   --cau:#B45309; --cau-bg:#FFF7E6; --cau-line:#FCD34D; --cau-tx:#92400E;
   --warn:#C2410C; --warn-bg:#FFF1E8; --warn-line:#FDBA74; --warn-tx:#9A3412;
-  --dan:#DC2626; --dan-bg:#FEF2F2; --dan-line:#FCA5A5; --dan-tx:#991B1B;
+  --dan:#DC2626; --dan-solid:#DC2626; --dan-bg:#FEF2F2; --dan-line:#FCA5A5; --dan-tx:#991B1B;
   --unk:#64748B; --unk-bg:#F1F5F9; --unk-line:#CBD5E1; --unk-tx:#475569;
   --shadow:0 1px 2px rgba(15,36,51,.05),0 8px 24px -14px rgba(15,36,51,.18);
   --shadow-lg:0 18px 42px -18px rgba(13,80,100,.32);
@@ -69,7 +69,7 @@ html[data-theme="dark"]{
   --ok:#23C99A; --ok-bg:rgba(35,201,154,.13); --ok-line:rgba(35,201,154,.42); --ok-tx:#9DECD5;
   --cau:#F4B74B; --cau-bg:rgba(244,183,75,.13); --cau-line:rgba(244,183,75,.42); --cau-tx:#F7D89B;
   --warn:#F4B74B; --warn-bg:rgba(244,183,75,.15); --warn-line:rgba(244,183,75,.46); --warn-tx:#F7D89B;
-  --dan:#F05260; --dan-bg:rgba(240,82,96,.15); --dan-line:rgba(240,82,96,.46); --dan-tx:#F6B4BB;
+  --dan:#F05260; --dan-solid:#DC2626; --dan-bg:rgba(240,82,96,.15); --dan-line:rgba(240,82,96,.46); --dan-tx:#F6B4BB;
   --unk:#7d97b3; --unk-bg:rgba(125,151,179,.14); --unk-line:rgba(125,151,179,.36); --unk-tx:#cbd5e1;
   --shadow:0 1px 2px rgba(0,0,0,.28), 0 8px 20px -14px rgba(0,0,0,.55);
   --shadow-lg:0 16px 36px -18px rgba(0,0,0,.65);
@@ -92,7 +92,7 @@ html[data-theme="dark"] .sb-plant{background:rgba(52,211,153,.07);border-color:r
 html[data-theme="dark"] .nav-item{color:#9CBDB2}
 html[data-theme="dark"] .nav-item:hover{background:rgba(52,211,153,.08);color:#fff}
 html[data-theme="dark"] .nav-item.on{background:rgba(52,211,153,.14);color:#E6FBF3;box-shadow:inset 0 0 0 1px rgba(52,211,153,.38)}
-html[data-theme="dark"] .nav-item.on .bdg{background:var(--dan);color:#fff}
+html[data-theme="dark"] .nav-item.on .bdg{background:var(--dan-solid);color:#fff}
 html[data-theme="dark"] .sb-mode{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.28)}
 html[data-theme="dark"] .tw-legend i.n{background:#23C99A}
 html[data-theme="dark"] .tw-lbl i{background:#23C99A}
@@ -140,8 +140,8 @@ a{color:var(--acc2)}
 .nav-item .ic{width:20px;text-align:center;font-size:15px;opacity:.95}
 .nav-item:hover{background:rgba(255,255,255,.15);color:#fff}
 .nav-item.on{background:#fff;color:#0B5E62;box-shadow:0 6px 18px -10px rgba(0,0,0,.45)}
-.nav-item .bdg{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--dan);color:#fff}
-.nav-item.on .bdg{background:var(--dan);color:#fff}
+.nav-item .bdg{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--dan-solid);color:#fff}
+.nav-item.on .bdg{background:var(--dan-solid);color:#fff}
 .sb-foot{padding:10px 14px calc(12px + var(--safe-b));position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.18);font-size:11px;color:rgba(255,255,255,.88)}
 .sb-foot .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .sb-mode{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 8px;margin-bottom:6px}
@@ -232,8 +232,8 @@ html[data-theme="dark"] .cf.e{color:#231703} html[data-theme="dark"] .cf.w{color
 .btn:hover{border-color:var(--acc2);color:var(--acc);background:var(--acc-soft)}
 .btn.primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 20px -12px rgba(8,145,178,.7)}
 .btn.primary:hover{filter:brightness(1.06);color:#fff}
-.btn.danger{background:var(--dan);border-color:var(--dan);color:#fff}
-.btn.danger:hover{filter:brightness(1.08);color:#fff}
+.btn.danger{background:var(--dan-solid);border-color:var(--dan-solid);color:#fff}
+.btn.danger:hover{background:#B91C1C;border-color:#B91C1C;color:#fff}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--tx2)}
 .btn.ghost:hover{background:var(--acc-soft);color:var(--acc)}
 .btn.sm{min-height:30px;padding:4px 9px;font-size:11.5px;border-radius:9px}
@@ -465,7 +465,7 @@ details.scn .body ul{margin:0;padding-left:17px;font-size:12px;line-height:1.55}
   .mobile-tabs::-webkit-scrollbar{display:none}
   .mtab{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:3px 10px;margin-right:0;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-size:11.5px;font-weight:700;color:var(--tx2);white-space:nowrap}
   .mtab.on{background:var(--grad);color:#fff;border-color:transparent}
-  .mtab .bdg{font-family:var(--mono);font-size:10px;font-weight:800;background:var(--dan);color:#fff;border-radius:99px;padding:0 5px}
+  .mtab .bdg{font-family:var(--mono);font-size:10px;font-weight:800;background:var(--dan-solid);color:#fff;border-radius:99px;padding:0 5px}
   .sb-backdrop{position:fixed;inset:0;background:rgba(10,30,40,.45);z-index:55;display:none}
   .sb-backdrop.on{display:block}
   .view{padding:14px 12px calc(30px + var(--safe-b))}
@@ -526,7 +526,7 @@ html[data-theme="dark"] .cmdb{background:linear-gradient(90deg,rgba(52,211,153,.
   border:1px solid var(--line2);background:var(--panel);font-size:11px;font-weight:800;color:var(--tx2);flex:0 0 auto;transition:.15s}
 .live-btn .ld{width:8px;height:8px;border-radius:50%;background:var(--tx3);display:inline-block}
 .live-btn:hover{border-color:var(--acc2);color:var(--acc)}
-.live-btn.on{background:var(--dan);border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px rgba(220,38,38,.8)}
+.live-btn.on{background:var(--dan-solid);border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px rgba(220,38,38,.8)}
 .live-btn.on .ld{background:#fff;animation:beat 1.1s ease-in-out infinite}
 .live-btn.demo{background:var(--acc-soft);border-color:var(--acc-line);color:var(--acc)}
 .live-btn.collector.on{background:var(--acc);border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px rgba(8,145,178,.8)}
@@ -561,7 +561,7 @@ html[data-theme="dark"] .cmdb{background:linear-gradient(90deg,rgba(52,211,153,.
 
 /* ------------------------------------------------ dev pill / lock */
 .dev-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:800;
-  background:var(--dan);color:#fff;letter-spacing:.02em;animation:devglow 2.4s ease-in-out infinite}
+  background:var(--dan-solid);color:#fff;letter-spacing:.02em;animation:devglow 2.4s ease-in-out infinite}
 @keyframes devglow{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}50%{box-shadow:0 0 0 6px rgba(220,38,38,0)}}
 .ver-badge{cursor:pointer;-webkit-user-select:none;user-select:none;font-family:var(--mono)}
 .ver-badge:active{transform:scale(.96)}
@@ -979,9 +979,15 @@ html.ies-big-open, html.ies-big-open body{overflow:hidden}
 }
 @media (max-width:420px){ .ies-big-sop{font-size:14px} .ies-big-photo img{max-height:220px} }
 /* ---- IES HUD 배지 ---- */
-.tw-ieshud{position:absolute;left:10px;bottom:10px;top:auto;z-index:8;pointer-events:none;max-width:min(430px,calc(100% - 20px));max-height:calc(100% - 20px);display:none}
-.tw-ieshud.on{display:block}
-.tw-ieshud .ies-card{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+.tw-ieshud{position:absolute;left:10px;bottom:10px;top:auto;z-index:8;pointer-events:none;max-width:min(430px,calc(100% - 20px));max-height:calc(100% - 20px);display:none;flex-direction:column;min-height:0}
+.tw-ieshud.on{display:flex}
+.tw-ieshud .ies-card{flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(248,113,113,.75) rgba(0,0,0,.28)}
+.tw-ieshud .ies-card::-webkit-scrollbar{width:5px}
+.tw-ieshud .ies-card::-webkit-scrollbar-track{background:rgba(0,0,0,.24);border-radius:99px}
+.tw-ieshud .ies-card::-webkit-scrollbar-thumb{background:rgba(248,113,113,.75);border-radius:99px}
+/* 스크롤해도 핵심 버튼(조치 크게 보기·접기)이 항상 보이도록 상단 행을 카드 안에 고정 */
+.tw-ieshud .ies-card>.ies-r1{position:sticky;top:-8px;z-index:3;margin:-8px -10px 4px;padding:8px 10px 5px;background:linear-gradient(180deg,rgba(40,9,11,.99),rgba(40,9,11,.94));border-radius:12px 12px 0 0;box-shadow:0 6px 10px -9px rgba(0,0,0,.85)}
+.tw-ieshud .ies-card.applied>.ies-r1{background:linear-gradient(180deg,rgba(4,26,36,.99),rgba(4,26,36,.94))}
 .ies-card{pointer-events:auto;padding:8px 10px;border-radius:12px;border:1px solid rgba(248,113,113,.55);border-left:4px solid #ef4444;background:linear-gradient(135deg,rgba(48,10,12,.92),rgba(20,8,14,.86));color:#ffe4e6;box-shadow:0 0 0 1px rgba(248,113,113,.15) inset,0 12px 30px -16px rgba(220,38,38,.7)}
 .ies-r1{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800}
 .ies-r1 .tg{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;color:#fecaca;border:1px solid rgba(248,113,113,.5);border-radius:99px;padding:1px 7px;background:rgba(127,29,29,.5);letter-spacing:.02em}
@@ -1015,6 +1021,7 @@ html.ies-big-open, html.ies-big-open body{overflow:hidden}
   .tw-ieshud.min{top:56px;left:8px;right:auto;transform:none;max-width:calc(100% - 16px)}
   .tw-ieshud .ies-card{max-height:48vh;overflow:auto}
   .ies-card{padding:5px 8px}
+  .tw-ieshud .ies-card>.ies-r1{top:-5px;margin:-5px -8px 3px;padding:5px 8px 4px;border-radius:10px 10px 0 0}
   .ies-min{width:22px;height:22px;font-size:11px;border-radius:7px}
   .ies-r1{font-size:10.5px;gap:4px}
   .ies-r1 .tg{font-size:8.5px;padding:0 5px}
@@ -1282,7 +1289,7 @@ html[data-theme="dark"] .pres-top{background:linear-gradient(180deg,rgba(13,33,3
 .pa-acts{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;margin-left:auto;min-width:0}
 .pa-acts .btn.sm{flex:0 0 auto;min-height:28px;padding:2px 9px;font-size:10.5px;border-radius:8px;font-weight:700}
 .pa-reset{flex:0 0 auto;min-height:28px;padding:2px 11px;font-size:11px;font-weight:800;border-radius:8px}
-.pres-alarm.on .pa-reset{background:var(--dan);border-color:transparent;color:#fff}
+.pres-alarm.on .pa-reset{background:var(--dan-solid);border-color:transparent;color:#fff}
 @media(max-width:1080px){.pa-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
   .pres-ies-banner{padding:6px 8px;gap:5px 6px}
@@ -1312,6 +1319,9 @@ html[data-theme="dark"] .pres-top{background:linear-gradient(180deg,rgba(13,33,3
 .pres-mapbtn{flex:0 0 auto;min-height:32px;padding:4px 8px;border-radius:9px;font-size:12px}
 .pres-stagewrap{flex:1 1 auto;min-height:0;position:relative;display:flex;flex-direction:column}
 body.present .pres-stage-card .tw-stage{flex:1 1 auto;height:auto;min-height:260px;border-radius:14px}
+/* [2027-01-01 P2-6] 현황(발표) 모드 — IES HUD는 스테이지 래퍼 안에서만 스크롤되고, 아래 재생바(.pres-replay)와 겹치지 않는다 */
+body.present .pres-stagewrap .tw-ieshud{left:10px;bottom:10px;top:auto;max-width:min(430px,calc(100% - 20px));max-height:calc(100% - 20px);z-index:9}
+body.present .pres-stagewrap .tw-ieshud.on{pointer-events:none}
 .pres-stage-card .tw-hud{max-height:calc(100% - 20px)}
 
 /* --- 3D 하단 슬림 과거 재생 바 (칩은 접힘) --- */
@@ -2127,7 +2137,7 @@ html[data-theme="light"] .dtb-estimate{color:#92400E;border-color:#FCD34D;backgr
 .hmi-first-item:hover,.hmi-first-item:focus-visible{border-color:var(--acc-line);outline:none}
 .hmi-first-item .t{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--tx);line-height:1.25;min-width:0}
 .hmi-first-item .t .no{flex:0 0 auto;width:15px;height:15px;border-radius:50%;background:var(--cau);color:#1d1406;font-family:var(--mono);font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1}
-.hmi-first-item.over .t .no{background:var(--dan);color:#fff}
+.hmi-first-item.over .t .no{background:var(--dan-solid);color:#fff}
 .hmi-first-item .t .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hmi-first-item .t .tag{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px}
 .hmi-first-item.over .t .tag{color:var(--dan-tx);background:var(--dan-bg)}
@@ -2667,20 +2677,23 @@ html[data-theme="light"] .hero-leftdock{background:rgba(255,255,255,.92)}
 .hero-leftdock .hld-ph .hld-zoom{position:absolute;right:4px;top:4px;font-size:10px;font-weight:700;background:rgba(4,14,12,.78);color:#CFE9DF;border-radius:99px;padding:0 5px;line-height:1.5;pointer-events:none}
 
 /* ⑤ 하단 이벤트 로그 3줄 + 리포트 내보내기 — 3D 스테이지 좌하단 오버레이 */
-.hero-evlog{position:absolute;left:10px;bottom:10px;width:min(540px,calc(100% - 344px));z-index:9;display:flex;align-items:stretch;gap:8px;padding:5px 8px 6px;border:1px solid var(--line);border-radius:12px;background:rgba(7,20,18,.85);backdrop-filter:blur(9px);box-shadow:0 10px 26px -14px rgba(0,0,0,.7);min-width:0}
+.hero-evlog{position:absolute;left:10px;bottom:10px;width:min(600px,calc(100% - 344px));z-index:9;display:flex;align-items:stretch;gap:8px;padding:5px 8px 6px;border:1px solid var(--line);border-radius:12px;background:rgba(7,20,18,.85);backdrop-filter:blur(9px);box-shadow:0 10px 26px -14px rgba(0,0,0,.7);min-width:0}
 html[data-theme="light"] .hero-evlog{background:rgba(255,255,255,.93)}
+/* [2027-01-01 P2-5] 설비 인스펙터가 닫혀 있으면 이벤트 로그가 가로 폭을 더 써서 긴 이벤트를 2줄 안에 표시 */
+.hero-stage:not(:has(#tw-hud:not(.empty))) .hero-evlog{width:min(660px,calc(100% - 20px))}
 .hero-evlog .hev-list{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:0}
 .hero-evlog .hev-h{display:flex;align-items:baseline;gap:5px;white-space:nowrap;line-height:1.2}
 .hero-evlog .hev-h b{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.07em;color:var(--acc)}
 .hero-evlog .hev-h span{font-size:10px;color:var(--tx3);font-weight:700}
-.hero-evlog .hev-row{display:flex;align-items:center;gap:5px;min-width:0;line-height:1.4;height:17px;white-space:nowrap}
-.hero-evlog .hev-ts{flex:0 0 auto;width:64px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--tx3)}
-.hero-evlog .hev-tag{flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:800;padding:0 4px;border-radius:4px;border:1px solid var(--line2);line-height:1.45;color:var(--tx2)}
+.hero-evlog .hev-row{display:flex;align-items:flex-start;gap:5px;min-width:0;line-height:1.35;min-height:17px;height:auto;white-space:normal}
+.hero-evlog .hev-list{gap:1px}
+.hero-evlog .hev-ts{flex:0 0 auto;width:64px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--tx3);line-height:1.45;white-space:nowrap}
+.hero-evlog .hev-tag{flex:0 0 auto;font-family:var(--mono);font-size:10px;font-weight:800;padding:0 4px;border-radius:4px;border:1px solid var(--line2);line-height:1.45;color:var(--tx2);white-space:nowrap}
 .hero-evlog .hev-row.warn .hev-tag{color:var(--cau-tx);border-color:var(--cau-line);background:var(--cau-bg)}
 .hero-evlog .hev-row.warn .hev-tx{color:var(--tx)}
 .hero-evlog .hev-row.info .hev-tag{color:var(--acc);border-color:var(--acc-line);background:var(--acc-soft)}
 .hero-evlog .hev-row.system .hev-tag{color:var(--tx2)}
-.hero-evlog .hev-tx{flex:1;min-width:0;font-size:10.5px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis}
+.hero-evlog .hev-tx{flex:1;min-width:0;font-size:10.5px;font-weight:600;color:var(--tx);line-height:1.34;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
 .hero-evlog .hev-btn{flex:0 0 auto;align-self:center;display:inline-flex;align-items:center;gap:4px;padding:0 11px;border:1px solid var(--acc-line);border-radius:9px;background:var(--acc-soft);color:var(--acc);font-size:11px;font-weight:800;font-family:inherit;white-space:nowrap;cursor:pointer;min-height:40px}
 .hero-evlog .hev-btn:hover{background:var(--acc);color:#04241b}
 
@@ -2772,7 +2785,7 @@ html[data-theme="light"] .hero-leftdock .hld-ph figcaption{background:rgba(10,30
   .hero-alert{padding:3px 6px}
 }
 /* hero A안 — IES HUD(개발자 시나리오)가 열리면 이벤트 로그 위로 비켜 배치 */
-body.hero-idt:not(.demo-mode) .hero-stage .tw-ieshud{left:10px;top:auto;bottom:106px;max-width:min(430px,calc(100% - 20px))}
+body.hero-idt:not(.demo-mode) .hero-stage .tw-ieshud{left:10px;top:auto;bottom:106px;max-width:min(430px,calc(100% - 20px));max-height:calc(100% - 116px)}
 /* 상단 음성 경보 ON 배지 — 다크 테마 대비 보정(#fff→#04241b on #34D399) */
 html[data-theme="dark"] .audio-btn.on .audio-lbl b{background:var(--acc);color:#04241b}
 /* A안 — 인스펙터(#tw-hud)가 열리면 L3 등급 배지가 가리지 않게 잠시 숨김(닫으면 즉시 복원 · 등급 고지는 도구 드로어에 상시 표기) */

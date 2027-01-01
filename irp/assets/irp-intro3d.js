@@ -8,7 +8,7 @@
    · 연출: 2.39:1 시네마스코프 레터박스(딥 포레스트 & 틸) · 딥 포레스트/틸 비네팅 · 필름 그레인 · 로고 천천히 등장 +
      대각선 라이트 쉬머(background-clip:text) 2회 · 아나몰픽 플레어 1px 빔 · 미세 스파클 4점 · 서브타이틀 0.3초 늦게
      자간 조임 · 스테이 중 카메라 미세 오빗/호흡
-   · 사운드: WebAudio 레이어드 시네마틱 스코어(외부 파일 0 · 기본 35 · MUTE · 생략) — Am9 → Fmaj9 → Cmaj7 → Gmaj9
+   · 사운드: WebAudio 레이어드 시네마틱 스코어(외부 파일 0 · 기본 35 · MUTE · 생략) — Dm → B♭ → Gm → Dm (묵직한 서브 드론·딥 브라스/첼로 로우 패드·저역 브람)
      서브 베이스 + 미니멀 패드(로우패스 스윕) + 로고 임팩트 + 쉬머 타이밍 크리스탈 벨(리버브) · localStorage irp_3d_intro_prefs_v1
    · 실제 구역명만 사용(허구 수치 없음) · SKIP ✕ / Esc · 오류/폴백 시 즉시 메인 유지
    ========================================================================== */
@@ -55,20 +55,22 @@
   function prefsSave() { try { localStorage.setItem(PREF_KEY, JSON.stringify({ mute: !!ST.prefs.mute, vol: Math.round(clamp(ST.prefs.vol, 0, 100)), skip: !!ST.prefs.skip })); } catch (e) {} }
 
   /* ---------------------------------------------------------- 시네마틱 스코어 (WebAudio · 외부 파일 0)
-     Am9 → Fmaj9 → Cmaj7 → Gmaj9 · 서브 베이스 + 미니멀 패드(로우패스 스윕) + 로고 임팩트 + 크리스탈 벨(리버브) */
+     [2027-01-01 묵직한 안전·리스크 관제 톤] Dm → B♭ → Gm → Dm 단조 진행
+     · 낮은 서브 드론(D1/F1/A1 계열) + 딥 브라스/첼로 로우 패드(소·로우패스 180→950Hz 대역) + Act 4 저역 브람 히트
+     · 크리스탈 벨 아르페지오는 최소화(한 옥타브 아래 유리질 단음 2개만 아주 절제) */
   var SCORE = {
     chords: [
-      { a: 0.00, b: 1.90, sub: 55.00, sub2: 110.00, tones: [110.00, 164.81, 196.00, 246.94, 261.63] },           /* Am9  (A1) */
-      { a: 1.70, b: 3.40, sub: 87.31, sub2: 174.61, tones: [174.61, 220.00, 261.63, 329.63, 392.00] },          /* Fmaj9 (F2) */
-      { a: 3.20, b: 4.82, sub: 65.41, sub2: 130.81, tones: [130.81, 196.00, 246.94, 329.63, 392.00] },          /* Cmaj7 (C2) */
-      { a: 4.60, b: 8.62, sub: 49.00, sub2: 98.00, tones: [98.00, 146.83, 220.00, 246.94, 369.99, 440.00] }      /* Gmaj9 (G1) — 로고 */
+      { a: 0.00, b: 1.95, sub: 36.71, sub2: 73.42, tones: [73.42, 110.00, 146.83, 174.61, 220.00] },             /* Dm  (D1) */
+      { a: 1.75, b: 3.50, sub: 58.27, sub2: 116.54, tones: [116.54, 146.83, 174.61, 233.08, 293.66] },           /* B♭  (B♭1) */
+      { a: 3.30, b: 4.90, sub: 49.00, sub2: 98.00, tones: [98.00, 116.54, 146.83, 196.00, 233.08] },             /* Gm  (G1) */
+      { a: 4.65, b: 8.62, sub: 36.71, sub2: 73.42, tones: [73.42, 110.00, 146.83, 174.61, 220.00, 293.66] }       /* Dm  (D1) — 로고 */
     ],
-    lpf: [[0.00, 340], [1.70, 600], [3.20, 940], [4.60, 1700], [5.00, 2350], [7.65, 1300], [8.60, 520]],
-    air: [{ t: 0.02, d: 1.55, f0: 260, f1: 820, g: 0.028 }, { t: 1.55, d: 1.35, f0: 420, f1: 1180, g: 0.022 }, { t: 3.05, d: 1.20, f0: 620, f1: 1600, g: 0.020 }, { t: L0, d: 1.4, f0: 860, f1: 130, g: 0.042 }, { t: 4.92, d: 1.0, f0: 4000, f1: 7200, g: 0.010 }, { t: 6.24, d: 0.9, f0: 3600, f1: 6200, g: 0.007 }],
-    impact: { t: L0, g: 0.15, body: 110.0 },
-    bells: [{ t: 3.82, f: 587.33, g: 0.1056, d: 2.8 }, { t: 4.16, f: 783.99, g: 0.1056, d: 2.7 }, { t: 4.50, f: 987.77, g: 0.1392, d: 3.1 },
-      { t: 4.84, f: 1174.66, g: 0.0960, d: 2.7 }, { t: 5.22, f: 1479.98, g: 0.1200, d: 3.0 }, { t: 5.30, f: 1760.00, g: 0.0768, d: 2.6 },
-      { t: 6.32, f: 1174.66, g: 0.0816, d: 2.6 }, { t: 6.69, f: 1567.98, g: 0.0960, d: 2.8 }, { t: 6.76, f: 987.77, g: 0.0720, d: 2.6 }]
+    /* 로우패스 컷오프 — 밝은 고역 확장 없이 180→950Hz 대역만 천천히 열고 닫는다 */
+    lpf: [[0.00, 180], [1.75, 300], [3.30, 460], [4.65, 780], [5.05, 950], [7.65, 620], [8.60, 240]],
+    /* 에어 — 고역 휘슬 제거, 저역 럼블·브레스 중심 */
+    air: [{ t: 0.02, d: 1.55, f0: 110, f1: 300, g: 0.026 }, { t: 1.55, d: 1.35, f0: 170, f1: 420, g: 0.020 }, { t: 3.05, d: 1.25, f0: 240, f1: 560, g: 0.018 }, { t: L0, d: 1.5, f0: 420, f1: 85, g: 0.046 }, { t: 5.05, d: 1.1, f0: 760, f1: 1500, g: 0.005 }, { t: 6.30, d: 0.9, f0: 640, f1: 1100, g: 0.004 }],
+    impact: { t: L0, g: 0.20, body: 73.42 },
+    bells: [{ t: 4.78, f: 440.00, g: 0.024, d: 2.6 }, { t: 6.42, f: 587.33, g: 0.018, d: 2.4 }]
   };
 
   function makeImpulse(ctx, seconds) {
@@ -114,31 +116,68 @@
     }
 
     function subNote(start, end, f, f2, gain, atk, rel) {
-      var o = ctx.createOscillator(), g = ctx.createGain(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f2;
+      var o = ctx.createOscillator(), g = ctx.createGain(), o2 = ctx.createOscillator(), g2 = ctx.createGain(), o3 = ctx.createOscillator(), g3 = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f2; o3.type = 'triangle'; o3.frequency.value = f2;
       g.gain.setValueAtTime(0.0001, start); g.gain.linearRampToValueAtTime(gain, start + atk);
       g.gain.setValueAtTime(gain, Math.max(start + atk + 0.02, end - rel)); g.gain.linearRampToValueAtTime(0.0001, end);
-      g2.gain.setValueAtTime(0.0001, start); g2.gain.linearRampToValueAtTime(gain * 0.16, start + atk);
-      g2.gain.setValueAtTime(gain * 0.16, Math.max(start + atk + 0.02, end - rel)); g2.gain.linearRampToValueAtTime(0.0001, end);
-      o.connect(g); g.connect(bus); o2.connect(g2); g2.connect(bus);
-      o.start(start); o.stop(end + 0.05); o2.start(start); o2.stop(end + 0.05); reg(o, g, o2, g2);
+      g2.gain.setValueAtTime(0.0001, start); g2.gain.linearRampToValueAtTime(gain * 0.30, start + atk);
+      g2.gain.setValueAtTime(gain * 0.30, Math.max(start + atk + 0.02, end - rel)); g2.gain.linearRampToValueAtTime(0.0001, end);
+      g3.gain.setValueAtTime(0.0001, start); g3.gain.linearRampToValueAtTime(gain * 0.10, start + atk);
+      g3.gain.setValueAtTime(gain * 0.10, Math.max(start + atk + 0.02, end - rel)); g3.gain.linearRampToValueAtTime(0.0001, end);
+      o.connect(g); g.connect(bus); o2.connect(g2); g2.connect(bus); o3.connect(g3); g3.connect(bus);
+      o.start(start); o.stop(end + 0.05); o2.start(start); o2.stop(end + 0.05); o3.start(start); o3.stop(end + 0.05); reg(o, g, o2, g2, o3, g3);
     }
     function padChord(a, b, tones, gain) {
       var cg = ctx.createGain(); reg(cg); cg.connect(padLP);
       cg.gain.setValueAtTime(0.0001, a);
-      cg.gain.linearRampToValueAtTime(gain, a + 0.85);
-      cg.gain.setValueAtTime(gain, Math.max(a + 0.9, b - 1.1));
+      cg.gain.linearRampToValueAtTime(gain, a + 0.95);
+      cg.gain.setValueAtTime(gain, Math.max(a + 1.0, b - 1.15));
       cg.gain.linearRampToValueAtTime(0.0001, b);
       var pans = [0, -0.34, 0.30, -0.20, 0.22, -0.26, 0.28];
       for (var k = 0; k < tones.length; k++) {
         var o = ctx.createOscillator(), og = ctx.createGain();
         o.type = (k === 0) ? 'sine' : 'triangle'; o.frequency.value = tones[k]; o.detune.value = (k % 2 ? 4 : -3.5);
-        og.gain.value = (k === 0 ? 0.85 : 0.52);
+        og.gain.value = (k === 0 ? 0.9 : 0.5);
         o.connect(og);
+        var br = null, bg = null;
         if (ctx.createStereoPanner) { var pn = ctx.createStereoPanner(); pn.pan.value = pans[k % pans.length]; og.connect(pn); pn.connect(cg); reg(pn); }
         else og.connect(cg);
+        /* 딥 브라스/첼로 스타일 — 낮은 톱니 레이어(로우패스 뒤에서 묵직한 몸통) */
+        try {
+          br = ctx.createOscillator(); bg = ctx.createGain();
+          br.type = 'sawtooth'; br.frequency.value = tones[k]; br.detune.value = (k % 2 ? -7 : 6);
+          bg.gain.value = (k === 0 ? 0.20 : (k <= 2 ? 0.11 : 0.055));
+          br.connect(bg); bg.connect(cg); br.start(a); br.stop(b + 0.06); reg(br, bg);
+        } catch (ebr) {}
         o.start(a); o.stop(b + 0.06); reg(o, og);
       }
+    }
+    /* 서브 드론 — 곡 전체를 받치는 초저역(D1) + 저역 노이즈 럼블 */
+    function droneLayer(start, end, f, gain) {
+      try {
+        var o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f; o2.type = 'triangle'; o2.frequency.value = f * 2;
+        g.gain.setValueAtTime(0.0001, start); g.gain.linearRampToValueAtTime(gain, start + 1.35);
+        g.gain.setValueAtTime(gain, Math.max(start + 1.4, end - 1.5)); g.gain.linearRampToValueAtTime(0.0001, end);
+        o.connect(g); g.connect(bus); o2.connect(g); o.start(start); o.stop(end + 0.05); o2.start(start); o2.stop(end + 0.05); reg(o, o2, g);
+      } catch (edr) {}
+    }
+    /* 저역 브람 — Act 4 로고 등장 시 절제된 묵직한 저역 히트(클리핑 방지용 낮은 게인 + 로우패스) */
+    function braam(start, gain) {
+      try {
+        var lp = ctx.createBiquadFilter(), g = ctx.createGain();
+        lp.type = 'lowpass'; lp.Q.value = 1.05;
+        lp.frequency.setValueAtTime(130, start); lp.frequency.linearRampToValueAtTime(390, start + 0.16); lp.frequency.exponentialRampToValueAtTime(105, start + 1.7);
+        g.gain.setValueAtTime(0.0001, start); g.gain.linearRampToValueAtTime(gain, start + 0.075); g.gain.exponentialRampToValueAtTime(0.0001, start + 1.8);
+        lp.connect(g); g.connect(bus);
+        var parts = [[36.71, 0.95], [73.42, 0.72], [73.86, 0.42], [110.0, 0.24]];
+        for (var i = 0; i < parts.length; i++) {
+          var o = ctx.createOscillator(), og = ctx.createGain();
+          o.type = 'sawtooth'; o.frequency.value = parts[i][0]; og.gain.value = parts[i][1];
+          o.connect(og); og.connect(lp); o.start(start); o.stop(start + 1.85); reg(o, og);
+        }
+        reg(lp, g);
+      } catch (eb) {}
     }
     var nbuf = null;
     function noiseBuf() {
@@ -156,19 +195,27 @@
     }
     function impact(start, gain, body) {
       var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(64, start); o.frequency.exponentialRampToValueAtTime(35, start + 1.1);
-      g.gain.setValueAtTime(0.0001, start); g.gain.linearRampToValueAtTime(gain, start + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, start + 1.7);
-      o.connect(g); g.connect(bus); o.start(start); o.stop(start + 1.75); reg(o, g);
+      o.type = 'sine'; o.frequency.setValueAtTime(58, start); o.frequency.exponentialRampToValueAtTime(32, start + 1.2);
+      g.gain.setValueAtTime(0.0001, start); g.gain.linearRampToValueAtTime(gain, start + 0.06); g.gain.exponentialRampToValueAtTime(0.0001, start + 1.8);
+      o.connect(g); g.connect(bus); o.start(start); o.stop(start + 1.85); reg(o, g);
       if (body) {
         var o2 = ctx.createOscillator(), g2 = ctx.createGain();
-        o2.type = 'triangle'; o2.frequency.setValueAtTime(body, start); o2.frequency.exponentialRampToValueAtTime(body * 0.72, start + 0.8);
-        g2.gain.setValueAtTime(0.0001, start); g2.gain.linearRampToValueAtTime(gain * 0.55, start + 0.03); g2.gain.exponentialRampToValueAtTime(0.0001, start + 0.95);
-        o2.connect(g2); g2.connect(bus); o2.start(start); o2.stop(start + 1.0); reg(o2, g2);
+        o2.type = 'triangle'; o2.frequency.setValueAtTime(body, start); o2.frequency.exponentialRampToValueAtTime(body * 0.76, start + 0.85);
+        g2.gain.setValueAtTime(0.0001, start); g2.gain.linearRampToValueAtTime(gain * 0.62, start + 0.035); g2.gain.exponentialRampToValueAtTime(0.0001, start + 1.05);
+        o2.connect(g2); g2.connect(bus); o2.start(start); o2.stop(start + 1.1); reg(o2, g2);
       }
+      /* 저역 노이즈 썸프(로우패스 150Hz) — 브람과 함께 묵직한 착지감 */
+      try {
+        var ns = ctx.createBufferSource(); ns.buffer = noiseBuf(); ns.loop = true;
+        var nl = ctx.createBiquadFilter(); nl.type = 'lowpass'; nl.frequency.value = 150; nl.Q.value = 0.7;
+        var ng = ctx.createGain(); ng.gain.setValueAtTime(0.0001, start); ng.gain.linearRampToValueAtTime(gain * 0.7, start + 0.04); ng.gain.exponentialRampToValueAtTime(0.0001, start + 0.9);
+        ns.connect(nl); nl.connect(ng); ng.connect(bus); ns.start(start); ns.stop(start + 0.95); reg(ns, nl, ng);
+      } catch (ens) {}
+      braam(start, gain * 0.78);
     }
     var bellN = 0;
     function bell(start, f, gain, d) {
-      var parts = [[1, 1, 1], [2.005, 0.24, 0.62], [3.02, 0.085, 0.42], [4.12, 0.038, 0.28]];
+      var parts = [[1, 1, 1], [2.005, 0.16, 0.55], [3.02, 0.045, 0.34], [4.12, 0.014, 0.22]];
       var pn = null;
       if (ctx.createStereoPanner) { pn = ctx.createStereoPanner(); pn.pan.value = ((bellN % 2) ? 0.26 : -0.26) * (0.6 + 0.4 * ((bellN % 3) / 2)); pn.connect(bellIn); reg(pn); }
       bellN++;
@@ -181,15 +228,16 @@
     }
 
     if (reduced) {
-      subNote(t0 + 0.02, t0 + total, 55.00, 110.00, 0.085, 0.18, 0.5);
-      padChord(t0 + 0.02, t0 + total, [110.00, 164.81, 196.00, 246.94, 261.63], 0.150);
-      bell(t0 + 0.10, 587.33, 0.0990, 1.3); bell(t0 + 0.22, 987.77, 0.0880, 1.3);
+      subNote(t0 + 0.02, t0 + total, 36.71, 73.42, 0.10, 0.16, 0.45);
+      padChord(t0 + 0.02, t0 + total, [73.42, 110.00, 146.83, 174.61, 220.00], 0.140);
+      bell(t0 + 0.12, 440.00, 0.024, 1.2);
     } else {
+      droneLayer(t0 + 0.02, t0 + total, 36.71, 0.044);
       for (i = 0; i < SCORE.chords.length; i++) {
         var c = SCORE.chords[i];
-        var e = Math.min(c.b + 0.30, total);
-        subNote(t0 + c.a, t0 + e, c.sub, c.sub2, 0.082, 0.70, 0.92);
-        padChord(t0 + c.a, t0 + e, c.tones, 0.125);
+        var e = Math.min(c.b + 0.32, total);
+        subNote(t0 + c.a, t0 + e, c.sub, c.sub2, 0.074, 0.78, 0.95);
+        padChord(t0 + c.a, t0 + e, c.tones, 0.172);
       }
       for (i = 0; i < SCORE.air.length; i++) { var a = SCORE.air[i]; air(t0 + a.t, a.d, a.f0, a.f1, a.g); }
       impact(t0 + SCORE.impact.t, SCORE.impact.g, SCORE.impact.body);

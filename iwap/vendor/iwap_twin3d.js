@@ -2266,20 +2266,20 @@ function envRealityKit(T, renderer){
     g.putImageData(im, 0, 0); return c;
   }
 
-  /* ── 1) 콘크리트 수조·바닥 — 미세 입자·줄눈·거칠기 (albedo/roughness/bump) ── */
+  /* ── 1) 콘크리트 수조·바닥 — 미세 입자·줄눈·습윤 패치(반사) (albedo/roughness/bump) ── */
   (function(){
     var N = 256;
     var alb = bake(N, N, function(d, i, u, v, x, y){
       var n1 = fbm(u, v, 4, 11, 4), n2 = fbm(u, v, 28, 23, 2), sp = hash2(x, y, 7);
+      var wet = Math.max(0, Math.min(1, (fbm(u, v, 3, 151, 3) - 0.60) * 4.2));
       var l = 0.66 + 0.28 * n1 + 0.12 * (n2 - 0.5) + (sp > 0.965 ? 0.12 : (sp < 0.035 ? -0.16 : 0));
-      /* 2×2 패널 줄눈(경계 + 슬래브 이음) */
       var px = x % 128, py = y % 128;
       var jd = Math.min(px, 128 - px, py, 128 - py);
       if (jd < 2) l *= 0.44; else if (jd < 5) l *= 0.76; else if (jd < 9) l *= 0.92;
-      /* 거푸집 세로 결 */
       l += (vnoise(u, v, 36, 41) - 0.5) * 0.05;
+      l *= (1 - 0.24 * wet);
       var b = 248 + (Math.max(0, Math.min(1, l)) - 0.76) * 60;
-      greyPix(d, i, b, b, b + 2, 255);
+      greyPix(d, i, b, b * 0.995, b * 0.985 + 2, 255);
     });
     var bmp = bake(N, N, function(d, i, u, v, x, y){
       var h = 0.55 + 0.22 * fbm(u, v, 20, 61, 3) + 0.14 * (hash2(x, y, 13) - 0.5);
@@ -2288,12 +2288,37 @@ function envRealityKit(T, renderer){
       var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
     });
     var rgh = bake(N, N, function(d, i, u, v, x, y){
+      var wet = Math.max(0, Math.min(1, (fbm(u, v, 3, 151, 3) - 0.60) * 4.2));
       var r = 0.80 + 0.20 * fbm(u, v, 6, 71, 3) + 0.06 * (fbm(u, v, 40, 73, 2) - 0.5);
       var px = x % 128, py = y % 128, jd = Math.min(px, 128 - px, py, 128 - py);
       if (jd < 3) r = 0.98;
+      r = r * (1 - 0.55 * wet);
       var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
     });
     K.concrete = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
+  })();
+
+  /* ── 1b) 아스팔트 — 외곽 지반·진입로 (미세 골재 + 균열 + 마모) ── */
+  (function(){
+    var N = 256;
+    var alb = bake(N, N, function(d, i, u, v, x, y){
+      var sp = hash2(x, y, 707), sp2 = fbm(u, v, 46, 701, 2), patch = fbm(u, v, 3, 709, 3);
+      var crack = Math.abs(vnoise(u, v, 5, 711) - 0.5);
+      var l = 0.52 + 0.26 * (sp2 - 0.5) + (sp > 0.955 ? 0.16 : (sp < 0.045 ? -0.12 : 0)) + 0.18 * (patch - 0.5);
+      if (crack < 0.012) l *= 0.55;
+      var l2 = Math.max(0, Math.min(1, l));
+      greyPix(d, i, l2 * 252, l2 * 250, l2 * 248, 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v, x, y){
+      var h = 0.5 + 0.30 * (hash2(x, y, 713) - 0.5) + 0.18 * (fbm(u, v, 44, 715, 2) - 0.5);
+      var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    var rgh = bake(N, N, function(d, i, u, v, x, y){
+      var wear = fbm(u, v, 4, 717, 2);
+      var r = 0.86 + 0.10 * (hash2(x, y, 719) - 0.5) - 0.16 * Math.max(0, wear - 0.55);
+      var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.asphalt = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
   })();
 
   /* ── 2) 브러시드 스테인리스 — 배관·펌프·블로워·난간 (albedo/roughness/bump) ── */
@@ -2301,7 +2326,8 @@ function envRealityKit(T, renderer){
     var N = 256;
     var alb = bake(N, N, function(d, i, u, v, x, y){
       var streak = vnoise(0.5, v, 110, 5), band = vnoise(0.5, v, 11, 9), slow = vnoise(u, v, 2, 15);
-      var l = 0.74 + 0.20 * streak + 0.13 * band + 0.05 * slow;
+      var scr = Math.abs(vnoise(u, v, 17, 19) - 0.5) < 0.008 ? 0.10 : 0;
+      var l = 0.74 + 0.20 * streak + 0.13 * band + 0.05 * slow + scr;
       greyPix(d, i, l * 255, l * 255, (l + 0.015) * 255, 255);
     });
     var bmp = bake(N, N, function(d, i, u, v){
@@ -2315,18 +2341,23 @@ function envRealityKit(T, renderer){
     K.steel = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
   })();
 
-  /* ── 3) 도장 강재(탱크·하우징) — 오렌지필 미세 요철 + 얼룩 (albedo/roughness) ── */
+  /* ── 3) 도장 강재(탱크·하우징) — 오렌지필 요철 + 세로 흘림 얼룩 (albedo/roughness/bump) ── */
   (function(){
     var N = 128;
     var alb = bake(N, N, function(d, i, u, v, x, y){
-      var l = 0.85 + 0.11 * fbm(u, v, 36, 81, 2) + 0.06 * (fbm(u, v, 6, 83, 3) - 0.5);
+      var run = vnoise(u * 0.2, v, 30, 85);
+      var l = 0.85 + 0.11 * fbm(u, v, 36, 81, 2) + 0.06 * (fbm(u, v, 6, 83, 3) - 0.5) - 0.08 * Math.max(0, run - 0.62);
       greyPix(d, i, l * 255, l * 255, l * 255, 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v){
+      var h = 0.5 + 0.24 * (fbm(u, v, 48, 86, 2) - 0.5) + 0.12 * (fbm(u, v, 14, 88, 2) - 0.5);
+      var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
     });
     var rgh = bake(N, N, function(d, i, u, v){
       var r = 0.70 + 0.22 * fbm(u, v, 28, 87, 2) + 0.10 * fbm(u, v, 5, 89, 2);
       var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
     });
-    K.paint = { map: mkTex(alb, true), rough: mkTex(rgh, false) };
+    K.paint = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
   })();
 
   /* ── 4) 반투명 수면 잔물결 — caustic 알베도 + 물결 bump ── */
@@ -2336,11 +2367,11 @@ function envRealityKit(T, renderer){
       var w = Math.sin(TAU * (u * 2 + v * 1 + 0.18 * Math.sin(TAU * v * 2)));
       var w2 = Math.sin(TAU * (u * 3 - v * 2 + 0.22 * Math.sin(TAU * u)));
       var w3 = Math.sin(TAU * (u * 5 + v * 3));
-      var l = 0.78 + 0.13 * w * w2 + 0.08 * w3 + 0.05 * (fbm(u, v, 8, 131, 2) - 0.5);
+      var l = 0.78 + 0.15 * w * w2 + 0.09 * w3 + 0.05 * (fbm(u, v, 8, 131, 2) - 0.5);
       greyPix(d, i, l * 235, l * 245, Math.min(255, l * 255), 255);
     });
     var bmp = bake(N, N, function(d, i, u, v){
-      var h = 0.5 + 0.17 * Math.sin(TAU * (u * 2 + v * 1)) + 0.13 * Math.sin(TAU * (u * 3 - v * 2)) + 0.07 * Math.sin(TAU * (u * 5 + v * 3)) + 0.06 * (fbm(u, v, 6, 141, 2) - 0.5);
+      var h = 0.5 + 0.19 * Math.sin(TAU * (u * 2 + v * 1)) + 0.14 * Math.sin(TAU * (u * 3 - v * 2)) + 0.08 * Math.sin(TAU * (u * 5 + v * 3)) + 0.06 * (fbm(u, v, 6, 141, 2) - 0.5);
       var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
     });
     K.water = { map: mkTex(alb, true), bump: mkTex(bmp, false) };
@@ -2569,14 +2600,20 @@ function envRealityKit(T, renderer){
         m.needsUpdate = true;
       } catch (e) {}
     }
-    setM(tw.concrete, K.concrete.map, K.concrete.bump, K.concrete.rough, 2, 2, 0.40, 0.5);
-    setM(tw.metal, K.steel.map, K.steel.bump, K.steel.rough, 2, 2, 1.25, 0.18);
-    setM(tw.dmetal, K.steel.map, K.steel.bump, K.steel.rough, 2, 2, 1.25, 0.18);
-    setM(tw.flange, K.steel.map, K.steel.bump, K.steel.rough, 1.5, 1.5, 1.30, 0.15);
-    setM(tw.pipe, K.steel.map, K.steel.bump, K.steel.rough, 1.5, 1.5, 1.00, 0.15);
-    setM(tw.rail, K.paint.map, null, K.paint.rough, 2, 2, 0.70);
-    setM(tw.dark, K.paint.map, null, K.paint.rough, 2, 2, 0.50);
-    setM(tw.accent, K.paint.map, null, K.paint.rough, 3, 3, 0.80);
+    setM(tw.concrete, K.concrete.map, K.concrete.bump, K.concrete.rough, 2, 2, 0.50, 0.66);
+    setM(tw.metal, K.steel.map, K.steel.bump, K.steel.rough, 2, 2, 1.42, 0.24);
+    setM(tw.dmetal, K.steel.map, K.steel.bump, K.steel.rough, 2, 2, 1.42, 0.24);
+    setM(tw.flange, K.steel.map, K.steel.bump, K.steel.rough, 1.5, 1.5, 1.48, 0.18);
+    setM(tw.pipe, K.steel.map, K.steel.bump, K.steel.rough, 1.5, 1.5, 1.16, 0.2);
+    setM(tw.rail, K.paint.map, K.paint.bump, K.paint.rough, 2, 2, 0.84, 0.14);
+    setM(tw.dark, K.paint.map, K.paint.bump, K.paint.rough, 2, 2, 0.60, 0.12);
+    setM(tw.accent, K.paint.map, K.paint.bump, K.paint.rough, 3, 3, 0.92, 0.12);
+    /* P1 금속성·거칠기 밸런스 — High 전용(병합 twAttr 재질) */
+    try {
+      tw.concrete.roughness = 0.94; tw.metal.metalness = 0.7; tw.metal.roughness = 0.3;
+      tw.dmetal.metalness = 0.66; tw.dmetal.roughness = 0.34; tw.flange.metalness = 0.72; tw.flange.roughness = 0.28;
+      tw.pipe.metalness = 0.52; tw.pipe.roughness = 0.36; tw.dark.metalness = 0.34; tw.rail.metalness = 0.3;
+    } catch (eTm) {}
   }
 
   /* ============================================================ [P0 2026-12-30] IWAP 3D 드로우콜 최적화(278 → ≤150)
@@ -2845,7 +2882,7 @@ function envRealityKit(T, renderer){
       }
     } catch (ee) {}
     sc.add(new T.HemisphereLight(pal.hemi, pal.hemiG, pal.hemiI));
-    var dir = new T.DirectionalLight(pal.dirC, pal.dirI); dir.position.set(-26, 46, 24); sc.add(dir);
+    var dir = new T.DirectionalLight(pal.dirC, pal.dirI * (ctx.kit ? 1.06 : 1)); dir.position.set(-26, 46, 24); sc.add(dir);
     /* 그림자 — 주광 방향 고정, 정적 지오메트리라 필요할 때만 갱신 (lowFx 모바일에서는 끔) */
     try {
       if (!ctx.forceLow) {
@@ -2863,13 +2900,13 @@ function envRealityKit(T, renderer){
       ctx.rimLights = [rim, rim2];
     } else { ctx.rimLights = []; }
     // ground
-    var gMat = new T.MeshStandardMaterial({ color: pal.ground, roughness: 0.96, metalness: 0.02 });
-    if (ctx.kit) { try { gMat.map = ctx.kit.cloneTex(ctx.kit.concrete.map, 22, 13); gMat.bumpMap = ctx.kit.cloneTex(ctx.kit.concrete.bump, 22, 13); gMat.bumpScale = 0.45; gMat.roughnessMap = ctx.kit.cloneTex(ctx.kit.concrete.rough, 22, 13); gMat.envMapIntensity = 0.30; } catch (eGM) {} }
+    var gMat = new T.MeshStandardMaterial({ color: pal.ground, roughness: 0.94, metalness: 0.02 });
+    if (ctx.kit) { try { gMat.map = ctx.kit.cloneTex(ctx.kit.asphalt.map, 26, 15); gMat.bumpMap = ctx.kit.cloneTex(ctx.kit.asphalt.bump, 26, 15); gMat.bumpScale = 0.42; gMat.roughnessMap = ctx.kit.cloneTex(ctx.kit.asphalt.rough, 26, 15); gMat.envMapIntensity = 0.34; } catch (eGM) {} }
     var ground = new T.Mesh(new T.PlaneGeometry(110, 66), gMat);
     ground.rotation.x = -Math.PI / 2; ground.position.set(2.4, -0.02, 0.6); ground.receiveShadow = true; sc.add(ground);
     // plant pad
-    var pdMat = new T.MeshStandardMaterial({ color: pal.pad, roughness: 0.92, metalness: 0.04 });
-    if (ctx.kit) { try { pdMat.map = ctx.kit.cloneTex(ctx.kit.concrete.map, 10, 4.2); pdMat.bumpMap = ctx.kit.cloneTex(ctx.kit.concrete.bump, 10, 4.2); pdMat.bumpScale = 0.35; pdMat.roughnessMap = ctx.kit.cloneTex(ctx.kit.concrete.rough, 10, 4.2); pdMat.envMapIntensity = 0.35; } catch (ePD) {} }
+    var pdMat = new T.MeshStandardMaterial({ color: pal.pad, roughness: 0.9, metalness: 0.04 });
+    if (ctx.kit) { try { pdMat.map = ctx.kit.cloneTex(ctx.kit.concrete.map, 10, 4.2); pdMat.bumpMap = ctx.kit.cloneTex(ctx.kit.concrete.bump, 10, 4.2); pdMat.bumpScale = 0.52; pdMat.roughnessMap = ctx.kit.cloneTex(ctx.kit.concrete.rough, 10, 4.2); pdMat.envMapIntensity = 0.44; } catch (ePD) {} }
     var pad = new T.Mesh(new T.PlaneGeometry(64.5, 27.5), pdMat);
     pad.rotation.x = -Math.PI / 2; pad.position.set(2.4, 0.004, 0.9); pad.receiveShadow = true; sc.add(pad);
     // grid — 깔끔하게 낮춘 불투명도
@@ -2944,9 +2981,9 @@ function envRealityKit(T, renderer){
     tex.center.set(0.5, 0.5);
     var mat = new T.MeshStandardMaterial({
       map: tex, color: isChem ? ctx.pal.chem : ctx.pal.water, transparent: true, opacity: 0.92,
-      roughness: 0.06, metalness: 0.55, envMapIntensity: 1.35, emissive: isChem ? ctx.pal.chem : ctx.pal.waterEm, emissiveIntensity: 0.32, side: T.DoubleSide
+      roughness: 0.05, metalness: 0.62, envMapIntensity: 1.5, emissive: isChem ? ctx.pal.chem : ctx.pal.waterEm, emissiveIntensity: 0.32, side: T.DoubleSide
     });
-    if (ctx.kit && ctx.kit.waterBump) { try { mat.bumpMap = ctx.kit.waterBump; mat.bumpScale = 0.85; mat.needsUpdate = true; } catch (eWB) {} }
+    if (ctx.kit && ctx.kit.waterBump) { try { mat.bumpMap = ctx.kit.waterBump; mat.bumpScale = 1.05; mat.needsUpdate = true; } catch (eWB) {} }
     var mesh = new T.Mesh(geo, mat);
     mesh.userData.unitId = unit.id;
     if (round) { var rr = d.r * 0.84 * 2; mesh.scale.set(rr, 1, rr); }
@@ -3108,7 +3145,7 @@ function envRealityKit(T, renderer){
       /* 접지 그림자 (부드러운 방사형) — 설비 하부 입체감 */
       try {
         if (ctx.contactMat) {
-          var csm = new T.Mesh(new T.PlaneGeometry(hw * 2 + 2.4, hd * 2 + 2.4), ctx.contactMat);
+          var csm = new T.Mesh(new T.PlaneGeometry(hw * 2 + 3.1, hd * 2 + 3.1), ctx.contactMat);
           csm.rotation.x = -Math.PI / 2; csm.position.y = 0.006; csm.renderOrder = -2; csm.userData.unitId = id; csm.userData.twContact = true; g.add(csm);
         }
       } catch (e1) {}
@@ -4457,7 +4494,7 @@ function envRealityKit(T, renderer){
         _kit = envRealityKit(T, renderer);
         try { _kit.buildEnv(); } catch (eKE) {}
         try { _kit.waterBump = _kit.cloneTex(_kit.water.bump, 4, 4); } catch (eWb) {}
-        try { renderer.toneMappingExposure = 1.20; } catch (eEX) {}
+        try { renderer.toneMappingExposure = 1.14; } catch (eEX) {}
       } catch (eKT) { _kit = null; }
     }
     var ctx = {
@@ -4495,7 +4532,7 @@ function envRealityKit(T, renderer){
       try { ctx.dashTex = t3DashTexture(); ctx.waterTex = t3WaterTexture(); ctx.beamTex = t3BeamGradientTex(); } catch (eT) {}
       /* P1 2027-01-01 Low LOD — 수면 병합용 twAttr 'water' 재질(수면 텍스처 맵 · 반투명 · 양면) */
       try { if (ctx.lowLod && ctx.twMats) { var _wm = t3AttrMat(T, { metalness: 0.25, roughness: 0.16, envMapIntensity: 1.1 }, ctx.twPulse); _wm.map = ctx.waterTex; _wm.transparent = true; _wm.depthWrite = false; _wm.side = T.DoubleSide; ctx.twMats.water = _wm; } } catch (eWM) {}
-      try { if (!ctx.forceLow) { ctx.shadowTex = t3ShadowTexture(); ctx.contactMat = new T.MeshBasicMaterial({ map: ctx.shadowTex, color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false }); } } catch (es) {}
+      try { if (!ctx.forceLow) { ctx.shadowTex = t3ShadowTexture(); ctx.contactMat = new T.MeshBasicMaterial({ map: ctx.shadowTex, color: 0x000000, transparent: true, opacity: 0.62, depthWrite: false }); } } catch (es) {}
       t3BuildWorld(ctx);
       t3BuildUnits(ctx);
       t3EqBuild(ctx);

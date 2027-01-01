@@ -3274,20 +3274,22 @@ function envRealityKit(T, renderer){
     g.putImageData(im, 0, 0); return c;
   }
 
-  /* ── 1) 콘크리트 수조·바닥 — 미세 입자·줄눈·거칠기 (albedo/roughness/bump) ── */
+  /* ── 1) 콘크리트 수조·바닥 — 미세 입자·줄눈·습윤 패치(반사) (albedo/roughness/bump) ── */
   (function(){
     var N = 256;
     var alb = bake(N, N, function(d, i, u, v, x, y){
       var n1 = fbm(u, v, 4, 11, 4), n2 = fbm(u, v, 28, 23, 2), sp = hash2(x, y, 7);
+      var wet = Math.max(0, Math.min(1, (fbm(u, v, 3, 151, 3) - 0.60) * 4.2));
       var l = 0.66 + 0.28 * n1 + 0.12 * (n2 - 0.5) + (sp > 0.965 ? 0.12 : (sp < 0.035 ? -0.16 : 0));
       /* 2×2 패널 줄눈(경계 + 슬래브 이음) */
       var px = x % 128, py = y % 128;
       var jd = Math.min(px, 128 - px, py, 128 - py);
       if (jd < 2) l *= 0.44; else if (jd < 5) l *= 0.76; else if (jd < 9) l *= 0.92;
-      /* 거푸집 세로 결 */
+      /* 거푸집 세로 결 + 습윤 패치(어둡게) */
       l += (vnoise(u, v, 36, 41) - 0.5) * 0.05;
+      l *= (1 - 0.24 * wet);
       var b = 248 + (Math.max(0, Math.min(1, l)) - 0.76) * 60;
-      greyPix(d, i, b, b, b + 2, 255);
+      greyPix(d, i, b, b * 0.995, b * 0.985 + 2, 255);
     });
     var bmp = bake(N, N, function(d, i, u, v, x, y){
       var h = 0.55 + 0.22 * fbm(u, v, 20, 61, 3) + 0.14 * (hash2(x, y, 13) - 0.5);
@@ -3296,12 +3298,37 @@ function envRealityKit(T, renderer){
       var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
     });
     var rgh = bake(N, N, function(d, i, u, v, x, y){
+      var wet = Math.max(0, Math.min(1, (fbm(u, v, 3, 151, 3) - 0.60) * 4.2));
       var r = 0.80 + 0.20 * fbm(u, v, 6, 71, 3) + 0.06 * (fbm(u, v, 40, 73, 2) - 0.5);
       var px = x % 128, py = y % 128, jd = Math.min(px, 128 - px, py, 128 - py);
       if (jd < 3) r = 0.98;
+      r = r * (1 - 0.55 * wet);   /* 습윤 패치 = 거칠기↓ → 환경 반사 */
       var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
     });
     K.concrete = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
+  })();
+
+  /* ── 1b) 아스팔트 — 도로·외곽 야드 (미세 골재 + 균열 + 마모) ── */
+  (function(){
+    var N = 256;
+    var alb = bake(N, N, function(d, i, u, v, x, y){
+      var sp = hash2(x, y, 707), sp2 = fbm(u, v, 46, 701, 2), patch = fbm(u, v, 3, 709, 3);
+      var crack = Math.abs(vnoise(u, v, 5, 711) - 0.5);
+      var l = 0.52 + 0.26 * (sp2 - 0.5) + (sp > 0.955 ? 0.16 : (sp < 0.045 ? -0.12 : 0)) + 0.18 * (patch - 0.5);
+      if (crack < 0.012) l *= 0.55;
+      var l2 = Math.max(0, Math.min(1, l));
+      greyPix(d, i, l2 * 252, l2 * 250, l2 * 248, 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v, x, y){
+      var h = 0.5 + 0.30 * (hash2(x, y, 713) - 0.5) + 0.18 * (fbm(u, v, 44, 715, 2) - 0.5);
+      var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    var rgh = bake(N, N, function(d, i, u, v, x, y){
+      var wear = fbm(u, v, 4, 717, 2);
+      var r = 0.86 + 0.10 * (hash2(x, y, 719) - 0.5) - 0.16 * Math.max(0, wear - 0.55);
+      var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
+    });
+    K.asphalt = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
   })();
 
   /* ── 2) 브러시드 스테인리스 — 배관·펌프·블로워·난간 (albedo/roughness/bump) ── */
@@ -3309,7 +3336,8 @@ function envRealityKit(T, renderer){
     var N = 256;
     var alb = bake(N, N, function(d, i, u, v, x, y){
       var streak = vnoise(0.5, v, 110, 5), band = vnoise(0.5, v, 11, 9), slow = vnoise(u, v, 2, 15);
-      var l = 0.74 + 0.20 * streak + 0.13 * band + 0.05 * slow;
+      var scr = Math.abs(vnoise(u, v, 17, 19) - 0.5) < 0.008 ? 0.10 : 0;
+      var l = 0.74 + 0.20 * streak + 0.13 * band + 0.05 * slow + scr;
       greyPix(d, i, l * 255, l * 255, (l + 0.015) * 255, 255);
     });
     var bmp = bake(N, N, function(d, i, u, v){
@@ -3323,18 +3351,23 @@ function envRealityKit(T, renderer){
     K.steel = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
   })();
 
-  /* ── 3) 도장 강재(탱크·하우징) — 오렌지필 미세 요철 + 얼룩 (albedo/roughness) ── */
+  /* ── 3) 도장 강재(탱크·하우징) — 오렌지필 요철 + 세로 흘림 얼룩 (albedo/roughness/bump) ── */
   (function(){
     var N = 128;
     var alb = bake(N, N, function(d, i, u, v, x, y){
-      var l = 0.85 + 0.11 * fbm(u, v, 36, 81, 2) + 0.06 * (fbm(u, v, 6, 83, 3) - 0.5);
+      var run = vnoise(u * 0.2, v, 30, 85);
+      var l = 0.85 + 0.11 * fbm(u, v, 36, 81, 2) + 0.06 * (fbm(u, v, 6, 83, 3) - 0.5) - 0.08 * Math.max(0, run - 0.62);
       greyPix(d, i, l * 255, l * 255, l * 255, 255);
+    });
+    var bmp = bake(N, N, function(d, i, u, v){
+      var h = 0.5 + 0.24 * (fbm(u, v, 48, 86, 2) - 0.5) + 0.12 * (fbm(u, v, 14, 88, 2) - 0.5);
+      var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
     });
     var rgh = bake(N, N, function(d, i, u, v){
       var r = 0.70 + 0.22 * fbm(u, v, 28, 87, 2) + 0.10 * fbm(u, v, 5, 89, 2);
       var b = Math.max(0, Math.min(255, r * 255)); greyPix(d, i, b, b, b, 255);
     });
-    K.paint = { map: mkTex(alb, true), rough: mkTex(rgh, false) };
+    K.paint = { map: mkTex(alb, true), bump: mkTex(bmp, false), rough: mkTex(rgh, false) };
   })();
 
   /* ── 4) 반투명 수면 잔물결 — caustic 알베도 + 물결 bump ── */
@@ -3344,11 +3377,11 @@ function envRealityKit(T, renderer){
       var w = Math.sin(TAU * (u * 2 + v * 1 + 0.18 * Math.sin(TAU * v * 2)));
       var w2 = Math.sin(TAU * (u * 3 - v * 2 + 0.22 * Math.sin(TAU * u)));
       var w3 = Math.sin(TAU * (u * 5 + v * 3));
-      var l = 0.78 + 0.13 * w * w2 + 0.08 * w3 + 0.05 * (fbm(u, v, 8, 131, 2) - 0.5);
+      var l = 0.78 + 0.15 * w * w2 + 0.09 * w3 + 0.05 * (fbm(u, v, 8, 131, 2) - 0.5);
       greyPix(d, i, l * 235, l * 245, Math.min(255, l * 255), 255);
     });
     var bmp = bake(N, N, function(d, i, u, v){
-      var h = 0.5 + 0.17 * Math.sin(TAU * (u * 2 + v * 1)) + 0.13 * Math.sin(TAU * (u * 3 - v * 2)) + 0.07 * Math.sin(TAU * (u * 5 + v * 3)) + 0.06 * (fbm(u, v, 6, 141, 2) - 0.5);
+      var h = 0.5 + 0.19 * Math.sin(TAU * (u * 2 + v * 1)) + 0.14 * Math.sin(TAU * (u * 3 - v * 2)) + 0.08 * Math.sin(TAU * (u * 5 + v * 3)) + 0.06 * (fbm(u, v, 6, 141, 2) - 0.5);
       var b = Math.max(0, Math.min(255, h * 255)); greyPix(d, i, b, b, b, 255);
     });
     K.water = { map: mkTex(alb, true), bump: mkTex(bmp, false) };
@@ -3454,10 +3487,10 @@ function eeBatchScene(T, scene, meshes, units, pulses, flows, opt){
       });
       if(HIGHREAL && KIT && texKind){
         try{
-          if(texKind === 'concrete'){ m.map = KIT.concrete.map; m.bumpMap = KIT.concrete.bump; m.bumpScale = 0.55; m.roughnessMap = KIT.concrete.rough; m.envMapIntensity = 0.35; }
-          else if(texKind === 'steel'){ m.map = KIT.steel.map; m.bumpMap = KIT.steel.bump; m.bumpScale = 0.22; m.roughnessMap = KIT.steel.rough; m.envMapIntensity = 1.1; m.metalness = Math.max(m.metalness, 0.55); m.roughness = Math.min(m.roughness, 0.38); }
-          else if(texKind === 'water'){ m.map = KIT.water.map; m.bumpMap = KIT.water.bump; m.bumpScale = 0.85; m.roughness = 0.14; m.metalness = 0.42; m.envMapIntensity = 1.2; }
-          else { m.map = KIT.paint.map; m.roughnessMap = KIT.paint.rough; m.envMapIntensity = 0.55; }
+          if(texKind === 'concrete'){ m.map = KIT.concrete.map; m.bumpMap = KIT.concrete.bump; m.bumpScale = 0.7; m.roughnessMap = KIT.concrete.rough; m.envMapIntensity = 0.44; }
+          else if(texKind === 'steel'){ m.map = KIT.steel.map; m.bumpMap = KIT.steel.bump; m.bumpScale = 0.26; m.roughnessMap = KIT.steel.rough; m.envMapIntensity = 1.3; m.metalness = Math.max(m.metalness, 0.62); m.roughness = Math.min(m.roughness, 0.34); }
+          else if(texKind === 'water'){ m.map = KIT.water.map; m.bumpMap = KIT.water.bump; m.bumpScale = 1.0; m.roughness = 0.1; m.metalness = 0.5; m.envMapIntensity = 1.45; }
+          else { m.map = KIT.paint.map; m.bumpMap = KIT.paint.bump; m.bumpScale = 0.16; m.roughnessMap = KIT.paint.rough; m.envMapIntensity = 0.85; m.metalness = Math.min(0.6, Math.max(m.metalness, 0.34)); m.roughness = Math.min(m.roughness, 0.64); }
         }catch(eTx){}
       }
       m.emissive = new T.Color(0x000000); m.emissiveIntensity = 1;
@@ -3599,21 +3632,21 @@ function buildScene(T, scene, opt){
   scene.background = new T.Color(0x050f22);
   scene.fog = new T.Fog(0x050f22, 90, 260);
   /* High: 3점 조명(웜 키·쿨 틸 필·시안 림) 밸런스 + ACES(호출부) / Low: 기존 조명 그대로 */
-  scene.add(new T.AmbientLight(HI ? 0xa9c8ff : 0xdcecff, HI ? 0.30 : 0.72));
-  scene.add(new T.HemisphereLight(0xf2faff, 0x1b3355, HI ? 0.60 : 0.95));
-  var dir = new T.DirectionalLight(HI ? 0xfff0d4 : 0xfff3d6, HI ? 1.7 : 1.5); dir.position.set(20, 36, 24); scene.add(dir);
-  var dir2 = new T.DirectionalLight(HI ? 0x6fb4ff : 0x7fb0ff, HI ? 0.62 : 0.55); dir2.position.set(-24, 18, -16); scene.add(dir2);
-  if (HI) { var rimL = new T.DirectionalLight(0x8fe8ff, 0.95); rimL.position.set(-10, 18, -36); scene.add(rimL); }
+  scene.add(new T.AmbientLight(HI ? 0xa9c8ff : 0xdcecff, HI ? 0.26 : 0.72));
+  scene.add(new T.HemisphereLight(HI ? 0xfff5e6 : 0xf2faff, 0x1b3355, HI ? 0.56 : 0.95));
+  var dir = new T.DirectionalLight(HI ? 0xffe9c2 : 0xfff3d6, HI ? 1.9 : 1.5); dir.position.set(20, 36, 24); scene.add(dir);
+  var dir2 = new T.DirectionalLight(HI ? 0x6fb4ff : 0x7fb0ff, HI ? 0.58 : 0.55); dir2.position.set(-24, 18, -16); scene.add(dir2);
+  if (HI) { var rimL = new T.DirectionalLight(0x86e6ff, 1.12); rimL.position.set(-10, 18, -36); scene.add(rimL); }
   var groundMat = new T.MeshStandardMaterial({ color: HI ? 0x0c2749 : 0x071a36, roughness: 1, metalness: 0 });
-  if (HI) { try { groundMat.map = KIT.cloneTex(KIT.concrete.map, 26, 18); groundMat.bumpMap = KIT.cloneTex(KIT.concrete.bump, 26, 18); groundMat.bumpScale = 0.5; groundMat.envMapIntensity = 0.22; } catch(eG0){} }
+  if (HI) { try { groundMat.roughness = 0.92; groundMat.map = KIT.cloneTex(KIT.asphalt.map, 30, 20); groundMat.bumpMap = KIT.cloneTex(KIT.asphalt.bump, 30, 20); groundMat.bumpScale = 0.38; groundMat.roughnessMap = KIT.cloneTex(KIT.asphalt.rough, 30, 20); groundMat.envMapIntensity = 0.30; } catch(eG0){} }
   var ground = new T.Mesh(new T.PlaneGeometry(200, 140), groundMat); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.24; scene.add(ground);
   var grid = new T.GridHelper(140, 70, 0x234f86, 0x14325a); grid.position.set(0, -0.18, 5); grid.material.transparent = true; grid.material.opacity = 0.5; scene.add(grid);
   var slab = new T.Mesh(new T.BoxGeometry(54, 0.5, 46), mat(HI ? 0x102a55 : 0x0c2146, { r: 0.92, m: 0.05, ei: 0.02 })); slab.position.set(0, -0.25, 6.5);
-  if (HI) { try { slab.material.map = KIT.cloneTex(KIT.concrete.map, 9, 8); slab.material.bumpMap = KIT.cloneTex(KIT.concrete.bump, 9, 8); slab.material.bumpScale = 0.4; slab.material.envMapIntensity = 0.32; } catch(eG1){} }
+  if (HI) { try { slab.material.roughness = 0.9; slab.material.map = KIT.cloneTex(KIT.concrete.map, 9, 8); slab.material.bumpMap = KIT.cloneTex(KIT.concrete.bump, 9, 8); slab.material.bumpScale = 0.52; slab.material.roughnessMap = KIT.cloneTex(KIT.concrete.rough, 9, 8); slab.material.envMapIntensity = 0.46; } catch(eG1){} }
   scene.add(slab);
   var frame = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(54.2, 0.54, 46.2)), new T.LineBasicMaterial({ color: 0x3d86f7, transparent: true, opacity: 0.5 })); frame.position.set(0, -0.23, 6.5); scene.add(frame);
   var roadMat = mat(HI ? 0x152f58 : 0x10284e, { r: 0.95, m: 0.05, ei: 0.02 });
-  if (HI) { try { roadMat.map = KIT.cloneTex(KIT.concrete.map, 8, 1); roadMat.envMapIntensity = 0.25; } catch(eG2){} }
+  if (HI) { try { roadMat.map = KIT.cloneTex(KIT.asphalt.map, 9, 1); roadMat.bumpMap = KIT.cloneTex(KIT.asphalt.bump, 9, 1); roadMat.bumpScale = 0.32; roadMat.roughnessMap = KIT.cloneTex(KIT.asphalt.rough, 9, 1); roadMat.envMapIntensity = 0.38; } catch(eG2){} }
   var road1 = new T.Mesh(new T.BoxGeometry(50, 0.06, 1.8), roadMat); road1.position.set(0, 0.03, 2.4); scene.add(road1);
   var road3 = new T.Mesh(new T.BoxGeometry(50, 0.06, 1.4), roadMat); road3.position.set(0, 0.03, 17.8); scene.add(road3);
 
@@ -3981,6 +4014,21 @@ function buildScene(T, scene, opt){
       ageo.setIndex(aidx);
       var amat = new T.MeshBasicMaterial({ map: KIT.ao, color: 0x000000, transparent: true, opacity: 0.62, depthWrite: false, side: T.DoubleSide });
       var aomesh = new T.Mesh(ageo, amat); aomesh.name = 'EE_AO_DECAL'; scene.add(aomesh);
+      /* 태양광 방향(20,36,24) 반대쪽으로 살짝 늘어진 부드러운 방향성 그림자 데칼 — 접지 AO 위에 겹쳐 태양광 입체감 */
+      var spos = [], suv = [], sidx = [], sacc = 0;
+      units.forEach(function(u){
+        var rr = (u.extra && u.extra.ringR) || 1.8, hs = rr * 1.12, sy0 = 0.03;
+        var ox = -0.62 * rr, oz = -0.5 * rr, hx = hs * (u.zone === 'w1' || u.zone === 'slc' ? 1.25 : 1.5), hz = hs * 0.92;
+        spos.push(u.x + ox - hx, sy0, u.z + oz - hz, u.x + ox + hx, sy0, u.z + oz - hz, u.x + ox + hx, sy0, u.z + oz + hz, u.x + ox - hx, sy0, u.z + oz + hz);
+        suv.push(0, 0, 1, 0, 1, 1, 0, 1);
+        sidx.push(sacc, sacc + 2, sacc + 1, sacc, sacc + 3, sacc + 2); sacc += 4;
+      });
+      var sgeo = new T.BufferGeometry();
+      sgeo.setAttribute('position', new T.Float32BufferAttribute(spos, 3));
+      sgeo.setAttribute('uv', new T.Float32BufferAttribute(suv, 2));
+      sgeo.setIndex(sidx);
+      var smat = new T.MeshBasicMaterial({ map: KIT.ao, color: 0x01060f, transparent: true, opacity: 0.46, depthWrite: false, side: T.DoubleSide });
+      var smesh = new T.Mesh(sgeo, smat); smesh.name = 'EE_SUN_SHADOW'; smesh.renderOrder = -1; scene.add(smesh);
     } catch(eAO){}
   }
   try{ eeBatchScene(T, scene, meshes, units, pulses, flows, { low: LOW_LOD, kit: KIT }); }catch(eB){}

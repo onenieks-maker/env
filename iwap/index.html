@@ -649,6 +649,16 @@ html[data-theme="dark"] .cmdb{background:linear-gradient(90deg,rgba(52,211,153,.
 .dev-card{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:11px 12px;min-width:0}
 .dev-card h4{margin:0 0 3px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px}
 .dev-card p{margin:0 0 8px;font-size:11px;color:var(--tx3);line-height:1.45}
+.dev-video-card{grid-column:1/-1;background:linear-gradient(120deg,#062019 0%,#0a2723 55%,#0d3433 100%);border-color:#1e6b57}
+.dev-video-card .dev-video-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dev-video-card .dev-video-row p{margin:2px 0 0}
+.dev-video-card .btn.primary{min-height:40px;padding:0 16px;font-weight:800}
+.dev-ies-card{grid-column:1/-1}
+.dev-ies-state{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.dev-ies-state.on{color:var(--dan-tx)}
+.dev-video-wrap{border-radius:14px;overflow:hidden;border:1px solid #1e6b57;background:#04100d;box-shadow:0 18px 50px -24px rgba(0,0,0,.8)}
+.dev-video-wrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#04100d}
+@media (max-width:1400px){ .topbar #dev-pill .dev-pill{display:none} .topbar #dev-pill .lockbtn{white-space:nowrap;flex:0 0 auto} }
 .dev-knob{display:flex;align-items:center;gap:8px;font-size:11.5px;margin:6px 0}
 .dev-knob label{flex:1;color:var(--tx2);font-weight:700}
 .dev-knob input[type=range]{width:110px}
@@ -5469,17 +5479,39 @@ function analyzeTableRows(table, cfg) {
       if (cn && cn !== h.toUpperCase() && cn !== h.toUpperCase().replace(/\s+/g, '')) { cimonHeaders.push(h); cimonTagSet[tag] = 1; }
     }
   });
-  if (tsIdx < 0) tsIdx = 0;
   var colSet = {}; cols.forEach(function (c) { colSet[c.i] = 1; });
+  if (tsIdx < 0) {
+    /* [2027-01-02 M-1] 헤더 이름이 '시각' 계열이 아니어도 값 자체가 날짜·시각 형식인 열을 찾아 시각 열로 인정한다.
+       예전에는 무조건 0번 열을 시각으로 간주해, 값 '12.4'가 new Date('12.4') → 2001-12-04로 둔갑하는 날짜 날조가 있었다. */
+    var bestTsC = -1, bestTsN = 0, tsScanLim = Math.min(table.length, 41);
+    for (var tci = 0; tci < header.length; tci++) {
+      if (colSet[tci]) continue;
+      var tOk = 0, tTot = 0;
+      for (var tri = 1; tri < tsScanLim; tri++) {
+        var tcv = (table[tri] || [])[tci];
+        if (tcv == null || String(tcv).trim() === '') continue;
+        tTot++;
+        if (_isStrictTsVal(tcv)) tOk++;
+      }
+      if (tTot >= 1 && tOk / tTot >= 0.6 && tOk > bestTsN) { bestTsN = tOk; bestTsC = tci; }
+    }
+    if (bestTsC >= 0) tsIdx = bestTsC;
+  }
+  if (tsIdx < 0) {
+    if (cols.length) {
+      return {preview: null, rows: [], error: '시각(날짜·시간) 열을 찾을 수 없습니다 — 첫 행에 "시각" 열(예: 2027-01-02 08:00)이 있는 표만 업로드할 수 있습니다. 날짜 없는 값만의 표는 가짜 시각을 만들지 않고 거부합니다.'};
+    }
+    tsIdx = 0;   /* 태그 열도 없는 표 — 아래에서 '저장할 수 있는 값이 없습니다'로 안내 */
+  }
   var unknown = header.filter(function (h, i) { return h && i !== tsIdx && !colSet[i]; });
-  var byTag = {}, skipped = 0, rowsOut = [], allTs = [];
+  var byTag = {}, skipped = 0, skippedTs = 0, rowsOut = [], allTs = [];
   cols.forEach(function (c) { byTag[c.tag] = byTag[c.tag] || []; });
   for (var r = 1; r < table.length; r++) {
     var row = table[r];
     if (!row || row.every(function (cell) { return cell == null || String(cell).trim() === ''; })) continue;
     var tsRaw = tsIdx < row.length ? row[tsIdx] : null;
     var ts = (tsRaw instanceof Date) ? tsFmt(tsRaw) : _normTs(tsRaw);
-    if (!ts) { skipped++; continue; }
+    if (!ts) { skipped++; skippedTs++; continue; }
     var any = false;
     cols.forEach(function (c) {
       if (c.i >= row.length) return;
@@ -5493,6 +5525,9 @@ function analyzeTableRows(table, cfg) {
       any = true;
     });
     if (!any) skipped++;
+  }
+  if (!rowsOut.length && skippedTs > 0 && skippedTs === skipped) {
+    return {preview: null, rows: [], error: '시각 열의 값을 날짜·시간으로 해석할 수 없습니다 — "2027-01-02 08:00" 형식의 시각 열을 넣어 주세요. 가짜 시각을 만들지 않고 거부합니다.'};
   }
   var mappings = Object.keys(byTag).filter(function (t) { return byTag[t].length; }).map(function (tag) {
     var vals = byTag[tag]; var nz = 0; vals.forEach(function (p) { if (Math.abs(p[1]) > 1e-9) nz++; });
@@ -5885,7 +5920,7 @@ function toast(msg, kind) {
   box.appendChild(el);
   setTimeout(function () { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(function () { el.remove(); }, 320); }, 3400);
 }
-function openModal(html) { try { if (typeof audRepAlertClosed === 'function' && typeof AUD !== 'undefined' && AUD && AUD.modalAlert != null) audRepAlertClosed(); } catch (eM) {} document.getElementById('sheet').innerHTML = html; document.getElementById('overlay').classList.add('on'); try { document.body.classList.add('modal-open'); } catch (e) {} iwHistSync(); }
+function openModal(html) { try { var _dv0 = document.getElementById('dev-demo-video'); if (_dv0) { try { _dv0.pause(); } catch (eD0) {} } } catch (eV0) {} try { if (typeof audRepAlertClosed === 'function' && typeof AUD !== 'undefined' && AUD && AUD.modalAlert != null) audRepAlertClosed(); } catch (eM) {} document.getElementById('sheet').innerHTML = html; document.getElementById('overlay').classList.add('on'); try { document.body.classList.add('modal-open'); } catch (e) {} iwHistSync(); }
 
 /* ========================================================================
    뒤로가기 히스토리 — 브라우저/안드로이드 back 을 탭·모달·드로어 단계별 복귀로 연결
@@ -5973,7 +6008,7 @@ function iwBackFromSub() {
   try { if (IWH.t) { clearTimeout(IWH.t); IWH.t = null; } } catch (e) {}
   history.back();
 }
-function closeModalRaw() { document.getElementById('overlay').classList.remove('on'); try { document.body.classList.remove('modal-open'); } catch (e) {} var sh = document.getElementById('sheet'); if (sh) sh.classList.remove('wide'); S.modalAction = null; try { if (typeof audRepAlertClosed === 'function' && typeof AUD !== 'undefined' && AUD && AUD.modalAlert != null) audRepAlertClosed(); } catch (eM) {} }
+function closeModalRaw() { try { if (typeof devVideoStop === 'function') devVideoStop(true); } catch (eV) {} document.getElementById('overlay').classList.remove('on'); try { document.body.classList.remove('modal-open'); } catch (e) {} var sh = document.getElementById('sheet'); if (sh) sh.classList.remove('wide'); S.modalAction = null; try { if (typeof audRepAlertClosed === 'function' && typeof AUD !== 'undefined' && AUD && AUD.modalAlert != null) audRepAlertClosed(); } catch (eM) {} }
 function closeModal(consume) {
   var ov = document.getElementById('overlay');
   if (!ov || !ov.classList.contains('on')) { closeModalRaw(); return; }
@@ -9468,9 +9503,23 @@ function _normTs(v) {
   if (m) return m[1] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0') + ' ' + String(m[4]).padStart(2, '0') + ':' + m[5];
   m = s.match(/^(\d{4})(\d{2})(\d{2})[ ]?(\d{2})(\d{2})/);
   if (m) return m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5];
-  var d = new Date(s);
-  if (!isNaN(d.getTime())) return tsFmt(d);
+  /* [2027-01-02 M-1] 날짜만 있는 값(YYYY-MM-DD · YYYYMMDD)은 허용하되, 4자리 연도가 없는 자유 문자열은 해석하지 않는다.
+     V8의 new Date('12.4') → 2001-12-04 같은 날짜 날조를 막는다. */
+  m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) { var dd = new Date(+m[1], +m[2] - 1, +m[3], 0, 0); if (!isNaN(dd.getTime())) return tsFmt(dd); }
+  m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (m) { var dd2 = new Date(+m[1], +m[2] - 1, +m[3], 0, 0); if (!isNaN(dd2.getTime())) return tsFmt(dd2); }
   return null;
+}
+/* [2027-01-02 M-1] 값 자체가 실제 날짜·시각 형식인지 엄격 판별 — '12.4' 같은 숫자를 날짜로 보지 않는다 */
+function _isStrictTsVal(v) {
+  if (v == null || v === '') return false;
+  if (v instanceof Date) return !isNaN(v.getTime());
+  if (typeof v === 'number' && isFinite(v)) return v > 40000 && v < 80000;
+  var s = String(v).trim().replace(/\//g, '-').replace(/\./g, '-').replace('T', ' ');
+  if (/^\d{4}-\d{1,2}-\d{1,2}(?:[ ]+\d{1,2}:\d{2}(?::\d{2})?)?/.test(s)) return true;
+  if (/^\d{8}(?:[ ]?\d{4}(?:\d{2})?)?$/.test(s)) return true;
+  return false;
 }
 function _u8ToBlob(bytes, mime) { return new Blob([bytes], {type: mime || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}); }
 function _enabledTags() { return Object.keys(A.sensors); }
@@ -9814,7 +9863,7 @@ ACTIONS['do-preview'] = async function () {
       (r.data.mappings || []).forEach(function (m) { if (m.selected) S.up.sel[m.id] = true; });
     } else {
       var got = await localPreviewFile(file);
-      if (!got || !got.preview) throw new Error('파일을 해석하지 못했습니다. 법적일지(.xlsx) 또는 태그·시각 헤더가 있는 표(CSV/XLSX)를 올려주세요.');
+      if (!got || !got.preview) throw new Error((got && got.error) || '파일을 해석하지 못했습니다. 법적일지(.xlsx) 또는 태그·시각 헤더가 있는 표(CSV/XLSX)를 올려주세요.');
       var pv = got.preview;
       pv.filename = file.name || '';
       pv.existing = {count: A.data_status.count || 0, sources: A.data_status.sources || {}, first_ts: A.data_status.first_ts, last_ts: A.data_status.last_ts};
@@ -12071,6 +12120,26 @@ function renderDev() {
   var h = '<div class="dev-hero"><h3>🔓 개발자 모드 — 엔지니어 전용</h3><p>시뮬레이션 주입·상수 조정·진단 로그는 모두 이 기기 안에서만 동작합니다. 화면을 닫거나 [🔒 잠금]을 누르면 메뉴가 다시 숨겨집니다. 기본 비밀번호는 <b>' + DEV_PW_DEFAULT + '</b>입니다.</p></div>';
   h += '<div class="dev-grid">';
 
+  /* ▶ 60초 시연 영상 — 개발자 모드에서 바로 재생 (2027-01-02) */
+  h += '<div class="dev-card dev-video-card" id="dev-video-card"><div class="dev-video-row"><div style="min-width:0">' +
+    '<h4>🎬 60초 시연 영상 <span class="tiny" style="font-weight:600">Zero-Cost IWAP · 1280×720 · 61.7초</span></h4>' +
+    '<p>3D 시네마틱 인트로 → 16:9 HMI → 이상예지·IES 조치 가이드 → 데이터 신뢰성 → 내보내기 5종</p></div>' +
+    '<button type="button" class="btn primary" data-act="dev-video" id="dev-video-btn">▶ 60초 시연 영상 재생</button></div></div>';
+
+  /* 기본 예지건 발현 — IES 기본 시나리오 10종 (약품 누출 D-1701 등) */
+  var iesCur = (typeof IES !== 'undefined' && IES && IES.id && IES.id !== 'none' && IES_SCEN[IES.id]) ? IES_SCEN[IES.id] : null;
+  h += '<div class="dev-card dev-ies-card" id="dev-ies-card"><h4>🚨 기본 예지건 발현 <span class="tiny" style="font-weight:600">IES 사고 시뮬레이션 10종</span></h4>' +
+    '<p>기본 예지 시나리오를 누르면 즉시 발동합니다 — 3D 확산 반경 · 경보 HUD · 현장조치(추후 조작·SOP) · 음성 경보 연동 · Advisory Only(자동 제어 없음).</p>' +
+    '<div class="ies-pick">' + IES_IDS.map(function (k, i) {
+      var on = !!(iesCur && iesCur.id === k);
+      return '<button type="button" class="btn sm ies-pick-b' + (on ? ' primary' : '') + '" data-act="dev-ies-pick" data-arg="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(IES_SCEN[k].label) + ' — 누르면 즉시 발동">' + String(i + 1).padStart(2, '0') + ' ' + esc(IES_SCEN[k].label) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="row between wrap mt"><span class="dev-ies-state' + (iesCur ? ' on' : '') + '" id="dev-ies-state">' + (iesCur ? ('● 발동 중 — ' + esc(iesCur.label) + ' · 발원 ' + esc(iesCur.src || '—')) : '○ 발동 없음 — 시나리오를 누르면 즉시 발동') + '</span>' +
+    '<span class="row wrap" style="gap:6px">' +
+    '<button type="button" class="btn sm" data-act="dev-ies-present" title="현황창(3D)을 열어 발동된 확산 반경·경보 HUD·현장조치를 표시">🖥 현황창(3D)에서 보기</button>' +
+    '<button type="button" class="btn sm ghost" data-act="ies-atlas" title="전체 시나리오 현장조치 일람표">📋 전체 일람표</button>' +
+    '<button type="button" class="btn sm ghost" data-act="dev-ies-clear" title="이상알람 해제 — 정상 상태로 복귀">■ 정상 복귀</button></span></div></div>';
+
   /* 시나리오 강제 주입 */
   h += '<div class="dev-card"><h4>⚡ 시뮬레이션 시나리오 강제 주입</h4><p>12점(1시간)을 실제 데이터 계열에 붙여 AI 엔진이 판정하게 합니다. 저장되지 않는 임시 데이터입니다.</p>' +
     '<div class="row wrap">' + ['ph_spike', 'chem_low', 'overload', 'pump_stop', 'normal'].map(function (k) {
@@ -12208,6 +12277,65 @@ ACTIONS['dev-export'] = function () {
   downloadText(JSON.stringify(data, null, 1), 'IWAP_진단로그_' + nowStr().replace(/[-: ]/g, '') + '.json', 'application/json;charset=utf-8');
   devLog('진단 로그 JSON 내보내기', 'k');
   toast('진단 로그를 내려받았습니다', 'ok');
+};
+
+/* ── 2027-01-02: 개발자 모드 ▶ 60초 시연 영상 플레이어 · 기본 예지건 발현(IES) ── */
+function devVideoStop(reset) {
+  try {
+    var v = document.getElementById('dev-demo-video');
+    if (!v) return;
+    try { v.pause(); } catch (e1) {}
+    if (reset) { try { v.currentTime = 0; } catch (e2) {} }
+  } catch (e) {}
+}
+function devDemoVideoModalHtml() {
+  return '<h3>🎬 Zero-Cost IWAP — 60초 시연 영상</h3>' +
+    '<div class="tiny mb">3D 시네마틱 인트로 → 16:9 HMI → 이상예지·IES 조치 가이드 → 데이터 신뢰성·통신 연결 → 내보내기 5종 · 1280×720 · 61.7초 · H.264/AAC</div>' +
+    '<div class="dev-video-wrap"><video id="dev-demo-video" controls playsinline preload="metadata" poster="assets/demo/demo-poster.webp" width="1280" height="720" aria-label="Zero-Cost IWAP 60초 시연 영상 — 3D 시네마틱 인트로, 16:9 HMI, 이상예지·IES 조치 가이드, 데이터 신뢰성, 내보내기">' +
+      '<source src="assets/demo/iwap-demo-60s.mp4" type="video/mp4">' +
+      '이 브라우저는 HTML5 영상을 지원하지 않습니다.</video></div>' +
+    '<div class="acts"><button type="button" class="btn ghost" data-act="modal-close" title="닫기 (Esc)">닫기</button></div>';
+}
+ACTIONS['dev-video'] = function () {
+  if (!devModeOn()) { toast('60초 시연 영상은 개발자 모드에서만 열 수 있습니다', 'err'); return; }
+  var sh = document.getElementById('sheet'); if (sh) sh.classList.add('wide');
+  openModal(devDemoVideoModalHtml());
+  try {
+    var v = document.getElementById('dev-demo-video');
+    if (v) {
+      try { v.volume = 0.45; try { v.currentTime = 0; } catch (e1) {} } catch (e0) {}
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+  } catch (e) {}
+  try { devLog('60초 시연 영상 모달 열기 — 재생', 'k'); } catch (eL) {}
+};
+ACTIONS['dev-ies-pick'] = function (id) {
+  if (!devModeOn()) { toast('IES 사고 시뮬레이션은 개발자 모드에서만 사용할 수 있습니다', 'err'); return; }
+  if (!IES_SCEN[id] || id === 'none') return;
+  if (window.TW && TW.setIes) TW.setIes(id);
+  try { audOnIes(id); } catch (eA) {}
+  try { presAlarmDockPaint(); } catch (eP) {}
+  try { devLog('기본 예지건 발현 — ' + IES_SCEN[id].label + ' (' + id + ')', 'k'); } catch (eL) {}
+  try { render(); } catch (eR) {}
+  toast('기본 예지건 발현 — ' + IES_SCEN[id].label, 'ok');
+};
+ACTIONS['dev-ies-clear'] = function () {
+  if (!devModeOn()) return;
+  if (window.TW && TW.setIes) TW.setIes('none');
+  try { audOnIes('none'); } catch (eA) {}
+  try { audRepStop(); } catch (eB) {}
+  try { presAlarmDockPaint(); } catch (eP) {}
+  try { devLog('기본 예지건 정상 복귀 — 이상알람 해제', 'w'); } catch (eL) {}
+  try { render(); } catch (eR) {}
+  toast('정상 상태로 복귀했습니다', 'ok');
+};
+ACTIONS['dev-ies-present'] = function () {
+  if (!devModeOn()) return;
+  if (!S.present) { try { presentToggle(); } catch (e) {} } else { try { render(); } catch (e2) {} }
+  S.iesPanel = true;
+  try { presAlarmDockPaint(); } catch (eP) {}
+  try { if (window.TW && TW.refreshBar) TW.refreshBar(); } catch (eB) {}
+  toast('현황창(3D)에서 발동 상태를 표시합니다', 'ok');
 };
 
 /* 상수 슬라이더 */
@@ -19181,7 +19309,7 @@ async function hubLogPreview(it) {
       return {ok: true, preview: r.data};
     }
     var got = await localPreviewFile(it.file);
-    if (!got || !got.preview) throw new Error('표 형식을 해석하지 못했습니다.');
+    if (!got || !got.preview) throw new Error((got && got.error) || '표 형식을 해석하지 못했습니다.');
     var pv = got.preview; pv.filename = it.fileName || '';
     if (!pv.total_values) throw new Error('저장할 수 있는 값이 없습니다 — 태그·시각 헤더가 있는 표 또는 법적일지 운영일지(입력 시트)를 올려주세요.');
     return {ok: true, preview: pv};

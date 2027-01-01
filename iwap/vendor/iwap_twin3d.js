@@ -4096,6 +4096,8 @@ function envRealityKit(T, renderer){
     cam.position.set(cc.tx + dist * sy * cp, Math.max(0.5, cc.ty + dist * sp), cc.tz + dist * cy * cp);
     cam.lookAt(cc.tx, cc.ty, cc.tz);
     cam.updateMatrixWorld();
+    /* [2027-01-01] 시네마틱 인트로 활성 — 실제 카메라를 월드 경로(Catmull-Rom)로 직접 구동 */
+    if (X.cine && X.cine.on) { try { t3CineApply(ctx, now); } catch (eCine) { try { t3CineFinish(); } catch (eCine2) {} } }
     var data = ctx.data || { ratioIn: 0.8, ratioOut: 0.8, pumpOn: false };
     var blF = ctx.blF == null ? 1 : ctx.blF;
     var pulse = 0.5 + 0.5 * Math.sin(tt * 6.5);
@@ -4370,6 +4372,7 @@ function envRealityKit(T, renderer){
 
   function t3Dispose() {
     var ctx = T3; if (!ctx) return;
+    if (X.cine) { try { t3CineDisposePulses(ctx); } catch (eCD) {} X.cine = null; }
     T3 = null; X.t3 = null;
     try { if (ctx.m3d && window.Mini3D) Mini3D.dispose('iwap-twin3d'); } catch (eMd) {}
     try { if (ctx.canvasEl && ctx.onLost) ctx.canvasEl.removeEventListener('webglcontextlost', ctx.onLost, false); } catch (e) {}
@@ -5715,6 +5718,7 @@ function envRealityKit(T, renderer){
     }
     onEv(st, 'contextmenu', function (e) { e.preventDefault(); });
     onEv(st, 'pointerdown', function (e) {
+      if (X.cine) return;
       if (e.target && e.target.closest && e.target.closest('[data-act]')) {
         /* [2026-12-31] 설비 라벨이 EWMA ! 마커와 겹쳐 있어도 마커 탭은 마커로 처리한다 */
         var _lbt = e.target.closest('[data-tw-lbl]');
@@ -5808,10 +5812,11 @@ function envRealityKit(T, renderer){
     onEv(st, 'pointerup', up);
     onEv(st, 'pointercancel', up);
     onEv(st, 'wheel', function (e) {
+      if (X.cine) return;
       e.preventDefault();
       X.cam.zoom = clampN(X.cam.zoom * Math.exp(-e.deltaY * 0.0012), 0.4, 8.0);
     }, {passive: false});
-    onEv(st, 'mousedown', function (e) { if (e.detail === 2) resetCam('iso'); });
+    onEv(st, 'mousedown', function (e) { if (X.cine) return; if (e.detail === 2) resetCam('iso'); });
   }
   function inPoly(px, py, xs, ys, n) {
     var inside = false;
@@ -6101,7 +6106,215 @@ function envRealityKit(T, renderer){
     return {units: u, flows: fls, wave: wave, halo: halo, ewma: ewma, flowTotal: ctx.flows.length};
   }
 
-  return {viewHtml: viewHtml, barHtml: barHtml, chipsHtml: chipsHtml, refreshChips: refreshChips, findingsSummaryHtml: findingsSummaryHtml, mount: function () { mount(false); }, unmount: unmount, isActive: function () { return X.active; }, unitsRaw: unitDefsRaw,
+
+  /* ══════════════════════════════════════════════════════════════════════════
+     [2027-01-01] IWAP CINEMATIC 3D INTRO — 실제 Three.js 씬·카메라를 직접 구동하는
+     6.4초 실시간 카메라 시퀀스 (Catmull-Rom 곡선 경로 + 단조 3차 에르미트 감속).
+       Act 1 (0.00–1.75s) 물의 흐름 — 유입·집수조(S-1101) 배관 라인 저고도 스윕
+       Act 2 (1.75–3.30s) 공정 네트워크 — 상승·회전 조망
+       Act 3 (3.30–4.80s) 설비 클로즈업 — 송풍기 BL-1601A
+       Act 4 (4.80–5.65s) IWAP 워드마크 — 최종 관제 시점으로 감속 접근
+       Act 5 (5.65–6.40s) 무중단 안착 — 기본 관제 카메라(overview)에 정확히 안착
+     · 파이프 펄스 1그룹(Points)은 종료·스킵 시 즉시 scene.remove + dispose (상시 rAF 없음 · t3Frame 에서 구동)
+     · 카메라는 월드 좌표(eye/target) 직접 제어 — 스테이지 크기·fitDist 가 바뀌어도 카메라 위치가 튀지 않는다
+     ========================================================================== */
+  var CINE_DUR = 6.4;
+  function cineDefaultOrbit() {
+    var narrow = X.W < 620;
+    return {yaw: narrow ? -1.2 : 0.72, pitch: 0.54, zoom: narrow ? 0.82 : 1, tx: X.base.tx, ty: X.base.ty, tz: X.base.tz};
+  }
+  /* 시간(t) → 스플라인 파라미터 u(0..1) — 단조 3차 에르미트(Fritsch-Carlson): 시작·종료 속도 0, 구간별 가속·감속의 연속 */
+  function cineHermite(ts, t) {
+    var n = ts.length; if (t <= ts[0]) return 0; if (t >= ts[n - 1]) return 1;
+    var d = [], m = [], k;
+    for (k = 0; k < n - 1; k++) d[k] = (1 / (n - 1)) / (ts[k + 1] - ts[k]);
+    m[0] = 0; m[n - 1] = 0;
+    for (k = 1; k < n - 1; k++) {
+      if (d[k - 1] * d[k] <= 0) { m[k] = 0; continue; }
+      var h0 = ts[k] - ts[k - 1], h1 = ts[k + 1] - ts[k];
+      var w1 = 2 * h1 + h0, w2 = h1 + 2 * h0;
+      m[k] = (w1 + w2) / (w1 / d[k - 1] + w2 / d[k]);
+    }
+    var s = 0; for (s = 0; s < n - 2; s++) if (t <= ts[s + 1]) break;
+    var h = ts[s + 1] - ts[s], x = (t - ts[s]) / h;
+    var x2 = x * x, x3 = x2 * x;
+    var h00 = 2 * x3 - 3 * x2 + 1, h10 = x3 - 2 * x2 + x, h01 = -2 * x3 + 3 * x2, h11 = x3 - x2;
+    var y0 = s / (n - 1), y1 = (s + 1) / (n - 1);
+    return h00 * y0 + h10 * h * m[s] + h01 * y1 + h11 * h * m[s + 1];
+  }
+  /* 카메라 키프레임 — 대상(x,y,z)·yaw·pitch·거리. df=기본 관제 거리(D/zoomDefault) 배수, dist=절대 월드 거리
+     좌표는 실제 설비 배치(INLET -25.2 · S-1101 -19.4 · S-1104 -3.6 · BL-1601A -8.15,-6.35 · S-1401 24.4) 기준 */
+  function cineKeys(narrow) {
+    var K;
+    if (narrow) {
+      /* 모바일 390px(세로 좁은 화각) 전용 — 서쪽 저고도 스윕 → 상승 → 북측에서 BL-1601A 클로즈업 → 서쪽 기본 관제 시점 안착 */
+      K = [
+        {t: 0.00, tx: -26.4, ty: 1.25, tz: 0.0, yaw: -1.05, pitch: 0.17, dist: 26.8},
+        {t: 0.85, tx: -20.6, ty: 1.35, tz: 0.0, yaw: -1.18, pitch: 0.19, dist: 29.5},
+        {t: 1.75, tx: -14.2, ty: 1.40, tz: 0.2, yaw: -1.02, pitch: 0.27, dist: 42.0},
+        {t: 2.50, tx: -4.5, ty: 1.20, tz: 0.6, yaw: -0.80, pitch: 0.44, df: 0.70},
+        {t: 3.30, tx: -2.5, ty: 1.25, tz: -1.5, yaw: -1.28, pitch: 0.50, df: 0.56},
+        {t: 3.95, tx: -5.5, ty: 1.30, tz: -4.2, yaw: -1.78, pitch: 0.40, dist: 34.0},
+        {t: 4.60, tx: -6.95, ty: 1.15, tz: -6.6, yaw: -1.90, pitch: 0.28, dist: 15.5},
+        {t: 5.05, tx: -4.2, ty: 1.25, tz: -3.0, yaw: -1.86, pitch: 0.44, dist: 30.0},
+        {t: 5.65, tx: 1.2, ty: 1.18, tz: 0.5, yaw: -1.35, pitch: 0.53, df: 0.93},
+        {t: 6.40, tx: 2.4, ty: 1.15, tz: 0.70, yaw: -1.20, pitch: 0.54, df: 1.00}
+      ];
+      return K;
+    }
+    /* PC — 유입·집수조(S-1101) 저고도 스윕 → 상승·회전 조망 → 송풍기 BL-1601A 클로즈업 → 관제 기본 시점 안착 */
+    K = [
+      {t: 0.00, tx: -26.4, ty: 1.25, tz: 0.0, yaw: -1.04, pitch: 0.17, dist: 12.2},
+      {t: 0.85, tx: -20.6, ty: 1.35, tz: 0.0, yaw: -1.18, pitch: 0.19, dist: 13.4},
+      {t: 1.75, tx: -14.2, ty: 1.40, tz: 0.2, yaw: -0.95, pitch: 0.26, dist: 20.0},
+      {t: 2.50, tx: -4.5, ty: 1.20, tz: 0.6, yaw: -0.20, pitch: 0.44, df: 0.72},
+      {t: 3.30, tx: -1.5, ty: 1.25, tz: -0.6, yaw: 0.34, pitch: 0.52, df: 0.58},
+      {t: 3.95, tx: -5.5, ty: 1.30, tz: -3.8, yaw: 0.78, pitch: 0.42, dist: 22.0},
+      {t: 4.60, tx: -7.45, ty: 1.15, tz: -6.6, yaw: 1.06, pitch: 0.27, dist: 6.5},
+      {t: 5.05, tx: -4.2, ty: 1.25, tz: -4.0, yaw: 0.92, pitch: 0.44, dist: 20.0},
+      {t: 5.65, tx: 1.2, ty: 1.18, tz: 0.5, yaw: 0.75, pitch: 0.53, df: 0.93},
+      {t: 6.40, tx: 2.4, ty: 1.15, tz: 0.70, yaw: 0.72, pitch: 0.54, df: 1.00}
+    ];
+    return K;
+  }
+  function t3CineDisposePulses(ctx) {
+    var C = X.cine; if (!C || !C.pulses) return;
+    var P = C.pulses; C.pulses = null;
+    try { if (ctx && ctx.scene && P.obj) ctx.scene.remove(P.obj); } catch (e0) {}
+    try { if (P.geo) P.geo.dispose(); } catch (e1) {}
+    try { if (P.mat) P.mat.dispose(); } catch (e2) {}
+    try { if (P.tex) P.tex.dispose(); } catch (e3) {}
+  }
+  function t3CineBuildPulses(ctx, low) {
+    var T = window.THREE;
+    var P3 = [
+      [-29.2, 1.12, 0], [-26.9, 1.12, 0], [-23.5, 1.12, 0], [-21.8, 1.12, 0], [-17.0, 1.12, 0], [-14.9, 1.12, 0],
+      [-11.5, 1.12, 0], [-10.1, 1.12, 0], [-6.7, 1.12, 0], [-5.3, 1.12, 0], [-1.9, 1.12, 0], [-0.5, 1.12, 0],
+      [2.9, 1.12, 0], [4.3, 1.12, 0], [7.7, 1.12, 0], [9.56, 1.12, 0], [12.8, 1.12, 0], [15.9, 1.12, 0],
+      [18.6, 1.12, 0], [21.4, 1.12, 0], [24.4, 1.12, 0], [26.7, 1.12, 0], [28.1, 1.12, 0], [30.5, 1.12, 0], [33.4, 1.12, 0]
+    ];
+    var vp = []; for (var i = 0; i < P3.length; i++) vp.push(new T.Vector3(P3[i][0], P3[i][1], P3[i][2]));
+    var path = new T.CatmullRomCurve3(vp, false, 'centripetal', 0.5);
+    var N = low ? 8 : 32;
+    var pos = new Float32Array(N * 3);
+    var geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+    /* 64px 소프트 포인트 텍스처(절차 생성 — 종료 시 dispose) */
+    var cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+    var g2 = cv.getContext('2d');
+    var grd = g2.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(190,255,240,1)');
+    grd.addColorStop(0.28, 'rgba(45,212,191,0.95)');
+    grd.addColorStop(0.62, 'rgba(45,212,191,0.32)');
+    grd.addColorStop(1, 'rgba(45,212,191,0)');
+    g2.fillStyle = grd; g2.fillRect(0, 0, 64, 64);
+    var tex = new T.CanvasTexture(cv); try { tex.colorSpace = T.SRGBColorSpace; } catch (eC) {}
+    var mat = new T.PointsMaterial({color: 0x2dd4bf, size: low ? 1.35 : 0.95, map: tex, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, sizeAttenuation: true});
+    var obj = new T.Points(geo, mat); obj.name = 'CINE_FLOW_PULSES'; obj.frustumCulled = false; obj.renderOrder = 6;
+    ctx.scene.add(obj);
+    var offs = []; for (i = 0; i < N; i++) offs.push((i + 0.35) / N);
+    return {obj: obj, geo: geo, mat: mat, tex: tex, path: path, N: N, pos: pos, offs: offs, low: low, len: path.getLength()};
+  }
+  function t3CinePulses(P, t) {
+    var path = P.path, i;
+    var env = t < 0.4 ? (t / 0.4) : (t > 4.05 ? Math.max(0, 1 - (t - 4.05) / 0.7) : 1);
+    P.mat.opacity = 0.95 * env;
+    P.obj.visible = env > 0.01;
+    if (!P.obj.visible) return;
+    var v = P._v || (P._v = new window.THREE.Vector3());
+    for (i = 0; i < P.N; i++) {
+      var u = (P.offs[i] + t * 0.082) % 1; if (u < 0) u += 1;
+      path.getPointAt(u, v);
+      P.pos[i * 3] = v.x; P.pos[i * 3 + 1] = v.y + 0.16; P.pos[i * 3 + 2] = v.z;
+    }
+    P.geo.attributes.position.needsUpdate = true;
+  }
+  /* t3Frame 꼬리에서 호출 — 정상 궤도 카메라 계산을 덮어쓴다 (월드 좌표 직접 지정) */
+  function t3CineApply(ctx, now) {
+    var C = X.cine; if (!C || !C.on || !ctx) return;
+    var t = (now - C.t0) / 1000;
+    if (!(t >= 0)) t = 0;
+    if (C.reduced) { if (t >= C.dur) t3CineFinish(); return; }
+    if (t >= C.dur) { t3CineFinish(); return; }
+    C.t = t;
+    var T = window.THREE, narrow = X.W < 620;
+    var K = cineKeys(narrow), n = K.length, ts = [], i;
+    for (i = 0; i < n; i++) ts.push(K[i].t);
+    var u = cineHermite(ts, t);
+    var zDef = narrow ? 0.82 : 1;
+    var baseD = X.fitDist / zDef;
+    var epts = [], tpts = [];
+    for (i = 0; i < n; i++) {
+      var k = K[i];
+      var dist = (k.dist != null) ? k.dist : (k.df * baseD);
+      var cp = Math.cos(k.pitch), sp = Math.sin(k.pitch);
+      epts.push(new T.Vector3(k.tx + dist * Math.sin(k.yaw) * cp, Math.max(0.5, k.ty + dist * sp), k.tz + dist * Math.cos(k.yaw) * cp));
+      tpts.push(new T.Vector3(k.tx, k.ty, k.tz));
+    }
+    var eye = (new T.CatmullRomCurve3(epts, false, 'centripetal', 0.5)).getPoint(u);
+    var tgt = (new T.CatmullRomCurve3(tpts, false, 'centripetal', 0.5)).getPoint(u);
+    var cam = ctx.camera;
+    cam.position.set(eye.x, eye.y, eye.z); cam.lookAt(tgt.x, tgt.y, tgt.z); cam.updateMatrixWorld();
+    C.eye = [+eye.x.toFixed(2), +eye.y.toFixed(2), +eye.z.toFixed(2)];
+    C.target = [+tgt.x.toFixed(2), +tgt.y.toFixed(2), +tgt.z.toFixed(2)];
+    C.u = +u.toFixed(3);
+    if (C.pulses) { try { t3CinePulses(C.pulses, t); } catch (eP) {} }
+  }
+  /* 시네마틱 종료(자연 종료·스킵 공용) — 펄스 즉시 dispose 후 기본 관제 카메라(overview)로 정확히 인계 */
+  function t3CineFinish() {
+    var ctx = T3, C = X.cine; if (!C) return;
+    t3CineDisposePulses(ctx);
+    X.cine = null;
+    var cb = C.onDone || null;
+    if (ctx) {
+      t3KillCamTween();
+      var def = cineDefaultOrbit();
+      X.cam.yaw = def.yaw; X.cam.pitch = def.pitch; X.cam.zoom = def.zoom; X.cam.tx = def.tx; X.cam.ty = def.ty; X.cam.tz = def.tz;
+      if (!ctx.camCur) ctx.camCur = {yaw: def.yaw, pitch: def.pitch, zoom: def.zoom, tx: def.tx, ty: def.ty, tz: def.tz};
+      else { ctx.camCur.yaw = def.yaw; ctx.camCur.pitch = def.pitch; ctx.camCur.zoom = def.zoom; ctx.camCur.tx = def.tx; ctx.camCur.ty = def.ty; ctx.camCur.tz = def.tz; }
+      ctx.view = 'overview';
+      X.proc = null; X.lastFocus = {type: 'view', key: 'overview', t: Date.now(), seq: ++X.focusSeq};
+      var dist = X.fitDist / Math.max(0.35, def.zoom);
+      var sy = Math.sin(def.yaw), cy = Math.cos(def.yaw), sp = Math.sin(def.pitch), cp = Math.cos(def.pitch);
+      ctx.camera.position.set(def.tx + dist * sy * cp, Math.max(0.5, def.ty + dist * sp), def.tz + dist * cy * cp);
+      ctx.camera.lookAt(def.tx, def.ty, def.tz); ctx.camera.updateMatrixWorld();
+      try { refreshBar(); } catch (eR) {}
+    }
+    if (cb) { try { cb(); } catch (eCb) {} }
+  }
+  function cineStart(opts) {
+    opts = opts || {};
+    var ctx = T3;
+    if (!(X.engine === 'three' && ctx && ctx.camera && ctx.scene)) return false;
+    if (X.cine) { try { t3CineFinish(); } catch (e0) {} }
+    t3KillCamTween(); X.tour = false; X.autoRot = false; X.vel.yaw = 0; X.vel.pitch = 0; X.dragging = false;
+    var reduced = !!opts.reduced;
+    var low = !!(ctx.forceLow || ctx.lowFx || ctx.lowLod || X.W < 620);
+    X.cine = {on: true, t0: (opts.t0 != null ? opts.t0 : (window.performance && performance.now ? performance.now() : Date.now())),
+      dur: reduced ? 1.05 : CINE_DUR, reduced: reduced, t: 0, u: 0, pulses: null, onDone: opts.onDone || null, eye: null, target: null, low: low};
+    if (!reduced) { try { X.cine.pulses = t3CineBuildPulses(ctx, low); } catch (eP) { X.cine.pulses = null; } }
+    else {
+      /* 모션 축소 — 카메라는 기본 관제 시점 고정, 로고 페이드만 */
+      var def = cineDefaultOrbit();
+      X.cam.yaw = def.yaw; X.cam.pitch = def.pitch; X.cam.zoom = def.zoom; X.cam.tx = def.tx; X.cam.ty = def.ty; X.cam.tz = def.tz;
+      if (ctx.camCur) { ctx.camCur.yaw = def.yaw; ctx.camCur.pitch = def.pitch; ctx.camCur.zoom = def.zoom; ctx.camCur.tx = def.tx; ctx.camCur.ty = def.ty; ctx.camCur.tz = def.tz; }
+    }
+    try { refreshBar(); } catch (eB) {}
+    return true;
+  }
+  function cineState() {
+    var C = X.cine, ctx = T3;
+    var out = {active: !!(C && C.on), t: 0, dur: C ? C.dur : 0, reduced: !!(C && C.reduced), pulses: (C && C.pulses) ? C.pulses.N : 0,
+      low: !!(ctx && (ctx.forceLow || ctx.lowLod || ctx.lowFx)), u: C ? C.u : 0, eye: null, target: null,
+      defaultOrbit: cineDefaultOrbit(), fitDist: +X.fitDist.toFixed(1), W: X.W, H: X.H, engine: X.engine};
+    if (C) { out.t = +((((window.performance && performance.now ? performance.now() : Date.now()) - C.t0) / 1000)).toFixed(2); out.eye = C.eye; out.target = C.target; }
+    if (ctx) { var p = ctx.camera.position; out.camPos = [+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2)]; }
+    return out;
+  }
+  function cineSupported() { return !!(X.engine === 'three' && T3 && T3.camera); }
+
+  return {viewHtml: viewHtml, barHtml: barHtml, chipsHtml: chipsHtml, refreshChips: refreshChips,
+    cineStart: cineStart, cineFinish: function () { try { t3CineFinish(); } catch (e) {} }, cineState: cineState, cineSupported: cineSupported, findingsSummaryHtml: findingsSummaryHtml, mount: function () { mount(false); }, unmount: unmount, isActive: function () { return X.active; }, unitsRaw: unitDefsRaw,
     setEwma: setEwma, setHmiView: setHmiView, hmiView: function () { return X.hmiView; }, sensorPins: sensorPinList,
     setEquipLive: function (map) { X.eqLive = (map && typeof map === 'object') ? map : null; if (X.active) { try { sync(); } catch (e) {} } try { if (X.eqSel) renderHud(null); } catch (eH) {} },
     equipDebug: equipDebug, selectEquip: selectEquip, pickAt: function (sx, sy) { try { return pick(sx, sy); } catch (e) { return null; } }, projAt: function (x, y, z) { try { var c = (X.engine === 'three' && X.t3) ? X.t3 : null; if (c && c.projCb && c.projCb.proj) { var q = c.projCb.proj(x, y, z); return [q[0], q[1], q[2]]; } var q2 = camBasis().proj(x, y, z); return [q2[0], q2[1], q2[2]]; } catch (e) { return null; } }, eqDefs: function () { return T3_EQ.map(function (e) { return {tag: e.tag, kind: e.kind, x: e.x, z: e.z, y0: e.y0 || 0, unit: e.unit}; }); },

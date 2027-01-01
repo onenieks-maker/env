@@ -2924,6 +2924,110 @@ html[data-theme="light"] .eqai-imgwrap .eqai-badge{color:#0b5f63}
 .eqai-hud-b img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid rgba(52,211,153,.3);flex:0 0 auto;display:block}
 .eqai-hud-b span{font-size:10px;color:var(--tx2);line-height:1.45}
 </style>
+<style id="iwap-cine3d-css-20270101">
+/* ============================================================================
+   [2027-01-01] IWAP 3D CINEMATIC INTRO — 실제 Three.js 디지털 트윈 카메라 시네마틱
+   · 딥 포레스트 & 틸(#061812~#0c2c23 / #10b981 / #2dd4bf) 유지 · 과한 네온/HUD 장식 없음
+   ========================================================================== */
+#iwap-cine{position:fixed;inset:0;z-index:320;background:#04100e;overflow:hidden;color:#d9f5ec}
+#iwap-cine *{box-sizing:border-box}
+#iwap-cine .cine-bd{position:absolute;inset:0;z-index:0;background:radial-gradient(120% 100% at 50% 0%,#0c2c23 0%,#061812 55%,#03100c 100%);opacity:1;transition:opacity .55s ease}
+#iwap-cine.docking .cine-bd{opacity:0}
+#iwap-cine .cine-host{position:absolute;inset:0;z-index:1}
+#iwap-cine .tw-stage{position:absolute!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;border-radius:0!important;border:0!important;flex:none!important;margin:0!important;z-index:1}
+#iwap-cine .cine-vig{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:1;transition:opacity .45s ease;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(2,10,8,.52) 100%),linear-gradient(180deg,rgba(3,12,10,.52) 0%,transparent 17%,transparent 78%,rgba(3,12,10,.70) 100%)}
+#iwap-cine.docking .cine-vig{opacity:0}
+#iwap-cine .cine-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:9px;font-family:var(--mono,ui-monospace,monospace);color:#8fd6c1;font-size:10.5px;letter-spacing:.26em;text-align:center;transition:opacity .3s ease}
+#iwap-cine .cine-load b{font-size:28px;letter-spacing:.34em;text-indent:.34em;font-weight:800;color:#e6fbf4}
+#iwap-cine.ready .cine-load{opacity:0;pointer-events:none}
+#iwap-cine .cine-top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0 22px;transition:opacity .3s ease}
+#iwap-cine .cine-brand{display:flex;align-items:center;gap:7px;font-family:var(--mono,ui-monospace,monospace);font-size:11px;font-weight:800;letter-spacing:.2em;color:#b9eadb;text-shadow:0 1px 10px rgba(0,0,0,.55);white-space:nowrap}
+#iwap-cine .cine-brand .cb-dot{width:6px;height:6px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 8px rgba(45,212,191,.8)}
+#iwap-cine .cine-brand .cb-sub{font-weight:600;letter-spacing:.14em;color:#6fae9d;font-size:9.5px}
+#iwap-cine .cine-ctl{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0}
+#iwap-cine .cine-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;min-width:34px;padding:0 10px;border-radius:9px;border:1px solid rgba(52,211,153,.32);background:rgba(5,20,17,.66);color:#d4f2e9;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#iwap-cine .cine-btn:hover,#iwap-cine .cine-btn:focus-visible{background:rgba(16,52,44,.82);border-color:rgba(52,211,153,.55);color:#fff;outline:none}
+#iwap-cine .cine-btn.cine-skip{border-color:rgba(52,211,153,.45);padding:0 12px;font-weight:800}
+#iwap-cine .cine-vol{display:inline-flex;align-items:center;height:32px;padding:0 8px;border-radius:9px;border:1px solid rgba(52,211,153,.24);background:rgba(5,20,17,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#iwap-cine .cine-vol input{width:74px;height:18px;accent-color:#2dd4bf;cursor:pointer;margin:0}
+#iwap-cine .cine-volv{font-family:var(--mono,ui-monospace,monospace);font-size:10px;font-weight:700;color:#8fd0be;min-width:30px;text-align:right}
+#iwap-cine .cine-cap{position:absolute;left:30px;bottom:36px;z-index:5;display:flex;align-items:baseline;gap:9px;max-width:calc(100% - 260px);font-family:var(--mono,ui-monospace,monospace);opacity:0;transform:translateY(7px);transition:opacity .34s ease,transform .34s ease;text-shadow:0 2px 14px rgba(0,0,0,.72);pointer-events:none;white-space:nowrap;overflow:hidden}
+#iwap-cine .cine-cap.on{opacity:1;transform:none}
+#iwap-cine .cine-cap .n{font-size:11px;font-weight:800;letter-spacing:.22em;color:#2dd4bf}
+#iwap-cine .cine-cap .sep{font-size:11px;color:#3f8f7d}
+#iwap-cine .cine-cap .t{font-size:13px;font-weight:800;letter-spacing:.18em;color:#e8fbf5}
+#iwap-cine .cine-cap .s{font-size:10.5px;font-weight:600;letter-spacing:.03em;color:#9fd2c2;margin-left:2px;overflow:hidden;text-overflow:ellipsis}
+#iwap-cine .cine-logo{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:11px;width:92%;opacity:0;transition:opacity .36s ease;pointer-events:none;text-align:center}
+#iwap-cine .cine-logo.on{opacity:1}
+#iwap-cine .cine-logo b{font-family:var(--disp,inherit);font-size:clamp(40px,7vw,82px);font-weight:800;letter-spacing:.22em;text-indent:.22em;line-height:1;color:rgba(222,250,241,.94);text-shadow:0 0 36px rgba(45,212,191,.30),0 2px 20px rgba(0,0,0,.6)}
+#iwap-cine .cine-logo i{display:block;width:64px;height:1px;background:linear-gradient(90deg,transparent,#2dd4bf,transparent);opacity:.8}
+#iwap-cine .cine-logo span{font-family:var(--mono,ui-monospace,monospace);font-size:clamp(9.5px,1.1vw,12.5px);font-weight:600;letter-spacing:.34em;text-indent:.34em;color:rgba(133,214,190,.9);text-transform:uppercase}
+#iwap-cine .cine-opt{position:absolute;right:22px;bottom:30px;z-index:5;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#a9d8c8;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+#iwap-cine .cine-opt input{width:14px;height:14px;accent-color:#10b981;cursor:pointer;margin:0}
+#iwap-cine .cine-prog{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:5;background:rgba(52,211,153,.12)}
+#iwap-cine .cine-prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,rgba(45,212,191,.45),#2dd4bf);transform-origin:0 50%;transform:scaleX(0)}
+#iwap-cine.fadeui .cine-top,#iwap-cine.fadeui .cine-opt,#iwap-cine.fadeui .cine-prog{opacity:0!important;transition:opacity .28s ease!important;pointer-events:none!important}
+@media (max-width:700px){
+  #iwap-cine .cine-brand .cb-sub{display:none}
+  #iwap-cine .cine-top{padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0 12px;gap:6px}
+  #iwap-cine .cine-vol{padding:0 5px} #iwap-cine .cine-vol input{width:52px}
+  #iwap-cine .cine-volv{display:none}
+  #iwap-cine .cine-cap{left:14px;bottom:54px;gap:6px;flex-wrap:wrap;white-space:normal;max-width:calc(100% - 28px)}
+  #iwap-cine .cine-cap .s{flex:1 1 100%;margin-left:0;font-size:9.5px;white-space:normal}
+  #iwap-cine .cine-logo span{letter-spacing:.18em;text-indent:.18em;font-size:9px}
+  #iwap-cine .cine-cap .t{font-size:11.5px}
+  #iwap-cine .cine-opt{right:12px;bottom:20px;font-size:10px}
+  #iwap-cine .cine-btn{height:30px;font-size:10.5px;padding:0 9px}
+  #iwap-cine .cine-btn.cine-skip{padding:0 10px}
+}
+/* --- 인트로 동안 현황 HUD 숨김 → 도킹 시 2단(≈180ms 간격) 페이드인 --- */
+body.cine-run{overflow:hidden!important}
+body.cine-run .pres-top,body.cine-run .pres-dock,body.cine-run .pres-stage-tools,body.cine-run .pres-replay,body.cine-run .pres-side,body.cine-run .pres-stagewrap .tw-ieshud,body.cine-run .pres-stagewrap .tw-hud{opacity:0!important;pointer-events:none!important}
+body.cine-dock .pres-top,body.cine-dock .pres-stage-tools,body.cine-dock .pres-side,body.cine-dock .pres-replay,body.cine-dock .pres-dock,body.cine-dock .pres-stagewrap .tw-ieshud,body.cine-dock .pres-stagewrap .tw-hud{transition:opacity .36s ease}
+body.cine-dock .pres-top{transition-delay:.04s}
+body.cine-dock .pres-stage-tools{transition-delay:.10s}
+body.cine-dock .pres-side{transition-delay:.24s}
+body.cine-dock .pres-replay{transition-delay:.30s}
+body.cine-dock .pres-dock{transition-delay:.20s}
+body.cine-dock .pres-stagewrap .tw-ieshud,body.cine-dock .pres-stagewrap .tw-hud{transition-delay:.22s}
+.tw-stage .tw-labels,.tw-stage .tw-badge,.tw-stage .tw-hint,.tw-stage .tw-oshud,.tw-stage .tw-grade{transition:opacity .42s ease .12s}
+.tw-stage.cine-hud-dim .tw-labels,.tw-stage.cine-hud-dim .tw-badge,.tw-stage.cine-hud-dim .tw-hint,.tw-stage.cine-hud-dim .tw-oshud,.tw-stage.cine-hud-dim .tw-grade{opacity:0!important;transition:none!important}
+/* --- 현황 헤더 인트로 설정 버튼 + 팝오버 --- */
+.pres-cine-btn{flex:0 0 auto;min-height:34px;border-radius:10px;background:var(--panel);padding:0 9px;font-size:12px}
+@media (max-width:760px){
+  .pres-cine-btn{order:2;margin-left:auto;min-height:28px;padding:1px 6px;font-size:11px;border-radius:8px}
+  .pres-cine-btn .pc-lbl{display:none}
+  .pres-exit-btn{order:2;margin-left:0;flex:0 0 auto}
+}
+#iwap-cine-pop{position:fixed;right:14px;top:60px;z-index:430;width:272px;max-width:calc(100vw - 20px);padding:12px 13px 10px;border-radius:14px;border:1px solid var(--acc-line);background:var(--panel);color:var(--tx);box-shadow:0 22px 50px -20px rgba(0,0,0,.55),0 0 0 1px rgba(52,211,153,.06);font-size:12px}
+#iwap-cine-pop[hidden]{display:none!important}
+#iwap-cine-pop .cp-h{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px;margin-bottom:6px}
+#iwap-cine-pop .cp-h b{flex:1;letter-spacing:-.01em}
+#iwap-cine-pop .cp-x{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--tx2);font-size:11px;cursor:pointer;font-family:inherit}
+#iwap-cine-pop .cp-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--line);min-height:38px}
+#iwap-cine-pop .cp-row label{flex:1;font-weight:700;font-size:11.5px;color:var(--tx2)}
+#iwap-cine-pop .cp-row input[type=range]{width:110px;accent-color:#2dd4bf;margin:0}
+#iwap-cine-pop .cp-row input[type=checkbox]{width:16px;height:16px;accent-color:#10b981;margin:0;cursor:pointer}
+#iwap-cine-pop .cp-val{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--tx3);min-width:32px;text-align:right}
+#iwap-cine-pop .cp-btn{min-height:30px;padding:2px 10px;border-radius:8px;border:1px solid var(--acc-line);background:var(--panel2);color:var(--tx);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+#iwap-cine-pop .cp-btn:hover{background:var(--acc-soft,#12332b)}
+#iwap-cine-pop .cp-btn.pri{width:100%;background:linear-gradient(135deg,#10b981,#0d9488);border-color:transparent;color:#04241e;min-height:34px}
+#iwap-cine-pop .cp-acts{padding-top:8px}
+#iwap-cine-pop .cp-note{margin-top:4px;font-size:10px;color:var(--tx3);line-height:1.4}
+/* 모바일 44px 터치 보정 규칙(env-mobile-a11y)과 충돌하지 않도록 인트로/설정 컨트롤 크기 고정 */
+#iwap-cine input[type=checkbox],#iwap-cine-pop input[type=checkbox]{-webkit-appearance:none;appearance:none;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;max-height:18px;border:1px solid rgba(52,211,153,.6);border-radius:4px;background:rgba(5,20,17,.72);position:relative;padding:0;margin:0;cursor:pointer;flex:0 0 auto}
+#iwap-cine input[type=checkbox]:checked,#iwap-cine-pop input[type=checkbox]:checked{background:#10b981;border-color:#10b981}
+#iwap-cine input[type=checkbox]:checked::after,#iwap-cine-pop input[type=checkbox]:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;border:solid #03241d;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#iwap-cine input[type=range],#iwap-cine-pop input[type=range]{min-height:0!important;min-width:0!important;height:20px}
+@media (max-width:768px),(pointer:coarse){
+  #iwap-cine .cine-btn{min-height:34px!important;min-width:34px!important}
+  #iwap-cine .cine-opt{min-height:0!important}
+  #iwap-pop #iwap-cine-pop .cp-btn{min-height:32px!important}
+  #iwap-cine-pop .cp-btn{min-height:32px!important}
+  #iwap-cine-pop .cp-x{min-width:28px!important;min-height:28px!important}
+}
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -6357,7 +6461,7 @@ function bindEvents() {
     var inp = el.getAttribute('data-input');
     if (inp && ACTIONS[inp]) ACTIONS[inp](el.value, el, e);
   });
-  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (typeof iwapOpeningIsOpen === 'function' && iwapOpeningIsOpen()) { e.preventDefault(); iwapOpeningClose(); return; } if (iesBigIsOpen()) return; if (document.getElementById('overlay').classList.contains('on')) closeModal(); else if (window.IES && IES.id && IES.id !== 'none' && window.TW && TW.hudOn && TW.hudOn() && !(TW.isHudMin && TW.isHudMin())) { try { TW.hudMin(); } catch (eH) {} try { audRepStop(); } catch (eA) {} } else if (S.demo) { try { ACTIONS['demo-toggle'](); } catch (eD) {} } else if (S.present) presentToggle(); });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (typeof iwapCineIsOn === 'function' && iwapCineIsOn()) { e.preventDefault(); try { iwapCineSkip(); } catch (eC) {} return; } var _cp = document.getElementById('iwap-cine-pop'); if (_cp && !_cp.hidden) { _cp.hidden = true; e.preventDefault(); return; } if (typeof iwapOpeningIsOpen === 'function' && iwapOpeningIsOpen()) { e.preventDefault(); iwapOpeningClose(); return; } if (iesBigIsOpen()) return; if (document.getElementById('overlay').classList.contains('on')) closeModal(); else if (window.IES && IES.id && IES.id !== 'none' && window.TW && TW.hudOn && TW.hudOn() && !(TW.isHudMin && TW.isHudMin())) { try { TW.hudMin(); } catch (eH) {} try { audRepStop(); } catch (eA) {} } else if (S.demo) { try { ACTIONS['demo-toggle'](); } catch (eD) {} } else if (S.present) presentToggle(); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var el = e.target && e.target.closest ? e.target.closest('[role="button"][data-act]') : null;
@@ -6809,6 +6913,7 @@ function renderPresent() {
     '<div class="pres-hms" aria-label="센서 태그 상태 분포 — 눌러서 모아보기"><span class="lbl">태그</span>' +
       presHmHtml('normal', c.normal, '정상') + presHmHtml('caution', c.caution, '주의') + presHmHtml('warning', c.warning, '경고') + presHmHtml('danger', c.danger, '위험') +
     '</div>' +
+    '<button type="button" class="btn sm pres-cine-btn" id="cine-settings-btn" data-act="cine-settings" data-testid="cine-settings-btn" aria-label="3D 인트로 설정" title="3D 인트로 설정 — 소리 · 음량 · 다음부터 INTRO 생략"><span aria-hidden="true">⚙</span><span class="pc-lbl"> 인트로</span></button>' +
     '<button type="button" class="btn sm pres-exit-btn" data-act="present-toggle" aria-label="폐수처리시설 현황 보기 종료" title="폐수처리시설 현황 보기 종료"><span aria-hidden="true">✕</span><span class="pe-lbl pe-full"> 현황 보기 종료</span><span class="pe-lbl pe-short"> 종료</span></button>' +
   '</header>';
 
@@ -6872,6 +6977,8 @@ function renderPresent() {
 }
 
 function presentToggle() {
+  /* [2027-01-01] 3D 시네마틱 인트로 진행 중 — 이 요청은 인트로를 건너뛰어 현황 화면을 유지한다 */
+  if (S.present && typeof iwapCineIsOn === 'function' && iwapCineIsOn()) { try { iwapCineSkip(); } catch (eC0) {} return; }
   S.present = !S.present;
   if (!S.present) S.iesPanel = false;
   try {
@@ -6890,6 +6997,7 @@ function presentToggle() {
    render()가 계속 renderPresent()를 그려 화면이 그대로라 '버튼 무반응'처럼 보인다. */
 function exitPresent() {
   if (!S.present) return false;
+  if (window.IWAP_CINE && IWAP_CINE.on && typeof iwapCineSkip === 'function') { try { iwapCineSkip(); } catch (eCx) {} }
   S.present = false; S.iesPanel = false;
   try { S.gatherStatus = null; } catch (e0) {}
   try { idtReplayStopTimer(); } catch (e1) {}
@@ -9094,6 +9202,8 @@ function _twRestoreStage() {
   return true;
 }
 function render() {
+  /* [2027-01-01] 3D 시네마틱 인트로 진행 중에는 재렌더를 건너뛴다(스테이지·Three.js 씬 보존) */
+  if (window.IWAP_CINE && IWAP_CINE.on) return;
   applyTheme();
   renderNav();
   renderHomeLink();
@@ -19604,12 +19714,13 @@ ACTIONS['opening-replay'] = function () {
 function presentEnterWithIntro() {
   var el = iwapOpeningEl();
   if (!el || S.present) { presentToggle(); return; }
-  try {
-    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
-      var pr = document.documentElement.requestFullscreen(); if (pr && pr.catch) pr.catch(function () {});
-    }
-  } catch (e0) {}
-  iwapOpeningOpen('present');
+  /* [2027-01-01] 폐수처리시설 현황 진입 — 실제 Three.js 디지털 트윈 위 6.4초 실시간 카메라 시네마틱
+     (INTRO 생략 설정 · WebGL/Three 미지원 · 예외 시에는 위임 함수가 현황 화면으로 바로 진입시킨다) */
+  if (typeof iwapCineEnter === 'function') {
+    try { if (iwapCineEnter()) return; } catch (eC) { try { if (window.console && console.warn) console.warn('IWAP cine enter', eC); } catch (e0) {} }
+  }
+  try { if (S.present) return; } catch (e1) {}
+  presentToggle();
 }
 /* [2027-01-01] 현황 모드 — L3 등급 배지를 3D 하단 HUD(스파크라인·범례) 위로 올린다: HUD 높이를 실측해 --tw-grade-b 로 반영 */
 var _IWAP_GRADE_EL = null, _IWAP_GRADE_OBS = null, _IWAP_GRADE_TID = null;
@@ -19782,6 +19893,418 @@ window.IWAP_EQUIP_ART_HUD = function (unitId) {
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   } catch (e) {}
+})();
+</script>
+<script id="iwap-cine3d-script-20270101">/* ============================================================================
+   [2027-01-01] IWAP 3D CINEMATIC INTRO 컨트롤러
+   · [폐수처리시설 현황] 클릭 → 실제 Three.js r160 디지털 트윈 씬 위에서 6.4초 카메라 시네마틱
+     Act1 물의 흐름(파이프 딥 틸 펄스) → Act2 공정 네트워크 → Act3 BL-1601A 클로즈업 →
+     Act4 IWAP 워드마크 → Act5 실제 3D 관제 화면으로 무중단 안착(현황 HUD 2단 페이드인)
+   · SKIP ✕ / Esc 즉시 정리·관제 시점 안착 · WebAudio 시그니처 사운드(외부 파일 0)
+   · 설정(MUTE · 음량 0~100 기본 35 · 다음부터 INTRO 생략) → localStorage iwap_3d_intro_prefs_v1
+   · WebGL/Three.js/오디오 오류 시 즉시 try/catch 폴백 → 현황 화면 그대로 유지
+   · 기존 ▶ 오프닝(iwap-opening-web.mp4) 모달은 그대로 보존(이 스크립트가 건드리지 않음)
+   ========================================================================== */
+(function () {
+  'use strict';
+  var PREF_KEY = 'iwap_3d_intro_prefs_v1';
+  var DUR = 6.4, DUR_RED = 1.05;
+  var DOCK_AT = 5.65, DOCK_ANIM = 0.6, DOCK_ANIM_RED = 0.12;
+  var PHASE = [
+    {key: 'act1', start: 0.00, end: 1.75, n: '01', t: 'INFLOW / S-1101', s: 'HF 폐수 유입 → HF 폐수 집수조'},
+    {key: 'act2', start: 1.75, end: 3.30, n: '02', t: 'PROCESS NETWORK', s: '유입·집수조 → 1·2차 반응·중화 → 침전 → 방류(재이용수)'},
+    {key: 'act3', start: 3.30, end: 3.30 + 1.50, n: '03', t: 'BLOWER / BL-1601A', s: '송풍기 BL-1601A · 폭기조 S-1103 / S-1104'}
+  ];
+  var CI = {on: false, started: false, docked: false, dockDone: false, done: false, reduced: false, t0: 0, dur: DUR,
+    raf: 0, prefs: {mute: false, vol: 35, skip: false}, overlay: null, host: null, stage: null, home: null, next: null,
+    rect: null, needMeasure: false, audio: null, resizeH: null, lastPhase: '', loadT0: 0, tick: null};
+  window.IWAP_CINE = CI;
+
+  function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function clampN(v, a, b) { v = Number(v); if (!isFinite(v)) v = a; return Math.max(a, Math.min(b, v)); }
+  function prefsLoad() {
+    var d = {mute: false, vol: 35, skip: false};
+    try {
+      var raw = localStorage.getItem(PREF_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') { d.mute = !!o.mute; d.vol = Math.round(clampN(o.vol, 0, 100)); d.skip = !!o.skip; }
+      }
+    } catch (e) {}
+    return d;
+  }
+  function prefsSave() { try { localStorage.setItem(PREF_KEY, JSON.stringify({mute: !!CI.prefs.mute, vol: Math.round(clampN(CI.prefs.vol, 0, 100)), skip: !!CI.prefs.skip})); } catch (e) {} }
+
+  /* ---------------------------------------------------------------- WebAudio 시그니처 사운드 (외부 파일 없음) */
+  function audioStart() {
+    audioStop();
+    if (CI.prefs.mute || CI.prefs.vol <= 0) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    var ctx = null;
+    try { ctx = new AC(); } catch (e) { return; }
+    try {
+      if (ctx.state === 'suspended' && ctx.resume) { var pr = ctx.resume(); if (pr && pr.catch) pr.catch(function () {}); }
+      var t = ctx.currentTime + 0.03, v0 = Math.max(0.0001, Math.min(1, CI.prefs.vol / 100));
+      var master = ctx.createGain(); master.gain.value = 0.0001; master.connect(ctx.destination);
+      master.gain.setValueAtTime(0.0001, t);
+      master.gain.linearRampToValueAtTime(v0, t + 0.55);
+      master.gain.setValueAtTime(v0, t + 5.2);
+      master.gain.linearRampToValueAtTime(0.0001, t + 6.3);
+      var nodes = [master];
+      /* 1) 저주파 서브 스윕 — 산업용 딥 틸의 묵직한 시작 */
+      var o1 = ctx.createOscillator(), g1 = ctx.createGain(), lp = ctx.createBiquadFilter();
+      o1.type = 'sine';
+      o1.frequency.setValueAtTime(44, t); o1.frequency.exponentialRampToValueAtTime(72, t + 1.9); o1.frequency.exponentialRampToValueAtTime(56, t + 4.7);
+      lp.type = 'lowpass'; lp.frequency.value = 190;
+      g1.gain.setValueAtTime(0.0001, t); g1.gain.linearRampToValueAtTime(0.85, t + 0.6); g1.gain.linearRampToValueAtTime(0.5, t + 2.1); g1.gain.setValueAtTime(0.5, t + 4.4); g1.gain.linearRampToValueAtTime(0.0001, t + 6.2);
+      o1.connect(lp); lp.connect(g1); g1.connect(master); o1.start(t); o1.stop(t + 6.4);
+      nodes.push(o1, g1, lp);
+      /* 2) Act 2 상승 서브 — 공정 네트워크로 올라가는 한 호흡 */
+      var o2 = ctx.createOscillator(), g2 = ctx.createGain();
+      o2.type = 'sine'; o2.frequency.setValueAtTime(58, t + 1.7); o2.frequency.exponentialRampToValueAtTime(92, t + 3.1);
+      g2.gain.setValueAtTime(0.0001, t + 1.7); g2.gain.linearRampToValueAtTime(0.42, t + 2.7); g2.gain.linearRampToValueAtTime(0.0001, t + 4.3);
+      o2.connect(g2); g2.connect(master); o2.start(t + 1.7); o2.stop(t + 4.4);
+      nodes.push(o2, g2);
+      /* 3) Act 4 은은한 크리스탈 톤 — IWAP 워드마크 */
+      [660, 991.2, 1320].forEach(function (f, i) {
+        var oc = ctx.createOscillator(), gc = ctx.createGain();
+        oc.type = 'sine'; oc.frequency.value = f;
+        var amp = [0.06, 0.042, 0.028][i];
+        gc.gain.setValueAtTime(0.0001, t + 4.55 + i * 0.06);
+        gc.gain.linearRampToValueAtTime(amp, t + 5.05 + i * 0.06);
+        gc.gain.linearRampToValueAtTime(0.0001, t + 6.15);
+        oc.connect(gc); gc.connect(master); oc.start(t + 4.5); oc.stop(t + 6.25);
+        nodes.push(oc, gc);
+      });
+      CI.audio = {ctx: ctx, nodes: nodes, master: master, t0: t};
+    } catch (e) { try { ctx.close(); } catch (e2) {} CI.audio = null; }
+  }
+  function audioStop() {
+    var a = CI.audio; CI.audio = null; if (!a) return;
+    try { a.nodes.forEach(function (n) { try { if (n.stop) n.stop(0); } catch (e) {} try { if (n.disconnect) n.disconnect(); } catch (e2) {} }); } catch (e3) {}
+    try { if (a.ctx && a.ctx.state !== 'closed' && a.ctx.close) { var p = a.ctx.close(); if (p && p.catch) p.catch(function () {}); } } catch (e4) {}
+  }
+  function audioVolApply() {
+    var a = CI.audio; if (!a || !a.ctx || !a.master) return;
+    try {
+      var now = a.ctx.currentTime, g = CI.prefs.mute ? 0.0001 : Math.max(0.0001, CI.prefs.vol / 100);
+      if (a.master.gain.cancelAndHoldAtTime) a.master.gain.cancelAndHoldAtTime(now); else a.master.gain.cancelScheduledValues(now);
+      a.master.gain.setTargetAtTime(g, now, 0.05);
+    } catch (e) {}
+  }
+
+  /* ---------------------------------------------------------------- 오버레이 UI */
+  function overlayHtml() {
+    var p = CI.prefs;
+    return '<div class="cine-bd" aria-hidden="true"></div>' +
+      '<div class="cine-host" id="cineHost"></div>' +
+      '<div class="cine-vig" aria-hidden="true"></div>' +
+      '<div class="cine-load" id="cineLoad" aria-hidden="true"><b>IWAP</b><span>3D DIGITAL TWIN 준비 중…</span></div>' +
+      '<div class="cine-top">' +
+        '<div class="cine-brand"><span class="cb-dot"></span>IWAP<span class="cb-sub">DIGITAL TWIN · LIVE</span></div>' +
+        '<div class="cine-ctl">' +
+          '<button type="button" class="cine-btn" id="cineMuteBtn" data-act="cine-mute" data-testid="cine-mute" aria-pressed="' + (p.mute ? 'true' : 'false') + '" title="' + (p.mute ? '소리 켜기' : '소리 끄기') + '" aria-label="' + (p.mute ? '소리 켜기' : '소리 끄기') + '"><span id="cineMuteIco" aria-hidden="true">' + (p.mute ? '🔇' : '🔊') + '</span></button>' +
+          '<label class="cine-vol" title="인트로 음량"><input type="range" id="cineVol" min="0" max="100" step="1" value="' + p.vol + '" data-input="cine-vol" data-testid="cine-vol" aria-label="인트로 음량"></label>' +
+          '<span class="cine-volv" id="cineVolV">' + p.vol + '%</span>' +
+          '<button type="button" class="cine-btn cine-skip" data-act="cine-skip" data-testid="cine-skip" title="건너뛰기 (Esc)" aria-label="인트로 건너뛰기">건너뛰기 ✕</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cine-cap" id="cineCap" data-testid="cine-cap" aria-live="off"><span class="n"></span><span class="sep">·</span><span class="t"></span><span class="s"></span></div>' +
+      '<div class="cine-logo" id="cineLogo" data-testid="cine-logo"><b>IWAP</b><i></i><span>Intelligent Wastewater AI Platform</span></div>' +
+      '<label class="cine-opt" title="다음 방문부터 이 3D 인트로를 생략합니다 (현황 화면 ⚙ 인트로 설정에서 다시 켤 수 있음)"><input type="checkbox" id="cineSkipChk" data-change-check="cine-skipnext" data-testid="cine-skipnext"' + (p.skip ? ' checked' : '') + '><span>다음부터 INTRO 생략</span></label>' +
+      '<div class="cine-prog" aria-hidden="true"><i id="cineProg"></i></div>';
+  }
+  function popHtml() {
+    var p = CI.prefs;
+    return '<div class="cp-h"><b>3D 인트로 설정</b><button type="button" class="cp-x" data-act="cine-pop-close" aria-label="닫기" title="닫기">✕</button></div>' +
+      '<div class="cp-row"><label for="cinePopMute">사운드</label><button type="button" class="cp-btn" id="cinePopMute" data-act="cine-mute" data-testid="cine-pop-mute" aria-pressed="' + (p.mute ? 'true' : 'false') + '">' + (p.mute ? '🔇 음소거됨' : '🔊 켜짐') + '</button></div>' +
+      '<div class="cp-row"><label for="cinePopVol">음량</label><input type="range" id="cinePopVol" min="0" max="100" step="1" value="' + p.vol + '" data-input="cine-vol" data-testid="cine-pop-vol" aria-label="인트로 음량"><span class="cp-val" id="cinePopVolV">' + p.vol + '%</span></div>' +
+      '<div class="cp-row"><label for="cinePopSkip">다음부터 INTRO 생략</label><input type="checkbox" id="cinePopSkip" data-change-check="cine-skipnext" data-testid="cine-pop-skip"' + (p.skip ? ' checked' : '') + '></div>' +
+      '<div class="cp-row cp-acts"><button type="button" class="cp-btn pri" data-act="cine-replay" data-testid="cine-replay">↻ 인트로 다시 보기</button></div>' +
+      '<div class="cp-note">설정은 이 브라우저에 저장됩니다 (iwap_3d_intro_prefs_v1) · 기본 음량 35%</div>';
+  }
+  function syncUi() {
+    var p = CI.prefs;
+    try {
+      var ico = document.getElementById('cineMuteIco'), mb = document.getElementById('cineMuteBtn');
+      if (ico) ico.textContent = p.mute ? '🔇' : '🔊';
+      if (mb) { mb.setAttribute('aria-pressed', p.mute ? 'true' : 'false'); mb.setAttribute('title', p.mute ? '소리 켜기' : '소리 끄기'); mb.setAttribute('aria-label', p.mute ? '소리 켜기' : '소리 끄기'); }
+      var v = document.getElementById('cineVol'), vv = document.getElementById('cineVolV');
+      if (v && String(v.value) !== String(p.vol)) v.value = p.vol;
+      if (vv) vv.textContent = p.vol + '%';
+      var chk = document.getElementById('cineSkipChk'); if (chk) chk.checked = !!p.skip;
+      var pm = document.getElementById('cinePopMute'); if (pm) { pm.textContent = p.mute ? '🔇 음소거됨' : '🔊 켜짐'; pm.setAttribute('aria-pressed', p.mute ? 'true' : 'false'); }
+      var pv = document.getElementById('cinePopVol'); if (pv && String(pv.value) !== String(p.vol)) pv.value = p.vol;
+      var pvv = document.getElementById('cinePopVolV'); if (pvv) pvv.textContent = p.vol + '%';
+      var psk = document.getElementById('cinePopSkip'); if (psk) psk.checked = !!p.skip;
+    } catch (e) {}
+  }
+  function cinePopClose() { var pop = document.getElementById('iwap-cine-pop'); if (pop) pop.hidden = true; }
+  function cinePopToggle() {
+    var pop = document.getElementById('iwap-cine-pop');
+    if (!pop) {
+      pop = document.createElement('div'); pop.id = 'iwap-cine-pop'; pop.hidden = true;
+      pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', '3D 인트로 설정'); pop.setAttribute('data-testid', 'iwap-cine-pop');
+      document.body.appendChild(pop);
+    }
+    if (pop.hidden) { CI.prefs = prefsLoad(); pop.innerHTML = popHtml(); pop.hidden = false; }
+    else pop.hidden = true;
+  }
+
+  /* ---------------------------------------------------------------- 타임라인 UI */
+  function setCap(ph) {
+    var cap = document.getElementById('cineCap'); if (!cap) return;
+    cap.querySelector('.n').textContent = ph.n;
+    cap.querySelector('.t').textContent = ph.t;
+    cap.querySelector('.s').textContent = ph.s;
+  }
+  function updateIntroUi(t) {
+    var prog = document.getElementById('cineProg');
+    if (prog) prog.style.transform = 'scaleX(' + Math.max(0, Math.min(1, t / CI.dur)).toFixed(4) + ')';
+    var lg = document.getElementById('cineLogo');
+    if (CI.reduced) {
+      if (lg) lg.classList.toggle('on', t >= 0.06 && t < 0.62);
+      return;
+    }
+    var cap = document.getElementById('cineCap');
+    var ph = null;
+    for (var i = 0; i < PHASE.length; i++) if (t >= PHASE[i].start && t < PHASE[i].end) { ph = PHASE[i]; break; }
+    if (ph) {
+      if (CI.lastPhase !== ph.key) { CI.lastPhase = ph.key; setCap(ph); }
+      if (cap) cap.classList.toggle('on', t < ph.end - 0.26);
+    } else if (cap) { cap.classList.remove('on'); }
+    if (lg) lg.classList.toggle('on', t >= 4.76 && t < 5.34);
+  }
+
+  /* ---------------------------------------------------------------- 도킹(전체화면 3D → 현황 카드로 무중단 안착) */
+  function measureTarget(stage) {
+    var r = CI.rect;
+    if (r && !CI.needMeasure && r.vw === window.innerWidth && r.vh === window.innerHeight && r.sw === (window.scrollX || 0) && r.sy === (window.scrollY || 0)) return r;
+    var home = CI.home, host = CI.host, next = CI.next;
+    if (!home || !host || home.isConnected === false) return r || null;
+    try {
+      if (next && next.parentNode === home) home.insertBefore(stage, next); else home.insertBefore(stage, home.firstChild);
+      var b = stage.getBoundingClientRect();
+      var out = {x: b.left, y: b.top, w: b.width, h: b.height, vw: window.innerWidth, vh: window.innerHeight, sw: window.scrollX || 0, sy: window.scrollY || 0};
+      host.appendChild(stage);
+      CI.rect = out; CI.needMeasure = false;
+      return out;
+    } catch (e) { try { host.appendChild(stage); } catch (e2) {} return r || null; }
+  }
+  function beginDock() {
+    if (CI.docked) return; CI.docked = true;
+    var ov = CI.overlay, stage = CI.stage; if (!ov || !stage) return;
+    var cap = document.getElementById('cineCap'), lg = document.getElementById('cineLogo');
+    if (cap) cap.classList.remove('on');
+    if (lg) lg.classList.remove('on');
+    ov.classList.add('fadeui');
+    var from = stage.getBoundingClientRect();
+    var tgt = CI.reduced ? null : measureTarget(stage);
+    if (tgt) {
+      var ca = DOCK_ANIM + 's cubic-bezier(.22,.8,.24,1)';
+      stage.style.position = 'fixed'; stage.style.left = from.left + 'px'; stage.style.top = from.top + 'px';
+      stage.style.width = from.width + 'px'; stage.style.height = from.height + 'px';
+      stage.style.right = 'auto'; stage.style.bottom = 'auto'; stage.style.margin = '0'; stage.style.zIndex = '4';
+      stage.style.transition = 'left ' + ca + ', top ' + ca + ', width ' + ca + ', height ' + ca + ', border-radius ' + DOCK_ANIM + 's ease';
+      void stage.offsetWidth;
+      stage.style.left = Math.max(0, tgt.x) + 'px'; stage.style.top = Math.max(0, tgt.y) + 'px';
+      stage.style.width = Math.max(1, tgt.w) + 'px'; stage.style.height = Math.max(1, tgt.h) + 'px';
+      stage.style.borderRadius = '14px';
+    }
+    ov.classList.add('docking');
+    try { document.body.classList.remove('cine-run'); } catch (e0) {}
+    try { document.body.classList.add('cine-dock'); } catch (e1) {}
+  }
+  function finalizeDock() {
+    if (CI.dockDone) return; CI.dockDone = true;
+    var stage = CI.stage || document.getElementById('tw-stage'), ov = CI.overlay, home = CI.home;
+    if (stage) {
+      try { stage.removeAttribute('style'); } catch (e0) {}
+      if (home && home.isConnected !== false) {
+        try { if (CI.next && CI.next.parentNode === home) home.insertBefore(stage, CI.next); else home.insertBefore(stage, home.firstChild); } catch (e1) {}
+      }
+      try { stage.classList.remove('cine-hud-dim'); } catch (e2) {}
+    }
+    if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    CI.overlay = null; CI.host = null; CI.stage = null; CI.home = null; CI.next = null; CI.rect = null;
+    if (CI.resizeH) { try { window.removeEventListener('resize', CI.resizeH); } catch (e4) {} CI.resizeH = null; }
+    /* L3 등급 배지·하단 수위 HUD 겹침 재동기화(기존 회귀 유지) + 지연 클래스 정리 */
+    try { iwapGradeSync(); setTimeout(iwapGradeSync, 150); setTimeout(iwapGradeSync, 650); } catch (e5) {}
+    setTimeout(function () { try { document.body.classList.remove('cine-dock'); } catch (e6) {} }, 1100);
+  }
+
+  /* ---------------------------------------------------------------- 시작·틱·종료 */
+  function tickCore() {
+    if (!CI.on) return;
+    var now = nowMs();
+    if (!CI.started) {
+      var sup = false, wst = null;
+      try { sup = !!(window.TW && TW.cineSupported && TW.cineSupported()); wst = (window.TW && TW.state) ? TW.state() : null; } catch (eS) { sup = false; }
+      if (sup) {
+        var ok = false;
+        try { ok = TW.cineStart({t0: now, reduced: CI.reduced}); } catch (eSt) { ok = false; abortCine(); return; }
+        if (ok) {
+          CI.started = true; CI.t0 = now; CI.dur = CI.reduced ? DUR_RED : DUR;
+          if (CI.overlay) CI.overlay.classList.add('ready');
+          return;
+        }
+        abortCine(); return;
+      }
+      /* 3D를 쓸 수 없으면(2.5D/2D 폴백 · 함수 없음) 즉시 중단 — 현황 화면 유지 */
+      if (!(window.TW && TW.cineStart)) { abortCine(); return; }
+      if (wst && wst.engine && wst.engine !== 'three' && wst.active) { abortCine(); return; }
+      if (now - CI.loadT0 > 4200) { abortCine(); return; }
+      return;
+    }
+    var t = (now - CI.t0) / 1000; if (!(t >= 0)) t = 0;
+    /* 오류 안전장치: TW 시네마틱이 컨텍스트 손실 등으로 중단됐으면 즉시 정리 */
+    try {
+      if (window.TW && TW.cineState) {
+        var cs = TW.cineState();
+        if (!cs.active && t < CI.dur - 0.3) { abortCine(); return; }
+      }
+    } catch (eCs) {}
+    updateIntroUi(t);
+    var dockAt = CI.reduced ? 0.50 : DOCK_AT;
+    var dockAnim = CI.reduced ? DOCK_ANIM_RED : DOCK_ANIM;
+    if (!CI.docked && t >= dockAt) beginDock();
+    if (CI.docked && !CI.dockDone && t >= dockAt + dockAnim) finalizeDock();
+    if (!CI.done && t >= CI.dur) finishAll();
+    if (t > CI.dur + 1.5) finishAll();
+  }
+  function tick() {
+    if (!CI.on) return;
+    try { tickCore(); } catch (e) {
+      try { if (window.console && console.warn) console.warn('IWAP cine', e); } catch (e0) {}
+      try { abortCine(); } catch (e2) {}
+      return;
+    }
+    if (CI.on && !CI.done) CI.raf = requestAnimationFrame(CI.tick);
+  }
+  function finishAll() {
+    if (CI.done) return; CI.done = true;
+    try { if (window.TW && TW.cineState && TW.cineState().active) TW.cineFinish(); } catch (e0) {}
+    if (!CI.dockDone) finalizeDock();
+    audioStop();
+    if (CI.raf) { try { cancelAnimationFrame(CI.raf); } catch (e1) {} CI.raf = 0; }
+    CI.on = false; CI.started = false; CI.docked = false;
+    try { document.body.classList.remove('cine-run', 'cine-dock'); } catch (e2) {}
+  }
+  function abortCine() {
+    if (!CI.on) return;
+    audioStop();
+    if (CI.raf) { try { cancelAnimationFrame(CI.raf); } catch (e1) {} CI.raf = 0; }
+    try { finalizeDock(); } catch (e2) {}
+    CI.done = true; CI.on = false; CI.started = false; CI.docked = false;
+    try { document.body.classList.remove('cine-run', 'cine-dock'); } catch (e3) {}
+  }
+  function iwapCineSkip(instant) {
+    if (!CI.on) return;
+    /* 기본 관제 시점으로 즉시 스냅 후 오버레이 정리 */
+    try { if (window.TW && TW.cineSupported && TW.cineSupported()) TW.cineFinish(); } catch (e0) {}
+    audioStop();
+    if (CI.raf) { try { cancelAnimationFrame(CI.raf); } catch (e1) {} CI.raf = 0; }
+    try { finalizeDock(); } catch (e2) {}
+    CI.done = true; CI.on = false; CI.started = false; CI.docked = false;
+    try { document.body.classList.remove('cine-run', 'cine-dock'); } catch (e3) {}
+  }
+  function startCine() {
+    if (CI.on) return;
+    try {
+      if (CI.overlay && CI.overlay.parentNode) CI.overlay.parentNode.removeChild(CI.overlay);
+      CI.overlay = null;
+      var stage = document.getElementById('tw-stage');
+      if (!stage || !stage.parentNode) throw new Error('tw-stage 없음');
+      CI.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      CI.on = true; CI.started = false; CI.docked = false; CI.dockDone = false; CI.done = false;
+      CI.lastPhase = ''; CI.needMeasure = false; CI.t0 = 0; CI.dur = CI.reduced ? DUR_RED : DUR;
+      CI.home = stage.parentNode; CI.next = stage.nextSibling;
+      var b = stage.getBoundingClientRect();
+      CI.rect = {x: b.left, y: b.top, w: b.width, h: b.height, vw: window.innerWidth, vh: window.innerHeight, sw: window.scrollX || 0, sy: window.scrollY || 0};
+      var ov = document.createElement('div');
+      ov.id = 'iwap-cine'; ov.className = 'cine-ov on'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+      ov.setAttribute('aria-label', 'IWAP 3D 시네마틱 인트로'); ov.setAttribute('data-testid', 'iwap-cine');
+      ov.innerHTML = overlayHtml();
+      document.body.appendChild(ov);
+      CI.overlay = ov; CI.host = document.getElementById('cineHost'); CI.stage = stage; CI.loadT0 = nowMs();
+      try { document.body.classList.remove('cine-dock'); } catch (eCd) {}
+      document.body.classList.add('cine-run');
+      stage.classList.add('cine-hud-dim');
+      CI.host.appendChild(stage);
+      try { audioStart(); } catch (eA) {}
+      CI.resizeH = function () { CI.needMeasure = true; };
+      try { window.addEventListener('resize', CI.resizeH); } catch (eR) {}
+      try { var _skb = ov.querySelector('.cine-skip'); if (_skb) _skb.focus({preventScroll: true}); } catch (eFc) {}
+      CI.tick = function () { tick(); };
+      CI.raf = requestAnimationFrame(CI.tick);
+    } catch (e) {
+      try { abortCine(); } catch (e2) {}
+    }
+  }
+  function enterPresent() {
+    if (S.present) return;
+    try { presentToggle(); } catch (e) { try { presentToggle(); } catch (e2) {} }
+  }
+  /* [폐수처리시설 현황] 진입 — presentEnterWithIntro() 에서 호출. 항상 true(처리됨) 반환 */
+  function iwapCineEnter() {
+    try {
+      CI.prefs = prefsLoad();
+      if (CI.prefs.skip || !(window.TW && TW.cineStart)) { enterPresent(); return true; }
+      if (!S.present) { try { presentToggle(); } catch (eP) { try { presentToggle(); } catch (eP2) {} } }
+      if (!S.present) return true;
+      startCine();
+      return true;
+    } catch (e) {
+      try { abortCine(); } catch (e2) {}
+      try { if (!S.present) presentToggle(); } catch (e3) {}
+      return true;
+    }
+  }
+  function cineReplay() {
+    cinePopClose();
+    CI.prefs = prefsLoad();
+    if (CI.on) return;
+    if (!(window.TW && TW.cineStart)) return;
+    try {
+      if (!S.present) presentToggle();
+      if (S.present) startCine();
+    } catch (e) {}
+  }
+  function cineToggleMute() { CI.prefs.mute = !CI.prefs.mute; prefsSave(); syncUi(); audioVolApply(); }
+  function cineSetVol(v) { CI.prefs.vol = Math.round(clampN(v, 0, 100)); prefsSave(); syncUi(); audioVolApply(); }
+
+  window.iwapCineEnter = iwapCineEnter;
+  window.iwapCineIsOn = function () { return !!CI.on; };
+  window.iwapCineSkip = iwapCineSkip;
+  window.iwapCineState = function () {
+    var tw = null; try { tw = (window.TW && TW.cineState) ? TW.cineState() : null; } catch (e) {}
+    var cap = document.getElementById('cineCap'), lg = document.getElementById('cineLogo');
+    return {on: CI.on, started: CI.started, docked: CI.docked, dockDone: !!CI.dockDone, done: CI.done, reduced: CI.reduced,
+      t: CI.started ? +(((nowMs() - CI.t0) / 1000)).toFixed(2) : 0, dur: CI.dur, phase: CI.lastPhase,
+      capOn: !!(cap && cap.classList.contains('on')), capText: cap ? cap.textContent : null,
+      logoOn: !!(lg && lg.classList.contains('on')), overlay: !!document.getElementById('iwap-cine'),
+      stageInOverlay: !!(CI.host && CI.stage && CI.stage.parentNode === CI.host),
+      audio: CI.audio ? {state: CI.audio.ctx ? CI.audio.ctx.state : null, nodes: CI.audio.nodes.length} : null,
+      prefs: {mute: CI.prefs.mute, vol: CI.prefs.vol, skip: CI.prefs.skip}, tw: tw};
+  };
+
+  /* 전역 위임 액션(data-act / data-input / data-change-check) */
+  ACTIONS['cine-skip'] = function () { iwapCineSkip(); };
+  ACTIONS['cine-mute'] = function () { cineToggleMute(); };
+  ACTIONS['cine-settings'] = function () { cinePopToggle(); };
+  ACTIONS['cine-pop-close'] = function () { cinePopClose(); };
+  ACTIONS['cine-replay'] = function () { cineReplay(); };
+  ACTIONS['cine-vol'] = function (v) { cineSetVol(v); };
+  ACTIONS['cine-skipnext'] = function (arg, el) { if (el) { CI.prefs.skip = !!el.checked; prefsSave(); syncUi(); } };
+
+  /* 설정 팝오버 바깥 클릭 닫기 */
+  document.addEventListener('click', function (e) {
+    var pop = document.getElementById('iwap-cine-pop');
+    if (!pop || pop.hidden) return;
+    var t = e.target;
+    if (t && t.closest && (t.closest('#iwap-cine-pop') || t.closest('#cine-settings-btn'))) return;
+    pop.hidden = true;
+  }, true);
 })();
 </script>
 </body>

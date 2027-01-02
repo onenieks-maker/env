@@ -3535,7 +3535,25 @@ const LIB_MENUS = [
     chk:['구조용 삼각대·하네스·송기마스크를 비치했는가','세안·응급샤워가 작동하고 10초 내 접근 가능한가','119 신고·비상연락망이 최신인가','무장비 구조 금지·모의훈련을 실시했는가'] },
   { id:'m-permit', name:'작업허가·도급 관리', ic:'📋', procs:['공통 작업'],
     tpl:['wp-permit','wp-change'],
-    chk:['작업허가서·TBM 기록이 있는가','도급업체 안전보건 확보 기준을 적용했는가','동시작업 간섭을 확인했는가','설비·작업방법 변경 시 수시평가를 했는가','평가·개선 기록을 3년 보존하는가'] }
+    chk:['작업허가서·TBM 기록이 있는가','도급업체 안전보건 확보 기준을 적용했는가','동시작업 간섭을 확인했는가','설비·작업방법 변경 시 수시평가를 했는가','평가·개선 기록을 3년 보존하는가'] }  ,
+  /* [2027-01-03] 고압·특수가스 설비 표준 체크리스트 템플릿 — 비식별(운영 약 160대급 가스 사용장비 규모 기준) */
+  { id:'m-gas-inv', name:'고압·특수가스 설비(보관·공급)', ic:'🛢', procs:['가스시설'], tpl:[],
+    chk:[
+      '가스별 누출감지기(방폭형) 설치·교정 상태와 경보 연동을 확인했는가 (H2S·F2·HCl·SiH4·SF6·H2)',
+      '가스 캐비닛 내부 환기·배기와 음압 유지 상태를 확인했는가',
+      '1차 스크러버(수세/약액) pH·차압·순환펌프 정상 및 2차 스크러버 예비 대기 상태를 확인했는가',
+      'VMB(밸브 매니폴드 박스) 잠금·라벨·누설 점검과 퍼지(Purge) 상태를 확인했는가',
+      '방폭 전기설비(방폭 등급·접지·본딩) 상태를 확인했는가',
+      '소화설비 비치·압력 및 피난 동선 확보 상태를 확인했는가',
+      '화재감지기(불꽃·연기·열) 시험과 가스 차단 연동을 확인했는가',
+      '가스 누출 시 비상정지(ESD)·긴급차단밸브 작동을 확인했는가',
+      '실린더 고정·전도 방지와 잔압·역류방지(체크밸브) 상태를 확인했는가',
+      '독성가스 보호구(정화통·공기호흡기) 비치와 착용법을 확인했는가',
+      '고압가스 안전관리자·취급자 교육 및 정기검사 유효기간을 확인했는가',
+      '가스 사용장비 목록(약 160대급) 최신화 및 장비별 밸브·국소배기 상태를 확인했는가',
+      'H2S·SiH4 등 자연발화성·물반응성 가스의 접촉 금지·세척 절차를 확인했는가',
+      'SF6 회수·재사용 절차와 산소결핍 측정을 확인했는가'
+    ] }
 ];
 
 const LIB_TPL_BY_ID = {};
@@ -5013,7 +5031,7 @@ const NAV = [
   { id:'autogen',    n:'', name:'주제 자동생성',      grp:'시작',   icon:'spark' },
   { id:'quick',      n:'', name:'간편 위험성평가',    grp:'시작',   icon:'bolt' },
   { id:'legal',      n:'', name:'법규·과태료 점검',      grp:'시작',   icon:'gavel' },
-  { id:'control',    n:'', name:'통합 안전 관제',      grp:'개요',   icon:'cube' },
+  { id:'control',    n:1,  name:'통합 안전 관제',      grp:'개요',   icon:'cube' },
   { id:'bowtie',     n:'', name:'BowTie 위험 시각화',  grp:'개요',   icon:'shield' },
   { id:'fieldwork',  n:'', name:'현장 작업 · TBM',     grp:'운영',   icon:'wrench' },
   { id:'aix',        n:'', name:'AI 분석 (유사·누락·대책)', grp:'운영', icon:'spark' },
@@ -18917,8 +18935,9 @@ function bindEvents(){
   document.getElementById('btnBell')&&document.getElementById('btnBell').addEventListener('click',bellSheet);
   document.getElementById('btnTheme')&&document.getElementById('btnTheme').addEventListener('click',()=>CLICK_ACTS.themeToggle());
   document.getElementById('brandHome')&&document.getElementById('brandHome').addEventListener('click',()=>{
-    /* 상단 왼쪽 IRP 로고·브랜드 클릭(정적 웹·미니앱 공통): 하위 화면이면 직전 화면으로 뒤로, 루트(통합 대시보드)이면 첫 화면 + 최상단 스크롤. 포털 복귀는 상단 🏠 Portal HOME 링크(btnPortalHome) 유지 */
-    if(!irpAtRoot()){ history.back(); return; }
+    /* [2027-01-03 대표님 지시] 상단 왼쪽 IRP 로고·브랜드 클릭 = 항상 IRP 자체 메인(통합 안전 관제, homeView())으로 이동.
+       하위 화면에서도 history.back()으로 포털로 나가지 않는다 — 포털 복귀는 명시적 🏠 Portal HOME 링크(btnPortalHome) 전용.
+       이미 메인이면 첫 화면 + 최상단 스크롤. */
     go(homeView());
     try{ const _de=document.documentElement,_sb=_de.style.scrollBehavior; _de.style.scrollBehavior='auto'; window.scrollTo(0,0); _de.scrollTop=0; if(document.body) document.body.scrollTop=0; const _v=document.getElementById('view'); if(_v) _v.scrollTop=0; _de.style.scrollBehavior=_sb||''; }catch(e){}
   });
@@ -19875,6 +19894,117 @@ if(typeof document!=='undefined'){
   };
 
   /* ---------- 사업장 환경: 지면·부지 패드·순환 도로·차선·그리드·경계선 ---------- */
+  /* ═══════════ [2027-01-02] PC High 전용 M3 3D FX — 바닥 은은한 평면 반사 + 미세 대기 입자 ═══════════
+     · High PC(Mini3D 품질 high · 900px 이상 · coarse 포인터 아님)에서만 생성 — Low/모바일 자동 OFF.
+     · 추가 드로우콜: 반사 1 + 입자 1 = +2 · 텍스처/HDR 추가 0. */
+  function m3FxOn(){
+    try{
+      if (window.innerWidth < 900) return false;
+      if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return false;
+      if (window.Mini3D) {
+        try { if (!(Mini3D.state && Mini3D.state.ready)) Mini3D.init({ profile: 'env', fallback: '2d' }); } catch (eI) {}
+        var q = Mini3D.getQuality ? Mini3D.getQuality() : 'high';
+        return q === 'high';
+      }
+      return true;
+    }catch(e){ return false; }
+  }
+  function m3FxRng(seed){ var s = (seed >>> 0) || 1; return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function m3BuildFx(scene){
+    try{
+      if (!scene || !window.THREE) return null;
+      var T = THREE, fx = { count: 0 };
+      /* ① 바닥 은은한 평면 반사 — 딥 포레스트·틸 패드 위 Fresnel/습윤 광택(가산 · 저강도) */
+      var fmat = new T.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+        uniforms: {
+          uTime: { value: 0 }, uStrength: { value: 0.17 },
+          uColA: { value: new T.Color(0x1f6b5c) }, uColB: { value: new T.Color(0x5fe0c0) },
+          uSun: { value: new T.Vector3(0.55, 0.83, 0.61).normalize() },
+          uCenter: { value: new T.Vector2(-0.9, 4.2) }, uSize: { value: new T.Vector2(21, 15) }
+        },
+        vertexShader: 'varying vec3 vW;\nvoid main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+        fragmentShader: [
+          'uniform float uTime; uniform float uStrength;',
+          'uniform vec3 uColA; uniform vec3 uColB; uniform vec3 uSun;',
+          'uniform vec2 uCenter; uniform vec2 uSize;',
+          'varying vec3 vW;',
+          'float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
+          'float vn(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }',
+          'void main(){',
+          '  vec3 V = normalize(cameraPosition - vW);',
+          '  float ndv = clamp(V.y, 0.0, 1.0);',
+          '  float fres = pow(1.0 - ndv, 2.5);',
+          '  vec2 p = vW.xz;',
+          '  float n1 = vn(p * 0.23 + vec2(uTime * 0.016, 0.0));',
+          '  float n2 = vn(p * 0.57 - vec2(0.0, uTime * 0.020));',
+          '  float wet = 0.42 + 0.58 * smoothstep(0.30, 0.80, n1 * 0.60 + n2 * 0.40);',
+          '  vec2 ld = normalize(uSun.xz + vec2(0.0001));',
+          '  float lane = 0.5 + 0.5 * sin(dot(p, vec2(-ld.y, ld.x)) * 0.48 + uTime * 0.12);',
+          '  float sheen = pow(lane, 3.0) * 0.55 + 0.45 * (0.5 + 0.5 * sin(p.x * 0.31 - p.y * 0.24 + uTime * 0.18));',
+          '  float mask = smoothstep(1.10, 0.10, length((p - uCenter) / uSize));',
+          '  vec3 col = mix(uColA, uColB, 0.30 + 0.34 * fres);',
+          '  float a = (0.16 + 0.84 * fres) * wet * (0.52 + 0.48 * sheen) * mask * uStrength;',
+          '  gl_FragColor = vec4(col * (0.72 + 0.55 * fres), a);',
+          '  #include <tonemapping_fragment>',
+          '  #include <colorspace_fragment>',
+          '}'
+        ].join('\n')
+      });
+      var fgeo = new T.PlaneGeometry(46, 34, 1, 1); fgeo.rotateX(-Math.PI / 2);
+      var fmesh = new T.Mesh(fgeo, fmat); fmesh.position.set(-0.9, 0.033, 4.2); fmesh.renderOrder = 1; fmesh.name = 'IRP_FX_FLOOR_REFLECT'; fmesh.frustumCulled = false;
+      scene.add(fmesh); fx.floor = fmat; fx.floorGeo = fgeo;
+      /* ② 미세 대기 입자 — 단일 THREE.Points(1 DC) 부유·반짝임 */
+      var rnd = m3FxRng(20270102), N = 340, pos = [], aSeed = [], aSize = [];
+      for (var i = 0; i < N; i++) {
+        pos.push(-18 + rnd() * 35, 0.5 + rnd() * 9.0, -8 + rnd() * 24);
+        aSeed.push(rnd()); aSize.push(0.52 + rnd() * 0.78);
+      }
+      var pgeo = new T.BufferGeometry();
+      pgeo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      pgeo.setAttribute('aSeed', new T.Float32BufferAttribute(aSeed, 1));
+      pgeo.setAttribute('aSize', new T.Float32BufferAttribute(aSize, 1));
+      var pr = (M3.r && M3.r.getPixelRatio) ? M3.r.getPixelRatio() : 1;
+      var pix = Math.max(200, ((M3.canvas && M3.canvas.clientHeight) || 480) * pr * 0.62);
+      var pmat = new T.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+        uniforms: { uTime: { value: 0 }, uPix: { value: pix }, uColA: { value: new T.Color(0x6fd6c4) }, uColB: { value: new T.Color(0xbff5e8) } },
+        vertexShader: [
+          'uniform float uTime; uniform float uPix;',
+          'attribute float aSeed; attribute float aSize;',
+          'varying float vA; varying vec3 vC;',
+          'void main(){',
+          '  vec3 p = position;',
+          '  p.x += sin(uTime * 0.21 + aSeed * 50.0) * 0.65;',
+          '  p.y += sin(uTime * 0.15 + aSeed * 31.0) * 0.32;',
+          '  p.z += cos(uTime * 0.18 + aSeed * 17.0) * 0.65;',
+          '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+          '  gl_Position = projectionMatrix * mv;',
+          '  float tw = 0.5 + 0.5 * sin(uTime * 1.7 + aSeed * 60.0);',
+          '  gl_PointSize = clamp(aSize * (0.72 + 0.45 * tw) * uPix / max(1.0, -mv.z), 1.0, 12.0);',
+          '  vA = 0.14 + 0.30 * tw;',
+          '  vC = mix(vec3(0.56, 0.90, 0.84), vec3(0.85, 1.0, 0.96), fract(aSeed * 7.3));',
+          '}'
+        ].join('\n'),
+        fragmentShader: [
+          'varying float vA; varying vec3 vC;',
+          'void main(){',
+          '  vec2 c = gl_PointCoord - 0.5;',
+          '  float d = length(c);',
+          '  if (d > 0.5) discard;',
+          '  float core = smoothstep(0.5, 0.05, d);',
+          '  gl_FragColor = vec4(vC * (0.85 + 0.40 * core), core * vA);',
+          '  #include <tonemapping_fragment>',
+          '  #include <colorspace_fragment>',
+          '}'
+        ].join('\n')
+      });
+      var pts = new T.Points(pgeo, pmat); pts.name = 'IRP_FX_AIR_PARTICLES'; pts.renderOrder = 2; pts.frustumCulled = false;
+      scene.add(pts); fx.pts = pmat; fx.ptsGeo = pgeo; fx.count = N;
+      M3.fx = fx; M3.fxOn = true;
+      return fx;
+    }catch(e){ return null; }
+  }
   function m3BuildSite(scene){
     var S=new M3B();
     var padX=-0.9, padZ=4.2, padW=35.6, padD=24.2;
@@ -20031,7 +20161,7 @@ if(typeof document!=='undefined'){
     try{ m3ArDispose(); }catch(eARd){}
     try{ if(M3.kit && M3.kit.dispose) M3.kit.dispose(); }catch(eKd){} M3.kit=null;
     M3.r=null; M3.scene=null; M3.cam=null; M3.canvas=null; M3.pins=null; M3.pinIds=[]; M3.pinPos={}; M3.slabs=[]; M3.zoneMats={}; M3.labels=[]; M3.ring=null; M3.ring2=null; M3.drag=null; M3.ptrs=new Map();
-    M3.equip=[]; M3.water=[]; M3.edgeLines=[]; M3.site=null; M3.fitD=0;
+    M3.equip=[]; M3.water=[]; M3.edgeLines=[]; M3.site=null; M3.fitD=0; M3.fx=null; M3.fxOn=false;
   }
   function m3LabelSprite(text, sub, color){
     try{
@@ -20113,6 +20243,8 @@ if(typeof document!=='undefined'){
     var aggAll=zoneAgg(HAZ().filter(function(h){ return zoneOfH(h)!==''; }));
     var amap={}; aggAll.forEach(function(e){ amap[e.z.id]=e; });
     m3BuildEquip(scene, amap);
+    /* [2027-01-02] PC High 전용 M3 FX — 바닥 은은한 반사 + 미세 대기 입자(Low/모바일 자동 OFF) */
+    try { M3.fx=null; M3.fxOn=false; if (m3FxOn()) m3BuildFx(scene); } catch (eFx) {}
 
     /* 구역 슬래브 13개 (색 = 전체 데이터 기준 구역 위험등급) — 클릭 필터 타깃 */
     HEAT_ZONES.forEach(function(z){
@@ -20376,6 +20508,7 @@ if(typeof document!=='undefined'){
       if(M3.ring2 && M3.ring2.visible){ var s2=1.05 + 0.34*Math.sin(M3.tt*4.2 + 0.9); M3.ring2.scale.set(s2, s2, 1); M3.ring2.material.opacity=0.35 + 0.34*(0.5+0.5*Math.sin(M3.tt*4.2 + 0.9)); }
     }
     if(M3.ar) { try{ m3ArTick(M3.tt); }catch(eAT){} }
+    if(M3.fx){ try{ if(M3.fx.floor) M3.fx.floor.uniforms.uTime.value=M3.tt; if(M3.fx.pts) M3.fx.pts.uniforms.uTime.value=M3.tt; }catch(eFxT){} }
     try{ M3.r.render(M3.scene, M3.cam); }catch(e){}
   }
   function m3Bind(canvas){
@@ -21296,9 +21429,10 @@ if(typeof document!=='undefined'){
     sel:(id)=>ctlSel(id),
     zone:(z)=>hmiSetZone(z),
     lv:(l)=>hmiSetLv(l),
-    metrics:()=>M3.r?{ calls:M3.r.info&&M3.r.info.render?M3.r.info.render.calls:null, tris:M3.r.info&&M3.r.info.render?M3.r.info.render.triangles:null, pins:M3.pinIds.length, is3d:true, equip:M3.equip.length, edges:M3.edgeLines.length, water:M3.water.length, zones:HEAT_ZONES.length, dist:Math.round(M3.dist*10)/10, view:(typeof S!=='undefined'?S.view:''), textures:M3.r.info&&M3.r.info.memory?M3.r.info.memory.textures:null, kit:!!M3.kit, arOn:!!(HMI.control&&HMI.control.ar!==false), arActive:(M3.ar&&M3.ar.active)?M3.ar.active.slice():[] }:({ is3d:false, pins:0 }),
+    metrics:()=>M3.r?{ calls:M3.r.info&&M3.r.info.render?M3.r.info.render.calls:null, tris:M3.r.info&&M3.r.info.render?M3.r.info.render.triangles:null, pins:M3.pinIds.length, is3d:true, fx:!!M3.fx, fxOn:!!M3.fxOn, fxCount:(M3.fx&&M3.fx.count)||0, equip:M3.equip.length, edges:M3.edgeLines.length, water:M3.water.length, zones:HEAT_ZONES.length, dist:Math.round(M3.dist*10)/10, view:(typeof S!=='undefined'?S.view:''), textures:M3.r.info&&M3.r.info.memory?M3.r.info.memory.textures:null, kit:!!M3.kit, arOn:!!(HMI.control&&HMI.control.ar!==false), arActive:(M3.ar&&M3.ar.active)?M3.ar.active.slice():[] }:({ is3d:false, pins:0 }),
     arToggle:()=>{ var f=CLICK_ACTS&&CLICK_ACTS.hmiAr; if(f) f(); return !!(HMI.control&&HMI.control.ar!==false); },
     arState:()=>({ on:!!(HMI.control&&HMI.control.ar!==false), active:(M3.ar&&M3.ar.active)?M3.ar.active.slice():[], zones:M3.ar?Object.keys(M3.ar.zones||{}).length:0, pinMarker:!!(M3.ar&&M3.ar.pin&&M3.ar.pin.visible) }),
+    fx:()=>M3.fx?{ on:!!M3.fxOn, floor:!!M3.fx.floor, pts:!!M3.fx.pts, count:M3.fx.count||0 }:{ on:false, floor:false, pts:false, count:0 },
     fallback:()=>{ try{ M3.unavailable=true; m3Fallback(); return true; }catch(e){ return false; } },
     cam:(o)=>{ try{ if(!o) return { yaw:M3.yaw, pitch:M3.pitch, dist:M3.dist, target:M3.target }; if(o.yaw!=null) M3.yaw=o.yaw; if(o.pitch!=null) M3.pitch=o.pitch; if(o.dist!=null) M3.dist=o.dist; if(o.tx!=null) M3.target.x=o.tx; if(o.ty!=null) M3.target.y=o.ty; if(o.tz!=null) M3.target.z=o.tz; return { yaw:M3.yaw, pitch:M3.pitch, dist:M3.dist, target:M3.target }; }catch(e){ return null; } },
     search:(q)=>axSearch(q, 10).map(function(x){ return { no:x.h.no, task:x.h.taskName, hist:x.hit, sc:Math.round(x.sc*100)/100 }; }),

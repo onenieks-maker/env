@@ -979,7 +979,7 @@ a{color:var(--cyan)}
 <div id="app" hidden>
   <header class="topbar">
     <div class="tb-in">
-      <div class="brand">
+      <div class="brand" id="eeBrandHome" data-act="ee3d-home" role="button" tabindex="0" title="E-ENGINE 홈으로 이동" aria-label="E-ENGINE 홈으로 이동" style="cursor:pointer">
         <span class="brand-sym" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" focusable="false"><path d="M12 2.6 20.4 7.3v9.4L12 21.4 3.6 16.7V7.3L12 2.6Z" stroke="#282d65" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.2v9.6M8.2 9.4l7.6 5.2M15.8 9.4l-7.6 5.2" stroke="#282d65" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.1" fill="#282d65"/></svg></span>
         <div class="brand-tt">
           <div class="crumb">E-ENGINE · MAGOK TOTAL ENGINE <button type="button" class="ver-badge" id="env-eengine-ver" title="E-ENGINE v2.0 · 버전 배지 두 번 탭 — 개발자 모드 (DEV MODE)">v2.0</button></div>
@@ -1068,6 +1068,7 @@ var NAV_GROUPS = [
   { id:'lab', label:'실험실 공사정비', ico:'🧪', views:['labwork'] }
 ];
 var STATE = { view:'home', maj:'', q:'', riskMin:0, z3:'all', hubQ:'', eqQ:'', selHz:null, selWorkChip:'', tbmWork:'', permitTypes:{}, permitChecks:{}, permitTitle:'', permitOwner:'', permitTime:'', lotoWork:'', capaStatus:'', stFilter:'', workStatus:'', upItems: [], upMsg: '', flr:'6F', flrLayers:null, flrFocus:'', acat:'', ucat:'', chemFl:'', washFl:'', navFold:false, navLast:{}, u3open:false, labSt:'', labCat:'', labBldg:'', labDelAsk:'', monthY:0, monthM:0 };
+try { STATE.preset = (localStorage.getItem('se_ee_view_preset_v1') === 'day') ? 'day' : 'night'; } catch (e0) { STATE.preset = 'night'; }
 
 /* ───────── utils ───────── */
 function $(s, r){ return (r||document).querySelector(s); }
@@ -2044,7 +2045,7 @@ function homeView(){
     + '<canvas id="ee3dCanvas" tabindex="0" aria-label="E-ENGINE 3D 마곡 토탈 뷰 — 드래그 회전, 휠 확대, 건물·설비 클릭 시 구역 포커스"></canvas>'
     + '<canvas class="fb2d" id="ee3dFb" aria-label="2D 대체 화면"></canvas>'
     + '<div class="hud"><span class="chip y">E-ENGINE 3D CORE</span><span class="chip">W1동 6F~B2F · 7층</span><span class="chip">SLC동 B2F~4F</span><span class="chip b">폐수 · 가스 · 화학 · UT · KP 26</span><span class="chip">운영 데이터 연계형 3D 공정 모델(도식 배치)</span><span class="chip b" data-testid="ee3d-grade" title="현실화 등급 — L1 실측·측량 / L2 사내 도면 / L3 사진·자료 기반 개략 배치 / L4 절차 시각화"><b>L3</b> 사진·자료 기반 개략 배치 모델</span></div>'
-    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset" data-testid="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-ee-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button></div>'
+    + '<div class="ctl"><button type="button" data-act="ee3d-view" id="ee3dToggle">2D 보기</button><button type="button" data-act="ee3d-reset" data-testid="ee3d-reset">⟲ 초기화</button><button type="button" data-act="ee3d-spin" id="ee3dSpinBtn" aria-pressed="false">↻ 회전</button><button type="button" data-act="ee3d-tour" id="ee3dTourBtn" aria-pressed="false" data-testid="ee3d-tour">▶ 투어</button><button type="button" data-act="ee3d-quality" id="ee3dQualityBtn" data-testid="ee3d-quality">품질 자동</button><button type="button" data-act="ee3d-audio" id="ee3dAudioBtn" aria-pressed="false" data-ee-mute data-testid="ee3d-audio">🔊 관제음 소리 끄기</button><button type="button" data-act="ee3d-preset" id="ee3dPresetBtn" data-testid="ee3d-preset" title="주간/야간 관제 모드 — 기본 야간(짙은 남색) · 주간 밝게(배경·조명·안개만 경량 전환)">🌙 야간 관제</button></div>'
     + '<div class="hint3d" id="ee3dHint">구역 탭 · <b>W1동</b>·<b>SLC동</b>·<b>폐수</b>·<b>가스·화학</b>·<b>설비</b> 클릭 → 카메라 포커스 + 아래 <b>설비/구역 인스펙터</b>에 실데이터 표시 · 상태 링: <b style="color:#22e58a">정상</b>/<b style="color:#ffd23f">주의</b>/<b style="color:#ff4a5c">위험</b>/<b style="color:#8498bd">미확인</b></div>'
     + '<div class="badge3d" id="ee3dBadge">3D · Three.js</div>'
     + '</div>';
@@ -3614,6 +3615,176 @@ var EE_MESHY_LOADER = (function () {
   };
 })();
 /* [2027-01-02] Meshy GLB 에셋 지연 로더(High 3D 첫 진입 시 1회 · 로컬 번들만 · 외부 CDN 0) */
+  /* ═══════════ [2027-01-02] PC High 전용 3D FX — 습윤 아스팔트 평면 반사 셰이더 · 대기 산란(Sky Haze) · 미세 먼지/수처리 기포 입자 ═══════════
+     · HI(High · kit 존재) && !LOW_LOD 에서만 생성 — Low LOD·모바일에서는 미생성(자동 OFF).
+     · 추가 드로우콜: 반사 1 + 하늘 1 + 입자 1 = +3 · 외부 텍스처/HDR 0. */
+  function eeFxRng(seed){ var s = (seed >>> 0) || 1; return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function eeFxFloorMat(T, day){
+    return new T.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+      uniforms: {
+        uTime: { value: 0 }, uStrength: { value: day ? 0.22 : 0.19 },
+        uColA: { value: new T.Color(0x2f6f9a) }, uColB: { value: new T.Color(0x7fd8ff) },
+        uSun: { value: new T.Vector3(0.49, 0.88, 0.59).normalize() },
+        uCenter: { value: new T.Vector2(2.0, 6.5) }, uSize: { value: new T.Vector2(37, 25) }
+      },
+      vertexShader: 'varying vec3 vW;\nvoid main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+      fragmentShader: [
+        'uniform float uTime; uniform float uStrength;',
+        'uniform vec3 uColA; uniform vec3 uColB; uniform vec3 uSun;',
+        'uniform vec2 uCenter; uniform vec2 uSize;',
+        'varying vec3 vW;',
+        'float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
+        'float vn(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }',
+        'void main(){',
+        '  vec3 V = normalize(cameraPosition - vW);',
+        '  float ndv = clamp(V.y, 0.0, 1.0);',
+        '  float fres = pow(1.0 - ndv, 2.5);',
+        '  vec2 p = vW.xz;',
+        '  float n1 = vn(p * 0.20 + vec2(uTime * 0.016, 0.0));',
+        '  float n2 = vn(p * 0.52 - vec2(0.0, uTime * 0.020));',
+        '  float wet = 0.42 + 0.58 * smoothstep(0.30, 0.80, n1 * 0.60 + n2 * 0.40);',
+        '  vec2 ld = normalize(uSun.xz + vec2(0.0001));',
+        '  float lane = 0.5 + 0.5 * sin(dot(p, vec2(-ld.y, ld.x)) * 0.50 + uTime * 0.13);',
+        '  float sheen = pow(lane, 3.0) * 0.55 + 0.45 * (0.5 + 0.5 * sin(p.x * 0.27 - p.y * 0.22 + uTime * 0.18));',
+        '  float mask = smoothstep(1.12, 0.08, length((p - uCenter) / uSize));',
+        '  vec3 col = mix(uColA, uColB, 0.30 + 0.34 * fres);',
+        '  float a = (0.16 + 0.84 * fres) * wet * (0.52 + 0.48 * sheen) * mask * uStrength;',
+        '  gl_FragColor = vec4(col * (0.72 + 0.55 * fres), a);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+  }
+  function eeFxSkyMat(T, day){
+    return new T.ShaderMaterial({
+      side: T.BackSide, depthWrite: false, fog: false, toneMapped: false,
+      uniforms: {
+        uTop: { value: new T.Color(day ? 0x2b6aa2 : 0x0c2747) }, uHor: { value: new T.Color(day ? 0x123456 : 0x050f22) },
+        uSunCol: { value: new T.Color(day ? 0xfff2d8 : 0xffe9c2) }, uGlow: { value: new T.Color(day ? 0x8fd8ff : 0x3b82f6) },
+        uSun: { value: new T.Vector3(0.49, 0.18, 0.85).normalize() }, uTime: { value: 0 }, uDay: { value: day ? 1 : 0 }
+      },
+      vertexShader: 'varying vec3 vDir;\nvoid main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uSunCol; uniform vec3 uGlow; uniform vec3 uSun; uniform float uTime; uniform float uDay;',
+        'varying vec3 vDir;',
+        'void main(){',
+        '  vec3 d = normalize(vDir);',
+        '  float up = pow(clamp(d.y, 0.0, 1.0), 0.62);',
+        '  vec3 col = mix(uHor, uTop, up);',
+        '  float band = exp(-abs(d.y + 0.015) * (uDay > 0.5 ? 6.5 : 9.5));',
+        '  float az = 0.55 + 0.45 * sin(atan(d.z, d.x) * 3.0 + uTime * 0.05);',
+        '  col += uGlow * band * (0.16 + 0.10 * uDay) * az;',
+        '  float sd = max(dot(d, normalize(uSun)), 0.0);',
+        '  col += uSunCol * (pow(sd, 10.0) * (0.18 + 0.20 * uDay) + pow(sd, 48.0) * 0.22) * band;',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+  }
+  function eeFxParticleMat(T, pix){
+    return new T.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uPix: { value: pix }, uColDust: { value: new T.Color(0x6ea8d8) }, uColBubble: { value: new T.Color(0x66d2f5) } },
+      vertexShader: [
+        'uniform float uTime; uniform float uPix;',
+        'attribute float aSeed; attribute float aSize; attribute float aRise; attribute float aKind;',
+        'varying float vA; varying float vK;',
+        'void main(){',
+        '  vec3 p = position;',
+        '  float t = fract(aSeed + uTime * (0.22 + 0.12 * fract(aSeed * 7.1)));',
+        '  if (aKind < 0.5) {',
+        '    p.x += sin(uTime * 0.22 + aSeed * 50.0) * 0.7;',
+        '    p.y += sin(uTime * 0.16 + aSeed * 31.0) * 0.35;',
+        '    p.z += cos(uTime * 0.19 + aSeed * 17.0) * 0.7;',
+        '  } else {',
+        '    p.y += t * aRise;',
+        '    p.x += sin(t * 12.566 + aSeed * 30.0) * 0.05 * t;',
+        '    p.z += cos(t * 10.472 + aSeed * 21.0) * 0.04 * t;',
+        '  }',
+        '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+        '  gl_Position = projectionMatrix * mv;',
+        '  float sizeK = aKind < 0.5 ? (0.72 + 0.42 * (0.5 + 0.5 * sin(uTime * 1.6 + aSeed * 40.0))) : (0.55 + 0.65 * t);',
+        '  gl_PointSize = clamp(aSize * sizeK * uPix / max(1.0, -mv.z), 1.0, 9.0);',
+        '  vA = aKind < 0.5 ? (0.10 + 0.24 * (0.5 + 0.5 * sin(uTime * 1.8 + aSeed * 60.0))) : (0.60 * smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.72, 1.0, t)));',
+        '  vK = aKind;',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'uniform vec3 uColDust; uniform vec3 uColBubble;',
+        'varying float vA; varying float vK;',
+        'void main(){',
+        '  vec2 c = gl_PointCoord - 0.5;',
+        '  float d = length(c);',
+        '  if (d > 0.5) discard;',
+        '  float core = smoothstep(0.5, 0.06, d);',
+        '  float rim = smoothstep(0.44, 0.30, d) * smoothstep(0.14, 0.30, d);',
+        '  float a = (vK < 0.5 ? core : core * 0.50 + rim * 0.50) * vA;',
+        '  vec3 col = mix(uColDust, uColBubble, vK);',
+        '  gl_FragColor = vec4(col * (0.85 + 0.40 * core), a);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+  }
+  function eeBuildFx(T, scene, opt){
+    try {
+      if (!T || !scene) return null;
+      var day = !!(opt && opt.preset === 'day');
+      var fx = { mats: [], geos: [], grp: new T.Group() };
+      fx.grp.name = 'EE_FX_HIGH';
+      scene.add(fx.grp);
+      fx.grp.add(new T.Mesh(new T.PlaneGeometry(66, 56), eeFxFloorMat(T, day)));
+      var fmesh = fx.grp.children[0];
+      var fgeo = new T.PlaneGeometry(66, 56); fgeo.rotateX(-Math.PI / 2);
+      fmesh.geometry.dispose(); fmesh.geometry = fgeo;
+      fmesh.position.set(2.0, 0.075, 6.5); fmesh.renderOrder = 1; fmesh.name = 'EE_FX_FLOOR_REFLECT'; fmesh.frustumCulled = false;
+      fx.mats.push(fmesh.material); fx.geos.push(fgeo); fx.floor = fmesh.material;
+
+      var sgeo = new T.SphereGeometry(320, 32, 16);
+      var smat = eeFxSkyMat(T, day);
+      var smesh = new T.Mesh(sgeo, smat); smesh.position.set(2.0, 0, 6.5); smesh.renderOrder = -10; smesh.name = 'EE_FX_SKY_HAZE'; smesh.frustumCulled = false;
+      fx.grp.add(smesh); fx.mats.push(smat); fx.geos.push(sgeo); fx.sky = smat;
+
+      var rnd = eeFxRng(20270102), pos = [], aSeed = [], aSize = [], aRise = [], aKind = [];
+      function pushP(x, y, z, seed, size, rise, kind){ pos.push(x, y, z); aSeed.push(seed); aSize.push(size); aRise.push(rise); aKind.push(kind); }
+      /* 미세 대기 먼지 — 플랜트 상공 부유 */
+      for (var di = 0; di < 140; di++) pushP(-26 + rnd() * 52, 0.8 + rnd() * 11.5, -12 + rnd() * 44, rnd(), 0.45 + rnd() * 0.65, 0, 0);
+      /* 수처리 기포 — WWT 반응·중화조·방류수조 수면 */
+      [[-17, 1.55, 1.45], [-10.6, 1.72, 1.45], [-4.2, 1.82, 1.45], [15.0, 2.02, 1.55]].forEach(function (tb) {
+        for (var bi = 0; bi < 30; bi++) pushP(tb[0] + (rnd() * 2 - 1) * tb[2], tb[1] - 0.55 + rnd() * 0.1, -5.5 + (rnd() * 2 - 1) * tb[2], rnd(), 0.50 + rnd() * 0.45, 0.62 + rnd() * 0.30, 1);
+      });
+      var pgeo = new T.BufferGeometry();
+      pgeo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      pgeo.setAttribute('aSeed', new T.Float32BufferAttribute(aSeed, 1));
+      pgeo.setAttribute('aSize', new T.Float32BufferAttribute(aSize, 1));
+      pgeo.setAttribute('aRise', new T.Float32BufferAttribute(aRise, 1));
+      pgeo.setAttribute('aKind', new T.Float32BufferAttribute(aKind, 1));
+      var pix = Math.max(160, Math.min(420, (window.innerHeight || 800) * 0.34));
+      var pmat = eeFxParticleMat(T, pix);
+      var pts = new T.Points(pgeo, pmat); pts.name = 'EE_FX_AIR_WATER_PARTICLES'; pts.renderOrder = 2; pts.frustumCulled = false;
+      fx.grp.add(pts); fx.mats.push(pmat); fx.geos.push(pgeo); fx.pts = pmat; fx.points = pts;
+      scene.userData.__eeFx = fx;
+      return fx;
+    } catch (e) { return null; }
+  }
+  /* FX 시간 Uniform 갱신 — 루프에서 호출 */
+  function eeFxTick(T3obj, tt){
+    try {
+      var fx = T3obj && T3obj.scene && T3obj.scene.userData && T3obj.scene.userData.__eeFx;
+      if (!fx) return;
+      var vis = T3obj.q !== 'low';
+      if (fx.grp.visible !== vis) fx.grp.visible = vis;
+      if (!vis) return;
+      if (fx.floor) fx.floor.uniforms.uTime.value = tt;
+      if (fx.sky) fx.sky.uniforms.uTime.value = tt;
+      if (fx.pts) fx.pts.uniforms.uTime.value = tt;
+    } catch (e) {}
+  }
+
 function buildScene(T, scene, opt){
   var LOW_LOD = !!(opt && opt.low);   /* P1 2027-01-01: Low 품질 정적 배치 병합(펄스 메시 포함) */
   var KIT = (opt && opt.kit) || null; var HI = !LOW_LOD && !!KIT;   /* High 전용 리얼리티 레이어 */
@@ -3722,14 +3893,18 @@ function buildScene(T, scene, opt){
   }
 
   /* ── 환경 ── */
-  scene.background = new T.Color(0x050f22);
-  scene.fog = new T.Fog(0x050f22, 90, 260);
+  var EE_DAY = !!(HI && opt && opt.preset === 'day');   /* [2027-01-02] 주간 밝게 프리셋 — 배경·조명·안개만 경량 전환(야간=기존 남색 기본) */
+  var _eeBg = EE_DAY ? 0x123456 : 0x050f22;
+  scene.background = new T.Color(_eeBg);
+  scene.fog = new T.Fog(_eeBg, EE_DAY ? 125 : 90, EE_DAY ? 330 : 260);
   /* High: 3점 조명(웜 키·쿨 틸 필·시안 림) 밸런스 + ACES(호출부) / Low: 기존 조명 그대로 */
-  scene.add(new T.AmbientLight(HI ? 0xa9c8ff : 0xdcecff, HI ? 0.26 : 0.72));
-  scene.add(new T.HemisphereLight(HI ? 0xfff5e6 : 0xf2faff, 0x1b3355, HI ? 0.56 : 0.95));
-  var dir = new T.DirectionalLight(HI ? 0xffe9c2 : 0xfff3d6, HI ? 1.9 : 1.5); dir.position.set(20, 36, 24); scene.add(dir);
-  var dir2 = new T.DirectionalLight(HI ? 0x6fb4ff : 0x7fb0ff, HI ? 0.58 : 0.55); dir2.position.set(-24, 18, -16); scene.add(dir2);
-  if (HI) { var rimL = new T.DirectionalLight(0x86e6ff, 1.12); rimL.position.set(-10, 18, -36); scene.add(rimL); }
+  var _ambL = new T.AmbientLight(HI ? 0xa9c8ff : 0xdcecff, HI ? (EE_DAY ? 0.44 : 0.26) : 0.72); scene.add(_ambL);
+  var _hemiL = new T.HemisphereLight(HI ? (EE_DAY ? 0xfff1d8 : 0xfff5e6) : 0xf2faff, EE_DAY ? 0x24507e : 0x1b3355, HI ? (EE_DAY ? 0.92 : 0.56) : 0.95); scene.add(_hemiL);
+  var dir = new T.DirectionalLight(HI ? (EE_DAY ? 0xfff4dc : 0xffe9c2) : 0xfff3d6, HI ? (EE_DAY ? 2.6 : 1.9) : 1.5); dir.position.set(20, 36, 24); scene.add(dir);
+  var dir2 = new T.DirectionalLight(HI ? 0x6fb4ff : 0x7fb0ff, HI ? (EE_DAY ? 0.92 : 0.58) : 0.55); dir2.position.set(-24, 18, -16); scene.add(dir2);
+  var rimL = null;
+  if (HI) { rimL = new T.DirectionalLight(0x86e6ff, EE_DAY ? 1.35 : 1.12); rimL.position.set(-10, 18, -36); scene.add(rimL); }
+  try { scene.userData.__eeLights = { amb: _ambL, hemi: _hemiL, dir: dir, dir2: dir2, rim: rimL }; } catch (eL) {}
   var groundMat = new T.MeshStandardMaterial({ color: HI ? 0x0c2749 : 0x071a36, roughness: 1, metalness: 0 });
   if (HI) { try { groundMat.roughness = 0.92; groundMat.map = KIT.cloneTex(KIT.asphalt.map, 30, 20); groundMat.bumpMap = KIT.cloneTex(KIT.asphalt.bump, 30, 20); groundMat.bumpScale = 0.38; groundMat.roughnessMap = KIT.cloneTex(KIT.asphalt.rough, 30, 20); groundMat.envMapIntensity = 0.30; } catch(eG0){} }
   var ground = new T.Mesh(new T.PlaneGeometry(200, 140), groundMat); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.24; scene.add(ground);
@@ -4151,6 +4326,7 @@ function buildScene(T, scene, opt){
     } catch(eAO){}
   }
   try{ eeBatchScene(T, scene, meshes, units, pulses, flows, { low: LOW_LOD, kit: KIT }); }catch(eB){}
+  if (HI && KIT) { try { eeBuildFx(T, scene, { preset: (opt && opt.preset) || 'night' }); } catch (eFx) {} }
   var __bt = window.__EE_BATCH || null;
   return { meshes: meshes, pulses: pulses, flows: flows, detailLabels: detailLabels, zoneLabels: zoneLabels, units: units, batch: __bt };
 }
@@ -4376,6 +4552,35 @@ EE3D.sites['magok-dp2'] = {
   inspector: function(k){ return (__UI.zoneInspectorHtml ? __UI.zoneInspectorHtml(k) : ''); },
   info: function(k){ return zoneInfo(k); }
 };
+/* [2027-01-02] 주간/야간 프리셋 즉시 전환 — WebGL 컨텍스트 재생성 없이 배경·조명·안개·FX 색만 제자리 갱신 */
+function eeApplyPresetLive(){
+  try{
+    if (!T3 || !T3.scene) return false;
+    var day = (S.preset === 'day');
+    var ud = T3.scene.userData || {};
+    var L = ud.__eeLights || {};
+    var bg = day ? 0x123456 : 0x050f22;
+    if (T3.scene.background && T3.scene.background.setHex) T3.scene.background.setHex(bg);
+    if (T3.scene.fog) { T3.scene.fog.color.setHex(bg); T3.scene.fog.near = day ? 125 : 90; T3.scene.fog.far = day ? 330 : 260; }
+    if (L.amb) L.amb.intensity = day ? 0.44 : 0.26;
+    if (L.hemi) L.hemi.intensity = day ? 0.92 : 0.56;
+    if (L.dir) L.dir.intensity = day ? 2.6 : 1.9;
+    if (L.dir2) L.dir2.intensity = day ? 0.92 : 0.58;
+    if (L.rim) L.rim.intensity = day ? 1.35 : 1.12;
+    var fx = ud.__eeFx;
+    if (fx) {
+      if (fx.sky) {
+        fx.sky.uniforms.uTop.value.setHex(day ? 0x2b6aa2 : 0x0c2747);
+        fx.sky.uniforms.uHor.value.setHex(day ? 0x123456 : 0x050f22);
+        fx.sky.uniforms.uSunCol.value.setHex(day ? 0xfff2d8 : 0xffe9c2);
+        fx.sky.uniforms.uGlow.value.setHex(day ? 0x8fd8ff : 0x3b82f6);
+        fx.sky.uniforms.uDay.value = day ? 1 : 0;
+      }
+      if (fx.floor) fx.floor.uniforms.uStrength.value = day ? 0.22 : 0.19;
+    }
+    return true;
+  }catch(e){ return false; }
+}
 function init3D(){
   var stage = document.getElementById('stage3d'); if(!stage) return;
   var SITE = ee3dSite(); if(!SITE) return;
@@ -4391,6 +4596,7 @@ function init3D(){
   var badge = document.getElementById('ee3dBadge'), tog = document.getElementById('ee3dToggle');
   function setBadge(txt){ if(badge) badge.textContent = txt; }
   var zkey = function(){ return (S.z3 && SITE.zones[S.z3]) ? S.z3 : 'all'; };
+  try { var _pb0 = document.getElementById('ee3dPresetBtn'); if (_pb0) _pb0.textContent = (S.preset === 'day') ? '☀ 주간 밝게' : '🌙 야간 관제'; } catch (ePB) {}
 
   /* ── 2D 대체 화면 (상단 전개도) ── */
   function drawFallback(){
@@ -4556,7 +4762,7 @@ function init3D(){
         try { _kit.buildEnv(); } catch (eKE) {}
       } catch (eKT) { _kit = null; }
     }
-    var built = SITE.build(T, scene, { low: _lowQ0, kit: _kit });
+    var built = SITE.build(T, scene, { low: _lowQ0, kit: _kit, preset: (S.preset === 'day' ? 'day' : 'night') });
     if (_kit && _kit.envRT) { try { scene.environment = _kit.envRT.texture; } catch (eEnv) {} }
     var fk = SITE.focus(zkey(), w / h);
     T3 = { renderer: renderer, scene: scene, camera: camera, canvas: canvas, raf: 0, ac: (typeof AbortController !== 'undefined') ? new AbortController() : null, yaw: fk.yaw, pitch: fk.pitch, dist: fk.dist, tx: fk.tx, ty: fk.ty, tz: fk.tz, goal: null, spin: false, lost: false, meshes: built.meshes, pulses: built.pulses, flows: built.flows, detailLabels: built.detailLabels, zoneLabels: built.zoneLabels, units: built.units || [], dataMap: null, q: (window.Mini3D ? Mini3D.getQuality() : 'high'), tour: 0, tourNext: 0, tourIdx: -1, m3d: null, ro: null, dragging: false, dxy: null, moved: 0, pr: dpr0, lowRes: false, acc: 0, frames: 0, lastTs: 0, kit: _kit, lowBuilt: _lowQ0, _attached: false, _rb: false };
@@ -4634,6 +4840,7 @@ function init3D(){
       cam();
       T3._lf = (T3._lf || 0) + 1;
       if(T3._lf % 4 === 1){ var _lsig = Math.round(T3.yaw * 300) + '|' + Math.round(T3.pitch * 300) + '|' + Math.round(T3.dist * 20) + '|' + Math.round(T3.tx * 20) + '|' + Math.round(T3.ty * 20) + '|' + Math.round(T3.tz * 20) + '|' + T3.q + '|' + (T3.hoverZone || '') + '|' + T3.canvas.clientWidth + 'x' + T3.canvas.clientHeight; if(_lsig !== T3.labelKey){ T3.labelKey = _lsig; layoutEELabels(T3); } }
+      try { eeFxTick(T3, tt); } catch (eFxT) {}
       renderer.render(scene, camera);
       T3.frames++; T3.acc += dt;
       if(T3.frames >= 45){ if(!T3.lowRes && T3.acc / T3.frames > 40 && T3.pr > 1){ T3.lowRes = true; T3.pr = 1; renderer.setPixelRatio(1); var ww2 = Math.max(300, stage.clientWidth), hh2 = Math.max(240, stage.clientHeight); renderer.setSize(ww2, hh2, false); updateInfo(); } T3.frames = 0; T3.acc = 0; }
@@ -4704,7 +4911,7 @@ function init3D(){
     home: function(){ try{ return focusScaled(zkey(), T3 && T3.camera ? T3.camera.aspect : 1.7); }catch(e){ return null; } },
     is2d: function(){ return FB2D; },
     isLost: function(){ return !!(T3 && T3.lost); },
-    info: function(){ return T3 ? { dist: T3.dist, yaw: T3.yaw, pitch: T3.pitch, meshes: T3.meshes.length, tris: T3.renderer.info.render.triangles, calls: T3.renderer.info.render.calls, zone: zkey(), goal: !!T3.goal, pr: T3.pr, aspect: T3.camera.aspect, reality: !!(T3.kit && T3.kit.envRT), env: !!(T3.scene && T3.scene.environment) } : null; },
+    info: function(){ return T3 ? { dist: T3.dist, yaw: T3.yaw, pitch: T3.pitch, meshes: T3.meshes.length, tris: T3.renderer.info.render.triangles, calls: T3.renderer.info.render.calls, zone: zkey(), goal: !!T3.goal, pr: T3.pr, aspect: T3.camera.aspect, reality: !!(T3.kit && T3.kit.envRT), env: !!(T3.scene && T3.scene.environment), fx: !!(T3.scene && T3.scene.userData && T3.scene.userData.__eeFx), preset: (S.preset === 'day' ? 'day' : 'night'), q: (window.Mini3D ? Mini3D.getQuality() : null) } : null; },
     lossCtx: function(){ try{ var gl = T3.renderer.getContext(); var ext = gl.getExtension('WEBGL_lose_context'); if(ext) ext.loseContext(); }catch(e){} },
     screenOf: function(gx, gy, gz){ try{ var v = T3.camera.position.clone().set(gx, gy, gz); v.project(T3.camera); var r = T3.canvas.getBoundingClientRect(); return [ r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height ]; }catch(e){ return null; } },
     focus: function(k){ return focusZone(k); },
@@ -4734,6 +4941,24 @@ ACTS['ee3d-focus'] = function(el, arg){
 ACTS['ee3d-tour'] = function(el){ try { eeToggleTour(); } catch(e){} };
 ACTS['ee3d-quality'] = function(el){ if (!window.Mini3D) return; Mini3D.cycleQuality(); eeUpdateQualityBtn(); };
 function eeSyncAudioBtn(){ try { var b = document.getElementById('ee3dAudioBtn'); if (!b || !window.EEAudio) return; var mu = EEAudio.isMuted(); b.setAttribute('aria-pressed', mu ? 'true' : 'false'); b.textContent = mu ? '🔇 관제음 소리 켜기' : '🔊 관제음 소리 끄기'; } catch (e) {} }
+ACTS['ee3d-home'] = function(){
+  /* [2027-01-03 대표님 지시] 좌상단 E-ENGINE 로고·타이틀 = E-ENGINE 자체 홈 화면으로 이동(상위 포털 아님 — 포털은 🏠 Portal HOME 전용) */
+  try{
+    if (S.view !== 'home') { if (ACTS['nav']) ACTS['nav'](null, 'home'); return; }
+    try { if (window.__EE_3D && __EE_3D.home) __EE_3D.home(); } catch (e1) {}
+    try { window.scrollTo(0, 0); } catch (e2) {}
+    try { toast('E-ENGINE 홈 — 메인 화면'); } catch (e3) {}
+  }catch(e){}
+};
+ACTS['ee3d-preset'] = function(){
+  /* [2027-01-02] 주간/야간 관제 모드 — 야간(짙은 남색) 기본 유지 · 주간 밝게는 배경·조명·안개만 경량 전환 */
+  S.preset = (S.preset === 'day') ? 'night' : 'day';
+  try { localStorage.setItem('se_ee_view_preset_v1', S.preset); } catch (e0) {}
+  var pb = document.getElementById('ee3dPresetBtn'); if (pb) pb.textContent = (S.preset === 'day') ? '☀ 주간 밝게' : '🌙 야간 관제';
+  var lived = false; try { lived = eeApplyPresetLive(); } catch (e0L) {}
+  if (!lived) setTimeout(function(){ try { stop3D(); } catch (e1) {} try { init3D(); } catch (e2) {} }, 30);
+  try { toast(S.preset === 'day' ? '주간 밝게 — 배경·조명·안개를 밝게 전환했습니다' : '야간 관제 — 짙은 남색 기본 조명으로 복귀했습니다'); } catch (e3) {}
+};
 ACTS['ee3d-audio'] = function(el){ if (window.EEAudio) { var mu = EEAudio.toggleMute(); if (!mu) EEAudio.play('confirm'); eeSyncAudioBtn(); } };
 ACTS['ee3d-unit'] = function(el, arg){ if (arg) { focusUnit(arg); try { if (window.EEAudio) EEAudio.play('select'); } catch(e){} } };
 ACTS['ee3d-unit-back'] = function(){ S.u3sel = null; refreshZoneUI(S.z3 || 'all'); };

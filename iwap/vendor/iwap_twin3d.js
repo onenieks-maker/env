@@ -17,6 +17,7 @@ var TW = (function () {
       M_GLASS = 6, M_SHADOW = 7, M_RING = 8, M_FLOOR = 9, M_LIQ = 10, M_BEAM = 11;
 
   var IDT_STYLE_KEY = 'iwap.v3.idt_style', IDT_HUD_KEY = 'iwap.v3.idt_hud';
+  var IDT_PRESET_KEY = 'iwap.v3.idt_preset';
   function _lsGetRaw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   /* P1-4: 모바일·저사양(lowFx) 프리셋 — 모바일 뷰포트·쿼드러핑거·저코어는 그림자 off · DPR 1.0 · AA off · 보조 라이트/장식 메시 생략 */
   function t3IsMobileLow() {
@@ -31,7 +32,7 @@ var TW = (function () {
   }
   var X = {
     active: false, sel: null, engine: 'auto', pref: 'auto', autoRot: false, dragging: false, t3: null, t3Blocked: false,
-    style: (_lsGetRaw(IDT_STYLE_KEY) === 'cad' ? 'cad' : 'holo'), hudOn: (_lsGetRaw(IDT_HUD_KEY) !== '0'), hudTid: 0, iesHudMin: false,
+    style: (_lsGetRaw(IDT_STYLE_KEY) === 'cad' ? 'cad' : 'holo'), hudOn: (_lsGetRaw(IDT_HUD_KEY) !== '0'), preset: (_lsGetRaw(IDT_PRESET_KEY) === 'day' ? 'day' : 'night'), heatmap: false, hudTid: 0, iesHudMin: false,
     W: 0, H: 0, dpr: 1, phase: 0, last: 0, raf: 0, fps: 0, frames: 0, fpsT: 0, lowFx: false, lastDraw: 0,
     fitDist: 80, fitT: 0, camInit: false, probed: undefined, base: {tx: 2.4, ty: 1.15, tz: 0.7},
     cam: {yaw: 0.72, pitch: 0.54, zoom: 1, tx: 2.4, ty: 1.15, tz: 0.7},
@@ -2439,33 +2440,50 @@ function envRealityKit(T, renderer){
   return K;
 }
 
+  function t3PalHexMix(hex, k, addHex) {
+    var ar = (addHex >> 16) & 255, ag = (addHex >> 8) & 255, ab = addHex & 255;
+    var r = Math.max(0, Math.min(255, Math.round(((hex >> 16) & 255) * k + ar)));
+    var g = Math.max(0, Math.min(255, Math.round(((hex >> 8) & 255) * k + ag)));
+    var b = Math.max(0, Math.min(255, Math.round((hex & 255) * k + ab)));
+    return (r << 16) | (g << 8) | b;
+  }
+  /* [2027-01-02] 주간/야간 관제 프리셋 — 기본(야간 관제)은 기존 팔레트 그대로, 주간 밝게는 배경·조명·안개(하늘)만 경량 전환 */
+  function t3PresetPal(p, kind) {
+    if (X.preset !== 'day') return p;
+    if (kind === 'light') { p.bg = 0xe3effa; p.bgTop = 0xffffff; p.hemiI = 1.02; p.dirI = 2.95; p.dir2I = 0.78; p.rimI = 1.05; }
+    else {
+      p.bg = t3PalHexMix(p.bg, 1.0, 0x27493f); p.bgTop = t3PalHexMix(p.bgTop, 1.5, 0x24665a);
+      p.hemiI = p.hemiI * 1.46; p.dirI = p.dirI * 1.32; p.dir2I = p.dir2I * 1.50; p.rimI = p.rimI * 1.28;
+    }
+    return p;
+  }
   function t3Palette() {
     var holo = X.style !== 'cad';
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (holo) return {
+    if (holo) return t3PresetPal({
       bg: 0x071412, bgTop: 0x0d2823, ground: 0x0a1d19, pad: 0x132f29, grid: 0x1f5c4f, grid2: 0x123a32,
       concrete: 0x2c463f, metal: 0x607f75, accent: 0x34D399, rail: 0xd9a441, dark: 0x0f2722,
       water: 0x17604f, waterEm: 0x23C99A, chem: 0xd9a441,
       pipe: 0x2f6b60, pipeW: 0x4fae96, pipeC: 0xc98f3a, pipeS: 0x8f7654, pipeA: 0x6fd0b4,
       hemi: 0x9fd8c6, hemiG: 0x081a16, hemiI: 0.9, dirC: 0xfff2df, dirI: 2.55, dir2C: 0x7fd8bf, dir2I: 0.75,
       rimC: 0x5FBF9F, rimI: 1.15, glow: 0.55
-    };
-    if (dark) return {
+    }, 'holo');
+    if (dark) return t3PresetPal({
       bg: 0x0b1a17, bgTop: 0x142e28, ground: 0x102420, pad: 0x17322b, grid: 0x28564b, grid2: 0x1a3a33,
       concrete: 0x4a665e, metal: 0x84a398, accent: 0x34D399, rail: 0xd9a441, dark: 0x1a332d,
       water: 0x1a6b5b, waterEm: 0x23C99A, chem: 0xd9a441,
       pipe: 0x3b6e64, pipeW: 0x5fb59e, pipeC: 0xd9a441, pipeS: 0xa88a5e, pipeA: 0x7fd8bf,
       hemi: 0xa8d4c6, hemiG: 0x18302a, hemiI: 0.85, dirC: 0xfff2df, dirI: 2.45, dir2C: 0x7fd8bf, dir2I: 0.72,
       rimC: 0x5FBF9F, rimI: 1.0, glow: 0.5
-    };
-    return {
+    }, 'dark');
+    return t3PresetPal({
       bg: 0xdbe8f3, bgTop: 0xf7fbff, ground: 0xc6d8e8, pad: 0xd8e6f1, grid: 0x93b4d0, grid2: 0xbdd3e5,
       concrete: 0xb6c9dd, metal: 0x88a4be, accent: 0x0b86c9, rail: 0xd97706, dark: 0x4f6a80,
       water: 0x2389c4, waterEm: 0x0b8fd8, chem: 0xf59e0b,
       pipe: 0x6f94b4, pipeW: 0x22b8f0, pipeC: 0xf59e0b, pipeS: 0x9a7a58, pipeA: 0x34D399,
       hemi: 0xffffff, hemiG: 0x7f97ad, hemiI: 0.8, dirC: 0xfff7e8, dirI: 2.75, dir2C: 0xcfe6f7, dir2I: 0.65,
       rimC: 0xffffff, rimI: 0.9, glow: 0.35
-    };
+    }, 'light');
   }
   function t3DashTexture() {
     var T = window.THREE;
@@ -2569,6 +2587,209 @@ function envRealityKit(T, renderer){
     safe:    { o: 0.30, i: 0.26, d: 0.34, t: 0.55, sp: 1.7, amin: 0.55 }
   };
   var BEAM_COL = { danger: 0xF05260, ies: 0xF05260, warn: 0xF4B74B, caution: 0xF4B74B, safe: 0x2BB894 };
+
+  /* ═══════════ [2027-01-02] PC High 전용 3D FX — 평면 반사 셰이더 · 대기 산란(Sky Haze) · 미세 기포/수면 입자 ═══════════
+     · ctx.lowLod=false · forceLow=false(PC High)에서만 생성 — Low LOD·모바일·소프트웨어 GL 미생성(자동 OFF).
+     · 추가 드로우콜: 평면 반사 1 + 하늘 1 + 입자 1 = +3 · 외부 텍스처/HDR 0(순수 경량 GLSL). */
+  function t3FxRng(seed) { var s = (seed >>> 0) || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function t3FxFloorMat(T, pal) {
+    return new T.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+      uniforms: {
+        uTime: { value: 0 }, uStrength: { value: X.preset === 'day' ? 0.24 : 0.21 },
+        uColA: { value: new T.Color(pal.water != null ? pal.water : 0x17604f) },
+        uColB: { value: new T.Color(pal.accent != null ? pal.accent : 0x34D399) },
+        uSun: { value: new T.Vector3(-0.44, 0.79, 0.42) },
+        uCenter: { value: new T.Vector2(2.4, 0.6) }, uSize: { value: new T.Vector2(40, 23) }
+      },
+      vertexShader: 'varying vec3 vW;\nvoid main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+      fragmentShader: [
+        'uniform float uTime; uniform float uStrength;',
+        'uniform vec3 uColA; uniform vec3 uColB; uniform vec3 uSun;',
+        'uniform vec2 uCenter; uniform vec2 uSize;',
+        'varying vec3 vW;',
+        'float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }',
+        'float vn(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }',
+        'void main(){',
+        '  vec3 V = normalize(cameraPosition - vW);',
+        '  float ndv = clamp(V.y, 0.0, 1.0);',
+        '  float fres = pow(1.0 - ndv, 2.5);',
+        '  vec2 p = vW.xz;',
+        '  float n1 = vn(p * 0.21 + vec2(uTime * 0.018, 0.0));',
+        '  float n2 = vn(p * 0.53 - vec2(0.0, uTime * 0.022));',
+        '  float wet = 0.40 + 0.60 * smoothstep(0.30, 0.80, n1 * 0.62 + n2 * 0.38);',
+        '  vec2 ld = normalize(uSun.xz + vec2(0.0001));',
+        '  float lane = 0.5 + 0.5 * sin(dot(p, vec2(-ld.y, ld.x)) * 0.52 + uTime * 0.14);',
+        '  float sheen = pow(lane, 3.0) * 0.55 + 0.45 * (0.5 + 0.5 * sin(p.x * 0.29 - p.y * 0.23 + uTime * 0.20));',
+        '  float mask = smoothstep(1.12, 0.06, length((p - uCenter) / uSize));',
+        '  vec3 col = mix(uColA, uColB, 0.30 + 0.34 * fres);',
+        '  float a = (0.16 + 0.84 * fres) * wet * (0.52 + 0.48 * sheen) * mask * uStrength;',
+        '  gl_FragColor = vec4(col * (0.72 + 0.55 * fres), a);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+  }
+  function t3FxSkyMat(T, pal) {
+    var cTop = new T.Color(pal.bgTop != null ? pal.bgTop : pal.bg);
+    var cHor = new T.Color(pal.bg != null ? pal.bg : 0x071412);
+    var cSun = new T.Color(pal.dirC != null ? pal.dirC : 0xfff2df);
+    var cGlow = new T.Color(pal.accent != null ? pal.accent : 0x34D399);
+    return new T.ShaderMaterial({
+      side: T.BackSide, depthWrite: false, fog: false, toneMapped: false,
+      uniforms: { uTop: { value: cTop }, uHor: { value: cHor }, uSunCol: { value: cSun }, uGlow: { value: cGlow },
+        uSun: { value: new T.Vector3(-0.62, 0.20, 0.76).normalize() }, uTime: { value: 0 }, uDay: { value: X.preset === 'day' ? 1 : 0 } },
+      vertexShader: 'varying vec3 vDir;\nvoid main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uSunCol; uniform vec3 uGlow; uniform vec3 uSun; uniform float uTime; uniform float uDay;',
+        'varying vec3 vDir;',
+        'void main(){',
+        '  vec3 d = normalize(vDir);',
+        '  float up = pow(clamp(d.y, 0.0, 1.0), 0.62);',
+        '  vec3 col = mix(uHor, uTop, up);',
+        '  float band = exp(-abs(d.y + 0.015) * (uDay > 0.5 ? 6.5 : 9.5));',
+        '  float az = 0.55 + 0.45 * sin(atan(d.z, d.x) * 3.0 + uTime * 0.05);',
+        '  col += uGlow * band * (0.14 + 0.10 * uDay) * az;',
+        '  float sd = max(dot(d, normalize(uSun)), 0.0);',
+        '  col += uSunCol * (pow(sd, 10.0) * (0.20 + 0.22 * uDay) + pow(sd, 48.0) * 0.24) * band;',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+  }
+  function t3FxParticleMat(T, pal, pix) {
+    return new T.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 }, uPix: { value: pix },
+        uColBubble: { value: new T.Color(pal.waterEm != null ? pal.waterEm : 0x23C99A) },
+        uColSpark: { value: new T.Color(0xe8fff8) }, uOp: { value: X.preset === 'day' ? 0.82 : 0.92 }
+      },
+      vertexShader: [
+        'uniform float uTime; uniform float uPix;',
+        'attribute float aSeed; attribute float aSize; attribute float aRise; attribute float aKind;',
+        'varying float vA; varying float vK;',
+        'void main(){',
+        '  vec3 p = position;',
+        '  float t = fract(aSeed + uTime * (aKind < 0.5 ? (0.20 + 0.14 * fract(aSeed * 7.1)) : (0.30 + 0.22 * fract(aSeed * 9.3))));',
+        '  if (aKind < 0.5) {',
+        '    p.y += t * aRise;',
+        '    p.x += sin(t * 12.566 + aSeed * 30.0) * (0.05 + 0.05 * fract(aSeed * 5.3)) * t;',
+        '    p.z += cos(t * 10.472 + aSeed * 21.0) * (0.04 + 0.04 * fract(aSeed * 3.7)) * t;',
+        '  } else {',
+        '    p.y += 0.035 * sin(uTime * 2.1 + aSeed * 40.0);',
+        '    p.x += 0.045 * sin(uTime * 0.65 + aSeed * 17.0);',
+        '  }',
+        '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+        '  gl_Position = projectionMatrix * mv;',
+        '  float sizeK = aKind < 0.5 ? (0.55 + 0.65 * t) : (0.62 + 0.50 * (0.5 + 0.5 * sin(uTime * 3.2 + aSeed * 50.0)));',
+        '  gl_PointSize = clamp(aSize * sizeK * uPix / max(1.0, -mv.z), 1.0, 26.0);',
+        '  vA = aKind < 0.5 ? smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.72, 1.0, t)) : (0.35 + 0.65 * (0.5 + 0.5 * sin(uTime * 4.0 + aSeed * 60.0)));',
+        '  vK = aKind;',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'uniform vec3 uColBubble; uniform vec3 uColSpark; uniform float uOp;',
+        'varying float vA; varying float vK;',
+        'void main(){',
+        '  vec2 c = gl_PointCoord - 0.5;',
+        '  float d = length(c);',
+        '  if (d > 0.5) discard;',
+        '  float core = smoothstep(0.5, 0.06, d);',
+        '  float rim = smoothstep(0.44, 0.30, d) * smoothstep(0.14, 0.30, d);',
+        '  float a = (vK < 0.5 ? core * 0.50 + rim * 0.50 : core) * vA * uOp;',
+        '  vec3 col = mix(uColBubble, uColSpark, vK);',
+        '  gl_FragColor = vec4(col * (0.85 + 0.40 * core), a);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+  }
+  /* High 전용 FX 그룹 생성 — t3Mount 에서 t3Sync 이후(수위 계산 후) 1회 호출 */
+  function t3BuildFx(ctx) {
+    if (!ctx || ctx.lowLod || ctx.forceLow || !window.THREE) return null;
+    var T = window.THREE;
+    var fx = { grp: new T.Group(), mats: [], geos: [] };
+    fx.grp.name = 'TW_FX_HIGH';
+    ctx.scene.add(fx.grp);
+    /* ① 평면 반사 셰이더 — 딥 포레스트 & 틸 바닥 위 은은한 Fresnel/습윤 광택(가산 · 저강도) */
+    try {
+      var fgeo = new T.PlaneGeometry(110, 74, 1, 1); fgeo.rotateX(-Math.PI / 2);
+      var fmat = t3FxFloorMat(T, ctx.pal);
+      var fmesh = new T.Mesh(fgeo, fmat); fmesh.position.set(2.4, 0.046, 0.6); fmesh.renderOrder = 1; fmesh.name = 'TW_FX_FLOOR_REFLECT'; fmesh.frustumCulled = false;
+      fx.grp.add(fmesh); fx.floor = fmat; fx.mats.push(fmat); fx.geos.push(fgeo);
+    } catch (e1) {}
+    /* ② 대기 산란(Sky Haze) — 부드러운 수평선 광채 셰이더 돔 */
+    try {
+      var sgeo = new T.SphereGeometry(430, 32, 16);
+      var smat = t3FxSkyMat(T, ctx.pal);
+      var smesh = new T.Mesh(sgeo, smat); smesh.position.set(2.4, 0, 0.6); smesh.renderOrder = -10; smesh.name = 'TW_FX_SKY_HAZE'; smesh.frustumCulled = false;
+      fx.grp.add(smesh); fx.sky = smat; fx.mats.push(smat); fx.geos.push(sgeo);
+    } catch (e2) {}
+    /* ③ 미세 기포(폭기조 S-1103 · S-1104) + 수면 반짝임(방류수조 S-1401) — 단일 THREE.Points(1 DC) */
+    try {
+      var rnd = t3FxRng(20270102);
+      var pos = [], aSeed = [], aSize = [], aRise = [], aKind = [];
+      function pushP(x, y, z, seed, size, rise, kind) { pos.push(x, y, z); aSeed.push(seed); aSize.push(size); aRise.push(rise); aKind.push(kind); }
+      [{ id: 'S-1103', n: 110, kind: 0 }, { id: 'S-1104', n: 110, kind: 0 }, { id: 'S-1401', n: 90, kind: 1 }].forEach(function (sp) {
+        var u = ctx.units && ctx.units[sp.id]; if (!u || !u.def) return;
+        var d = u.def, wy = (u.waterTargetY != null) ? u.waterTargetY : (d.h || 3) * 0.55;
+        var hw = (d.w || 3) * 0.36, hd = (d.d || 3) * 0.36;
+        for (var i = 0; i < sp.n; i++) {
+          var x = d.x + (rnd() * 2 - 1) * hw, z = d.z + (rnd() * 2 - 1) * hd;
+          if (sp.kind === 0) pushP(x, wy - 0.92 + rnd() * 0.15, z, rnd(), 0.85 + rnd() * 0.85, 0.95 + rnd() * 0.38, 0);
+          else pushP(x, wy + 0.025 + rnd() * 0.03, z, rnd(), 0.80 + rnd() * 1.05, 0, 1);
+        }
+      });
+      if (pos.length) {
+        var pgeo = new T.BufferGeometry();
+        pgeo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+        pgeo.setAttribute('aSeed', new T.Float32BufferAttribute(aSeed, 1));
+        pgeo.setAttribute('aSize', new T.Float32BufferAttribute(aSize, 1));
+        pgeo.setAttribute('aRise', new T.Float32BufferAttribute(aRise, 1));
+        pgeo.setAttribute('aKind', new T.Float32BufferAttribute(aKind, 1));
+        var pix = Math.max(200, (X.H || 700) * ((ctx.dpr || window.devicePixelRatio || 1)) * 0.62);
+        var pmat = t3FxParticleMat(T, ctx.pal, pix);
+        var pts = new T.Points(pgeo, pmat); pts.name = 'TW_FX_WATER_PARTICLES'; pts.renderOrder = 2; pts.frustumCulled = false;
+        fx.grp.add(pts); fx.pts = pmat; fx.points = pts; fx.mats.push(pmat); fx.geos.push(pgeo);
+      }
+    } catch (e3) {}
+    ctx.fx = fx;
+    return fx;
+  }
+
+  /* ═══════════ [2027-01-02] 위험 히트맵 — 설비별 위험등급을 바닥 패드 색상으로 1클릭 표시(추가 드로우콜 0 · 기존 유닛 패드 재질만 전환) ═══════════ */
+  var T3_HEAT_COL = { normal: 0x1f9e86, success: 0x1f9e86, caution: 0xf2c230, warning: 0xff8c2e, danger: 0xf2453a, unknown: 0x7b8b9a, nodata: 0x7b8b9a, stop: 0x7b8b9a };
+  function t3HeatPad(unit) {
+    try {
+      if (!unit || !unit.pad || !unit.pad.material) return;
+      var mat = unit.pad.material, pal = (T3 && T3.pal) || null;
+      if (X.heatmap) {
+        var sev = unit.sev || 'normal';
+        var col = (T3_HEAT_COL[sev] != null) ? T3_HEAT_COL[sev] : T3_HEAT_COL.normal;
+        if (mat.color && mat.color.setHex) mat.color.setHex(col);
+        if (mat.emissive) { mat.emissive.setHex(col); mat.emissiveIntensity = 0.55; }
+        mat.opacity = 0.95; mat.needsUpdate = true;
+      } else if (pal) {
+        if (mat.color && mat.color.setHex) mat.color.setHex(pal.pad);
+        if (mat.emissive) { mat.emissive.setHex(0x000000); mat.emissiveIntensity = 0; }
+        mat.opacity = 0.92; mat.needsUpdate = true;
+      }
+    } catch (e) {}
+  }
+  function applyHeatmap() {
+    if (T3 && T3.units) { for (var k in T3.units) t3HeatPad(T3.units[k]); }
+    var st = document.getElementById('tw-stage'); if (st) st.setAttribute('data-heat', X.heatmap ? '1' : '0');
+  }
+  function setHeatmap(on) {
+    X.heatmap = (on == null) ? !X.heatmap : !!on;
+    applyHeatmap();
+    refreshBar();
+    if (X.active && X.engine !== 'three') { try { sync(); } catch (e0) {} }
+  }
 
   function t3BuildMaterials(ctx) {
     var T = window.THREE, pal = ctx.pal;
@@ -2863,7 +3084,7 @@ function envRealityKit(T, renderer){
     } else {
       try { ctx.skyTex = t3SkyTexture(pal); sc.background = ctx.skyTex; } catch (eb0) { sc.background = new T.Color(pal.bg); }
     }
-    sc.fog = new T.Fog(pal.bg, 110, 260);
+    sc.fog = new T.Fog(pal.bg, X.preset === 'day' ? 145 : 110, X.preset === 'day' ? 340 : 260);
     /* 환경 반사맵(PMREM) — 금속·수면의 스펙큘러/반사로 입체감·깊이감 향상
        · 소프트웨어 렌더러(SwiftShader·llvmpipe)·저사양 모드에서는 생략해 프레임 보호 */
     try {
@@ -2881,8 +3102,8 @@ function envRealityKit(T, renderer){
         }
       }
     } catch (ee) {}
-    sc.add(new T.HemisphereLight(pal.hemi, pal.hemiG, pal.hemiI));
-    var dir = new T.DirectionalLight(pal.dirC, pal.dirI * (ctx.kit ? 1.06 : 1)); dir.position.set(-26, 46, 24); sc.add(dir);
+    var hemiL = new T.HemisphereLight(pal.hemi, pal.hemiG, pal.hemiI); sc.add(hemiL); ctx.hemiL = hemiL;
+    var dir = new T.DirectionalLight(pal.dirC, pal.dirI * (ctx.kit ? 1.06 : 1)); dir.position.set(-26, 46, 24); sc.add(dir); ctx.dirL = dir;
     /* 그림자 — 주광 방향 고정, 정적 지오메트리라 필요할 때만 갱신 (lowFx 모바일에서는 끔) */
     try {
       if (!ctx.forceLow) {
@@ -2892,7 +3113,7 @@ function envRealityKit(T, renderer){
         dir.shadow.camera.near = 2; dir.shadow.camera.far = 130; dir.shadow.bias = -0.0006; dir.shadow.normalBias = 0.03;
       }
     } catch (e0) {}
-    var dir2 = new T.DirectionalLight(pal.dir2C, pal.dir2I); dir2.position.set(32, 20, -26); sc.add(dir2);
+    var dir2 = new T.DirectionalLight(pal.dir2C, pal.dir2I); dir2.position.set(32, 20, -26); sc.add(dir2); ctx.dir2L = dir2;
     /* 림라이트 — 뒤·측면에서 윤곽을 비춰 금속·수면에 홀로그램 광택 (lowFx에서는 생략 — 조명 수가 픽셀 비용) */
     if (!ctx.forceLow) {
       var rim = new T.DirectionalLight(pal.rimC, pal.rimI); rim.position.set(-34, 16, -30); sc.add(rim);
@@ -3327,6 +3548,7 @@ function envRealityKit(T, renderer){
     function twTag(o, m) { o.castShadow = true; o.receiveShadow = true; o.userData.unitId = id; o.userData.twCls = twTagOf(m); return o; }
     function bx(w, h, dp, m, x, y, z) { var o = new T.Mesh(new T.BoxGeometry(w, h, dp), m); o.position.set(x, y, z); return twTag(o, m), g.add(o), o; }
     function cy(rt, rb, h, seg, m, x, y, z, rx, rz) { var o = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), m); o.position.set(x, y, z); if (rx) o.rotation.x = rx; if (rz) o.rotation.z = rz; twTag(o, m); g.add(o); return o; }
+    function tor(r, tube, seg, x, y, z, rx, m) { var o = new T.Mesh(new T.TorusGeometry(r, tube, 6, seg), m); o.position.set(x, y, z); if (rx) o.rotation.x = rx; twTag(o, m); g.add(o); return o; }
     var w2 = d.w || 3, dd = d.d || 2, hh = d.h || 2;
     try {
       if (kind === 'dehyd') {
@@ -3348,6 +3570,19 @@ function envRealityKit(T, renderer){
         bx(2.1, 0.05, pz * 2 + 0.1, md, -0.3, 0.44, 0);
         var chute = bx(0.9, 0.06, pz * 2 - 0.2, mm, px0 - 0.72, 0.78, 0); chute.rotation.z = 0.5;
         bx(0.42, 0.86, 0.26, md, px1 + 0.3, 0.62, -0.92); bx(0.3, 0.2, 0.03, ma, px1 + 0.3, 0.92, -0.78); cy(0.035, 0.035, 0.085, 8, ma, px1 + 0.3, 1.1, -0.92);
+        /* [2027-01-02] 필터프레스 고정밀 — 여과판 리브·상하 타이바 보강·유압 실린더 로드/캡·압력게이지 */
+        for (var pr2 = 0; pr2 < nP; pr2++) {
+          var ppx = px0 + (px1 - px0) * pr2 / (nP - 1);
+          bx(0.03, (yP1 - yP0) * 0.78, pz * 1.72, mm, ppx + 0.054, (yP0 + yP1) / 2, 0);
+        }
+        [-1, 1].forEach(function (sgn2) {
+          cy(0.045, 0.045, 2.5, 8, mm, -0.32, yP1 + 0.27, sgn2 * (pz + 0.06), 0, Math.PI / 2);
+          cy(0.045, 0.045, 2.5, 8, mm, -0.32, yP0 - 0.20, sgn2 * (pz + 0.06), 0, Math.PI / 2);
+        });
+        cy(0.075, 0.075, 0.36, 10, mm, px1 + 0.24, 1.28, 0, 0, Math.PI / 2);      /* 유압 실린더 로드 */
+        cy(0.115, 0.115, 0.10, 12, md, px1 + 0.92, 1.28, 0, 0, Math.PI / 2);     /* 실린더 로드 캡 */
+        cy(0.15, 0.15, 0.06, 14, md, px1 + 0.3, 1.72, -0.35);                     /* 압력게이지 케이스 */
+        cy(0.115, 0.115, 0.02, 14, ma, px1 + 0.3, 1.76, -0.35);                   /* 게이지 페이스 */
       } else if (d.mix) {
         var yT = hh;
         bx(w2 * 0.86, 0.12, 0.34, md, 0, yT + 0.16, 0.25); bx(w2 * 0.86, 0.12, 0.34, md, 0, yT + 0.16, -0.25);
@@ -3360,6 +3595,17 @@ function envRealityKit(T, renderer){
           if (yy > hh - 0.2) return;
           cy(0.11, 0.11, 0.16, 10, md, 0, yy, 0);
           for (var b = 0; b < 3; b++) { var bl = new T.Mesh(new T.BoxGeometry(0.95, 0.045, 0.2), mm); bl.position.set(Math.cos(b * 2.094) * 0.5, yy, Math.sin(b * 2.094) * 0.5); bl.rotation.y = -b * 2.094; twTag(bl, mm); g.add(bl); }
+        });
+        /* [2027-01-02] 교반기 고정밀 — 모터 냉각 핀·기어박스 리브·샤프트 플랜지·브리지 핸드레일 */
+        for (var mf = 0; mf < 6; mf++) tor(0.225, 0.016, 14, 0, yT + 0.68 + mf * 0.10, 0, Math.PI / 2, md);
+        cy(0.23, 0.235, 0.09, 14, mm, 0, yT + 1.29, 0);
+        for (var gf = 0; gf < 4; gf++) bx(0.56, 0.035, 0.10, mm, 0, yT + 0.22 + gf * 0.055, 0);
+        bx(0.60, 0.06, 0.60, md, 0, yT + 0.54, 0);
+        cy(0.16, 0.16, 0.07, 12, mm, 0, yT + 0.58, 0);
+        [-1, 1].forEach(function (sgn) {
+          bx(w2 * 0.86, 0.05, 0.05, mm, 0, yT + 0.78, sgn * 0.25);
+          bx(w2 * 0.86, 0.035, 0.035, mm, 0, yT + 0.54, sgn * 0.25);
+          [-0.42, 0, 0.42].forEach(function (px2) { bx(0.05, 0.62, 0.05, md, px2 * w2, yT + 0.47, sgn * 0.25); });
         });
       } else if (kind === 'blower') {
         [-1.15, 1.15].forEach(function (cx) {
@@ -3386,6 +3632,23 @@ function envRealityKit(T, renderer){
         cy(0.05, 0.05, hh2 + 0.5, 6, mm, -R * 0.5, (hh2 + 0.5) / 2, R * 0.86);
         cy(0.05, 0.05, hh2 + 0.5, 6, mm, -R * 0.5 + 0.42, (hh2 + 0.5) / 2, R * 0.86);
         for (var r3 = 0; r3 < 8; r3++) bx(0.44, 0.04, 0.04, mm, -R * 0.5 + 0.21, 0.5 + r3 * (hh2 / 8), R * 0.86);
+        /* [2027-01-02] 약품탱크 고정밀 — 상·하부 플랜지 링·보강 리브·맨홀 해치·배관 밸브·드레인(기존 앰버 수면·사다리·레벨게이지 보존) */
+        [0.22, hh2 - 0.30].forEach(function (fy) { tor(R + 0.075, 0.055, 24, 0, fy, 0, Math.PI / 2, mm); });
+        for (var cb = 0; cb < 10; cb++) { var ca = cb / 10 * Math.PI * 2; cy(0.045, 0.045, 0.07, 6, md, Math.cos(ca) * (R + 0.05), 0.19, Math.sin(ca) * (R + 0.05)); }
+        for (var cr = 0; cr < 8; cr++) {
+          var ra = cr / 8 * Math.PI * 2 + 0.4;
+          var rv = bx(0.05, hh2 - 0.55, 0.09, mm, Math.cos(ra) * (R + 0.03), hh2 / 2 + 0.12, Math.sin(ra) * (R + 0.03));
+          rv.rotation.y = -ra + Math.PI / 2;
+        }
+        var mhx = -R * 0.28, mhz = R * 0.3;
+        cy(0.18, 0.18, 0.12, 14, md, mhx, hh2 + 0.06, mhz);
+        cy(0.21, 0.21, 0.055, 14, mm, mhx, hh2 + 0.15, mhz);
+        for (var mb = 0; mb < 6; mb++) { var ma2 = mb / 6 * Math.PI * 2; cy(0.025, 0.025, 0.05, 6, mm, mhx + Math.cos(ma2) * 0.155, hh2 + 0.195, mhz + Math.sin(ma2) * 0.155); }
+        cy(0.075, 0.075, 0.28, 8, mm, R * 0.42, hh2 + 0.14, -R * 0.34);
+        tor(0.16, 0.028, 12, R * 0.42, hh2 + 0.34, -R * 0.34, Math.PI / 2, md);
+        cy(0.024, 0.024, 0.24, 6, mm, R * 0.42, hh2 + 0.25, -R * 0.34);
+        cy(0.065, 0.065, 0.22, 8, mm, R * 0.72, 0.33, R * 0.45, 0, Math.PI / 2);
+        cy(0.11, 0.11, 0.045, 10, md, R * 0.84, 0.33, R * 0.45, 0, Math.PI / 2);
       }
       if (d.mix && EQ_AG_BY_UNIT[id]) {
         /* [2026-12-31] 교반기 믹서 상세 메쉬 → 개별 호기(AG-110x) 메쉬로 바인딩 */
@@ -3608,6 +3871,43 @@ function envRealityKit(T, renderer){
         kind: def.kind, out: def.out, chem: def.chem, len: len, speed: 1, sev: 'normal',
         colFlow: colFlow[def.kind], colBase: colBase[def.kind], links: pipeLinkUnits(def.pts, mm),
         alert: '', alertCol: 0, aura: null, auraMat: null, _s: flowStart, _c: pipeV - flowStart });
+    }
+    /* [2027-01-02] 블로워 BL-1601A/B 토출 헤더 접합 마감 — 분기관·플랜지·엘보·관 지지대(High 전용 · TW_PIPE_BASE 병합으로 추가 DC 0) */
+    if (!ctx.lowLod && !ctx.forceLow) {
+      try {
+        var colAirB = t3Linear(colBase.air), colFlB = t3Linear(pal.metal), colStB = t3Linear(pal.dark);
+        function _hTube(p0, p1, rad, col) {
+          var cv = new T.LineCurve3(new T.Vector3(p0[0], p0[1], p0[2]), new T.Vector3(p1[0], p1[1], p1[2]));
+          var tg = new T.TubeGeometry(cv, 4, rad, 8, false);
+          pipeParts.push({ geo: tg, color: col, em: col, emI: 0.18 });
+        }
+        function _hDisc(x, y, z, rad, col, axis) {
+          var dg = new T.CylinderGeometry(rad, rad, 0.07, 14);
+          if (axis === 'x') dg.rotateZ(Math.PI / 2); else if (axis === 'z') dg.rotateX(Math.PI / 2);
+          dg.translate(x, y, z);
+          pipeParts.push({ geo: dg, color: col, em: col, emI: 0.12 });
+        }
+        var hx = -6.4, hy = yA;
+        /* A/B 블로워 내측 토출구 → 헤더 분기관 + 양단 플랜지 + 엘보 */
+        [[-7.08, 1], [-5.72, -1]].forEach(function (br) {
+          _hTube([br[0], hy, -6.35], [hx, hy, -6.35], 0.085, colAirB);
+          _hDisc(br[0] + br[1] * 0.02, hy, -6.35, 0.15, colFlB, 'x');
+          _hDisc(hx + br[1] * 0.10, hy, -6.35, 0.13, colFlB, 'x');
+          var eb = new T.SphereGeometry(0.105, 8, 6); eb.translate(hx, hy, -6.35);
+          pipeParts.push({ geo: eb, color: colAirB, em: colAirB, emI: 0.16 });
+        });
+        /* 헤더 본관 추가 플랜지(상·하단) */
+        _hDisc(hx, hy, -7.05, 0.15, colFlB, 'z'); _hDisc(hx, hy, -4.4, 0.15, colFlB, 'z');
+        /* 관 지지대(스탠드) — 헤더·좌우 분기관 하부 */
+        [[-6.4, -5.45], [-6.4, -4.4], [-8.4, -3.05], [-3.6, -3.05]].forEach(function (sp) {
+          var post = new T.BoxGeometry(0.08, hy - 0.14, 0.08); post.translate(sp[0], (hy - 0.14) / 2, sp[1]);
+          pipeParts.push({ geo: post, color: colStB, em: colStB, emI: 0.05 });
+          var sad = new T.BoxGeometry(0.30, 0.05, 0.12); sad.translate(sp[0], hy - 0.13, sp[1]);
+          pipeParts.push({ geo: sad, color: colFlB, em: colFlB, emI: 0.08 });
+          var base2 = new T.BoxGeometry(0.24, 0.05, 0.24); base2.translate(sp[0], 0.025, sp[1]);
+          pipeParts.push({ geo: base2, color: colStB, em: colStB, emI: 0.05 });
+        });
+      } catch (eHD) {}
     }
     if (pipeParts.length) {
       var pres = t3MergeParts(pipeParts);
@@ -3980,6 +4280,7 @@ function envRealityKit(T, renderer){
     if (unit.eqLive) { unit.eqLive = ''; }
     var sev = u ? u.sev : (unit.sev || 'normal');
     unit.sev = sev;
+    if (X.heatmap) { try { t3HeatPad(unit); } catch (eHp) {} }
     unit.blink = u ? !!u.blink : false;
     unit.etaSoon = u ? !!u.etaSoon : false;
     var col = t3SevColor(sev);
@@ -4215,6 +4516,16 @@ function envRealityKit(T, renderer){
     var ctx = T3, c = X.cam;
     ctx.clock += dt;
     var tt = ctx.clock;
+    /* [2027-01-02] High 전용 FX — 시간 Uniform 갱신 · 적응형 저품질(lowFx) 전환 시 자동 OFF */
+    if (ctx.fx && ctx.fx.grp) {
+      var fxVis = !ctx.lowFx && !ctx.lowLod;
+      if (ctx.fx.grp.visible !== fxVis) ctx.fx.grp.visible = fxVis;
+      if (fxVis) {
+        if (ctx.fx.floor) ctx.fx.floor.uniforms.uTime.value = tt;
+        if (ctx.fx.sky) ctx.fx.sky.uniforms.uTime.value = tt;
+        if (ctx.fx.pts) ctx.fx.pts.uniforms.uTime.value = tt;
+      }
+    }
     /* 부드러운 카메라 댐핑 — 목표(X.cam)로 지수 보간해 드래그·시점 전환이 매끄럽게 */
     if (!ctx.camCur) ctx.camCur = {yaw: c.yaw, pitch: c.pitch, zoom: c.zoom, tx: c.tx, ty: c.ty, tz: c.tz};
     var cc = ctx.camCur, kk = 1 - Math.exp(-dt * (ctx.lowFx ? 10 : 16));
@@ -4336,7 +4647,9 @@ function envRealityKit(T, renderer){
           f.mat.opacity = 0.72 + 0.28 * fs6;
           if (f.auraMat) f.auraMat.opacity = (f.alert === 'caution' ? 0.18 : 0.30) + (f.alert === 'caution' ? 0.20 : 0.34) * fs6;
         } else {
-          f.mat.opacity = 0.80 + 0.18 * (0.5 + 0.5 * Math.sin(tt * 3.0 + i * 0.8));
+          /* [2027-01-02] 가동 시 유체 흐름 펄스 강조 — 흐름 속도(가동률)에 비례해 밝기·맥동 가속(추가 DC 0) */
+          var fAct = Math.max(0, Math.min(1, (f.speed || 0) / 2.6));
+          f.mat.opacity = 0.58 + 0.24 * fAct + (0.12 + 0.14 * fAct) * (0.5 + 0.5 * Math.sin(tt * (2.2 + 2.4 * fAct) + i * 0.8));
         }
       }
     }
@@ -4393,6 +4706,7 @@ function envRealityKit(T, renderer){
     ctx.camera.aspect = Math.max(0.1, X.W / Math.max(1, X.H));
     ctx.camera.updateProjectionMatrix();
     X.fitDist = t3ComputeFit();
+    try { if (X.t3 && X.t3.fx && X.t3.fx.pts) X.t3.fx.pts.uniforms.uPix.value = Math.max(200, X.H * dpr * 0.62); } catch (eFxP) {}
   }
 
   function t3ComputeFit() {
@@ -4659,6 +4973,9 @@ function envRealityKit(T, renderer){
       t3Resize();
       t3Sync(X.model);
       applyLayers();
+      /* [2027-01-02] PC High 전용 FX(반사·대기산란·입자) — Low LOD·모바일에서는 t3BuildFx 내부에서 미생성 */
+      try { t3BuildFx(ctx); } catch (eFx) {}
+      try { if (X.heatmap) applyHeatmap(); } catch (eHm) {}
       try { ctx.renderer.shadowMap.needsUpdate = true; } catch (es2) {}
     } catch (e) {
       try { t3Dispose(); } catch (e2) {}
@@ -5056,6 +5373,7 @@ function envRealityKit(T, renderer){
   function applyStageAttrs() {
     var st = document.getElementById('tw-stage'); if (!st) return;
     st.setAttribute('data-holo', X.style === 'cad' ? '0' : '1');
+    st.setAttribute('data-preset', X.preset === 'day' ? 'day' : 'night');
     st.setAttribute('data-ies', (IES && IES.id) || 'none');
     st.setAttribute('data-ies-applied', (IES && IES.applied && IES.id !== 'none') ? '1' : '0');
     st.classList.toggle('hud-off', !X.hudOn);
@@ -5066,6 +5384,45 @@ function envRealityKit(T, renderer){
     applyStageAttrs();
     refreshBar();
     if (X.active && X.engine === 'three' && X.t3) { mount(true); return; }
+    if (X.active) sync(); else updateBadge();
+  }
+  /* [2027-01-02] 주간/야간 관제 프리셋 — 기본(야간 관제) 유지 · 배경·조명·안개(하늘)만 경량 전환 */
+  /* [2027-01-02] 주간/야간 프리셋 즉시 전환 — WebGL 컨텍스트 재생성 없이 배경·조명·안개·FX 색만 제자리 갱신(컨텍스트 소실 위험 0) */
+  function t3ApplyPresetLive() {
+    var ctx = T3; if (!ctx || !ctx.scene || !window.THREE) return false;
+    try {
+      var T = window.THREE, pal = t3Palette(), day = (X.preset === 'day');
+      ctx.pal = pal;
+      ctx.scene.fog = new T.Fog(pal.bg, day ? 145 : 110, day ? 340 : 260);
+      try { if (ctx.skyTex) ctx.skyTex.dispose(); } catch (e1) {}
+      try { ctx.skyTex = t3SkyTexture(pal); ctx.scene.background = ctx.skyTex; } catch (e2) {}
+      if (ctx.hemiL) ctx.hemiL.intensity = pal.hemiI;
+      if (ctx.dirL) ctx.dirL.intensity = pal.dirI * (ctx.kit ? 1.06 : 1);
+      if (ctx.dir2L) ctx.dir2L.intensity = pal.dir2I;
+      if (ctx.rimLights && ctx.rimLights.length) { ctx.rimLights[0].intensity = pal.rimI; if (ctx.rimLights[1]) ctx.rimLights[1].intensity = pal.rimI * 0.6; }
+      if (ctx.fx) {
+        if (ctx.fx.sky) {
+          ctx.fx.sky.uniforms.uTop.value.setHex(pal.bgTop != null ? pal.bgTop : pal.bg);
+          ctx.fx.sky.uniforms.uHor.value.setHex(pal.bg != null ? pal.bg : 0x071412);
+          ctx.fx.sky.uniforms.uDay.value = day ? 1 : 0;
+        }
+        if (ctx.fx.floor) ctx.fx.floor.uniforms.uStrength.value = day ? 0.24 : 0.21;
+        if (ctx.fx.pts) {
+          ctx.fx.pts.uniforms.uOp.value = day ? 0.82 : 0.92;
+          try { ctx.fx.pts.uniforms.uColBubble.value.setHex(pal.waterEm != null ? pal.waterEm : 0x23C99A); } catch (e3) {}
+        }
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  function setPreset(p) {
+    X.preset = (p === 'day') ? 'day' : 'night';
+    try { localStorage.setItem(IDT_PRESET_KEY, X.preset); } catch (e) {}
+    applyStageAttrs(); refreshBar();
+    if (X.active && X.engine === 'three' && X.t3) {
+      if (t3ApplyPresetLive()) { try { if (X.heatmap) applyHeatmap(); } catch (eH) {} return; }
+      mount(true); return;
+    }
     if (X.active) sync(); else updateBadge();
   }
   function setHud(on) {
@@ -5217,13 +5574,14 @@ function envRealityKit(T, renderer){
       (manc > 2 ? '<div class="ies-manmini-more">+ ' + (manc - 2) + '건 — 하단 패널에서 전체 확인</div>' : '');
     box.className = 'tw-ieshud on';
     box.innerHTML = '<div class="ies-card' + (ap ? ' applied' : '') + '">' +
-      '<div class="ies-r1"><span class="tg">⚠️ IES 사고 시뮬</span><span>' + esc(sc.label) + '</span>' +
+      '<div class="ies-r1"><span class="tg">⚠️ IES 사고 시뮬</span><span class="ies-grp-badge ' + t3IesGrp(IES.id) + '">[' + (t3IesGrp(IES.id) === 'emg' ? '비상 대응' : '사전 예지') + ']</span><span>' + esc(sc.label) + '</span>' +
       '<span class="ies-gt">경과 ' + iesFmtMmss(el) + '</span>' +
       '<button type="button" class="ies-big-btn" data-act="ies-big" data-arg="' + esc(IES.id) + '" title="비상조치를 큰 글씨 · 2D 도해 · 설비 사진으로 크게 보기" aria-label="비상조치 크게 보기">🔍 조치 크게 보기</button>' +
       '<button type="button" class="ies-min" data-act="ies-hud-min" title="IES HUD 접기 — 3D 현장 가리지 않음" aria-label="IES 사고 시뮬 HUD 접기">✕</button></div>' +
       (typeof window.iesKey3Html === 'function' ? window.iesKey3Html(IES.id, { hud: true }) : '') +
       (typeof window.iesDiagramSvg === 'function' ? window.iesDiagramSvg(IES.id, true) : '') +
       '<div class="ies-r2"><span>📡 예상 확산 반경 <b>' + zr.rx + ' × ' + zr.rz + ' m</b></span><span>발원 <b>' + esc(sc.src || '—') + '</b></span><span>추후 조작 <b>' + manc + '건</b></span></div>' +
+      (sc.dataFlag ? '<div class="ies-dataflag" data-testid="ies-dataflag"><b>🛰 ' + esc(sc.dataFlag) + '</b><span>' + esc(sc.dataFlagNote || '값 정체·통신 두절 — 갱신 시각·변화율 0 확인, 현장 교차 측정 전까지 자동판정 보류') + '</span></div>' : '') +
       '<div class="ies-r3">' + z + '</div>' +
       iesMeasRowHtml(sc) +
       (typeof iesPhotoGalleryHtml === 'function' ? iesPhotoGalleryHtml(IES.id, 2) : '') +
@@ -5246,6 +5604,8 @@ function envRealityKit(T, renderer){
     if (X.proc) { var p = procDef(X.proc); if (p) return p.nm; }
     return '전체 공정';
   }
+  /* [2027-01-02] IES_SCEN 그룹 배지 — [사전 예지] / [비상 대응] */
+  function t3IesGrp(k) { return (['chem', 'overflow', 'pipe', 'power'].indexOf(k) >= 0) ? 'emg' : 'pre'; }
   function barHtml() {
     var e = X.engine || 'iso', holo = (X.style !== 'cad');
     var curView = (X.t3 && T3) ? T3.view : (X.proc || 'overview');
@@ -5297,10 +5657,14 @@ function envRealityKit(T, renderer){
       '<button class="btn sm' + (holo ? ' on' : '') + '" data-act="tw-style" data-arg="holo" title="관제실 홀로그램 — 수비올 짙은 남색 기반 산업용 3D">🌌 홀로그램</button>' +
       '<button class="btn sm' + (!holo ? ' on' : '') + '" data-act="tw-style" data-arg="cad" title="표준 CAD — 앱 테마 기본 색상의 3D 뷰">☀️ 표준 CAD</button>' +
       '</div>' +
+      '<div class="tw-grp tw-presetgrp" role="group" aria-label="주간/야간 관제 모드 (기본 야간 관제)">' +
+      '<button class="btn sm' + (X.preset !== 'day' ? ' on' : '') + '" data-act="tw-preset" data-arg="night" data-testid="tw-preset-night" aria-pressed="' + (X.preset !== 'day' ? 'true' : 'false') + '" title="야간 관제 — 딥 포레스트 & 틸 기본 조명(기본값)">🌙 야간 관제</button>' +
+      '<button class="btn sm' + (X.preset === 'day' ? ' on' : '') + '" data-act="tw-preset" data-arg="day" data-testid="tw-preset-day" aria-pressed="' + (X.preset === 'day' ? 'true' : 'false') + '" title="주간 밝게 — 배경·조명·안개만 밝게 경량 전환">☀ 주간 밝게</button>' +
+      '</div>' +
       (devOn ? '<div class="tw-grp tw-iesgrp" role="group" aria-label="IES 사고 시뮬레이션 (개발자 모드)">' +
       '<label class="tw-ies-lb" for="tw-ies-sel">⚠️ IES</label>' +
       '<select id="tw-ies-sel" class="tw-ies-sel" data-change="tw-ies" aria-label="IES 사고 시뮬레이션 시나리오">' +
-      ['none'].concat(IES_IDS).map(function (k) { return '<option value="' + k + '"' + ((IES.id || 'none') === k ? ' selected' : '') + '>' + esc(IES_SCEN[k].label) + '</option>'; }).join('') +
+      ['none'].concat(IES_IDS).map(function (k) { return '<option value="' + k + '"' + ((IES.id || 'none') === k ? ' selected' : '') + '>' + (k === 'none' ? '' : (t3IesGrp(k) === 'emg' ? '[비상 대응] ' : '[사전 예지] ')) + esc(IES_SCEN[k].label) + '</option>'; }).join('') +
       '</select>' +
       '<button class="btn sm" data-act="ies-atlas" title="전체 IES 시나리오의 현장조치·추후 조작·수동 SOP 일람표">📋</button>' +
       '</div>' : '') +
@@ -6200,7 +6564,7 @@ function envRealityKit(T, renderer){
   function onLiveTick() { if (X.active) sync(); }
   function refreshBar() { var b = document.getElementById('tw-bar'); if (b) b.innerHTML = barHtml(); }
   function state() {
-    var m = X.model || model(), out = {engine: X.engine, active: X.active, sel: X.sel, eqSel: X.eqSel || null, eqLive: X.eqLive || null, fps: X.fps, autoRot: X.autoRot,
+    var m = X.model || model(), out = {engine: X.engine, active: X.active, sel: X.sel, eqSel: X.eqSel || null, eqLive: X.eqLive || null, fps: X.fps, autoRot: X.autoRot, heat: !!X.heatmap,
       tour: !!X.tour, quality: (window.Mini3D && Mini3D.getMetrics ? Mini3D.getMetrics().quality : null), qualityMode: (window.Mini3D && Mini3D.getMetrics ? Mini3D.getMetrics().qualityMode : null),
       style: X.style, hudOn: X.hudOn, ies: (IES && IES.id) || 'none', iesT0: (IES && IES.t0) || 0,
       view: (X.t3 && T3) ? T3.view : (X.proc || 'overview'), three: !!(X.t3 && T3), pref: X.pref,
@@ -6215,7 +6579,7 @@ function envRealityKit(T, renderer){
           pipeMeshes: T3.pipeGroup ? T3.pipeGroup.children.length : 0, geom: T3.renderer.info.memory.geometries, tex: T3.renderer.info.memory.textures,
           calls: T3.renderer.info.render.calls, tris: T3.renderer.info.render.triangles,
           shadow: !!(T3.renderer.shadowMap && T3.renderer.shadowMap.enabled),
-          dpr3: +((T3.dpr || 0).toFixed(2)), lowFx: !!T3.lowFx, softGL: !!T3.softGL, env: !!T3.envTex,
+          dpr3: +((T3.dpr || 0).toFixed(2)), lowFx: !!T3.lowFx, softGL: !!T3.softGL, env: !!T3.envTex, fx: !!(T3.fx && T3.fx.grp), fxVis: !!(T3.fx && T3.fx.grp && T3.fx.grp.visible), lowLod: !!T3.lowLod, preset: X.preset, heat: !!X.heatmap,
           envOn: !!(T3.scene && T3.scene.environment)};
         var su = X.sel || (X.proc && procDef(X.proc) ? procDef(X.proc).units[0] : T3.order[0]);
         var um = su ? T3.units[su] : null;
@@ -6563,7 +6927,7 @@ function envRealityKit(T, renderer){
     procs: function () { return TW_PROC.map(function (p) { return {key: p.key, nm: p.nm, units: p.units.slice()}; }); },
     iesFocus: function (id) { if (X.t3) t3FocusIes(id, true); },
     setPref: setPref, zoom: zoom, toggleRot: toggleRot,
-    setStyle: setStyle, setHud: setHud, setIes: setIes, refreshIes: refreshIes, hudOn: function () { return X.hudOn; },
+    setStyle: setStyle, setPreset: setPreset, preset: function () { return X.preset; }, setHeatmap: setHeatmap, heatmap: function () { return !!X.heatmap; }, setHud: setHud, setIes: setIes, refreshIes: refreshIes, hudOn: function () { return X.hudOn; },
     hudMin: hudMin, hudOpen: hudOpen, isHudMin: function () { return !!X.iesHudMin; },
     camBasis: camBasis, engine: function () { return X.engine; }, scene: function () { return X.scene; }};
 })();

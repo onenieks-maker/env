@@ -3049,6 +3049,89 @@ function envRealityKit(T, renderer){
     {tag: 'PU-1707A', kind: 'pump', sc: 0.82, x: 5.5, z: 2.55, unit: 'S-1106'},
     {tag: 'PU-1707B', kind: 'pump', sc: 0.82, x: 6.6, z: 2.55, unit: 'S-1106'}
   ];
+  /* ============================================================ [2027-01-02] Meshy GLB 실사 모델 (High 전용)
+     · #1 루츠 블로워 2대(BL-1601A/B — 5.0×2.2×1.9 2대 패키지) · #2 원심 펌프 주요 공정 6대 · #7 기어드 모터·감속기(RD-1101)
+     · 무손실 슬림 GLB(base64 .js) → GLTFLoader.parse → tw.metal 공유 재질 + eqTag 병합 버킷(twAttr)
+       → 현장 표준 4색(EQL_HEX/EQL_EM) 정점 페인팅을 절차 모델과 똑같이 받는다.
+     · Low LOD · 소프트웨어 GL · 모바일(forceLow) · GLB 미로드: 기존 절차 모델 100% 유지(폴백). */
+  var T3_EQ_MESHY = {
+    'BL-1601A': { key: 'blower', fit: [2.2, 1.9, 1.95], ring: [1.24, 0.055], led: [0.34, 1.34, 0.1] },
+    'BL-1601B': { key: 'blower', fit: [2.2, 1.9, 1.95], ring: [1.24, 0.055], led: [0.34, 1.34, 0.1] },
+    'RD-1101':  { key: 'gearmotor', fit: [1.04, 1.0, 1.08], ring: [0.66, 0.05], led: [0, 0.84, 0] },
+    'G-1101A':  { key: 'pump', fit: [0.92, 0.78, 0.66], ring: [0.56, 0.04], led: [0, 0.72, 0] },
+    'G-1101B':  { key: 'pump', fit: [0.92, 0.78, 0.66], ring: [0.56, 0.04], led: [0, 0.72, 0] },
+    'G-1102A':  { key: 'pump', fit: [0.92, 0.78, 0.66], ring: [0.56, 0.04], led: [0, 0.72, 0] },
+    'G-1102B':  { key: 'pump', fit: [0.92, 0.78, 0.66], ring: [0.56, 0.04], led: [0, 0.72, 0] },
+    'G-1401A':  { key: 'pump', fit: [0.92, 0.78, 0.66], ring: [0.56, 0.04], led: [0, 0.72, 0] },
+    'G-1401B':  { key: 'pump', fit: [0.92, 0.78, 0.66], ring: [0.56, 0.04], led: [0, 0.72, 0] }
+  };
+  var T3_MESHY_GEO = {};
+  function t3MeshyOn(ctx) { return !!(ctx && !ctx.lowLod && !ctx.forceLow && window.MESHY_GLB_B64); }
+  function t3MeshyRoot(key, ok, fail) {
+    var url = 'meshy://' + key;
+    var c = T3_CACHE[url];
+    if (c && c.ok) { ok(c.root); return; }
+    if (c && c.ok === false) { if (fail) fail(); return; }
+    if (!window.MESHY_GLB_B64 || !window.MESHY_GLB_B64[key]) { if (fail) fail(); return; }
+    if (!c) {
+      c = T3_CACHE[url] = { ok: null, root: null, waiters: [], fb: [] };
+      var onLoaded = function (g) {
+        var cc = T3_CACHE[url]; if (!cc) return;
+        cc.ok = true; cc.root = g.scene;
+        var ws = cc.waiters; cc.waiters = []; cc.fb = [];
+        for (var k = 0; k < ws.length; k++) { try { ws[k](cc.root); } catch (e) {} }
+        try { if (T3) t3ScheduleMerge(T3); } catch (e1) {}
+      };
+      var onFailed = function () {
+        var cc = T3_CACHE[url]; if (!cc) return;
+        cc.ok = false; cc.waiters = []; var fb = cc.fb; cc.fb = [];
+        if (window.console && console.info) console.info('TW3 Meshy GLB unavailable — procedural geometry: ' + key);
+        for (var k = 0; k < fb.length; k++) { try { fb[k](); } catch (e) {} }
+        try { if (T3) t3ScheduleMerge(T3); } catch (e1) {}
+      };
+      try {
+        var loader = new window.GLTFLoader();
+        var buf = t3GlbArrayBuffer(url);
+        if (buf) loader.parse(buf, '', onLoaded, onFailed); else onFailed();
+      } catch (e) { c.ok = false; if (fail) fail(); return; }
+    }
+    c.waiters.push(ok); if (fail) c.fb.push(fail);
+  }
+  function t3MeshyPlace(ctx, parent, spec, sc, tag, fallback) {
+    t3MeshyRoot(spec.key, function (root) {
+      if (!ctx || T3 !== ctx || !parent || !parent.parent) return;
+      var T = window.THREE;
+      var src = null; root.traverse(function (o) { if (o.isMesh && o.geometry && !src) src = o.geometry; });
+      if (!src) { if (fallback) fallback(); return; }
+      var prepared = T3_MESHY_GEO[spec.key];
+      if (!prepared) {
+        var geoP = src.clone(); geoP.computeBoundingBox();
+        var bbP = geoP.boundingBox, szP = new T.Vector3(); bbP.getSize(szP);
+        var posP = geoP.attributes.position, norP = geoP.attributes.normal;
+        var uvP = new Float32Array(posP.count * 2), vv = new T.Vector3(), nv = new T.Vector3();
+        for (var i = 0; i < posP.count; i++) {   /* 박스-프로젝션 UV — tw.metal 브러시드 스틸 텍스처용(무손실 슬림에서 UV 제거됨) */
+          vv.fromBufferAttribute(posP, i); nv.fromBufferAttribute(norP, i);
+          var ax = Math.abs(nv.x), ay = Math.abs(nv.y), az = Math.abs(nv.z), uu, ww;
+          if (ax >= ay && ax >= az) { uu = vv.z * 0.42; ww = vv.y * 0.42; }
+          else if (ay >= az) { uu = vv.x * 0.42; ww = vv.z * 0.42; }
+          else { uu = vv.x * 0.42; ww = vv.y * 0.42; }
+          uvP[i * 2] = uu; uvP[i * 2 + 1] = ww;
+        }
+        geoP.setAttribute('uv', new T.BufferAttribute(uvP, 2));
+        prepared = T3_MESHY_GEO[spec.key] = { geo: geoP, bb: bbP, sz: szP, ctr: bbP.getCenter(new T.Vector3()) };
+      }
+      var fit = spec.fit, sz = prepared.sz, bb = prepared.bb, ctr = prepared.ctr;
+      var kf = Math.min(fit[0] / Math.max(sz.x, 1e-6), fit[1] / Math.max(sz.y, 1e-6), fit[2] / Math.max(sz.z, 1e-6)) * (sc || 1);
+      var m = new T.Mesh(prepared.geo, ctx.mats.metal);
+      m.scale.setScalar(kf);
+      m.position.set(-ctr.x * kf, -bb.min.y * kf + 0.02, -ctr.z * kf);
+      if (spec.yaw) m.rotation.y = spec.yaw;
+      m.castShadow = true; m.receiveShadow = true;
+      m.userData.twCls = 'metal'; m.userData.eqTag = tag; m.userData.unitId = tag;
+      parent.add(m);
+      try { t3ScheduleMerge(ctx); } catch (e) {}
+    }, fallback);
+  }
   /* 교반기 = 기존 반응조 상단 믹서 상세 메쉬(t3AddDetail, d.mix)에 호기 태그를 부여 */
   var EQ_AG_BY_UNIT = {'S-1102': 'AG-1101', 'S-1103': 'AG-1102', 'S-1104': 'AG-1103', 'S-1105': 'AG-1104', 'S-1106': 'AG-1105'};
 
@@ -3076,23 +3159,42 @@ function envRealityKit(T, renderer){
       function C(rt, rb, h, seg, cls, x, y, z, rx, ry, rz) { return mk(eg, cyl(rt, rb, h, seg), cls, x * sc, y * sc, z * sc, rx, ry, rz, tag); }
       function TO(r, tube, rs, ts, cls, x, y, z, rx, ry, rz) { return mk(eg, tor(r, tube, rs, ts), cls, x * sc, y * sc, z * sc, rx, ry, rz, tag); }
       function SP(r, ws, hs, cls, x, y, z) { return mk(eg, sph(r, ws, hs), cls, x * sc, y * sc, z * sc, 0, 0, 0, tag); }
+      var ms = t3MeshyOn(ctx) ? T3_EQ_MESHY[tag] : null;   /* [2027-01-02] Meshy 실사 모델(High 전용) */
       if (e.kind === 'pump') {
-        B(0.86, 0.10, 0.52, 'dmetal', 0, 0.05, 0);                                        /* 스키드 베이스 */
-        C(0.145, 0.145, 0.42, 12, 'metal', -0.12, 0.33, 0, 0, 0, Math.PI / 2);          /* 구동 모터 */
-        C(0.11, 0.11, 0.06, 12, 'dmetal', -0.36, 0.33, 0, 0, 0, Math.PI / 2);           /* 팬 커버 */
-        C(0.19, 0.19, 0.18, 14, 'metal', 0.25, 0.30, 0);                                 /* 펌프 케이싱 */
-        C(0.055, 0.055, 0.22, 8, 'metal', 0.25, 0.48, 0);                                /* 토출 노즐 */
-        B(0.10, 0.12, 0.12, 'dmetal', 0.04, 0.33, 0);                                    /* 커플링 */
-        TO(0.46, 0.035, 6, 24, 'accent', 0, 0.125, 0, Math.PI / 2, 0, 0);                /* 상태 링 */
-        SP(0.075, 8, 6, 'beacon', -0.12, 0.54, 0);                                       /* 상태 LED */
+        var pumpBody = function () {
+          B(0.86, 0.10, 0.52, 'dmetal', 0, 0.05, 0);                                      /* 스키드 베이스 */
+          C(0.145, 0.145, 0.42, 12, 'metal', -0.12, 0.33, 0, 0, 0, Math.PI / 2);          /* 구동 모터 */
+          C(0.11, 0.11, 0.06, 12, 'dmetal', -0.36, 0.33, 0, 0, 0, Math.PI / 2);           /* 팬 커버 */
+          C(0.19, 0.19, 0.18, 14, 'metal', 0.25, 0.30, 0);                                 /* 펌프 케이싱 */
+          C(0.055, 0.055, 0.22, 8, 'metal', 0.25, 0.48, 0);                                /* 토출 노즐 */
+          B(0.10, 0.12, 0.12, 'dmetal', 0.04, 0.33, 0);                                    /* 커플링 */
+        };
+        if (ms) {
+          TO(ms.ring[0], ms.ring[1], 6, 28, 'accent', 0, 0.07, 0, Math.PI / 2, 0, 0);     /* 상태 링 */
+          SP(0.075, 8, 6, 'beacon', ms.led[0], ms.led[1], ms.led[2]);                     /* 상태 LED */
+          t3MeshyPlace(ctx, eg, ms, sc, tag, pumpBody);
+        } else {
+          pumpBody();
+          TO(0.46, 0.035, 6, 24, 'accent', 0, 0.125, 0, Math.PI / 2, 0, 0);                /* 상태 링 */
+          SP(0.075, 8, 6, 'beacon', -0.12, 0.54, 0);                                       /* 상태 LED */
+        }
       } else if (e.kind === 'blower') {
-        B(1.20, 0.12, 0.74, 'dmetal', 0, 0.06, 0);
-        C(0.26, 0.26, 0.50, 16, 'metal', -0.22, 0.45, 0, 0, 0, Math.PI / 2);            /* 블로워 하우징 */
-        C(0.09, 0.09, 0.26, 10, 'metal', -0.22, 0.72, 0);                                /* 토출 */
-        C(0.17, 0.17, 0.42, 14, 'metal', 0.35, 0.42, 0, 0, 0, Math.PI / 2);             /* 모터 */
-        B(0.34, 0.34, 0.10, 'dmetal', 0.08, 0.42, 0.24);                                 /* 벨트 가드 */
-        TO(0.62, 0.04, 6, 28, 'accent', 0, 0.14, 0, Math.PI / 2, 0, 0);
-        SP(0.09, 8, 6, 'beacon', -0.22, 0.88, 0);
+        var blowerBody = function () {
+          B(1.20, 0.12, 0.74, 'dmetal', 0, 0.06, 0);
+          C(0.26, 0.26, 0.50, 16, 'metal', -0.22, 0.45, 0, 0, 0, Math.PI / 2);            /* 블로워 하우징 */
+          C(0.09, 0.09, 0.26, 10, 'metal', -0.22, 0.72, 0);                                /* 토출 */
+          C(0.17, 0.17, 0.42, 14, 'metal', 0.35, 0.42, 0, 0, 0, Math.PI / 2);             /* 모터 */
+          B(0.34, 0.34, 0.10, 'dmetal', 0.08, 0.42, 0.24);                                 /* 벨트 가드 */
+        };
+        if (ms) {
+          TO(ms.ring[0], ms.ring[1], 6, 32, 'accent', 0, 0.07, 0, Math.PI / 2, 0, 0);
+          SP(0.09, 8, 6, 'beacon', ms.led[0], ms.led[1], ms.led[2]);
+          t3MeshyPlace(ctx, eg, ms, sc, tag, blowerBody);
+        } else {
+          blowerBody();
+          TO(0.62, 0.04, 6, 28, 'accent', 0, 0.14, 0, Math.PI / 2, 0, 0);
+          SP(0.09, 8, 6, 'beacon', -0.22, 0.88, 0);
+        }
       } else if (e.kind === 'agit') {
         /* 저사양 모드(forceLow)에서는 기존 상세 믹서(t3AddDetail)가 생략되므로 교반기 구동부를 직접 그린다.
            표준 모드에서는 기존 믹서 상세 메쉬에 eqTag(AG-110x)를 부여해 함께 색상이 바뀐다. */
@@ -3105,10 +3207,19 @@ function envRealityKit(T, renderer){
         SP(0.085, 8, 6, 'beacon', 0, 1.28, 0);
         TO(0.27, 0.03, 6, 20, 'accent', 0, 0.20, 0, Math.PI / 2, 0, 0);
       } else if (e.kind === 'reducer') {
-        B(0.72, 0.20, 0.52, 'dmetal', 0, 0.07, 0);                                       /* 감속기 베이스 */
-        C(0.26, 0.26, 0.52, 14, 'metal', 0, 0.32, 0);                                    /* 구동 모터 */
-        TO(0.58, 0.05, 6, 28, 'accent', 0, 0.13, 0, Math.PI / 2, 0, 0);
-        SP(0.09, 8, 6, 'beacon', 0, 0.64, 0);
+        var reducerBody = function () {
+          B(0.72, 0.20, 0.52, 'dmetal', 0, 0.07, 0);                                     /* 감속기 베이스 */
+          C(0.26, 0.26, 0.52, 14, 'metal', 0, 0.32, 0);                                  /* 구동 모터 */
+        };
+        if (ms) {
+          TO(ms.ring[0], ms.ring[1], 6, 28, 'accent', 0, 0.06, 0, Math.PI / 2, 0, 0);
+          SP(0.09, 8, 6, 'beacon', ms.led[0], ms.led[1], ms.led[2]);
+          t3MeshyPlace(ctx, eg, ms, sc, tag, reducerBody);
+        } else {
+          reducerBody();
+          TO(0.58, 0.05, 6, 28, 'accent', 0, 0.13, 0, Math.PI / 2, 0, 0);
+          SP(0.09, 8, 6, 'beacon', 0, 0.64, 0);
+        }
       }
     });
   }
@@ -3140,8 +3251,11 @@ function envRealityKit(T, renderer){
       runRing.rotation.x = -Math.PI / 2; runRing.position.y = 0.05; runRing.scale.set(ringR * 1.1, ringR * 1.1, 1); runRing.visible = false; runRing.renderOrder = 1;
       runRing.userData.unitId = id; if (!ctx.lowLod) g.add(runRing);
       // placeholder geometry until GLB arrives
-      var ph = t3Placeholder(ctx, d, round); ph.userData.unitId = id; ph.castShadow = true; ph.receiveShadow = true; g.add(ph);
-      var phMats = {};   /* [P0] 임시 몸체는 공유 재질 + 병합 대상 — unit.mats 에 등록하지 않음 */
+      /* [2027-01-02] BL-1601: High Meshy 모드에서는 T3_EQ(BL-1601A/B) 루츠 블로워 2대 메시가 몸체를 대신한다 */
+      var _meshyUnit = (id === 'BL-1601') && t3MeshyOn(ctx) && !!(window.MESHY_GLB_B64 && window.MESHY_GLB_B64.blower);
+      var ph = null, phMats = {};
+      if (!_meshyUnit) { ph = t3Placeholder(ctx, d, round); ph.userData.unitId = id; ph.castShadow = true; ph.receiveShadow = true; g.add(ph); }
+      /* phMats: [P0] 임시 몸체는 공유 재질 + 병합 대상 — unit.mats 에 등록하지 않음 */
       /* 접지 그림자 (부드러운 방사형) — 설비 하부 입체감 */
       try {
         if (ctx.contactMat) {
@@ -3155,14 +3269,17 @@ function envRealityKit(T, renderer){
         waterTargetY: null, _wy: null, iesHit: false, iesSrc: false, gritAdded: false, grit: null, gritWaterMat: null,
         ewmaLv: '', ewmaRing: null, ewmaMark: null };
       ctx.units[id] = unit; ctx.order.push(id);
-      if (!ctx.forceLow && !ctx.lowLod && (d.kind === 'dehyd' || d.mix || d.kind === 'blower' || d.kind === 'chem')) { try { t3AddDetail(ctx, unit); } catch (ed) {} }
+      if (!_meshyUnit && !ctx.forceLow && !ctx.lowLod && (d.kind === 'dehyd' || d.mix || d.kind === 'blower' || d.kind === 'chem')) { try { t3AddDetail(ctx, unit); } catch (ed) {} }
       if (d.tank || d.chem) unit.water = t3AddWater(ctx, unit);
-      if (!(ctx.lowLod && T3_EXT[url])) t3RequestModel(ctx, unit);   /* P1 Low LOD: 외부 고폴리 GLB 생략 → placeholder 병합 유지 */
+      if (!_meshyUnit && !(ctx.lowLod && T3_EXT[url])) t3RequestModel(ctx, unit);   /* P1 Low LOD: 외부 고폴리 GLB 생략 → placeholder 병합 유지 */
     }
   }
 
   function t3GlbArrayBuffer(url) {
-    var b = window.T3_GLB_B64 && window.T3_GLB_B64[url];
+    /* [2027-01-02] Meshy GLB — models/meshy_*.js 가 window.MESHY_GLB_B64 에 등록 */
+    var b = null;
+    if (url && url.indexOf('meshy://') === 0) b = window.MESHY_GLB_B64 && window.MESHY_GLB_B64[url.slice(8)];
+    else b = (window.T3_GLB_B64 && window.T3_GLB_B64[url]) || (window.MESHY_GLB_B64 && window.MESHY_GLB_B64[url]);
     if (!b) return null;
     try {
       var bin = atob(b), n = bin.length, u8 = new Uint8Array(n);
@@ -3773,7 +3890,7 @@ function envRealityKit(T, renderer){
     ring2.rotation.set(Math.PI / 2, 0, 0);
     if (def.kind === 'agit') { ring2.position.set(def.x, (def.y0 || 0) + 0.86, def.z); ring2.scale.set(0.5, 0.5, 1); }
     else if (def.kind === 'reducer') { ring2.position.set(def.x, (def.y0 || 0) + 0.13, def.z); ring2.scale.set(0.78, 0.78, 1); }
-    else { var rr = def.kind === 'blower' ? 0.86 : 0.68; ring2.position.set(def.x, 0.2, def.z); ring2.scale.set(rr, rr, 1); }
+    else { var rr = def.kind === 'blower' ? (t3MeshyOn(ctx) && T3_EQ_MESHY[def.tag] ? 1.32 : 0.86) : 0.68; ring2.position.set(def.x, 0.2, def.z); ring2.scale.set(rr, rr, 1); }
     ring2.material.color.setHex(ctx.pal.accent);
   }
   function t3EqTopY(def) {
@@ -4468,7 +4585,7 @@ function envRealityKit(T, renderer){
     if (!X.model) X.model = model();
     var pal = t3Palette();
     var renderer;
-    var _lowMob = t3IsMobileLow();
+    var _lowMob = t3IsMobileLow() && !window.__TW_FORCE_HIGH;   /* QA 전용 __TW_FORCE_HIGH 로 저코어 환경에서도 High 강제 */
     try {
       renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !_lowMob, alpha: false, powerPreference: _lowMob ? 'default' : 'high-performance' });
     } catch (e) { return false; }
@@ -4484,9 +4601,10 @@ function envRealityKit(T, renderer){
       else { renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; }
     } catch (e) {}
     /* P1 2027-01-01 Low LOD — Low 품질이면 정적 장식(링)과 외부 고폴리 GLB 를 생략해 드로우콜·삼각형 예산(60/50K) 안에 맞춘다 */
-    var _hardLow = _lowMob || _softGL;   /* 모바일·소프트웨어 GL — 품질 버튼과 무관하게 Low LOD 고정 */
+    var _forceHi = !!window.__TW_FORCE_HIGH;   /* QA 전용: 소프트웨어 GL에서도 High 경로 강제(미설정 시 기존 동작과 동일) */
+    var _hardLow = _lowMob || (_softGL && !_forceHi);   /* 모바일·소프트웨어 GL — 품질 버튼과 무관하게 Low LOD 고정 */
     var _lowLod = _hardLow;
-    try { if (window.Mini3D) { if (Mini3D.init && !(Mini3D.state && Mini3D.state.ready)) Mini3D.init({ profile: 'env', fallback: '2d' }); if (Mini3D.getQuality && Mini3D.getQuality() === 'low') _lowLod = true; } } catch (eLL) {}
+    try { if (window.Mini3D) { if (Mini3D.init && !(Mini3D.state && Mini3D.state.ready)) Mini3D.init({ profile: 'env', fallback: '2d' }); if (!_forceHi && Mini3D.getQuality && Mini3D.getQuality() === 'low') _lowLod = true; } } catch (eLL) {}
     /* High 전용 리얼리티 — 절차적 PMREM 환경 + PBR CanvasTexture (Low 빌드에서는 생성하지 않음) */
     var _kit = null;
     if (!_lowLod) {
@@ -4556,7 +4674,7 @@ function envRealityKit(T, renderer){
           applyQuality: function (q, budget) {
             if (T3 !== ctx) return;
             ctx.q = q; ctx.qLock = !!(Mini3D.state && Mini3D.state.mode !== 'auto');
-            var low = (q === 'low') || ctx.forceLow;
+            var low = ((q === 'low') || ctx.forceLow) && !window.__TW_FORCE_HIGH;
             ctx.lowFx = low;
             var cap = Math.min(window.devicePixelRatio || 1, budget.dprCap);
             X.dprCap = cap;
@@ -5968,7 +6086,9 @@ function envRealityKit(T, renderer){
   }
   /* [P1 2026-12-30] 3D 스택 지연 로드 — index.html 에서 three/gsap/GLTFLoader/models 스크립트 태그를 제거하고
      첫 3D 마운트 때 순서대로 불러온다(초기 전송량 절감 · 로컬 번들만 사용 · 외부 CDN 0) */
-  var T3_VENDOR = ['vendor/three.min.js', 'vendor/gsap.min.js', 'vendor/gltfloader.bundle.js', 'models/iwap_models.js'];
+  var T3_VENDOR = ['vendor/three.min.js', 'vendor/gsap.min.js', 'vendor/gltfloader.bundle.js', 'models/iwap_models.js',
+    /* [2027-01-02] Meshy 실사 GLB(무손실 슬림 base64) — High 3D 첫 진입 시에만 로드 */
+    'models/meshy_blower.js', 'models/meshy_pump.js', 'models/meshy_gearmotor.js'];
   var T3_VENDOR_LOADING = false, T3_VENDOR_FAILED = false;
   function t3VendorReady() { return !!(window.THREE && window.GLTFLoader && window.T3_GLB_B64); }
   function t3LoadVendor(done) {

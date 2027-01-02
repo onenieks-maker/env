@@ -360,6 +360,12 @@ label.lbl{display:block; font-size:11px; font-weight:800; color:var(--dim); marg
   .quick button{min-height:70px; font-size:10.5px}
   nav.thumb button{font-size:9.5px}
 }
+
+  /* [2027-01-02] LOTO 캐비닛 3D 프리뷰(Meshy #8) */
+  .lt3d{position:relative;margin:10px 0 6px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 120% at 30% 20%,#0e2b26,#06120f 72%);border:1px solid rgba(45,212,191,.25);height:176px}
+  .lt3d canvas{width:100%;height:100%;display:block;touch-action:none}
+  .lt3d-tag{position:absolute;left:10px;top:8px;font-size:11px;font-weight:800;color:#8df0c7;letter-spacing:.4px;pointer-events:none}
+  .lt3d-hint{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:rgba(190,242,230,.6);pointer-events:none}
 </style>
 </head>
 <body>
@@ -1028,6 +1034,7 @@ label.lbl{display:block; font-size:11px; font-weight:800; color:var(--dim); marg
           return '<button type="button" class="zchip ' + (zz.id === zid ? 'on' : '') + '" data-act="loto-zone" data-id="' + zz.id + '" style="flex:0 0 auto;white-space:nowrap;min-height:40px">' + zz.ico + ' ' + esc(zz.name) + '</button>';
         }).join('') + '</div>'
       + '<div class="lt-prog"><span class="t"><i style="width:' + pct + '%"></i></span><b>' + n + '/' + LOTO_ITEMS.length + '</b></div>'
+      + '<div class="lt3d" id="loto3dWrap"><canvas id="loto3d" aria-label="LOTO 캐비닛 3D 프리뷰 — 드래그 회전"></canvas><span class="lt3d-tag">LOTO 캐비닛 · 3D</span><span class="lt3d-hint">드래그 회전</span></div>'
       + '<div class="small muted">' + esc(z.name) + ' · ' + esc(z.hint) + '</div>';
     html += LOTO_ITEMS.map(function(it, i){
       return '<button type="button" class="lt-item ' + (st.chk[i] ? 'on' : '') + '" data-act="loto-tick" data-i="' + i + '">'
@@ -1075,6 +1082,7 @@ label.lbl{display:block; font-size:11px; font-weight:800; color:var(--dim); marg
     else if(S.view === 'ar') v.innerHTML = viewAr();
     else v.innerHTML = viewHome();
     hdr();
+    try{ if(S.view === 'loto') lt3dInit(); else lt3dStop(); }catch(eL3){}
   }
 
   /* ─────────── 이동/히스토리 ─────────── */
@@ -1327,6 +1335,53 @@ label.lbl{display:block; font-size:11px; font-weight:800; color:var(--dim); marg
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
   /* QA 훅 */
+
+  /* [2027-01-02] LOTO 캐비닛 3D 프리뷰 — Meshy #8 실사 GLB(로컬 번들 · WebGL 불가/실패 시 카드 숨김) */
+  var LT3 = { r:null, scene:null, cam:null, raf:0, cv:null, mesh:null };
+  function lt3dBuf(b){ var bin=atob(b), n=bin.length, u8=new Uint8Array(n); for(var i=0;i<n;i++) u8[i]=bin.charCodeAt(i); return u8.buffer; }
+  function lt3dLoad(cb){
+    if(window.__LT3_DONE){ cb(window.__LT3_OK); return; }
+    if(window.__LT3_CB){ window.__LT3_CB.push(cb); return; }
+    window.__LT3_CB=[cb];
+    var SRC=['./vendor/three.min.js','./vendor/gltfloader.bundle.js','./assets/meshy/meshy_loto.js'], i=0;
+    (function next(){
+      if(i>=SRC.length){ window.__LT3_DONE=true; window.__LT3_OK=!!(window.THREE&&window.GLTFLoader&&window.MESHY_GLB_B64&&window.MESHY_GLB_B64.loto); var ws=window.__LT3_CB; for(var k=0;k<ws.length;k++){ try{ ws[k](window.__LT3_OK); }catch(e){} } return; }
+      var sc=document.createElement('script'); sc.src=SRC[i++]; sc.async=false; sc.onload=next; sc.onerror=next; document.head.appendChild(sc);
+    })();
+  }
+  function lt3dStop(){ if(LT3.raf){ try{ cancelAnimationFrame(LT3.raf); }catch(e){} } LT3.raf=0; try{ if(LT3.r) LT3.r.dispose(); }catch(e2){} LT3.r=null; LT3.scene=null; LT3.cam=null; LT3.cv=null; LT3.mesh=null; }
+  function lt3dInit(){
+    var cv=document.getElementById('loto3d'); if(!cv){ lt3dStop(); return; }
+    if(LT3.r && LT3.cv===cv) return;
+    lt3dLoad(function(ok){
+      var cv2=document.getElementById('loto3d'); if(!cv2) return;
+      if(!ok){ var w=document.getElementById('loto3dWrap'); if(w) w.style.display='none'; return; }
+      lt3dStop();
+      try{
+        var T=window.THREE; var r=new T.WebGLRenderer({ canvas:cv2, antialias:true, alpha:true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+        var scene=new T.Scene(); var cam=new T.PerspectiveCamera(32, 2.2, 0.05, 50); cam.position.set(0, 0.92, 3.5); cam.lookAt(0, 0.72, 0);
+        scene.add(new T.HemisphereLight(0xdff7ef, 0x081815, 1.3));
+        var dl=new T.DirectionalLight(0xffffff, 2.1); dl.position.set(2.4,4.2,3); scene.add(dl);
+        var dl2=new T.DirectionalLight(0x2dd4bf, 1.0); dl2.position.set(-3,2,-2); scene.add(dl2);
+        LT3.r=r; LT3.scene=scene; LT3.cam=cam; LT3.cv=cv2;
+        new T.GLTFLoader().parse(lt3dBuf(window.MESHY_GLB_B64.loto), '', function(gl){
+          var sg=null; gl.scene.traverse(function(o){ if(o.isMesh&&o.geometry&&!sg) sg=o.geometry; }); if(!sg||!LT3.r) return;
+          var geo=sg.clone(); geo.computeBoundingBox(); var bb=geo.boundingBox, sz=new T.Vector3(); bb.getSize(sz); var ctr=bb.getCenter(new T.Vector3()); geo.translate(-ctr.x,0,-ctr.z);
+          var uv=new Float32Array(geo.attributes.position.count*2); geo.setAttribute('uv', new T.BufferAttribute(uv,2));
+          var mat=new T.MeshStandardMaterial({ color:0xffc93c, metalness:0.55, roughness:0.34, envMapIntensity:1.1 });
+          var m=new T.Mesh(geo, mat); var kf=1.38/Math.max(sz.y,1e-6); m.scale.setScalar(kf); m.position.y=-bb.min.y*kf; scene.add(m); LT3.mesh=m;
+        }, function(){});
+        function resize(){ var w=cv2.clientWidth||320, h=cv2.clientHeight||176; if(!w||!h) return; r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+        function tick(){ if(!LT3.r||LT3.cv!==cv2) return; LT3.raf=requestAnimationFrame(tick); resize(); if(LT3.mesh) LT3.mesh.rotation.y += 0.006; r.render(scene,cam); }
+        tick();
+        var drag=null;
+        cv2.addEventListener('pointerdown', function(e){ drag={ x:e.clientX, yaw: LT3.mesh?LT3.mesh.rotation.y:0 }; try{ cv2.setPointerCapture(e.pointerId); }catch(e1){} });
+        cv2.addEventListener('pointermove', function(e){ if(drag&&LT3.mesh){ LT3.mesh.rotation.y = drag.yaw + (e.clientX-drag.x)*0.012; } });
+        cv2.addEventListener('pointerup', function(){ drag=null; });
+        cv2.addEventListener('pointercancel', function(){ drag=null; });
+      }catch(e){ var w2=document.getElementById('loto3dWrap'); if(w2) w2.style.display='none'; }
+    });
+  }
   window.__IRP_M = { S:S, Data:Data, DB:DB, Store:Store, ZONES:ZONES, LOTO_ITEMS:LOTO_ITEMS,
     go:go, openAr:openAr, closeAr:closeAr, endIntro:endIntro, startIntro:startIntro, render:render, saveReport:saveReport };
 })();

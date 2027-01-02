@@ -1302,6 +1302,16 @@ label.lbl{display:block; font-size:11px; font-weight:800; color:var(--dim); marg
   setInterval(function(){ var c = $('clock'); if(c) c.textContent = nowStr().slice(11); }, 30000);
 
   /* ─────────── 부트 ─────────── */
+  function startIntroWhenReady(){
+    var onPagesEnv7 = /(^|\.)github\.io$/i.test(location.hostname) && location.pathname.indexOf('/env7/') === 0;
+    var verified = document.documentElement.hasAttribute('data-env-verified');
+    if(!onPagesEnv7 || verified){ startIntro(); return; }
+    var started = false;
+    var fire = function(){ if(started) return; started = true; startIntro(); };
+    document.addEventListener('env:auth-verified', fire);
+    setTimeout(fire, 4000);
+  }
+
   function boot(){
     var label = IS_DEMO ? '시연용' : '실무 기본';
     var bv = $('badgeVariant');
@@ -1309,7 +1319,9 @@ label.lbl{display:block; font-size:11px; font-weight:800; color:var(--dim); marg
     $('hdrSub').textContent = IS_DEMO ? 'DP2 · 시연' : 'DP2 · 현장판';
     $('cineVariantLabel').textContent = label;
     document.title = IS_DEMO ? 'IRP Mobile 시연 · 지능형 위험성평가' : 'IRP Mobile · 지능형 위험성평가 현장판';
-    startIntro();
+    /* env7 인증 가드가 문서를 숨긴 채 검증하는 동안 인트로가 뒤에서 끝나지 않도록,
+       GitHub Pages /env7/ 경로에서는 'env:auth-verified' 뒤에 인트로를 시작한다(최대 4초 대기). */
+    startIntroWhenReady();
     (IS_DEMO ? loadDemo() : loadLive()).then(function(){ if(Intro.done) render(); });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

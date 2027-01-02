@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="IRP Mobile">
 <meta name="description" content="IRP Mobile — 지능형 위험성평가 현장판. 아차사고 신고 · LOTO 격리 확인 · AR 위험구역 · 위험성평가 열람.">
-<title>IRP Mobile · 지능형 위험성평가 현장판</title>
+<title>IRP Mobile 시연 · 지능형 위험성평가</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
@@ -308,8 +308,9 @@ label.lbl{display:block; font-size:11px; font-weight:800; color:var(--dim); marg
                    linear-gradient(90deg, rgba(45,212,191,.10) 1px, transparent 1px);
   background-size:44px 44px; mask-image:radial-gradient(circle at 50% 48%, rgba(0,0,0,.85), transparent 72%);
   -webkit-mask-image:radial-gradient(circle at 50% 48%, rgba(0,0,0,.85), transparent 72%)}
-#cine .grain{position:absolute; inset:0; z-index:5; opacity:.16; mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+#cine .grain{position:absolute; inset:0; z-index:5; opacity:.13; mix-blend-mode:overlay;
+  background-image:radial-gradient(rgba(255,255,255,.5) .5px, transparent .6px);
+  background-size:3px 3px}
 #cine .vig{position:absolute; inset:0; z-index:4; background:radial-gradient(120% 80% at 50% 48%, transparent 42%, rgba(0,0,0,.72) 100%)}
 #cine .center{position:relative; z-index:8; display:flex; flex-direction:column; align-items:center; gap:14px; padding:0 22px; text-align:center}
 #cine .mark{width:88px;height:88px; border-radius:24px; display:grid; place-items:center; position:relative;

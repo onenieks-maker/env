@@ -254,9 +254,25 @@ def main():
     # 4) 시연용 대문 — 로그인 없이 3카드 바로 노출
     H = lambda rel: open(os.path.join(ROOT, rel), encoding='utf-8', errors='replace').read()
     portal = H('index.html')
-    ok(portal.count('<a class="card') == 3, '대문: 시연용 카드 3개만(E-ENGINE · IWAP · IRP)')
-    card_hrefs = re.findall(r'<a class="card[^"]*" href="([^"]+)"', portal)
-    ok(card_hrefs == ['./e-engine/', './iwap/', './irp/'], '대문: 카드 링크 3종 %s' % card_hrefs)
+    ok(portal.count('<a class="card') == 2 and portal.count('class="card irp-split"') == 1,
+       '대문: 시연용 카드 3개만(E-ENGINE · IWAP · IRP[2분할])')
+    card_hrefs = re.findall(r'<a class="(?:card|half)[^"]*" href="([^"]+)"', portal)
+    ok(card_hrefs == ['./e-engine/', './iwap/', './irp/', './irp-mobile/'], '대문: 카드 링크(E-ENGINE·IWAP·IRP PC/모바일) %s' % card_hrefs)
+    ok('class="demo">시연용</i>' in portal and 'data-testid="irp-mobile-field"' in portal
+       and '2,663건' in portal and '3D 히트맵' in portal,
+       '대문: IRP 카드 좌/우 2분할(모바일 쪽 시연용 배지 · 기존 태그 유지)')
+    _mob = H('irp-mobile/index.html')
+    ok(os.path.isfile(os.path.join(ROOT, 'irp-mobile/demo-data.js'))
+       and os.path.isfile(os.path.join(ROOT, 'irp-mobile/manifest.json'))
+       and os.path.isfile(os.path.join(ROOT, 'irp-mobile/icon.svg')),
+       'IRP 모바일(시연): demo-data.js · manifest.json · icon.svg 존재')
+    ok("IRP_MOBILE_VARIANT='demo'" in _mob and 'irp_mobile_demo_v1' in _mob
+       and all(('data-nav="%s"' % k) in _mob for k in ('home', 'report', 'loto', 'ar')),
+       'IRP 모바일(시연): 무비번 시연판 · 4버튼(홈·신고·LOTO·AR) · localStorage irp_mobile_demo_v1')
+    ok('IRP MOBILE' in _mob and 'INTELLIGENT RISK PLATFORM' in _mob and 'cine' in _mob,
+       'IRP 모바일(시연): 열자마자 시네마틱 인트로(로고 · 레터박스)')
+    ok(not re.search(r'(src|href)="https?://', _mob),
+       'IRP 모바일(시연): 외부 CDN·리소스 0(오프라인 동작)')
     ok(all(x not in portal for x in ('id="gate"', 'id="gate-form"', 'id="gate-code"', 'id="gate-id"',
                                      'id="gate-submit"', 'type="password"', 'supabase', 'signInWithPassword',
                                      '비밀번호를 입력', 'suviol.env.auth')),

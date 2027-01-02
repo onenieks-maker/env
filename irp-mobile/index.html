@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="ko" data-variant="demo">
+<head>
+<meta charset="utf-8">
+<script>window.IRP_MOBILE_VARIANT='demo';</script>
+<script src="../assets/env-auth-guard.js"></script>
+<script src="./demo-data.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05100e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IRP Mobile">
+<meta name="description" content="IRP Mobile — 지능형 위험성평가 현장판. 아차사고 신고 · LOTO 격리 확인 · AR 위험구역 · 위험성평가 열람.">
+<title>IRP Mobile · 지능형 위험성평가 현장판</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+<style>
+/* ══════════ IRP Mobile · 딥 포레스트 & 틸 · 모바일 현장판 ══════════ */
+:root{
+  --bg0:#04100d; --bg1:#071815; --bg2:#0a221d;
+  --panel:rgba(11,32,28,.82); --panel2:rgba(14,42,36,.92); --panel3:rgba(9,26,23,.9);
+  --line:rgba(45,212,191,.16); --line2:rgba(45,212,191,.34);
+  --ink:#e9f7f3; --ink2:#c7e4dd; --dim:#8fb3ac; --dim2:#6f938c;
+  --teal:#2dd4bf; --teal2:#34d399; --teal3:#0f766e;
+  --amber:#f5a524; --red:#ef4d4d; --rose:#ff5470; --blue:#60a5fa;
+  --mono:ui-monospace,'SFMono-Regular','JetBrains Mono',Consolas,monospace;
+  --sans:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,-apple-system,sans-serif;
+  --r:16px; --nav-h:64px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0;height:100%}
+html{background:#04100d}
+body{
+  font-family:var(--sans); color:var(--ink); background:
+    radial-gradient(900px 520px at 8% -8%, rgba(45,212,191,.16), transparent 62%),
+    radial-gradient(760px 460px at 96% 2%, rgba(52,211,153,.10), transparent 60%),
+    linear-gradient(180deg, #071815 0%, #04100d 58%, #030c0a 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overscroll-behavior-y:none;
+}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+
+/* ───────── 앱 셸 ───────── */
+#app{position:fixed; inset:0; display:flex; flex-direction:column; overflow:hidden;
+  max-width:560px; margin:0 auto; box-shadow:0 0 0 1px rgba(45,212,191,.08)}
+@media (min-width:640px){
+  body{display:flex; align-items:center; justify-content:center}
+  #app{position:relative; inset:auto; height:min(940px, 100dvh); border-radius:22px;
+    border:1px solid rgba(45,212,191,.16); overflow:hidden}
+}
+/* 상단 바 */
+header.bar{
+  flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
+  background:linear-gradient(180deg, rgba(6,20,17,.96), rgba(6,20,17,.72) 70%, rgba(6,20,17,0));
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(45,212,191,.10); z-index:20;
+}
+.brand{display:flex; align-items:center; gap:9px; min-width:0; flex:1 1 auto}
+.brand .mk{flex:none; width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+  background:linear-gradient(160deg, rgba(45,212,191,.22), rgba(15,118,110,.30));
+  border:1px solid rgba(45,212,191,.34); color:#8ff0dd}
+.brand .mk svg{width:19px;height:19px}
+.brand .bt{min-width:0}
+.brand b{display:block; font-size:13.5px; font-weight:900; letter-spacing:.10em; line-height:1.15}
+.brand small{display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.10em; color:var(--dim2); margin-top:2px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vbadge{display:inline-flex; align-items:center; gap:4px; font-size:9.5px; font-weight:900; letter-spacing:.04em;
+  padding:3px 7px; border-radius:99px; border:1px solid rgba(45,212,191,.34); background:rgba(45,212,191,.10); color:#8ff0dd}
+.vbadge.demo{border-color:rgba(245,165,36,.42); background:rgba(245,165,36,.12); color:#ffd08a}
+.icobtn{flex:none; width:38px; height:38px; min-width:38px; border-radius:11px; display:grid; place-items:center;
+  border:1px solid var(--line); background:rgba(11,32,28,.7); color:var(--ink2); font-size:15px}
+.icobtn:active{transform:scale(.96)}
+.btn-report{flex:none; display:inline-flex; align-items:center; gap:5px; height:38px; padding:0 13px; border-radius:11px;
+  font-size:12.5px; font-weight:900; letter-spacing:.01em; color:#04211c;
+  background:linear-gradient(180deg,#5eead4,#2dd4bf); box-shadow:0 6px 16px rgba(45,212,191,.24)}
+.btn-report:active{transform:scale(.97)}
+
+/* 본문 */
+main#view{flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 12px calc(var(--nav-h) + 26px + env(safe-area-inset-bottom,0px))}
+main#view::-webkit-scrollbar{width:0}
+
+/* 하단 탭 바 */
+nav.thumb{
+  position:absolute; left:0; right:0; bottom:0; z-index:30;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg, rgba(5,16,13,.72), rgba(4,14,11,.98) 46%);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-top:1px solid rgba(45,212,191,.14);
+}
+nav.thumb button{
+  min-height:52px; border-radius:13px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  font-size:10.5px; font-weight:800; letter-spacing:.02em; color:var(--dim2); position:relative; padding:4px 2px
+}
+nav.thumb button svg{width:21px;height:21px}
+nav.thumb button.on{color:#7cf0d9; background:radial-gradient(120% 90% at 50% 0%, rgba(45,212,191,.20), rgba(45,212,191,.04))}
+nav.thumb button.on::after{content:""; position:absolute; top:2px; left:50%; transform:translateX(-50%);
+  width:20px; height:3px; border-radius:99px; background:linear-gradient(90deg,#5eead4,#34d399)}
+nav.thumb button:active{transform:scale(.97)}
+
+/* ───────── 공용 ───────── */
+.card{background:linear-gradient(180deg, var(--panel) 0%, var(--panel3) 100%); border:1px solid var(--line);
+  border-radius:var(--r); padding:14px}
+.card + .card{margin-top:10px}
+.card-h{display:flex; align-items:center; gap:8px; margin:0 0 10px}
+.card-h h2{margin:0; font-size:13px; font-weight:900; letter-spacing:.01em}
+.card-h .sp{flex:1}
+.card-h .hint{font-family:var(--mono); font-size:10px; color:var(--dim2); letter-spacing:.04em}
+.muted{color:var(--dim)} .small{font-size:11.5px} .mono{font-family:var(--mono)}
+.chip{display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:800; padding:3px 7px;
+  border-radius:99px; border:1px solid var(--line2); background:rgba(45,212,191,.08); color:#9eebdc; white-space:nowrap}
+.chip.g{border-color:rgba(52,211,153,.42);background:rgba(52,211,153,.12);color:#8df0c7}
+.chip.y{border-color:rgba(245,165,36,.42);background:rgba(245,165,36,.12);color:#ffd08a}
+.chip.r{border-color:rgba(239,77,77,.46);background:rgba(239,77,77,.13);color:#ffb3b3}
+.chip.mute{border-color:rgba(143,179,172,.26);background:rgba(143,179,172,.08);color:var(--dim)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:0 16px;
+  border-radius:12px; border:1px solid var(--line2); background:rgba(11,32,28,.8); font-size:13px; font-weight:800}
+.btn.pri{background:linear-gradient(180deg,#5eead4,#2dd4bf); color:#04211c; border-color:transparent;
+  box-shadow:0 8px 20px rgba(45,212,191,.20)}
+.btn.gh{background:rgba(11,32,28,.55); color:var(--ink2)}
+.btn.dan{border-color:rgba(239,77,77,.42); color:#ffb3b3; background:rgba(239,77,77,.10)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.42}
+.btn.wide{width:100%}
+.row{display:flex; align-items:center; gap:10px}
+.grow{flex:1 1 auto; min-width:0}
+.empty{text-align:center; color:var(--dim); font-size:12.5px; line-height:1.7; padding:18px 10px}
+.empty b{display:block; color:var(--ink2); font-size:13px; margin-bottom:4px}
+.note{font-size:10.5px; color:var(--dim2); line-height:1.6; margin-top:8px}
+.kv{display:flex; gap:10px; padding:7px 0; border-bottom:1px dashed rgba(45,212,191,.12); font-size:12.5px}
+.kv:last-child{border-bottom:0}
+.kv .k{flex:0 0 92px; color:var(--dim2); font-size:11.5px}
+.kv .v{flex:1; min-width:0; word-break:break-word}
+
+/* 홈 */
+.hero{padding:6px 2px 12px}
+.hero .k{font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--teal); font-weight:800}
+.hero h1{margin:7px 0 0; font-size:22px; line-height:1.22; letter-spacing:-.02em; font-weight:900}
+.hero .s{margin-top:6px; font-size:11.5px; color:var(--dim); display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--teal2);display:inline-block}
+.kpis{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.kpi{border-radius:14px; padding:11px 10px; border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(12,36,31,.9), rgba(8,24,21,.9)); min-width:0}
+.kpi .lb{font-size:10px; color:var(--dim); font-weight:700; letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.kpi .vl{font-family:var(--mono); font-size:23px; font-weight:800; line-height:1.15; margin-top:5px; letter-spacing:-.02em}
+.kpi .vl small{font-size:10px; font-weight:700; color:var(--dim2); margin-left:2px}
+.kpi .ft{font-size:9.5px; color:var(--dim2); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.kpi.r .vl{color:#ff8080} .kpi.y .vl{color:#ffcf7a} .kpi.g .vl{color:#7cf0d9}
+.bars{display:flex; flex-direction:column; gap:7px}
+.bar{display:flex; align-items:center; gap:8px; font-size:11px}
+.bar .n{flex:0 0 52px; color:var(--dim)}
+.bar .t{flex:1; height:9px; border-radius:99px; background:rgba(143,179,172,.12); overflow:hidden}
+.bar .t i{display:block; height:100%; border-radius:99px}
+.bar .v{flex:0 0 46px; text-align:right; font-family:var(--mono); font-size:10.5px; color:var(--ink2)}
+.quick{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px}
+.quick button{min-height:76px; border-radius:15px; border:1px solid var(--line2); background:linear-gradient(180deg, rgba(13,42,36,.92), rgba(8,26,22,.92));
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; font-size:11.5px; font-weight:800; color:var(--ink2)}
+.quick button svg{width:22px;height:22px; color:#7cf0d9}
+.quick button:active{transform:scale(.98)}
+.foot{margin-top:14px; padding:12px; border-radius:14px; border:1px dashed rgba(45,212,191,.22); background:rgba(8,26,22,.55)}
+.foot .t{font-size:10.5px; color:var(--dim2); line-height:1.7}
+.foot .acts{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+.foot .acts .btn{flex:1 1 46%; min-height:42px; font-size:12px}
+
+/* 위험요인 카드 */
+.hz{padding:11px 12px; border-radius:13px; border:1px solid var(--line); background:rgba(9,26,23,.72)}
+.hz + .hz{margin-top:8px}
+.hz .top{display:flex; align-items:center; gap:7px; margin-bottom:5px}
+.hz .no{font-family:var(--mono); font-size:10px; color:var(--dim2)}
+.hz .task{font-size:12.5px; font-weight:800; color:var(--ink); line-height:1.35}
+.hz .haz{font-size:12px; color:var(--ink2); line-height:1.5; margin-top:4px}
+.hz .meta{display:flex; gap:6px; align-items:center; margin-top:7px; flex-wrap:wrap}
+.hz:active{background:rgba(13,42,36,.9)}
+
+/* 신고 마법사 */
+.steps{display:flex; align-items:center; gap:6px; margin:2px 0 12px}
+.steps i{flex:1; height:4px; border-radius:99px; background:rgba(143,179,172,.16)}
+.steps i.on{background:linear-gradient(90deg,#5eead4,#34d399)}
+.stepnum{font-family:var(--mono); font-size:10px; color:var(--dim2); letter-spacing:.08em; margin-bottom:8px}
+.photo-drop{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:186px;
+  border-radius:16px; border:1.5px dashed rgba(45,212,191,.34); background:rgba(9,26,23,.6); text-align:center; padding:18px}
+.photo-drop svg{width:38px;height:38px;color:#7cf0d9}
+.photo-drop b{font-size:13.5px}
+.photo-drop span{font-size:11.5px; color:var(--dim)}
+.photo-prev{position:relative; border-radius:16px; overflow:hidden; border:1px solid var(--line2)}
+.photo-prev img{display:block; width:100%; max-height:260px; object-fit:cover}
+.photo-prev .x{position:absolute; top:8px; right:8px; width:34px;height:34px; border-radius:99px;
+  background:rgba(4,16,13,.72); border:1px solid var(--line2); display:grid;place-items:center; font-size:15px}
+.zgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px}
+.zchip{min-height:48px; border-radius:12px; border:1px solid var(--line); background:rgba(9,26,23,.72);
+  font-size:12px; font-weight:700; color:var(--ink2); padding:8px 10px; text-align:left; line-height:1.3}
+.zchip.on{border-color:rgba(45,212,191,.6); background:rgba(45,212,191,.14); color:#9ef5e3}
+.zchip:active{transform:scale(.985)}
+.lvbtns{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.lvbtn{min-height:58px; border-radius:13px; border:1px solid var(--line); background:rgba(9,26,23,.72);
+  font-size:13px; font-weight:900; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px}
+.lvbtn small{font-size:9.5px; font-weight:700; color:var(--dim2)}
+.lvbtn.on[data-lv="상"]{border-color:rgba(239,77,77,.62); background:rgba(239,77,77,.16); color:#ffb3b3}
+.lvbtn.on[data-lv="중"]{border-color:rgba(245,165,36,.62); background:rgba(245,165,36,.16); color:#ffd08a}
+.lvbtn.on[data-lv="하"]{border-color:rgba(45,212,191,.62); background:rgba(45,212,191,.16); color:#9ef5e3}
+textarea.in, input.in, select.in{width:100%; border-radius:12px; border:1px solid var(--line2); background:rgba(6,20,17,.85);
+  color:var(--ink); padding:12px; font-size:13px; font-family:inherit; min-height:48px}
+textarea.in{min-height:92px; resize:vertical; line-height:1.55}
+label.lbl{display:block; font-size:11px; font-weight:800; color:var(--dim); margin:12px 0 6px; letter-spacing:.02em}
+
+/* LOTO */
+.lt-prog{display:flex; align-items:center; gap:10px; margin:4px 0 10px}
+.lt-prog .t{flex:1; height:10px; border-radius:99px; background:rgba(143,179,172,.14); overflow:hidden}
+.lt-prog .t i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#5eead4,#34d399)}
+.lt-prog b{font-family:var(--mono); font-size:12px; color:#7cf0d9}
+.lt-item{display:flex; gap:11px; align-items:flex-start; width:100%; text-align:left; padding:12px 12px; border-radius:13px;
+  border:1px solid var(--line); background:rgba(9,26,23,.72); margin-top:8px; min-height:56px}
+.lt-item .bx{flex:none; width:24px;height:24px;border-radius:7px;border:1.5px solid rgba(143,179,172,.4);
+  display:grid;place-items:center; font-size:13px; color:transparent; margin-top:1px}
+.lt-item.on{border-color:rgba(52,211,153,.5); background:rgba(52,211,153,.10)}
+.lt-item.on .bx{background:linear-gradient(180deg,#5eead4,#2dd4bf); border-color:transparent; color:#04211c}
+.lt-item .tx{flex:1; min-width:0}
+.lt-item .tx b{display:block; font-size:12.5px; font-weight:800; line-height:1.4}
+.lt-item .tx span{display:block; font-size:10.5px; color:var(--dim2); margin-top:3px; line-height:1.5}
+
+/* AR */
+.argrid{display:grid; grid-template-columns:1fr; gap:8px}
+.arcard{display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:12px; border-radius:14px;
+  border:1px solid var(--line); background:linear-gradient(120deg, rgba(13,42,36,.9), rgba(8,26,22,.86)); min-height:62px}
+.arcard:active{transform:scale(.99)}
+.arcard .sq{flex:none; width:36px;height:36px;border-radius:11px; display:grid;place-items:center;
+  border:1px solid var(--line2); background:rgba(45,212,191,.08); font-size:15px}
+.arcard .tx{flex:1; min-width:0}
+.arcard .tx b{display:block; font-size:13px; font-weight:800}
+.arcard .tx span{display:block; font-size:10.5px; color:var(--dim2); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.arcard .lv{flex:none; font-size:10px; font-weight:900; padding:4px 8px; border-radius:99px; white-space:nowrap}
+
+/* AR 전체 화면 */
+#arview{position:fixed; inset:0; z-index:60; display:none; background:#04100d; overflow:hidden}
+#arview.on{display:block}
+#arview video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#04100d}
+#arview .fallback{position:absolute; inset:0; background:
+  radial-gradient(600px 380px at 30% 20%, rgba(45,212,191,.16), transparent 62%),
+  radial-gradient(520px 320px at 80% 80%, rgba(52,211,153,.12), transparent 60%),
+  linear-gradient(140deg, #061713, #0a221d 60%, #04100d)}
+#arview .shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(2,10,8,.72) 0%, rgba(2,10,8,.18) 32%, rgba(2,10,8,.20) 62%, rgba(2,10,8,.86) 100%)}
+#arview .frame{position:absolute; inset:0; padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));
+  display:flex; flex-direction:column; gap:10px}
+.hazard-zone{position:absolute; border:2px solid rgba(239,77,77,.85); border-radius:14px;
+  background:repeating-linear-gradient(45deg, rgba(239,77,77,.22) 0 10px, rgba(239,77,77,0) 10px 20px);
+  box-shadow:0 0 0 1px rgba(239,77,77,.35), inset 0 0 40px rgba(239,77,77,.16); animation:arpulse 2.6s ease-in-out infinite}
+@keyframes arpulse{0%,100%{opacity:.9} 50%{opacity:.62}}
+.hazard-zone::after{content:attr(data-lbl); position:absolute; top:-11px; left:8px; font-size:9.5px; font-weight:900;
+  letter-spacing:.06em; color:#ffdada; background:rgba(120,16,16,.9); border:1px solid rgba(239,77,77,.6);
+  padding:2px 6px; border-radius:5px}
+.arhead{display:flex; align-items:center; gap:8px}
+.arhead .bk{width:40px;height:40px;border-radius:12px; display:grid;place-items:center;
+  background:rgba(4,16,13,.6); border:1px solid var(--line2); font-size:16px; color:var(--ink)}
+.arhead .t{flex:1; min-width:0}
+.arhead .t b{display:block; font-size:14px; font-weight:900; text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.arhead .t span{display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:#9ef5e3}
+.arfoot{margin-top:auto; display:flex; flex-direction:column; gap:9px}
+.arbadge{align-self:flex-start; display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:99px;
+  font-size:11px; font-weight:900; background:rgba(239,77,77,.16); border:1px solid rgba(239,77,77,.5); color:#ffc9c9}
+.aracts{background:rgba(4,16,13,.78); border:1px solid rgba(45,212,191,.28); border-radius:15px; padding:12px 13px; backdrop-filter:blur(10px)}
+.aracts b{display:block; font-size:11px; color:#9ef5e3; letter-spacing:.04em; margin-bottom:7px}
+.aracts ol{margin:0; padding-left:17px; font-size:12px; line-height:1.62; color:var(--ink2)}
+.artools{display:flex; gap:8px}
+.artools .btn{flex:1; min-height:44px; font-size:12px}
+
+/* 시트 */
+#sheetWrap{position:fixed; inset:0; z-index:70; display:none}
+#sheetWrap.on{display:block}
+#sheetWrap .bg{position:absolute; inset:0; background:rgba(2,8,7,.66); backdrop-filter:blur(3px)}
+#sheet{position:absolute; left:0; right:0; bottom:0; max-height:86dvh; overflow-y:auto;
+  background:linear-gradient(180deg, #0a221d 0%, #061815 100%); border-top:1px solid var(--line2);
+  border-radius:20px 20px 0 0; padding:8px 14px calc(18px + env(safe-area-inset-bottom,0px));
+  max-width:560px; margin:0 auto; box-shadow:0 -18px 50px rgba(0,0,0,.5)}
+#sheet .grab{width:38px;height:4px;border-radius:99px;background:rgba(143,179,172,.34);margin:2px auto 12px}
+#sheet .sh{display:flex; align-items:center; gap:8px; margin-bottom:10px}
+#sheet .sh h3{margin:0; font-size:15px; font-weight:900; flex:1; min-width:0}
+#sheet .sh .x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center}
+
+/* 토스트 */
+#toast{position:fixed; left:50%; bottom:calc(var(--nav-h) + 26px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,14px);
+  z-index:90; max-width:88vw; padding:11px 16px; border-radius:12px; font-size:12.5px; font-weight:800;
+  background:rgba(9,26,23,.96); border:1px solid var(--line2); color:var(--ink); opacity:0; pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease; text-align:center}
+#toast.on{opacity:1; transform:translate(-50%,0)}
+#toast.ok{border-color:rgba(52,211,153,.6)} #toast.bad{border-color:rgba(239,77,77,.6)}
+
+/* ══════════ 시네마틱 인트로 ══════════ */
+#cine{position:fixed; inset:0; z-index:200; background:#020908; overflow:hidden; display:block}
+#cine.gone{display:none}
+#cine .stagewrap{position:absolute; inset:0; display:grid; place-items:center}
+#cine .bars{position:absolute; inset:0; pointer-events:none; z-index:6}
+#cine .bars i{position:absolute; left:0; right:0; height:0; background:#000; transition:height 1.05s cubic-bezier(.4,0,.2,1)}
+#cine .bars i.t{top:0} #cine .bars i.b{bottom:0}
+#cine.wide .bars i{height:11.5%}
+#cine .glow{position:absolute; inset:0; z-index:1; opacity:0; transition:opacity 1.4s ease;
+  background:radial-gradient(700px 460px at 50% 46%, rgba(45,212,191,.20), transparent 64%),
+             radial-gradient(520px 380px at 50% 40%, rgba(52,211,153,.12), transparent 66%)}
+#cine .grid{position:absolute; inset:0; z-index:1; opacity:0; transition:opacity 1.2s ease;
+  background-image:linear-gradient(rgba(45,212,191,.10) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(45,212,191,.10) 1px, transparent 1px);
+  background-size:44px 44px; mask-image:radial-gradient(circle at 50% 48%, rgba(0,0,0,.85), transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 48%, rgba(0,0,0,.85), transparent 72%)}
+#cine .grain{position:absolute; inset:0; z-index:5; opacity:.16; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+#cine .vig{position:absolute; inset:0; z-index:4; background:radial-gradient(120% 80% at 50% 48%, transparent 42%, rgba(0,0,0,.72) 100%)}
+#cine .center{position:relative; z-index:8; display:flex; flex-direction:column; align-items:center; gap:14px; padding:0 22px; text-align:center}
+#cine .mark{width:88px;height:88px; border-radius:24px; display:grid; place-items:center; position:relative;
+  background:linear-gradient(160deg, rgba(45,212,191,.26), rgba(15,118,110,.28));
+  border:1px solid rgba(94,234,212,.42); box-shadow:0 0 60px rgba(45,212,191,.28), inset 0 0 26px rgba(45,212,191,.16)}
+#cine .mark svg{width:46px;height:46px;color:#a9f7e7}
+#cine .word{position:relative; font-family:var(--sans); font-weight:900; letter-spacing:.30em; font-size:clamp(26px,8.4vw,38px);
+  color:transparent; -webkit-background-clip:text; background-clip:text;
+  background-image:linear-gradient(96deg,#eafff9 0%,#8ef2de 42%,#eafff9 58%,#63d9c4 100%); background-size:280% 100%;
+  opacity:0; transform:translateY(8px) scale(.985); line-height:1.1}
+#cine .word.shim{animation:cineShim 1.35s cubic-bezier(.4,0,.2,1) 2}
+@keyframes cineShim{from{background-position:180% 0} to{background-position:-60% 0}}
+#cine .sub{margin-top:2px; font-family:var(--mono); font-size:clamp(9px,2.7vw,11px); letter-spacing:.34em; color:#7de6d1; opacity:0; transform:translateY(6px)}
+#cine .tag{font-size:clamp(10px,3vw,12px); letter-spacing:.06em; color:#cdeee6; opacity:0}
+#cine .cap{position:absolute; left:0; right:0; bottom:20%; z-index:8; text-align:center; padding:0 22px; opacity:0}
+#cine .cap .cn{font-family:var(--mono); font-size:9.5px; letter-spacing:.24em; color:#5eead4}
+#cine .cap .ct{margin-top:5px; font-size:clamp(12px,3.6vw,15px); font-weight:800; color:#eafff9}
+#cine .cap .cs{margin-top:3px; font-size:clamp(10px,3vw,11.5px); color:#9dc9c1}
+#cine .flare{position:absolute; top:50%; left:-14%; height:2px; width:34%; z-index:7; opacity:0;
+  background:linear-gradient(90deg, transparent, rgba(190,255,242,.95), transparent); filter:blur(.6px)}
+#cine .flare.run{animation:cineFlare 1.5s cubic-bezier(.3,0,.2,1)}
+@keyframes cineFlare{0%{opacity:0; transform:translateY(-50%) translateX(0) scaleX(.2)}
+  22%{opacity:.95} 100%{opacity:0; transform:translateY(-50%) translateX(330%) scaleX(1.5)}}
+#cine .spark{position:absolute; width:5px;height:5px;border-radius:50%; background:#d8fff6; z-index:7; opacity:0;
+  box-shadow:0 0 12px rgba(160,255,238,.9)}
+#cine .spark.run{animation:cineSpark 1.05s ease-out}
+@keyframes cineSpark{0%{opacity:0; transform:scale(.3)} 30%{opacity:1; transform:scale(1)} 100%{opacity:0; transform:scale(.2)}}
+#cine .topline{position:absolute; top:calc(18px + env(safe-area-inset-top,0px)); left:0; right:0; z-index:9;
+  display:flex; align-items:center; justify-content:space-between; padding:0 16px; opacity:0; transition:opacity .5s ease}
+#cine .topline .l{font-family:var(--mono); font-size:9px; letter-spacing:.22em; color:#6f938c}
+#cine .topline .r{display:flex; gap:8px}
+#cine .tinybtn{min-height:38px; padding:0 12px; border-radius:10px; border:1px solid rgba(94,234,212,.36);
+  background:rgba(4,16,13,.55); color:#cdeee6; font-size:11.5px; font-weight:800; display:inline-flex; align-items:center; gap:5px}
+#cine .bottom{position:absolute; left:0; right:0; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:9;
+  display:flex; align-items:center; justify-content:space-between; padding:0 16px; opacity:0; transition:opacity .5s ease}
+#cine .bottom .sk{font-size:11.5px; font-weight:800; color:#9ef5e3; letter-spacing:.02em; padding:10px 12px; border-radius:10px;
+  border:1px solid rgba(94,234,212,.24); background:rgba(4,16,13,.42)}
+#cine .bottom .ln{font-family:var(--mono); font-size:9px; letter-spacing:.16em; color:#4f6f69}
+@media (prefers-reduced-motion: reduce){
+  #cine .word.shim{animation:none}
+}
+
+/* 320~380 보정 */
+@media (max-width:360px){
+  .kpi .vl{font-size:20px}
+  .hero h1{font-size:19px}
+  .quick button{min-height:70px; font-size:10.5px}
+  nav.thumb button{font-size:9.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ 시네마틱 인트로 (열자마자 자동 시작) ══════════ -->
+<div id="cine" aria-label="IRP Mobile 인트로" role="dialog" aria-modal="true">
+  <div class="stagewrap">
+    <div class="glow"></div>
+    <div class="grid"></div>
+    <div class="center">
+      <div class="mark" id="cineMark" style="opacity:0; transform:scale(.86)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M12 2.6 20.2 5.9v6.2c0 4.7-3.3 8-8.2 9.3-4.9-1.3-8.2-4.6-8.2-9.3V5.9L12 2.6Z"/>
+          <path d="M8.3 12.1l2.5 2.5 5-5.3"/>
+        </svg>
+      </div>
+      <div class="word" id="cineWord">IRP MOBILE</div>
+      <div class="sub" id="cineSub">INTELLIGENT RISK PLATFORM</div>
+      <div class="tag" id="cineTag">Identify · Assess · Prevent</div>
+    </div>
+  </div>
+  <div class="cap" id="cineCap"><div class="cn">01</div><div class="ct">마곡 DP2 · 13개 구역</div><div class="cs">위험성평가 2,663건 · 현장 대응</div></div>
+  <div class="flare" id="cineFlare"></div>
+  <span class="spark" id="spk0" style="left:18%;top:36%"></span>
+  <span class="spark" id="spk1" style="left:80%;top:32%"></span>
+  <span class="spark" id="spk2" style="left:16%;top:66%"></span>
+  <span class="spark" id="spk3" style="left:83%;top:68%"></span>
+  <div class="grain"></div>
+  <div class="vig"></div>
+  <div class="bars"><i class="t"></i><i class="b"></i></div>
+  <div class="topline" id="cineTop">
+    <span class="l">SAFETY ENVIRONMENT · DP2</span>
+    <span class="r">
+      <button class="tinybtn" id="cineSound" type="button">🔊 소리 켜기</button>
+      <button class="tinybtn" id="cineMute" type="button" aria-label="음소거" hidden>🔇</button>
+    </span>
+  </div>
+  <div class="bottom" id="cineBottom">
+    <span class="ln">IRP MOBILE · <span id="cineVariantLabel">실무 기본</span></span>
+    <button class="sk" id="cineSkip" type="button">건너뛰기 →</button>
+  </div>
+</div>
+
+<!-- ══════════ 앱 ══════════ -->
+<div id="app" aria-hidden="true">
+  <header class="bar">
+    <button class="icobtn" id="btnBack" type="button" aria-label="직전 화면으로" hidden>←</button>
+    <div class="brand">
+      <span class="mk" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M12 2.6 20.2 5.9v6.2c0 4.7-3.3 8-8.2 9.3-4.9-1.3-8.2-4.6-8.2-9.3V5.9L12 2.6Z"/>
+          <path d="M8.3 12.1l2.5 2.5 5-5.3"/>
+        </svg>
+      </span>
+      <span class="bt">
+        <b>IRP MOBILE</b>
+        <small><span id="badgeVariant" class="vbadge">실무 기본</span> <span id="hdrSub">지능형 위험성평가 현장판</span></small>
+      </span>
+    </div>
+    <button class="btn-report" id="btnQuickReport" type="button">+ 신고</button>
+    <button class="icobtn" id="btnReplay" type="button" aria-label="인트로 다시 보기">↻</button>
+  </header>
+
+  <main id="view" role="main"></main>
+
+  <nav class="thumb" aria-label="주요 메뉴">
+    <button type="button" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.4 12 3l9 7.4V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>홈</span>
+    </button>
+    <button type="button" data-nav="report">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 21 19.4H3z"/><path d="M12 9.4v4.2M12 16.6h.01"/></svg>
+      <span>신고</span>
+    </button>
+    <button type="button" data-nav="loto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.4" width="16" height="10.6" rx="2"/><path d="M8 10.4V7.4a4 4 0 0 1 8 0v3"/><path d="M12 14.6v2.6"/></svg>
+      <span>LOTO</span>
+    </button>
+    <button type="button" data-nav="ar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V4.6A1.6 1.6 0 0 1 4.6 3H8M16 3h3.4A1.6 1.6 0 0 1 21 4.6V8M21 16v3.4A1.6 1.6 0 0 1 19.4 21H16M8 21H4.6A1.6 1.6 0 0 1 3 19.4V16"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span>AR</span>
+    </button>
+  </nav>
+</div>
+
+<!-- AR 전체 화면 -->
+<div id="arview" role="dialog" aria-modal="true" aria-label="AR 위험구역">
+  <video id="arVideo" playsinline muted autoplay></video>
+  <div class="fallback" id="arFallback"></div>
+  <div class="shade"></div>
+  <div id="arZones"></div>
+  <div class="frame">
+    <div class="arhead">
+      <button class="bk" id="arClose" type="button" aria-label="AR 닫기">✕</button>
+      <div class="t"><b id="arTitle">구역</b><span id="arSub">AR HAZARD ZONE · 사내망</span></div>
+      <button class="bk" id="arCam" type="button" aria-label="카메라 켜기"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.6h3.2l1.9-2.8h7.8l1.9 2.8H21V20H3z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button>
+    </div>
+    <div class="arfoot">
+      <span class="arbadge" id="arBadge">위험요인 —</span>
+      <div class="aracts"><b>핵심 안전조치</b><ol id="arActs"></ol></div>
+      <div class="artools">
+        <button class="btn gh" id="arReport" type="button">이 구역 신고</button>
+        <button class="btn pri" id="arLoto" type="button">LOTO 확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="sheetWrap" aria-hidden="true">
+  <div class="bg" data-close="1"></div>
+  <div id="sheet" role="dialog" aria-modal="true" aria-label="상세">
+    <div class="grab"></div>
+    <div class="sh"><h3 id="sheetTitle">상세</h3><button class="x" id="sheetClose" type="button" aria-label="닫기">✕</button></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var VARIANT = (window.IRP_MOBILE_VARIANT === 'demo') ? 'demo' : 'live';
+  var IS_DEMO = VARIANT === 'demo';
+  var STORE_KEY = IS_DEMO ? 'irp_mobile_demo_v1' : 'irp_mobile_v1';
+
+  /* ─────────── 유틸 ─────────── */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function fmt(n){ if(n == null || n === '') return '—'; var x = Number(n); if(!isFinite(x)) return '—';
+    return x.toLocaleString('ko-KR'); }
+  function nowStr(){ var d = new Date(); function p(n){ return n < 10 ? '0'+n : ''+n; }
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+  function todayStr(){ return nowStr().slice(0,10); }
+  function toast(msg, tone){
+    var el = $('toast'); el.className = 'on' + (tone ? ' ' + tone : ''); el.textContent = msg;
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ el.className = ''; }, 2200);
+  }
+  function ago(at){
+    if(!at) return '';
+    var t = new Date(String(at).replace(' ', 'T')).getTime(); if(!t) return at;
+    var d = Math.max(0, Date.now() - t), m = Math.floor(d/60000);
+    if(m < 1) return '방금'; if(m < 60) return m+'분 전';
+    var h = Math.floor(m/60); if(h < 24) return h+'시간 전';
+    var dd = Math.floor(h/24); if(dd < 8) return dd+'일 전'; return String(at).slice(0,10);
+  }
+
+  /* ─────────── 실제 IRP 구역 (env7/irp 와 동일한 13개 구역) ─────────── */
+  var ZONES = [
+    { id:'INLET',  name:'유입수조',        en:'INLET',        ico:'🌊', hint:'집수·스크린 협잡물 · 유해가스' },
+    { id:'AER',    name:'반응조',          en:'AERATION',     ico:'🫧', hint:'교반기·약품 반응 · 미끄러짐' },
+    { id:'CLAR',   name:'침전조',          en:'CLARIFIER',    ico:'🧊', hint:'고소 배관 · 슬러지 수면' },
+    { id:'FILT',   name:'여과기',          en:'FILTER',       ico:'🧽', hint:'필터 교체 · 협소 공간' },
+    { id:'DEW',    name:'탈수기',          en:'DEWATERING',   ico:'⛓️', hint:'회전체·케이크 인양 · 끼임' },
+    { id:'PUMP',   name:'방류펌프(재이용)', en:'REUSE PUMP',  ico:'🔄', hint:'임펠러 정비 · 잔류압' },
+    { id:'TANKS',  name:'폐수 약품탱크',    en:'WW CHEM TANKS',ico:'🧪', hint:'가성소다·황산 · 비산·화상' },
+    { id:'CHEM',   name:'화학물질 저장소',  en:'CHEM STORE',  ico:'☣️', hint:'MSDS·GHS · 혼합금지' },
+    { id:'AIR',    name:'대기방지시설',     en:'AIR CONTROL', ico:'💨', hint:'덕트·송풍기 · 활성탄 교체' },
+    { id:'GASCAB', name:'가스저장소',      en:'GAS STORAGE', ico:'🔥', hint:'가스용기·감지기 · 화기작업' },
+    { id:'LN2',    name:'액화질소탱크',    en:'LN2 TANK',     ico:'❄️', hint:'동상·산소결핍 · 밸브' },
+    { id:'SCRUB',  name:'스크러버·진공펌프',en:'SCRUBBER',    ico:'🌀', hint:'유해가스 · Wet 스크러버' },
+    { id:'UTIL',   name:'유틸리티(UT·PCW)', en:'UTILITY',     ico:'🔌', hint:'전기실·제어반 · 감전' }
+  ];
+  var ZONE_BY = {}; ZONES.forEach(function(z){ ZONE_BY[z.id] = z; });
+
+  /* 구역별 핵심 안전조치 (요약 · IRP 구역 특성 기준) */
+  var ZONE_ACTS = {
+    INLET:['유입수조 개방 전 H₂S·O₂ 농도 측정(밀폐공간 허가)','스크린 협잡물 제거 시 2인 1조·방독마스크 착용','수조 주변 추락방지 덮개·난간 확인'],
+    AER:['교반기 전원 차단·LOTO 후 잔류 회전 확인','약품 주입라인 격리 후 반응조 개방','바닥 미끄럼 방지·안전화 착용'],
+    CLAR:['고소 배관 작업 시 안전대·이동식 작업대 사용','슬러지 수위·가스 농도 사전 확인','난간·발판 상태 작업 전 점검'],
+    FILT:['필터 교체 전 여과기 격리·압력 해소','협소 공간 출입 시 산소농도 측정','여과재 분진 방진마스크 착용'],
+    DEW:['탈수기 회전체 완전 정지·LOTO 확인','슬러지 케이크 인양 시 중량물 2인 작업','컨베이어·롤러 협착부 방호덮개 확인'],
+    PUMP:['펌프 격리·전원 차단 후 잔류압 해소','임펠러 분리 전 드레인·플러싱','모터 시운전 시 커버 장착 상태 확인'],
+    TANKS:['약품 이송 전 MSDS 확인·내화학 장갑·안면보호구','황산·가성소다 혼합 금지·전용 호스 사용','탱크 레벨·배관 누설 사전 점검'],
+    CHEM:['입출고 시 위험물 표지·GHS 라벨 확인','혼합금지 물질 분리 보관·방유제 확인','MSDS 비치·EESH Portal 등록 확인'],
+    AIR:['덕트 점검 전 송풍기 정지·LOTO','활성탄 교체 시 방진·산소농도 확인','배기 계통 잔류가스 측정 후 작업'],
+    GASCAB:['가스용기 교체 시 화기 엄금·정전기 접지','감지기 알람·자동차단 연동 상태 확인','2인 1조·중량물 취급 보조기구 사용'],
+    LN2:['LN2 취급 시 내한 장갑·안면보호구 착용','밀폐공간 산소결핍 측정 후 출입','안전밸브·기화기 결빙 확인'],
+    SCRUB:['Wet 스크러버 개방 전 유해가스 농도 측정','진공펌프 정지·잔압 해소 후 분해','약액 보충 시 비산 방지·보안경 착용'],
+    UTIL:['전기실 작업 전 정전·검전·접지 확인','제어반 조작 시 LOTO·표지 부착','PCW·CDA 계통 격리 후 잔압 확인']
+  };
+  var ZONE_KEYWORDS = {
+    INLET:['유입','집수','반입','하역','스크린','중계조'],
+    AER:['반응','중화','교반','폭기','폭기조'],
+    CLAR:['침전','슬러지 수면'],
+    FILT:['여과','필터','활성탄'],
+    DEW:['탈수','케이크','드럼','컨베이어'],
+    PUMP:['펌프','모터','방류','임펠러','베어링','커플링'],
+    TANKS:['약품','탱크','가성소다','황산','염화','수산화'],
+    CHEM:['화학물질','저장소','msds','ghs','위험물'],
+    AIR:['대기','덕트','송풍','악취','배기','집진'],
+    GASCAB:['가스','용기','캐비닛','감지기','봄베'],
+    LN2:['질소','ln2','액화'],
+    SCRUB:['스크러버','진공','로터리','유해가스'],
+    UTIL:['유틸','pcw','cda','전기실','제어반','냉동','차단기']
+  };
+
+  /* ─────────── 저장소 (이 기기) ─────────── */
+  var Store = {
+    read:function(){
+      try{
+        var raw = localStorage.getItem(STORE_KEY);
+        var o = raw ? JSON.parse(raw) : null;
+        if(o && o.v === 1) return o;
+      }catch(e){}
+      return { v:1, reports:[], loto:{}, createdAt:nowStr() };
+    },
+    write:function(o){
+      o.updatedAt = nowStr();
+      /* 사진이 커지면 오래된 사진부터 정리(이 기기 저장 한도 보호) */
+      try{ localStorage.setItem(STORE_KEY, JSON.stringify(o)); return true; }
+      catch(e){
+        var list = o.reports || [], i;
+        for(i = list.length - 1; i >= 0 && i > list.length - 7; i--){ list[i].photo = ''; }
+        try{ localStorage.setItem(STORE_KEY, JSON.stringify(o)); return true; }catch(e2){}
+        o.reports = list.map(function(r){ var c = Object.assign({}, r); c.photo = ''; return c; });
+        try{ localStorage.setItem(STORE_KEY, JSON.stringify(o)); return true; }catch(e3){ return false; }
+      }
+    }
+  };
+  var DB = Store.read();
+
+  /* ─────────── IRP 실데이터 읽기 (env7 = 이 기기의 IRP 로컬 DB) ─────────── */
+  var Data = { ready:false, source:'', hazards:[], processes:[], totals:{}, grade:{}, zoneCount:{}, topProc:[], threshold:9 };
+
+  function gradeOf(risk){
+    var r = Number(risk);
+    if(risk === '' || risk == null || !isFinite(r)) return { level:-1, name:'미산정', cls:'mute' };
+    if(r <= 4) return { level:0, name:'낮음', cls:'g' };
+    if(r <= 9) return { level:1, name:'보통', cls:'y' };
+    if(r <= 16) return { level:2, name:'높음', cls:'r' };
+    return { level:3, name:'매우 높음', cls:'r' };
+  }
+  function zoneOf(txt){
+    var s = String(txt || '').toLowerCase();
+    for(var i = 0; i < ZONES.length; i++){
+      var id = ZONES[i].id, kw = ZONE_KEYWORDS[id] || [];
+      for(var k = 0; k < kw.length; k++){ if(s.indexOf(kw[k]) >= 0) return id; }
+    }
+    return '';
+  }
+  function computeData(){
+    var hs = Data.hazards || [], i;
+    var g = [
+      { name:'낮음', n:0, color:'#22c59a' },
+      { name:'보통', n:0, color:'#f5a524' },
+      { name:'높음', n:0, color:'#ef4d4d' },
+      { name:'매우 높음', n:0, color:'#ff5470' },
+      { name:'미산정', n:0, color:'#4f6f69' }
+    ];
+    var zc = {}; ZONES.forEach(function(z){ zc[z.id] = 0; });
+    var proc = {}, over = 0, high = 0, vhigh = 0;
+    for(i = 0; i < hs.length; i++){
+      var h = hs[i], r = Number(h.risk);
+      var gg = gradeOf(h.risk);
+      g[gg.level < 0 ? 4 : gg.level].n++;
+      if(gg.level >= 2) high++;
+      if(gg.level === 3) vhigh++;
+      if(isFinite(r) && r > Data.threshold) over++;
+      var zid = h.zoneId && ZONE_BY[h.zoneId] ? h.zoneId : zoneOf((h.taskName || '') + ' ' + (h.hazard || '') + ' ' + (h.processName || ''));
+      if(zid) zc[zid]++;
+      var pn = h.processName || h.process || '기타';
+      proc[pn] = proc[pn] || { name:pn, n:0, high:0 };
+      proc[pn].n++;
+      if(gg.level >= 2) proc[pn].high++;
+    }
+    Data.grade = { list:g, total:hs.length, high:high, over:over, vhigh:vhigh };
+    Data.zoneCount = zc;
+    Data.topProc = Object.keys(proc).map(function(k){ return proc[k]; }).sort(function(a,b){ return b.high - a.high || b.n - a.n; }).slice(0, 5);
+    Data.totals = Data.totals || {};
+  }
+
+  function loadLive(){
+    return new Promise(function(resolve){
+      var done = false;
+      function finish(hs, src, procs){
+        if(done) return; done = true;
+        if(hs && hs.length){ Data.hazards = hs; Data.processes = procs || []; Data.source = src; Data.ready = true; computeData(); }
+        resolve(Data.ready);
+      }
+      /* 1) IndexedDB(irp-idb · kv · 'db') — IRP PC판과 같은 출처(동일 도메인)의 로컬 DB */
+      try{
+        if(typeof indexedDB !== 'undefined'){
+          var req = indexedDB.open('irp-idb', 1);
+          req.onupgradeneeded = function(){ try{ req.result.createObjectStore('kv'); }catch(e){} };
+          req.onsuccess = function(){
+            var db = req.result;
+            try{
+              var tx = db.transaction('kv', 'readonly');
+              var r = tx.objectStore('kv').get('db');
+              r.onsuccess = function(){
+                var v = r.result;
+                if(v && v.hazards && v.hazards.length){ var n = normalize(v); finish(n.hazards, 'IndexedDB', n.processes); return; }
+                finish(null);
+              };
+              r.onerror = function(){ finish(null); };
+            }catch(e){ finish(null); }
+          };
+          req.onerror = function(){ finish(null); };
+          req.onblocked = function(){ finish(null); };
+          setTimeout(function(){ if(!done) finish(null); }, 1600);
+        } else { finish(null); }
+      }catch(e){ finish(null); }
+    }).then(function(ok){
+      if(ok) return true;
+      /* 2) localStorage lite (irp_db_lite_v1) */
+      try{
+        var raw = localStorage.getItem('irp_db_lite_v1');
+        if(raw){
+          var o = JSON.parse(raw);
+          if(o && o.hazards && o.hazards.length){ var n2 = normalize(o); Data.hazards = n2.hazards; Data.processes = n2.processes; Data.source = 'localStorage'; Data.ready = true; computeData(); return true; }
+        }
+      }catch(e){}
+      return false;
+    });
+  }
+  function normalize(db){
+    var procs = db.processes || [];
+    var pmap = {}; procs.forEach(function(p){ pmap[p.id] = p.name; });
+    var hs = (db.hazards || []).map(function(h){
+      return { no:h.no, taskName:h.taskName, hazard:h.hazard, accident:h.accident, category:h.category,
+        risk:h.risk, freq:h.freq, sev:h.sev, allowed:h.allowed, processName:pmap[h.processId] || '',
+        measures:h.measures || h.measureText || '', owner:h.owner || '', due:h.due || '', zoneId:h.zoneId || '' };
+    });
+    return { hazards:hs, processes:procs, settings:db.settings || {} };
+  }
+
+  function loadDemo(){
+    var d = window.IRP_MOBILE_DATA;
+    if(!d) return Promise.resolve(false);
+    Data.hazards = (d.hazards || []).map(function(h){ return Object.assign({}, h); });
+    Data.processes = d.processes || [];
+    Data.totals = d.totals || {};
+    Data.threshold = (d.threshold != null) ? d.threshold : 9;
+    Data.ready = Data.hazards.length > 0;
+    Data.source = '시연 표본';
+    computeData();
+    return Promise.resolve(true);
+  }
+
+  /* ─────────── 화면 상태 ─────────── */
+  var S = { view:'home', report:{ step:1, photo:'', zone:'', zoneName:'', level:'', memo:'' }, lotoZone:'TANKS', hzQuery:'', hzGrade:'', arZone:'' };
+
+  /* ─────────── 인트로 ─────────── */
+  var Intro = {
+    t0:0, raf:0, done:false, sound:false, ctx:null, master:null, timers:[], logoFullAt:0, logoFullEnd:0
+  };
+  function introAudio(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null;
+      if(!Intro.ctx){
+        var ctx = new AC();
+        var master = ctx.createGain(); master.gain.value = 0.35; master.connect(ctx.destination);
+        Intro.ctx = ctx; Intro.master = master;
+      }
+      return Intro.ctx;
+    }catch(e){ return null; }
+  }
+  function playScore(){
+    var ctx = introAudio(); if(!ctx) return false;
+    if(ctx.state === 'suspended'){ ctx.resume(); }
+    var t = ctx.currentTime + 0.04, M = Intro.master;
+    function osc(type, freq, gain, t0, dur, filtType, filtHz, detune){
+      var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = type; o.frequency.value = freq;
+      if(detune) o.detune.value = detune;
+      f.type = filtType || 'lowpass'; f.frequency.value = filtHz || 1200; f.Q.value = 0.7;
+      o.connect(f); f.connect(g); g.connect(M);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t0 + Math.min(1.4, dur * 0.34));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.start(t0); o.stop(t0 + dur + 0.06);
+      return o;
+    }
+    /* 저역 서브 드론 (D1 · A1) */
+    osc('sine', 36.71, 0.50, t, 6.4, 'lowpass', 120);
+    osc('triangle', 73.42, 0.16, t, 6.2, 'lowpass', 220);
+    osc('sine', 55.00, 0.24, t + 0.5, 5.6, 'lowpass', 140);
+    /* 딥 패드 (Dm → B♭) */
+    osc('sawtooth', 146.83, 0.075, t + 0.35, 5.9, 'lowpass', 720, -6);
+    osc('sawtooth', 174.61, 0.055, t + 0.5, 5.7, 'lowpass', 700, 5);
+    osc('sawtooth', 220.00, 0.048, t + 0.7, 5.4, 'lowpass', 760, -4);
+    /* 딥 브라스/첼로 스웰 */
+    osc('sawtooth', 73.42, 0.10, t + 1.15, 3.6, 'lowpass', 520, 8);
+    osc('triangle', 110.0, 0.07, t + 1.25, 3.4, 'lowpass', 900);
+    /* 로고 임팩트 (1.55s) */
+    (function impact(){
+      var at = ctx.currentTime + 1.55;
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(120, at); o.frequency.exponentialRampToValueAtTime(42, at + 0.55);
+      g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.42, at + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 1.25);
+      o.connect(g); g.connect(M); o.start(at); o.stop(at + 1.3);
+      var nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.5), ctx.sampleRate), d = nb.getChannelData(0);
+      for(var i = 0; i < d.length; i++){ d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); }
+      var ns = ctx.createBufferSource(); ns.buffer = nb;
+      var nf = ctx.createBiquadFilter(); nf.type = 'lowpass'; nf.frequency.value = 620;
+      var ng = ctx.createGain(); ng.gain.value = 0.16;
+      ns.connect(nf); nf.connect(ng); ng.connect(M); ns.start(at);
+    })();
+    /* 쉬머 크리스탈 벨 */
+    [2.1, 3.35, 4.5].forEach(function(at, i){
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = i === 1 ? 2637 : 2093;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + at);
+      g.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + at + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + 1.1);
+      o.connect(g); g.connect(M); o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + 1.15);
+    });
+    /* 마무리 페이드 */
+    try{
+      M.gain.setValueAtTime(0.35, ctx.currentTime + 5.4);
+      M.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 6.6);
+    }catch(e){}
+    Intro.sound = true;
+    var sb = $('cineSound'); if(sb) sb.hidden = true;
+    var mb = $('cineMute'); if(mb) mb.hidden = false;
+    return true;
+  }
+  function stopScore(){
+    try{ if(Intro.ctx && Intro.ctx.state === 'running'){ Intro.master.gain.setValueAtTime(0.0001, Intro.ctx.currentTime); } }catch(e){}
+  }
+  function clearIntroTimers(){ Intro.timers.forEach(function(t){ clearTimeout(t); }); Intro.timers = []; }
+  function T(ms, fn){ Intro.timers.push(setTimeout(fn, ms)); }
+
+  function startIntro(){
+    var cine = $('cine'); if(!cine) return;
+    clearIntroTimers();
+    Intro.done = false; Intro.sound = false; Intro.t0 = Date.now();
+    cine.classList.remove('gone', 'wide'); cine.style.opacity = '1';
+    $('app').setAttribute('aria-hidden', 'true');
+    ['cineWord','cineSub','cineTag','cineCap','cineTop','cineBottom'].forEach(function(id){
+      var el = $(id); if(el){ el.style.opacity = '0'; }
+    });
+    var mark = $('cineMark'); mark.style.opacity = '0'; mark.style.transform = 'scale(.86)';
+    var word = $('cineWord'); word.style.opacity = '0'; word.style.transform = 'translateY(8px) scale(.985)'; word.classList.remove('shim');
+    var glow = cine.querySelector('.glow'), grid = cine.querySelector('.grid');
+    glow.style.opacity = '0'; grid.style.opacity = '0';
+    var sb = $('cineSound'); if(sb) sb.hidden = false;
+    var mb = $('cineMute'); if(mb) mb.hidden = true;
+
+    T(60, function(){ cine.classList.add('wide'); glow.style.opacity = '1'; grid.style.opacity = '1'; });
+    T(220, function(){ var tl = $('cineTop'); tl.style.opacity = '1'; });
+    T(320, function(){ var bl = $('cineBottom'); bl.style.opacity = '1'; });
+    T(480, function(){
+      mark.style.transition = 'opacity .9s ease, transform 1.1s cubic-bezier(.2,.7,.2,1)';
+      mark.style.opacity = '1'; mark.style.transform = 'scale(1)';
+      var fl = $('cineFlare'); fl.classList.remove('run'); void fl.offsetWidth; fl.classList.add('run');
+    });
+    /* 로고 워드 — 1.4s 등장(.55s 완만), 2.0s 완전 표시(이후 5.25s 까지 약 3.2초 풀 스테이) */
+    T(1400, function(){
+      word.style.transition = 'opacity .55s ease, transform .95s cubic-bezier(.2,.7,.2,1)';
+      word.style.opacity = '1'; word.style.transform = 'translateY(0) scale(1)';
+      word.classList.add('shim');
+      ['spk0','spk1','spk2','spk3'].forEach(function(id){ var s = $(id); s.classList.remove('run'); void s.offsetWidth; s.classList.add('run'); });
+    });
+    T(1990, function(){ Intro.logoFullAt = Date.now(); });
+    T(1900, function(){ var s = $('cineSub'); s.style.transition = 'opacity .8s ease, transform .9s ease'; s.style.opacity = '1'; s.style.transform = 'translateY(0)'; });
+    T(2350, function(){ var t = $('cineTag'); t.style.transition = 'opacity .9s ease'; t.style.opacity = '.85'; });
+    T(2750, function(){ var c = $('cineCap'); c.style.transition = 'opacity .8s ease'; c.style.opacity = '1'; });
+    T(4200, function(){ var c = $('cineCap'); var cn = c.querySelector('.cn'), ct = c.querySelector('.ct'), cs = c.querySelector('.cs');
+      cn.textContent = '02'; ct.textContent = '폐수 약품탱크 · 화학물질 저장소'; cs.textContent = '누출·화상 · LOTO 에너지 차단'; });
+    T(5250, function(){ Intro.logoFullEnd = Date.now();
+      var c = $('cineCap'); c.style.opacity = '0';
+      var s = $('cineSub'); s.style.opacity = '0';
+      var t = $('cineTag'); t.style.opacity = '0';
+      word.style.transition = 'opacity .6s ease'; word.style.opacity = '0';
+      mark.style.transition = 'opacity .55s ease'; mark.style.opacity = '0';
+    });
+    T(5900, function(){ cine.style.transition = 'opacity .55s ease'; cine.style.opacity = '0'; });
+    T(6450, function(){ endIntro(); });
+
+    /* 사운드 — 자동 재생 시도, 막히면 첫 터치에서 */
+    var ctx = introAudio();
+    if(ctx){
+      var p = ctx.resume ? ctx.resume() : null;
+      var kick = function(){ if(Intro.done || Intro.sound) return; playScore(); };
+      if(p && p.then){ p.then(function(){ if(ctx.state === 'running') kick(); }).catch(function(){}); }
+      if(ctx.state === 'running') kick();
+      var once = function(){ kick(); document.removeEventListener('pointerdown', once); };
+      document.addEventListener('pointerdown', once, { passive:true });
+      Intro._once = once;
+    }
+    Intro.raf = requestAnimationFrame(function(){});
+  }
+  function endIntro(){
+    if(Intro.done) return;
+    Intro.done = true;
+    clearIntroTimers();
+    if(Intro._once){ document.removeEventListener('pointerdown', Intro._once); Intro._once = null; }
+    stopScore();
+    var cine = $('cine'); cine.style.opacity = '0'; cine.classList.add('gone'); cine.style.opacity = '';
+    $('app').setAttribute('aria-hidden', 'false');
+    window.__IRP_INTRO = {
+      logoFullStart: Intro.logoFullAt, logoFullEnd: Intro.logoFullEnd,
+      fullStaySec: Intro.logoFullAt && Intro.logoFullEnd ? (Intro.logoFullEnd - Intro.logoFullAt) / 1000 : 0,
+      endedAt: Date.now(), sound: !!Intro.sound, variant: VARIANT
+    };
+    document.documentElement.setAttribute('data-intro-done', '1');
+    render();
+  }
+
+  /* ─────────── 화면 렌더 ─────────── */
+  function hdr(){
+    var nav = document.querySelectorAll('nav.thumb button');
+    Array.prototype.forEach.call(nav, function(b){ b.classList.toggle('on', b.getAttribute('data-nav') === (S.view === 'sheet' ? 'home' : S.view)); });
+    $('btnBack').hidden = !(S.view !== 'home' || $('sheetWrap').classList.contains('on'));
+  }
+  function gradeChip(risk){
+    var g = gradeOf(risk);
+    if(g.level < 0) return '<span class="chip mute">미산정</span>';
+    return '<span class="chip ' + (g.level >= 2 ? 'r' : g.level === 1 ? 'y' : 'g') + '">' + esc(g.name) + ' ' + esc(risk) + '</span>';
+  }
+
+  function viewHome(){
+    var reps = DB.reports || [];
+    var g = Data.grade.list || [];
+    var totalH = Data.grade.total || 0;
+    var lotoTot = 0, lotoDone = 0;
+    Object.keys(DB.loto || {}).forEach(function(z){ var st = DB.loto[z]; var n = (st.chk || []).filter(Boolean).length; lotoTot += n; if(n === LOTO_ITEMS.length) lotoDone++; });
+    var kpi1 = Data.ready ? fmt(Data.grade.over) : '—';
+    var kpi2 = Data.ready ? fmt(Data.grade.vhigh) : '—';
+    var kpi3 = lotoTot ? (lotoTot + '/' + (LOTO_ITEMS.length * Math.max(1, Object.keys(DB.loto || {}).length))) : '0';
+    var html = '';
+    html += '<section class="hero">'
+      + '<div class="k">DP2파트 · 마곡 LG사이언스파크</div>'
+      + '<h1>현장 안전,<br>한 손으로 끝냅니다</h1>'
+      + '<div class="s"><span class="dot"></span>' + todayStr() + ' · <span id="clock">' + nowStr().slice(11) + '</span>'
+      + ' · ' + (IS_DEMO ? '<span class="chip y">시연용</span>' : '<span class="chip">실무 기본</span>') + '</div></section>';
+
+    html += '<div class="kpis">'
+      + '<div class="kpi r"><div class="lb">개선 필요</div><div class="vl">' + kpi1 + '<small>건</small></div><div class="ft">허용기준 ' + (Data.threshold || 9) + ' 초과</div></div>'
+      + '<div class="kpi y"><div class="lb">매우 고위험</div><div class="vl">' + kpi2 + '<small>건</small></div><div class="ft">위험도 17 이상</div></div>'
+      + '<div class="kpi g"><div class="lb">LOTO 체크</div><div class="vl">' + kpi3 + '</div><div class="ft">' + (lotoDone ? lotoDone + '개 구역 완료' : '이 기기 기록') + '</div></div>'
+      + '</div>';
+
+    /* 위험등급 분포 */
+    html += '<div class="card" style="margin-top:10px"><div class="card-h"><h2>위험등급 분포</h2><span class="sp"></span><span class="hint">' + (Data.ready ? '총 ' + fmt(totalH) + '건' : '데이터 없음') + '</span></div>';
+    if(Data.ready){
+      var max = Math.max.apply(null, g.map(function(x){ return x.n; }).concat([1]));
+      html += '<div class="bars">' + g.map(function(x){
+        return '<div class="bar"><span class="n">' + esc(x.name) + '</span><span class="t"><i style="width:' + Math.round(100 * x.n / max) + '%;background:' + x.color + '"></i></span><span class="v">' + fmt(x.n) + '</span></div>';
+      }).join('') + '</div>';
+    } else {
+      html += '<div class="empty"><b>이 기기에 IRP 데이터가 없습니다</b>' + (IS_DEMO ? '시연 데이터를 불러오지 못했습니다.' : 'PC판 <b style="display:inline">IRP 전체판</b>을 한 번 열면 2,663건이 이 기기에 저장되어 여기서도 바로 보입니다.') + '</div>';
+    }
+    html += '<div class="note">' + (IS_DEMO ? '시연용 표본 데이터 표시 · 실제 전체 DB는 2,663건' : (Data.ready ? '이 기기의 IRP 로컬 저장소(' + esc(Data.source) + ') 읽기 전용' : '로컬 저장 · 서버 미연결')) + ' · 구역 분류는 과제명 기준 참고값</div></div>';
+
+    /* 최근 신고 */
+    html += '<div class="card"><div class="card-h"><h2>최근 신고</h2><span class="sp"></span><button class="chip" type="button" data-act="go-report">+ 새 신고</button></div>';
+    if(reps.length){
+      html += reps.slice(0, 3).map(function(r){
+        return '<button type="button" class="hz" style="width:100%;text-align:left" data-act="rep-open" data-id="' + esc(r.id) + '">'
+          + '<div class="top">' + (r.photo ? '<span class="chip">📷</span>' : '') + levelChip(r.level) + '<span class="sp" style="flex:1"></span><span class="no">' + ago(r.at) + '</span></div>'
+          + '<div class="task">' + esc(r.zoneName || '구역 미지정') + '</div>'
+          + '<div class="haz">' + esc(r.memo || '메모 없음') + '</div></button>';
+      }).join('') + (reps.length > 3 ? '<div class="note">+' + (reps.length - 3) + '건 더 있음</div>' : '');
+    } else {
+      html += '<div class="empty"><b>아직 신고가 없습니다</b>사진 → 구역 → 위험도, 3탭이면 등록됩니다.<div style="margin-top:10px"><button class="btn pri" type="button" data-act="go-report">첫 신고하기</button></div></div>';
+    }
+    html += '</div>';
+
+    /* 공정별 고위험 */
+    if(Data.ready && Data.topProc.length){
+      html += '<div class="card"><div class="card-h"><h2>공정별 고위험</h2><span class="sp"></span><span class="hint">Top 5</span></div>';
+      html += Data.topProc.map(function(p){
+        return '<div class="row" style="padding:7px 0;border-bottom:1px dashed rgba(45,212,191,.12)">'
+          + '<div class="grow"><div style="font-size:12.5px;font-weight:800">' + esc(p.name) + '</div>'
+          + '<div class="small muted">전체 ' + fmt(p.n) + '건</div></div>'
+          + '<span class="chip ' + (p.high ? 'r' : 'mute') + '">고위험 ' + fmt(p.high) + '</span></div>';
+      }).join('') + '</div>';
+    }
+
+    /* 퀵 액션 */
+    html += '<div class="quick">'
+      + '<button type="button" data-act="go-report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg>사진 신고</button>'
+      + '<button type="button" data-act="go-loto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.4" width="16" height="10.6" rx="2"/><path d="M8 10.4V7.4a4 4 0 0 1 8 0v3"/></svg>LOTO 확인</button>'
+      + '<button type="button" data-act="go-ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V4.6A1.6 1.6 0 0 1 4.6 3H8M16 3h3.4A1.6 1.6 0 0 1 21 4.6V8M21 16v3.4A1.6 1.6 0 0 1 19.4 21H16M8 21H4.6A1.6 1.6 0 0 1 3 19.4V16"/><circle cx="12" cy="12" r="3.2"/></svg>AR 위험구역</button>'
+      + '</div>';
+
+    /* 하단 안내 */
+    html += '<div class="foot"><div class="t">'
+      + (IS_DEMO ? 'IRP Mobile <b style="color:#ffd08a">시연용</b> — 샘플 데이터 · 비밀번호 없이 열람. 실제 현장 데이터는 <b>IRP 전체판</b>에서 관리합니다.' : 'IRP Mobile <b style="color:#9ef5e3">실무 기본</b> — 신고·LOTO 체크는 <b>이 기기에만</b> 저장(서버 미연결). 위험성평가 데이터는 이 기기의 IRP 로컬 DB를 읽기 전용으로 표시합니다.')
+      + '</div><div class="acts"><a class="btn gh" href="../irp/">🖥 PC 전체판 열기</a><button class="btn gh" type="button" data-act="install">📱 앱처럼 설치</button></div></div>';
+    return html;
+  }
+  function levelChip(lv){
+    if(!lv) return '<span class="chip mute">위험도 —</span>';
+    var cls = lv === '상' ? 'r' : lv === '중' ? 'y' : 'g';
+    return '<span class="chip ' + cls + '">위험도 ' + esc(lv) + '</span>';
+  }
+
+  function viewReport(){
+    var st = S.report;
+    var steps = '<div class="steps"><i class="' + (st.step >= 1 ? 'on' : '') + '"></i><i class="' + (st.step >= 2 ? 'on' : '') + '"></i><i class="' + (st.step >= 3 ? 'on' : '') + '"></i></div>';
+    var html = '<div class="card"><div class="card-h"><h2>아차사고 · 위험 신고</h2><span class="sp"></span><span class="hint">' + (IS_DEMO ? '시연용' : '실무 기본') + '</span></div>'
+      + steps + '<div class="stepnum">STEP ' + st.step + ' / 3 · ' + (st.step === 1 ? '사진' : st.step === 2 ? '구역' : '위험도') + '</div>';
+
+    if(st.step === 1){
+      html += st.photo
+        ? '<div class="photo-prev"><img src="' + st.photo + '" alt="촬영한 사진"><button class="x" type="button" data-act="rep-photo-clear" aria-label="사진 지우기">✕</button></div>'
+        : '<label class="photo-drop" for="repPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg><b>사진 찍기</b><span>현장 사진을 바로 촬영합니다<br>(권한이 없으면 앨범 선택)</span></label>'
+        + '<input id="repPhoto" type="file" accept="image/*" capture="environment" hidden>';
+      html += '<div class="row" style="margin-top:12px;gap:8px"><button class="btn gh" type="button" data-act="rep-next" style="flex:1">사진 없이 다음</button>'
+        + '<button class="btn pri" type="button" data-act="rep-next" style="flex:1"' + (st.photo ? '' : ' disabled') + '>다음</button></div>';
+    } else if(st.step === 2){
+      html += '<div class="zgrid">' + ZONES.map(function(z){
+        return '<button class="zchip ' + (st.zone === z.id ? 'on' : '') + '" type="button" data-act="rep-zone" data-id="' + z.id + '">'
+          + '<span style="font-size:14px">' + z.ico + '</span> ' + esc(z.name) + '</button>';
+      }).join('') + '</div>';
+      html += '<div class="row" style="margin-top:12px;gap:8px"><button class="btn gh" type="button" data-act="rep-prev" style="flex:1">이전</button>'
+        + '<button class="btn pri" type="button" data-act="rep-next" style="flex:1"' + (st.zone ? '' : ' disabled') + '>다음</button></div>';
+    } else {
+      html += '<div class="lvbtns">'
+        + ['상', '중', '하'].map(function(lv){
+            var sub = lv === '상' ? '즉시 조치' : lv === '중' ? '금일 조치' : '관찰';
+            return '<button class="lvbtn ' + (st.level === lv ? 'on' : '') + '" data-lv="' + lv + '" type="button" data-act="rep-level" data-id="' + lv + '">' + lv + '<small>' + sub + '</small></button>';
+          }).join('') + '</div>';
+      html += '<label class="lbl">한 줄 메모</label><textarea class="in" id="repMemo" placeholder="예: 약품 이송호스 연결부 누설, 방유판 밖으로 흘러내림">' + esc(st.memo) + '</textarea>';
+      html += '<div class="row" style="margin-top:12px;gap:8px"><button class="btn gh" type="button" data-act="rep-prev" style="flex:1">이전</button>'
+        + '<button class="btn pri" type="button" data-act="rep-save" style="flex:2"' + (st.level ? '' : ' disabled') + '>등록</button></div>';
+    }
+    html += '<div class="note">구역: ' + (st.zoneName ? esc(st.zoneName) : '미선택') + ' · 사진: ' + (st.photo ? '있음' : '없음') + '</div></div>';
+
+    /* 내 신고 목록 */
+    var reps = DB.reports || [];
+    html += '<div class="card"><div class="card-h"><h2>내 신고</h2><span class="sp"></span><span class="hint">' + reps.length + '건</span></div>';
+    if(reps.length){
+      html += reps.map(function(r){
+        return '<button type="button" class="hz" style="width:100%;text-align:left" data-act="rep-open" data-id="' + esc(r.id) + '">'
+          + '<div class="top">' + levelChip(r.level) + (r.photo ? '<span class="chip">📷 사진</span>' : '') + '<span style="flex:1"></span><span class="no">' + ago(r.at) + '</span></div>'
+          + '<div class="task">' + esc(r.zoneName || '구역 미지정') + '</div><div class="haz">' + esc(r.memo || '메모 없음') + '</div></button>';
+      }).join('');
+    } else {
+      html += '<div class="empty">등록된 신고가 없습니다.<br>현장에서 본 것을 그대로 남겨 두세요.</div>';
+    }
+    html += '<div class="note">신고는 <b>이 기기(localStorage)</b>에만 저장됩니다 · 서버 전송 없음</div></div>';
+    return html;
+  }
+
+  var LOTO_ITEMS = [
+    { t:'작업허가 · TBM 확인', s:'허가서 · 작업지시서 · 위험요인 공유' },
+    { t:'에너지원 확인', s:'전원 · 공압 · 유압 · 약품 · 증기' },
+    { t:'차단 후 LOTO 잠금', s:'차단기 OFF · 잠금장치 · 개인 자물쇠' },
+    { t:'표지판 설치', s:'"작업 중 · 조작 금지" 표지 부착' },
+    { t:'잔류압 · 잔류물질 확인', s:'드레인 · 벤트 · 플러싱' },
+    { t:'재가동 전 확인', s:'인원·공구 회수 · 커버 장착 · 해제' }
+  ];
+  function lotoState(zid){
+    DB.loto = DB.loto || {};
+    if(!DB.loto[zid]) DB.loto[zid] = { chk:[false,false,false,false,false,false], at:'' };
+    var st = DB.loto[zid];
+    if(!Array.isArray(st.chk) || st.chk.length !== LOTO_ITEMS.length){ st.chk = [false,false,false,false,false,false]; }
+    return st;
+  }
+  function viewLoto(){
+    var zid = S.lotoZone || 'TANKS';
+    var z = ZONE_BY[zid] || ZONES[6];
+    var st = lotoState(zid);
+    var n = st.chk.filter(Boolean).length;
+    var pct = Math.round(100 * n / LOTO_ITEMS.length);
+    var html = '<div class="card"><div class="card-h"><h2>LOTO 격리 확인</h2><span class="sp"></span><span class="hint">' + (IS_DEMO ? '시연용' : '이 기기 저장') + '</span></div>'
+      + '<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px" class="zscroll">'
+      + ZONES.map(function(zz){
+          return '<button type="button" class="zchip ' + (zz.id === zid ? 'on' : '') + '" data-act="loto-zone" data-id="' + zz.id + '" style="flex:0 0 auto;white-space:nowrap;min-height:40px">' + zz.ico + ' ' + esc(zz.name) + '</button>';
+        }).join('') + '</div>'
+      + '<div class="lt-prog"><span class="t"><i style="width:' + pct + '%"></i></span><b>' + n + '/' + LOTO_ITEMS.length + '</b></div>'
+      + '<div class="small muted">' + esc(z.name) + ' · ' + esc(z.hint) + '</div>';
+    html += LOTO_ITEMS.map(function(it, i){
+      return '<button type="button" class="lt-item ' + (st.chk[i] ? 'on' : '') + '" data-act="loto-tick" data-i="' + i + '">'
+        + '<span class="bx">✓</span><span class="tx"><b>' + (i + 1) + '. ' + esc(it.t) + '</b><span>' + esc(it.s) + '</span></span></button>';
+    }).join('');
+    html += '<div class="row" style="margin-top:12px;gap:8px"><button class="btn gh" type="button" data-act="loto-reset" style="flex:1">초기화</button>'
+      + '<button class="btn ' + (n === LOTO_ITEMS.length ? 'pri' : 'gh') + '" type="button" data-act="loto-save" style="flex:2">' + (n === LOTO_ITEMS.length ? '✓ 완료 저장' : '저장') + '</button></div>'
+      + '<div class="note">LOTO 잠금·표지 부착은 실제 현장 절차와 잠금장치를 따릅니다. 이 화면은 <b>확인 기록</b>입니다. ' + (st.at ? '마지막 저장 ' + ago(st.at) : '') + '</div></div>';
+
+    /* 구역별 진행 요약 */
+    var keys = Object.keys(DB.loto || {});
+    if(keys.length){
+      html += '<div class="card"><div class="card-h"><h2>구역별 진행</h2><span class="sp"></span><span class="hint">' + keys.length + '개 구역</span></div>';
+      html += keys.map(function(k){
+        var zz = ZONE_BY[k]; if(!zz) return '';
+        var s2 = DB.loto[k]; var cnt = (s2.chk || []).filter(Boolean).length;
+        return '<div class="row" style="padding:7px 0;border-bottom:1px dashed rgba(45,212,191,.12)"><div class="grow"><div style="font-size:12.5px;font-weight:800">' + zz.ico + ' ' + esc(zz.name) + '</div></div>'
+          + '<span class="chip ' + (cnt === LOTO_ITEMS.length ? 'g' : cnt ? 'y' : 'mute') + '">' + cnt + '/' + LOTO_ITEMS.length + '</span></div>';
+      }).join('') + '</div>';
+    }
+    return html;
+  }
+
+  function viewAr(){
+    var html = '<div class="card"><div class="card-h"><h2>AR 위험구역</h2><span class="sp"></span><span class="hint">13개 구역</span></div>'
+      + '<div class="small muted">구역을 누르면 위험 경계 오버레이와 핵심 안전조치가 열립니다.</div></div>';
+    html += '<div class="argrid" style="margin-top:10px">' + ZONES.map(function(z){
+      var n = (Data.zoneCount && Data.zoneCount[z.id]) || 0;
+      var lv = n >= 60 ? { t:'고위험', c:'#ffb3b3', b:'rgba(239,77,77,.16)', br:'rgba(239,77,77,.5)' }
+        : n >= 20 ? { t:'중위험', c:'#ffd08a', b:'rgba(245,165,36,.14)', br:'rgba(245,165,36,.46)' }
+        : { t:'저위험', c:'#8df0c7', b:'rgba(52,211,153,.12)', br:'rgba(52,211,153,.4)' };
+      return '<button type="button" class="arcard" data-act="ar-open" data-id="' + z.id + '">'
+        + '<span class="sq">' + z.ico + '</span><span class="tx"><b>' + esc(z.name) + '</b><span>' + esc(z.hint) + '</span></span>'
+        + '<span class="lv" style="color:' + lv.c + ';background:' + lv.b + ';border:1px solid ' + lv.br + '">' + lv.t + (Data.ready ? ' ' + n : '') + '</span></button>';
+    }).join('') + '</div>';
+    html += '<div class="note">구역 위험 건수는 과제명 키워드 분류 참고값' + (Data.ready ? ' (' + esc(Data.source) + ')' : ' · 데이터 미연결') + ' · AR 경계는 안내용으로 실제 위치와 다를 수 있습니다.</div>';
+    return html;
+  }
+
+  function render(){
+    if(!document.documentElement.getAttribute('data-intro-done')) { hdr(); return; }
+    var v = $('view');
+    if(S.view === 'report') v.innerHTML = viewReport();
+    else if(S.view === 'loto') v.innerHTML = viewLoto();
+    else if(S.view === 'ar') v.innerHTML = viewAr();
+    else v.innerHTML = viewHome();
+    hdr();
+  }
+
+  /* ─────────── 이동/히스토리 ─────────── */
+  function histPush(view){
+    try{
+      history.pushState({ im:1, view:view }, '', location.pathname + location.search);
+    }catch(e){}
+  }
+  function go(view, opts){
+    opts = opts || {};
+    if(S.view !== view) histPush(view);
+    S.view = view;
+    if(view === 'report' && opts.fresh){ var keepPhoto = S.report.photo;
+      S.report = { step: keepPhoto ? 3 : 1, photo: keepPhoto, zone:'', zoneName:'', level:'', memo:'' }; }
+    render();
+    var main = $('view'); if(main) main.scrollTop = 0;
+  }
+  window.addEventListener('popstate', function(ev){
+    var st = ev.state;
+    if($('sheetWrap').classList.contains('on')){ closeSheet(true); return; }
+    if($('arview').classList.contains('on')){ closeAr(true); return; }
+    if(!st || !st.im){ return; }
+    if(st.view && st.view !== S.view){ S.view = st.view; render(); }
+  });
+
+  /* ─────────── 시트 ─────────── */
+  function openSheet(title, html){
+    $('sheetTitle').textContent = title;
+    $('sheetBody').innerHTML = html;
+    $('sheetWrap').classList.add('on');
+    $('sheetWrap').setAttribute('aria-hidden', 'false');
+    try{ history.pushState({ im:1, view:S.view, sheet:1 }, '', location.pathname + location.search); }catch(e){}
+    hdr();
+  }
+  function closeSheet(fromPop){
+    if(!$('sheetWrap').classList.contains('on')) return;
+    $('sheetWrap').classList.remove('on');
+    $('sheetWrap').setAttribute('aria-hidden', 'true');
+    $('sheetBody').innerHTML = '';
+    if(!fromPop){ try{ if(history.state && history.state.sheet) history.back(); }catch(e){} }
+    hdr();
+  }
+
+  /* ─────────── 신고 처리 ─────────── */
+  function readPhoto(file, cb){
+    try{
+      var fr = new FileReader();
+      fr.onload = function(){
+        var raw = String(fr.result || '');
+        var img = new Image();
+        img.onload = function(){
+          try{
+            var max = 760, w = img.width, h = img.height, sc = Math.min(1, max / Math.max(w, h));
+            var cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+            var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, cv.width, cv.height);
+            var out = cv.toDataURL('image/jpeg', 0.62);
+            cb(out && out.length > 64 ? out : '');
+          }catch(e){ cb(raw.length < 900000 ? raw : ''); }
+        };
+        img.onerror = function(){ cb(raw.length < 900000 ? raw : ''); };
+        img.src = raw;
+      };
+      fr.onerror = function(){ toast('사진을 읽지 못했습니다', 'bad'); };
+      fr.readAsDataURL(file);
+    }catch(e){ toast('사진을 읽지 못했습니다', 'bad'); }
+  }
+  function saveReport(){
+    var st = S.report;
+    if(!st.level){ toast('위험도를 선택하세요', 'bad'); return; }
+    var memoEl = $('repMemo'); if(memoEl) st.memo = memoEl.value.trim();
+    var z = ZONE_BY[st.zone] || { name:'구역 미지정' };
+    var rep = { id:'r' + Date.now(), at:nowStr(), zone:st.zone, zoneName:z.name, level:st.level, memo:st.memo, photo:st.photo,
+      variant:VARIANT, lat:null, lng:null };
+    DB.reports = DB.reports || []; DB.reports.unshift(rep);
+    if(Store.write(DB)){
+      toast('신고를 등록했습니다', 'ok');
+      S.report = { step:1, photo:'', zone:'', zoneName:'', level:'', memo:'' };
+      render();
+    } else { toast('저장 공간이 부족합니다', 'bad'); }
+  }
+  function openReport(id){
+    var r = (DB.reports || []).filter(function(x){ return x.id === id; })[0];
+    if(!r) return;
+    var html = (r.photo ? '<div class="photo-prev" style="margin-bottom:10px"><img src="' + r.photo + '" alt="신고 사진"></div>' : '')
+      + '<div class="kv"><span class="k">구역</span><span class="v">' + esc(r.zoneName || '—') + '</span></div>'
+      + '<div class="kv"><span class="k">위험도</span><span class="v">' + levelChip(r.level) + '</span></div>'
+      + '<div class="kv"><span class="k">메모</span><span class="v">' + esc(r.memo || '—') + '</span></div>'
+      + '<div class="kv"><span class="k">등록</span><span class="v">' + esc(r.at) + '</span></div>'
+      + '<div class="note">이 기기에만 저장된 신고입니다. IRP 전체판으로 자동 전송되지 않습니다.</div>'
+      + '<div class="row" style="margin-top:12px;gap:8px"><button class="btn dan" type="button" data-act="rep-del" data-id="' + esc(r.id) + '" style="flex:1">삭제</button>'
+      + '<button class="btn gh" type="button" data-act="rep-loto" data-id="' + esc(r.zone || '') + '" style="flex:1">LOTO 확인</button></div>';
+    openSheet('신고 상세', html);
+  }
+
+  /* ─────────── AR 뷰 ─────────── */
+  function openAr(zid){
+    var z = ZONE_BY[zid]; if(!z) return;
+    S.arZone = zid;
+    $('arview').classList.add('on');
+    $('arTitle').textContent = z.name;
+    $('arSub').textContent = 'AR HAZARD ZONE · ' + z.en;
+    var n = (Data.zoneCount && Data.zoneCount[zid]) || 0;
+    var lvl = n >= 60 ? '고위험' : n >= 20 ? '중위험' : '저위험';
+    var badge = $('arBadge');
+    badge.textContent = lvl + (Data.ready ? ' · 참고 ' + n + '건' : ' · 데이터 미연결');
+    badge.style.background = n >= 60 ? 'rgba(239,77,77,.18)' : n >= 20 ? 'rgba(245,165,36,.16)' : 'rgba(52,211,153,.14)';
+    badge.style.borderColor = n >= 60 ? 'rgba(239,77,77,.55)' : n >= 20 ? 'rgba(245,165,36,.5)' : 'rgba(52,211,153,.44)';
+    badge.style.color = n >= 60 ? '#ffc9c9' : n >= 20 ? '#ffd08a' : '#8df0c7';
+    $('arActs').innerHTML = (ZONE_ACTS[zid] || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+    /* 위험 경계 오버레이 2~3개 */
+    var boxes = [
+      { l:7,  t:16, w:50, h:19, lbl:'위험 경계 A' },
+      { l:43, t:37, w:50, h:18, lbl:'위험 경계 B' },
+      { l:9,  t:57, w:38, h:13, lbl:'출입 통제' }
+    ];
+    $('arZones').innerHTML = boxes.map(function(b, i){
+      return '<div class="hazard-zone" style="left:' + b.l + '%;top:' + b.t + '%;width:' + b.w + '%;height:' + b.h + '%;animation-delay:' + (i * .5) + 's" data-lbl="' + esc(b.lbl) + '"></div>';
+    }).join('');
+    try{ history.pushState({ im:1, ar:1 }, '', location.pathname + location.search); }catch(e){}
+    hdr();
+  }
+  function closeAr(fromPop){
+    if(!$('arview').classList.contains('on')) return;
+    $('arview').classList.remove('on');
+    try{ var s = $('arVideo').srcObject; if(s && s.getTracks) s.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    if(!fromPop){ try{ if(history.state && history.state.ar) history.back(); }catch(e){} }
+    hdr();
+  }
+  function startCamera(){
+    var v = $('arVideo');
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast('이 브라우저는 카메라를 지원하지 않습니다', 'bad'); return; }
+    navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ ideal:'environment' } }, audio:false })
+      .then(function(stream){ v.srcObject = stream; v.style.display = 'block'; $('arFallback').style.display = 'none'; toast('카메라 연결', 'ok'); })
+      .catch(function(){
+        toast('카메라를 쓸 수 없어 대체 화면으로 표시합니다', 'bad');
+        var cb = $('arCam'); if(cb) cb.style.display = 'none';
+      });
+  }
+
+  /* ─────────── 이벤트 ─────────── */
+  document.addEventListener('click', function(ev){
+    var t = ev.target.closest ? ev.target.closest('[data-act],[data-nav],[data-close]') : null;
+    if(!t) return;
+    if(t.hasAttribute('data-close')){ closeSheet(); return; }
+    var nav = t.getAttribute('data-nav');
+    if(nav){ go(nav); return; }
+    var act = t.getAttribute('data-act');
+    var id = t.getAttribute('data-id');
+    switch(act){
+      case 'go-report': go('report'); break;
+      case 'go-loto': go('loto'); break;
+      case 'go-ar': go('ar'); break;
+      case 'rep-photo-clear': S.report.photo = ''; render(); break;
+      case 'rep-zone': S.report.zone = id; S.report.zoneName = (ZONE_BY[id] || {}).name || ''; render(); break;
+      case 'rep-level': S.report.level = id; render(); break;
+      case 'rep-next':
+        if(S.report.step === 3) break;
+        if(S.report.step === 1 && !S.report.photo){ S.report.step = 2; }
+        else if(S.report.step === 1){ S.report.step = 2; }
+        else if(S.report.step === 2 && S.report.zone){ S.report.step = 3; }
+        else { toast('구역을 선택하세요', 'bad'); return; }
+        render(); $('view').scrollTop = 0; break;
+      case 'rep-prev': S.report.step = Math.max(1, S.report.step - 1); if(S.report.step === 3 && $('repMemo')) S.report.memo = $('repMemo').value; render(); break;
+      case 'rep-save': saveReport(); break;
+      case 'rep-open': openReport(id); break;
+      case 'rep-del':
+        DB.reports = (DB.reports || []).filter(function(x){ return x.id !== id; }); Store.write(DB);
+        closeSheet(); render(); toast('삭제했습니다', 'ok'); break;
+      case 'rep-loto': closeSheet(); S.lotoZone = id || S.lotoZone; go('loto'); break;
+      case 'loto-zone': S.lotoZone = id; render(); break;
+      case 'loto-tick': {
+        var st2 = lotoState(S.lotoZone); var i = Number(t.getAttribute('data-i'));
+        st2.chk[i] = !st2.chk[i]; st2.at = nowStr(); Store.write(DB); render(); break;
+      }
+      case 'loto-reset': { var st3 = lotoState(S.lotoZone); st3.chk = [false,false,false,false,false,false]; st3.at = nowStr(); Store.write(DB); render(); toast('초기화했습니다', 'ok'); break; }
+      case 'loto-save': {
+        var st4 = lotoState(S.lotoZone); st4.at = nowStr(); Store.write(DB);
+        var n4 = st4.chk.filter(Boolean).length;
+        toast(n4 === LOTO_ITEMS.length ? 'LOTO 확인 완료 저장' : '저장했습니다 (' + n4 + '/' + LOTO_ITEMS.length + ')', 'ok'); render(); break;
+      }
+      case 'ar-open': openAr(id); break;
+      case 'install': showInstall(); break;
+    }
+  });
+  $('view').addEventListener('input', function(ev){
+    if(ev.target && ev.target.id === 'repMemo'){ S.report.memo = ev.target.value; }
+  });
+  $('view').addEventListener('change', function(ev){
+    if(ev.target && ev.target.id === 'repPhoto' && ev.target.files && ev.target.files[0]){
+      readPhoto(ev.target.files[0], function(dataUrl){ S.report.photo = dataUrl; S.report.step = 2; render(); $('view').scrollTop = 0; });
+    }
+  });
+  $('btnQuickReport').addEventListener('click', function(){ go('report'); });
+  $('btnReplay').addEventListener('click', function(){ startIntro(); });
+  $('btnBack').addEventListener('click', function(){
+    if($('sheetWrap').classList.contains('on')){ closeSheet(); return; }
+    if(S.view !== 'home'){ try{ history.back(); }catch(e){ go('home'); } }
+  });
+  $('sheetClose').addEventListener('click', function(){ closeSheet(); });
+  $('arClose').addEventListener('click', function(){ closeAr(); });
+  $('arCam').addEventListener('click', function(){ startCamera(); });
+  $('arReport').addEventListener('click', function(){ var z = S.arZone; closeAr(); S.report.zone = z; S.report.zoneName = (ZONE_BY[z] || {}).name || ''; go('report'); });
+  $('arLoto').addEventListener('click', function(){ var z = S.arZone; closeAr(); S.lotoZone = z; go('loto'); });
+  $('cineSkip').addEventListener('click', function(){ endIntro(); });
+  $('cineSound').addEventListener('click', function(){ playScore(); });
+  $('cineMute').addEventListener('click', function(){
+    try{ if(Intro.master) Intro.master.gain.value = 0; }catch(e){}
+    $('cineMute').hidden = true; $('cineSound').hidden = false; toast('음소거', 'ok');
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape'){ if($('sheetWrap').classList.contains('on')) closeSheet(); else if($('arview').classList.contains('on')) closeAr(); }
+    if(!Intro.done && ev.key === 'Escape'){ endIntro(); }
+  });
+
+  function showInstall(){
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    openSheet('앱처럼 설치', '<div class="kv"><span class="k">Android</span><span class="v">Chrome 메뉴 <b>⋮</b> → <b>홈 화면에 추가</b> → 설치</span></div>'
+      + '<div class="kv"><span class="k">iPhone</span><span class="v">Safari 공유 <b>⤴</b> → <b>홈 화면에 추가</b></span></div>'
+      + '<div class="kv"><span class="k">PC</span><span class="v">주소창 오른쪽 <b>설치</b> 아이콘 → 앱으로 설치</span></div>'
+      + '<div class="note">설치하면 브라우저 주소창 없이 <b>단독 앱</b>으로 열리고, 열자마자 인트로부터 시작합니다.<br>주소: <span class="mono">' + esc(location.origin + location.pathname) + '</span></div>'
+      + '<div class="row" style="margin-top:12px"><a class="btn pri wide" href="../irp/">🖥 IRP PC 전체판 열기</a></div>');
+  }
+
+  /* 시계 */
+  setInterval(function(){ var c = $('clock'); if(c) c.textContent = nowStr().slice(11); }, 30000);
+
+  /* ─────────── 부트 ─────────── */
+  function boot(){
+    var label = IS_DEMO ? '시연용' : '실무 기본';
+    var bv = $('badgeVariant');
+    if(bv){ bv.textContent = label; bv.className = 'vbadge' + (IS_DEMO ? ' demo' : ''); }
+    $('hdrSub').textContent = IS_DEMO ? 'DP2 · 시연' : 'DP2 · 현장판';
+    $('cineVariantLabel').textContent = label;
+    document.title = IS_DEMO ? 'IRP Mobile 시연 · 지능형 위험성평가' : 'IRP Mobile · 지능형 위험성평가 현장판';
+    startIntro();
+    (IS_DEMO ? loadDemo() : loadLive()).then(function(){ if(Intro.done) render(); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+  /* QA 훅 */
+  window.__IRP_M = { S:S, Data:Data, DB:DB, Store:Store, ZONES:ZONES, LOTO_ITEMS:LOTO_ITEMS,
+    go:go, openAr:openAr, closeAr:closeAr, endIntro:endIntro, startIntro:startIntro, render:render, saveReport:saveReport };
+})();
+</script>
+</body>
+</html>
